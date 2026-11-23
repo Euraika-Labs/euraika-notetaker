@@ -78,7 +78,7 @@ type PromptInput = {
 export const transcriptHead = 'Here is the transcript of a meeting. Each line starts with who said it: "You" is the person who recorded it, a name is someone on the call, and "Them" is the other side of the call when no name is known. \"Audio\" is an uploaded recording with no identified speakers. What to do with it comes after it.\n<transcript>\n'
 
 /** the rule about people, for the notes and for answers about a meeting */
-export const peopleRule = '- People: use their names when known, and "You" for the person these notes are for. "Them" is not a name: write who they are in plain words ("the client", "the other person"), or leave out who said it. \"Audio\" labels an unidentified recording, not a person. Never make up a name.'
+export const peopleRule = '- People: use their names when known, and "You" for the person these notes are for. "Them" is not a name: write who they are in plain words ("the client", "the other person"), or leave out who said it. \"Audio\" labels an unidentified recording, not a person. "Speaker 1", "Speaker 2"… are voices told apart by sound, not names: one person each for the whole meeting. Keep the label; never guess which invited person it is. Never make up a name.'
 
 /** the one other person invited, when there is exactly one: "Them" is then that person */
 function onlyOther(attendees: Person[], me = ''): string | undefined {

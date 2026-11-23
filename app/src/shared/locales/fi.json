@@ -890,5 +890,18 @@
   "You can generate each summary when you are ready.": "Voit luoda kunkin yhteenvedon, kun olet valmis.",
   "You can transcribe this call when you are ready.": "Voit litteroida tämän puhelun, kun olet valmis.",
   "You can generate a summary when you are ready.": "Voit luoda yhteenvedon, kun olet valmis.",
-  "Battery, live transcript": "akku, reaaliaikainen litterointi"
+  "Battery, live transcript": "akku, reaaliaikainen litterointi",
+  "All lines marked Them": "Kaikki rivit merkinnällä ”Muut”",
+  "All of {name}'s lines": "Kaikki rivit: {name}",
+  "Attendees": "Osallistujat",
+  "Change to {name}": "Vaihda: {name}",
+  "Change who is speaking": "Vaihda puhuja",
+  "Just this turn": "Vain tämä vuoro",
+  "New name": "Uusi nimi",
+  "New name…": "Uusi nimi…",
+  "Speakers": "Puhujat",
+  "Who is speaking?": "Kuka puhuu?",
+  "Getting the voice model…": "Ladataan äänimallia…",
+  "Matching voices…": "Yhdistetään ääniä…",
+  "Telling voices apart…": "Erotellaan ääniä…"
 }

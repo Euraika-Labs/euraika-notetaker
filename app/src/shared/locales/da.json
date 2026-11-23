@@ -884,5 +884,18 @@
   "You can generate each summary when you are ready.": "Du kan generere hvert resumé, når du er klar.",
   "You can transcribe this call when you are ready.": "Du kan transskribere dette opkald, når du er klar.",
   "You can generate a summary when you are ready.": "Du kan generere et resumé, når du er klar.",
-  "Battery, live transcript": "batteri, live-transskription"
+  "Battery, live transcript": "batteri, live-transskription",
+  "All lines marked Them": "Alle linjer markeret “Andre”",
+  "All of {name}'s lines": "Alle linjer fra {name}",
+  "Attendees": "Deltagere",
+  "Change to {name}": "Skift til {name}",
+  "Change who is speaking": "Skift, hvem der taler",
+  "Just this turn": "Kun denne tur",
+  "New name": "Nyt navn",
+  "New name…": "Nyt navn…",
+  "Speakers": "Talere",
+  "Who is speaking?": "Hvem taler?",
+  "Getting the voice model…": "Henter stemmemodellen…",
+  "Matching voices…": "Matcher stemmer…",
+  "Telling voices apart…": "Skelner mellem stemmer…"
 }

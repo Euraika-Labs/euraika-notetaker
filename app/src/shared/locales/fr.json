@@ -902,5 +902,18 @@
   "You can generate each summary when you are ready.": "Vous pouvez générer chaque résumé quand vous le souhaitez.",
   "You can transcribe this call when you are ready.": "Vous pouvez transcrire cet appel quand vous le souhaitez.",
   "You can generate a summary when you are ready.": "Vous pouvez générer un résumé quand vous le souhaitez.",
-  "Battery, live transcript": "batterie, transcription en direct"
+  "Battery, live transcript": "batterie, transcription en direct",
+  "All lines marked Them": "Toutes les lignes marquées « Les autres »",
+  "All of {name}'s lines": "Toutes les lignes de {name}",
+  "Attendees": "Participants",
+  "Change to {name}": "Remplacer par {name}",
+  "Change who is speaking": "Changer qui parle",
+  "Just this turn": "Ce tour seulement",
+  "New name": "Nouveau nom",
+  "New name…": "Nouveau nom…",
+  "Speakers": "Intervenants",
+  "Who is speaking?": "Qui parle ?",
+  "Getting the voice model…": "Téléchargement du modèle de voix…",
+  "Matching voices…": "Association des voix…",
+  "Telling voices apart…": "Distinction des voix…"
 }

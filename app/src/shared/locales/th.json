@@ -836,5 +836,18 @@
   "You can generate each summary when you are ready.": "คุณสามารถสร้างสรุปแต่ละรายการได้เมื่อพร้อม",
   "You can transcribe this call when you are ready.": "คุณสามารถถอดเสียงสายนี้ได้เมื่อพร้อม",
   "You can generate a summary when you are ready.": "คุณสามารถสร้างสรุปได้เมื่อพร้อม",
-  "Battery, live transcript": "แบตเตอรี่, การถอดเสียงสด"
+  "Battery, live transcript": "แบตเตอรี่, การถอดเสียงสด",
+  "All lines marked Them": "ทุกบรรทัดที่ระบุว่า “คนอื่น”",
+  "All of {name}'s lines": "ทุกบรรทัดของ {name}",
+  "Attendees": "ผู้เข้าร่วม",
+  "Change to {name}": "เปลี่ยนเป็น {name}",
+  "Change who is speaking": "เปลี่ยนผู้พูด",
+  "Just this turn": "เฉพาะช่วงนี้",
+  "New name": "ชื่อใหม่",
+  "New name…": "ชื่อใหม่…",
+  "Speakers": "ผู้พูด",
+  "Who is speaking?": "ใครกำลังพูด",
+  "Getting the voice model…": "กำลังดาวน์โหลดโมเดลเสียง…",
+  "Matching voices…": "กำลังจับคู่เสียง…",
+  "Telling voices apart…": "กำลังแยกเสียงพูด…"
 }

@@ -836,5 +836,18 @@
   "You can generate each summary when you are ready.": "Anda boleh menjana setiap ringkasan apabila bersedia.",
   "You can transcribe this call when you are ready.": "Anda boleh mentranskripsikan panggilan ini apabila bersedia.",
   "You can generate a summary when you are ready.": "Anda boleh menjana ringkasan apabila bersedia.",
-  "Battery, live transcript": "bateri, transkrip langsung"
+  "Battery, live transcript": "bateri, transkrip langsung",
+  "All lines marked Them": "Semua baris bertanda “Yang lain”",
+  "All of {name}'s lines": "Semua baris {name}",
+  "Attendees": "Peserta",
+  "Change to {name}": "Tukar kepada {name}",
+  "Change who is speaking": "Tukar siapa yang bercakap",
+  "Just this turn": "Giliran ini sahaja",
+  "New name": "Nama baharu",
+  "New name…": "Nama baharu…",
+  "Speakers": "Penutur",
+  "Who is speaking?": "Siapa yang bercakap?",
+  "Getting the voice model…": "Mendapatkan model suara…",
+  "Matching voices…": "Memadankan suara…",
+  "Telling voices apart…": "Membezakan suara…"
 }

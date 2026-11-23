@@ -29,6 +29,7 @@ import { RecordingTime } from '../components/RecordingTime'
 import { MicToggle, MicFeedback } from '../components/MicToggle'
 import { RecordingAction } from '../components/RecordingAction'
 import { ShareMenu } from '../components/ShareMenu'
+import { VoicesProgressBar } from '../components/VoicesProgress'
 import { NoteMenu, summaryAction } from '../components/NoteMenu'
 import { DeleteNote } from '../components/DeleteNote'
 import { openAudioUpload } from '../components/AudioUpload'
@@ -494,7 +495,8 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
                 : !hasAudio && m.transcriptionState === 'error'
                   ? { kind: 'upload', run: () => void openAudioUpload() }
                   : undefined
-            } id={id} processing={transcribing} replacing={!!m.transcriptionAgain} recording={recording} active={primary === 'transcript'} inline toolbar={transcriptToolbar} focus={at?.ms != null ? { ...at, ms: at.ms } : undefined} />
+            } id={id} processing={transcribing} replacing={!!m.transcriptionAgain} recording={recording} active={primary === 'transcript'} inline toolbar={transcriptToolbar} focus={at?.ms != null ? { ...at, ms: at.ms } : undefined}
+              people={m.attendees.filter(a => !(m.ownEmail && a.email && a.email.trim().toLowerCase() === m.ownEmail.trim().toLowerCase())).map(a => a.name)} />
           </section>}
           </div>
         </div>
@@ -510,6 +512,8 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
                 }}>{retryingStop ? t('Saving…') : t('Try again')}</button>
               </InlineError>
             )}
+          {/* who said what, worked out by voice once the meeting is over: the summary waits for it */}
+          {!recording && <VoicesProgressBar meetingId={id} />}
           {primary === 'notes' && shown === 'enhanced' && notes.status === 'done' && notes.peopleChanged && !rewriteOpen && (
             <div data-testid="note-people-changed" className="pointer-events-auto mx-auto mt-3 flex w-fit max-w-[calc(100%-32px)] items-center gap-3 rounded-xl border border-line bg-float ps-4 pe-2.5 py-2 text-[13px] shadow-[var(--shadow)]">
               <div className="flex min-w-0 flex-wrap items-center gap-3">

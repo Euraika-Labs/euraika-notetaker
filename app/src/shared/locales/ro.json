@@ -903,5 +903,18 @@
   "You can generate each summary when you are ready.": "Puteți genera fiecare rezumat când sunteți gata.",
   "You can transcribe this call when you are ready.": "Puteți transcrie acest apel când sunteți gata.",
   "You can generate a summary when you are ready.": "Puteți genera un rezumat când sunteți gata.",
-  "Battery, live transcript": "baterie, transcriere live"
+  "Battery, live transcript": "baterie, transcriere live",
+  "All lines marked Them": "Toate rândurile marcate „Ceilalți”",
+  "All of {name}'s lines": "Toate rândurile lui {name}",
+  "Attendees": "Participanți",
+  "Change to {name}": "Schimbă în {name}",
+  "Change who is speaking": "Schimbă cine vorbește",
+  "Just this turn": "Doar această intervenție",
+  "New name": "Nume nou",
+  "New name…": "Nume nou…",
+  "Speakers": "Vorbitori",
+  "Who is speaking?": "Cine vorbește?",
+  "Getting the voice model…": "Se descarcă modelul de voci…",
+  "Matching voices…": "Se potrivesc vocile…",
+  "Telling voices apart…": "Se deosebesc vocile…"
 }

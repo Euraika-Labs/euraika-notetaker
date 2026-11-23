@@ -884,5 +884,18 @@
   "You can generate each summary when you are ready.": "Je kunt elke samenvatting genereren wanneer je wilt.",
   "You can transcribe this call when you are ready.": "Je kunt dit gesprek transcriberen wanneer je wilt.",
   "You can generate a summary when you are ready.": "Je kunt een samenvatting genereren wanneer je wilt.",
-  "Battery, live transcript": "batterij, live transcript"
+  "Battery, live transcript": "batterij, live transcript",
+  "All lines marked Them": "Alle regels gemarkeerd als ‘Anderen’",
+  "All of {name}'s lines": "Alle regels van {name}",
+  "Attendees": "Deelnemers",
+  "Change to {name}": "Wijzigen in {name}",
+  "Change who is speaking": "Wijzigen wie er spreekt",
+  "Just this turn": "Alleen deze beurt",
+  "New name": "Nieuwe naam",
+  "New name…": "Nieuwe naam…",
+  "Speakers": "Sprekers",
+  "Who is speaking?": "Wie spreekt er?",
+  "Getting the voice model…": "Stemmodel ophalen…",
+  "Matching voices…": "Stemmen koppelen…",
+  "Telling voices apart…": "Stemmen onderscheiden…"
 }

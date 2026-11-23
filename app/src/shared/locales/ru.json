@@ -916,5 +916,18 @@
   "You can generate each summary when you are ready.": "Вы можете создать каждую сводку, когда будете готовы.",
   "You can transcribe this call when you are ready.": "Вы можете расшифровать этот звонок, когда будете готовы.",
   "You can generate a summary when you are ready.": "Вы можете создать сводку, когда будете готовы.",
-  "Battery, live transcript": "батарея, расшифровка в реальном времени"
+  "Battery, live transcript": "батарея, расшифровка в реальном времени",
+  "All lines marked Them": "Все строки с пометкой «Собеседники»",
+  "All of {name}'s lines": "Все строки: {name}",
+  "Attendees": "Участники",
+  "Change to {name}": "Заменить на {name}",
+  "Change who is speaking": "Изменить, кто говорит",
+  "Just this turn": "Только эта реплика",
+  "New name": "Новое имя",
+  "New name…": "Новое имя…",
+  "Speakers": "Говорящие",
+  "Who is speaking?": "Кто говорит?",
+  "Getting the voice model…": "Загрузка модели голосов…",
+  "Matching voices…": "Сопоставление голосов…",
+  "Telling voices apart…": "Различение голосов…"
 }

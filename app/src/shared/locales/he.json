@@ -896,5 +896,18 @@
   "You can generate each summary when you are ready.": "אפשר ליצור כל סיכום בזמן שנוח לך.",
   "You can transcribe this call when you are ready.": "אפשר לתמלל את השיחה הזו בזמן שנוח לך.",
   "You can generate a summary when you are ready.": "אפשר ליצור סיכום בזמן שנוח לך.",
-  "Battery, live transcript": "סוללה, תמלול חי"
+  "Battery, live transcript": "סוללה, תמלול חי",
+  "All lines marked Them": "כל השורות שמסומנות „האחרים”",
+  "All of {name}'s lines": "כל השורות של {name}",
+  "Attendees": "משתתפים",
+  "Change to {name}": "שינוי ל{name}",
+  "Change who is speaking": "שינוי הדובר",
+  "Just this turn": "רק התור הזה",
+  "New name": "שם חדש",
+  "New name…": "שם חדש…",
+  "Speakers": "דוברים",
+  "Who is speaking?": "מי מדבר?",
+  "Getting the voice model…": "מורידים את מודל הקולות…",
+  "Matching voices…": "מתאימים בין הקולות…",
+  "Telling voices apart…": "מבחינים בין הקולות…"
 }

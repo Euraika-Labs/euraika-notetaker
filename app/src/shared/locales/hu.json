@@ -869,5 +869,18 @@
   "You can generate each summary when you are ready.": "Minden összefoglalót elkészíthet, amikor készen áll.",
   "You can transcribe this call when you are ready.": "Ennek a hívásnak az átiratát elkészítheti, amikor készen áll.",
   "You can generate a summary when you are ready.": "Összefoglalót készíthet, amikor készen áll.",
-  "Battery, live transcript": "akkumulátor, élő átirat"
+  "Battery, live transcript": "akkumulátor, élő átirat",
+  "All lines marked Them": "Minden „Mások” jelölésű sor",
+  "All of {name}'s lines": "{name} összes sora",
+  "Attendees": "Résztvevők",
+  "Change to {name}": "Csere erre: {name}",
+  "Change who is speaking": "Ki beszél – módosítás",
+  "Just this turn": "Csak ez a megszólalás",
+  "New name": "Új név",
+  "New name…": "Új név…",
+  "Speakers": "Beszélők",
+  "Who is speaking?": "Ki beszél?",
+  "Getting the voice model…": "Hangmodell letöltése…",
+  "Matching voices…": "Hangok párosítása…",
+  "Telling voices apart…": "Hangok megkülönböztetése…"
 }

@@ -924,5 +924,18 @@
   "You can generate each summary when you are ready.": "Możesz wygenerować każde podsumowanie w dogodnym momencie.",
   "You can transcribe this call when you are ready.": "Możesz transkrybować tę rozmowę w dogodnym momencie.",
   "You can generate a summary when you are ready.": "Możesz wygenerować podsumowanie w dogodnym momencie.",
-  "Battery, live transcript": "bateria, transkrypcja na żywo"
+  "Battery, live transcript": "bateria, transkrypcja na żywo",
+  "All lines marked Them": "Wszystkie wiersze oznaczone „Inni”",
+  "All of {name}'s lines": "Wszystkie wiersze: {name}",
+  "Attendees": "Uczestnicy",
+  "Change to {name}": "Zmień na: {name}",
+  "Change who is speaking": "Zmień, kto mówi",
+  "Just this turn": "Tylko ta wypowiedź",
+  "New name": "Nowa nazwa",
+  "New name…": "Nowa nazwa…",
+  "Speakers": "Mówcy",
+  "Who is speaking?": "Kto mówi?",
+  "Getting the voice model…": "Pobieranie modelu głosów…",
+  "Matching voices…": "Dopasowywanie głosów…",
+  "Telling voices apart…": "Rozróżnianie głosów…"
 }

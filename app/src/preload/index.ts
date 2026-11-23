@@ -4,7 +4,7 @@ import type { WidgetLayout } from '../shared/widgetMorph'
 import { contextBridge, ipcRenderer } from 'electron'
 import { capabilities, platformOf } from '../shared/platform'
 import { phoneCompanionOn, type CompanionStatus } from '../shared/companion'
-import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, SetupState, UpdateStatus, WidgetView, YogurtApi } from '../shared/types'
+import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, SetupState, UpdateStatus, VoicesProgress, WidgetView, YogurtApi } from '../shared/types'
 
 const api: YogurtApi = {
   reportRendererError: report => ipcRenderer.send('renderer:error', report),
@@ -93,6 +93,10 @@ const api: YogurtApi = {
       return () => { ipcRenderer.removeListener('meetings:changed', on) }
     },
   },
+  voices: {
+    progress: id => ipcRenderer.invoke('voices:progress', id),
+    onProgress: cb => { const on = (_e: unknown, v: VoicesProgress) => cb(v); ipcRenderer.on('voices:progress', on); return () => { ipcRenderer.removeListener('voices:progress', on) } },
+  },
   transcript: {
     draft:id=>ipcRenderer.invoke('transcript:draft',id),
     onDraft:cb=>{const listener=(_e:unknown,id:string)=>cb(id);ipcRenderer.on('transcript:draft',listener);return()=>ipcRenderer.removeListener('transcript:draft',listener)},
@@ -101,6 +105,7 @@ const api: YogurtApi = {
     stop: id => ipcRenderer.invoke('transcript:stop',id),
     get: (id, o) => ipcRenderer.invoke('transcript:get', id, o),
     restore: (id, ids) => ipcRenderer.invoke('transcript:restore', id, ids),
+    setSpeaker: (id, target, name) => ipcRenderer.invoke('transcript:set-speaker', id, target, name),
     onSegment: (cb) => {
       const on = (_e: unknown, seg: Parameters<typeof cb>[0]) => cb(seg)
       ipcRenderer.on('transcript:segment', on)

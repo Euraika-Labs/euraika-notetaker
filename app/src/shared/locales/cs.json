@@ -919,5 +919,18 @@
   "You can generate each summary when you are ready.": "Každé shrnutí můžete vytvořit, až budete připraveni.",
   "You can transcribe this call when you are ready.": "Tento hovor můžete přepsat, až budete připraveni.",
   "You can generate a summary when you are ready.": "Shrnutí můžete vytvořit, až budete připraveni.",
-  "Battery, live transcript": "baterie, živý přepis"
+  "Battery, live transcript": "baterie, živý přepis",
+  "All lines marked Them": "Všechny řádky označené „Ostatní“",
+  "All of {name}'s lines": "Všechny řádky: {name}",
+  "Attendees": "Účastníci",
+  "Change to {name}": "Změnit na {name}",
+  "Change who is speaking": "Změnit, kdo mluví",
+  "Just this turn": "Jen tento úsek",
+  "New name": "Nové jméno",
+  "New name…": "Nové jméno…",
+  "Speakers": "Mluvčí",
+  "Who is speaking?": "Kdo mluví?",
+  "Getting the voice model…": "Stahuje se hlasový model…",
+  "Matching voices…": "Párují se hlasy…",
+  "Telling voices apart…": "Rozlišují se hlasy…"
 }
