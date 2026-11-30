@@ -13,7 +13,7 @@ export type VoicesRequest = { file: string; helper: string; embedding: string; s
 export type VoicesEvent =
   | { type: 'progress'; seconds: number }
   | { type: 'grouping' }
-  | { type: 'result'; turns: Array<{ startMs: number; endMs: number; voice: number }>; voices: number }
+  | { type: 'result'; turns: Array<{ startMs: number; endMs: number; voice: number }>; voices: number; short?: { byVoice: number; byNeighbour: number } }
   | { type: 'error'; message: string }
 
 // half the cores, at most 4: the notes model may be loading on the rest
@@ -35,8 +35,8 @@ process.parentPort.on('message', ({ data }: { data: VoicesRequest }) => {
   void (async () => {
     try {
       const audio = data.file.endsWith('.wav') ? wavStream(data.file) : helperDecode(data.helper, data.file)
-      const { turns, voices } = await voiceTurns(audio, data.spans, sherpaEngine(data.embedding, THREADS), seconds => send({ type: 'progress', seconds }), () => send({ type: 'grouping' }))
-      send({ type: 'result', turns, voices })
+      const { turns, voices, short } = await voiceTurns(audio, data.spans, sherpaEngine(data.embedding, THREADS), seconds => send({ type: 'progress', seconds }), () => send({ type: 'grouping' }))
+      send({ type: 'result', turns, voices, short })
     } catch (e) {
       send({ type: 'error', message: e instanceof Error ? e.message : String(e) })
     }

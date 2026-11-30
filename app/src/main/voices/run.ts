@@ -13,8 +13,13 @@ export const RATE = 16000
 /** how often progress is told, in seconds of audio read (the note shows it as a bar) */
 export const PROGRESS_S = 15
 const WIN_S = 1.5, HOP_S = 0.75
-/** a line shorter than this gives no voice to go by */
+/** a line shorter than this is not used to work out the voices: it is given to one of them afterwards (shortWindow) */
 const MIN_SPAN_S = 0.5
+/** what is listened to for such a line: up to this much around its middle. Its saved times are tighter than the speech
+ * (a quick "Yeah, of course." is saved as a third of a second), so the quiet either side is taken in too */
+export const SHORT_WIN_S = 1.2
+/** with less audio than this there is no voice to hear: the line goes with the line next to it in time */
+export const SHORT_MIN_S = 0.3
 /** lines this long or longer carry a clear enough voice to build the groups from (cluster.ts anchors) */
 const ANCHOR_S = 2
 
@@ -35,19 +40,64 @@ function windowsOf(a: number, b: number): number[] {
  * A voice for each stretch of speech, from a whole recording read piece by piece (16 kHz mono float32, on meeting
  * time). Stretches too short to hear a voice in get none.
  */
-export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span[], engine: Engine, onProgress?: (seconds: number) => void, onGrouping?: () => void): Promise<{ turns: VoiceTurn[]; voices: number }> {
-  const sorted = spans.filter(s => s.endMs - s.startMs >= MIN_SPAN_S * 1000).sort((a, b) => a.startMs - b.startMs)
-  // every window to take, in time order: [span, start s, end s]
-  const wanted = sorted.flatMap((s, i) => windowsOf(s.startMs / 1000, s.endMs / 1000).map(a => [i, a, Math.min(s.endMs / 1000, a + WIN_S)] as const))
-  const windows: Array<{ span: number; emb: Float32Array }> = []
+/**
+ * The audio to listen to for a line too short to work the voices out from: around its middle, never into the lines
+ * either side of it (their speech is someone else's, or would decide it), always at least its own saved stretch.
+ * lines: every line, sorted by start. Seconds: [from, to].
+ */
+export function shortWindow(lines: Span[], i: number): [number, number] {
+  const l = lines[i], mid = (l.startMs + l.endMs) / 2000
+  const before = i > 0 ? Math.min(lines[i - 1].endMs, l.startMs) / 1000 : 0
+  const after = i + 1 < lines.length ? Math.max(lines[i + 1].startMs, l.endMs) / 1000 : Infinity
+  return [Math.max(before, mid - SHORT_WIN_S / 2), Math.min(after, mid + SHORT_WIN_S / 2)]
+}
+
+/**
+ * A voice for each short line, once the voices are known: the one its audio is nearest (centres: each voice's
+ * average), or with too little audio to hear one in (emb null), the voice of the line nearest it in time.
+ * Only with two or more voices: one voice is nobody to tell apart from.
+ */
+export function placeShort(short: Array<Span & { emb: ArrayLike<number> | null }>, turns: VoiceTurn[], centres: ArrayLike<number>[]): { turns: VoiceTurn[]; byVoice: number; byNeighbour: number } {
+  if (centres.length < 2 || !turns.length) return { turns: [], byVoice: 0, byNeighbour: 0 }
+  const cos = (a: ArrayLike<number>, b: ArrayLike<number>) => { let d = 0, x = 0, y = 0; for (let i = 0; i < a.length; i++) { d += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i] } return d / (Math.sqrt(x * y) || 1) }
+  const gap = (s: Span, t: Span) => Math.max(0, s.startMs - t.endMs, t.startMs - s.endMs)
+  let byVoice = 0, byNeighbour = 0
+  const out = short.map((s) => {
+    if (s.emb) {
+      let best = 0
+      centres.forEach((c, v) => { if (cos(s.emb!, c) > cos(s.emb!, centres[best])) best = v })
+      byVoice++
+      return { startMs: s.startMs, endMs: s.endMs, voice: best }
+    }
+    byNeighbour++
+    return { startMs: s.startMs, endMs: s.endMs, voice: turns.reduce((a, t) => (gap(s, t) < gap(s, a) ? t : a)).voice }
+  })
+  return { turns: out, byVoice, byNeighbour }
+}
+
+export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span[], engine: Engine, onProgress?: (seconds: number) => void, onGrouping?: () => void): Promise<{ turns: VoiceTurn[]; voices: number; /** short lines given a voice afterwards: by their own audio, or by the line next to them */ short?: { byVoice: number; byNeighbour: number } }> {
+  const all = [...spans].sort((a, b) => a.startMs - b.startMs)
+  const sorted = all.filter(s => s.endMs - s.startMs >= MIN_SPAN_S * 1000)
+  // every window to take, in time order: [span, start s, end s]; a short line's one window has its place in `brief`
+  const brief = all.flatMap((s, i) => (s.endMs - s.startMs >= MIN_SPAN_S * 1000 ? [] : [{ ...s, at: shortWindow(all, i), emb: null as Float32Array | null }]))
+  const long = sorted.flatMap((s, i) => windowsOf(s.startMs / 1000, s.endMs / 1000).map(a => [i, a, Math.min(s.endMs / 1000, a + WIN_S)] as const))
+  // slot: where a long line's window goes, so the grouping sees them in the order it always did whatever is read first
+  const wanted = [
+    ...long.map(([span, a, b], slot) => [span, a, b, slot] as const),
+    ...brief.flatMap((b, i) => (b.at[1] - b.at[0] >= SHORT_MIN_S ? [[-1 - i, b.at[0], b.at[1], -1] as const] : [])),
+  ].sort((a, b) => a[1] - b[1])
+  const slots: Array<{ span: number; emb: Float32Array } | undefined> = new Array(long.length)
 
   // the audio kept: from where the next window starts; a window waits until the audio reaches its end
   let kept = new Float32Array(0), keptFrom = 0, next = 0, read = 0
   const take = (upTo: number) => {
     while (next < wanted.length && wanted[next][2] <= upTo) {
-      const [span, a, b] = wanted[next++]
-      const from = Math.max(0, Math.floor(a * RATE) - keptFrom), to = Math.floor(b * RATE) - keptFrom
-      if (to > from) windows.push({ span, emb: engine.embed(kept.slice(from, to)) })
+      const [span, a, b, slot] = wanted[next++]
+      const from = Math.max(0, Math.floor(a * RATE) - keptFrom), to = Math.min(kept.length, Math.floor(b * RATE) - keptFrom)
+      if (to - from < SHORT_MIN_S * RATE && span < 0) continue
+      if (to <= from) continue
+      const emb = engine.embed(kept.slice(from, to))
+      if (span < 0) brief[-1 - span].emb = emb; else slots[slot] = { span, emb }
     }
     // what no window still needs is let go
     const need = next < wanted.length ? Math.floor(wanted[next][1] * RATE) : keptFrom + kept.length
@@ -65,6 +115,7 @@ export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span
   }
   take(Infinity)
   onProgress?.(read)
+  const windows = slots.filter((w): w is { span: number; emb: Float32Array } => !!w)
   if (!windows.length) return { turns: [], voices: 0 }
   onGrouping?.()
 
@@ -82,7 +133,13 @@ export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span
   const votes = new Map<number, number[]>()
   windows.forEach((w, i) => { const v = votes.get(w.span) ?? new Array(count).fill(0); v[labels[i]]++; votes.set(w.span, v) })
   const folded = foldSmall(heard.map(span => { const v = votes.get(span)!; return { ...lineOf(span), voice: v.indexOf(Math.max(...v)) } }))
-  const voted = heard.map(span => ({ span }))
-  const turns: VoiceTurn[] = voted.map(({ span }, i) => ({ ...sorted[span], voice: folded.voices[i] }))
-  return { turns: turns.sort((a, b) => a.startMs - b.startMs), voices: folded.count }
+  const turns: VoiceTurn[] = heard.map((span, i) => ({ ...sorted[span], voice: folded.voices[i] }))
+  // the lines too short to go by get the voice they sound nearest to, so none is left over as nobody's
+  const centres = Array.from({ length: folded.count }, (_, v) => {
+    const sum = new Float64Array(windows[0].emb.length)
+    heard.forEach((span, i) => { if (folded.voices[i] === v) { const e = lineOf(span).emb, n = Math.hypot(...e) || 1; for (let k = 0; k < sum.length; k++) sum[k] += e[k] / n } })
+    return sum
+  })
+  const placed = placeShort(brief, turns, centres)
+  return { turns: [...turns, ...placed.turns].sort((a, b) => a.startMs - b.startMs), voices: folded.count, short: { byVoice: placed.byVoice, byNeighbour: placed.byNeighbour } }
 }

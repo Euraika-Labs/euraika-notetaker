@@ -206,47 +206,44 @@ describe('meetings recorded earlier are told apart by themselves', () => {
   })
 })
 
-describe('a meeting told apart by an older grouping is done again', () => {
-  const redone = async (room: Array<string | null>, tellApart: TellApart) => {
+describe('a meeting told apart by an older pass gets its leftover lines filled in', () => {
+  const redone = async (o: { room?: Array<string | null>; speakers?: Array<string | null> }, tellApart: TellApart) => {
     const passed = new Map<string, number>()
-    const s = setup({ room, tellApart, passed })
+    const s = setup({ ...o, tellApart, passed })
     passed.set(s.m.id, VOICES_VERSION - 1)
     s.voices.catchUp()
     await wait(20); await s.voices.settled(s.m.id)
     return s
   }
-  it('the labels the pass itself gave are replaced; names set by hand stay and still carry to their voice', async () => {
-    // the old grouping heard three voices; the new one hears two, the first of them named Dana by hand since
-    const s = await redone(['Dana Lund', 'Speaker 2', 'Dana Lund', 'Speaker 3', 'Dana Lund', 'Speaker 2', 'Speaker 1', 'me'],
-      async (r) => ({ turns: r.spans.map((x, i) => ({ ...x, voice: [0, 1, 0, 1, 0, 1, 0, 1][i] })), voices: 2 }))
-    expect(s.mic()).toEqual(['Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1'])
+  const voices = (order: number[], count = 2): TellApart => async (r) => ({ turns: r.spans.map((x, i) => ({ ...x, voice: order[i] })), voices: count })
+  it('a line with no name gets the name the rest of its voice has; nothing that has a name changes', async () => {
+    // the older pass left the short lines as the person's own; one name was set by hand since, one voice was renamed
+    const s = await redone({ room: ['Dana Lund', 'Speaker 2', 'me', 'Dana Lund', 'me', 'Speaker 2', 'Priya Nair', 'me'] }, voices([0, 1, 0, 0, 1, 1, 1, 1]))
+    expect(s.mic()).toEqual(['Dana Lund', 'Speaker 2', 'Dana Lund', 'Dana Lund', 'Speaker 2', 'Speaker 2', 'Priya Nair', 'Speaker 2'])
     expect(s.passed.get(s.m.id)).toBe(VOICES_VERSION)
-    expect(s.asked).toHaveLength(1)
+    expect(s.logs.at(-1)).toMatch(/only lines with no name were filled in/)
   })
-  it('when the new grouping hears one voice, the old numbers come off and the lines are as recorded again', async () => {
-    const s = await redone(['Speaker 1', 'Speaker 2', 'Speaker 1', 'me'], async (r) => ({ turns: r.spans.map((x) => ({ ...x, voice: 0 })), voices: 1 }))
-    expect(s.mic()).toEqual(['me', 'me', 'me', 'me'])
+  it('even when the pass hears the voices differently now: labels stay, and no new number appears', async () => {
+    // three voices now where there were two: the third has no named line, so its lines stay as they are
+    const s = await redone({ room: ['Speaker 1', 'Speaker 2', 'Speaker 1', 'me', 'me', 'me'] }, voices([1, 0, 1, 1, 2, 0], 3))
+    expect(s.mic()).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 1', 'me', 'Speaker 2'])
+  })
+  it('one voice now: nothing is touched', async () => {
+    const s = await redone({ room: ['Speaker 1', 'Speaker 2', 'me'] }, voices([0, 0, 0], 1))
+    expect(s.mic()).toEqual(['Speaker 1', 'Speaker 2', 'me'])
     expect(s.passed.get(s.m.id)).toBe(VOICES_VERSION)
   })
-  it('a line that had a number and is too short to get one now loses it, rather than keep a stale one', async () => {
-    const s = await redone(['Speaker 3', 'Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'],
-      async (r) => ({ turns: r.spans.slice(1).map((x, i) => ({ ...x, voice: i % 2 })), voices: 2 }))
-    expect(s.mic()).toEqual(['me', 'Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
+  it("on a call too: the call app's names and the numbers stay, the lines left as Them are filled in", async () => {
+    const s = await redone({ speakers: ['Priya Nair', 'Speaker 5', null, 'Speaker 5', null, 'Priya Nair'] }, voices([1, 0, 0, 0, 1, 1]))
+    expect(s.them()).toEqual(['Priya Nair', 'Speaker 5', 'Speaker 5', 'Speaker 5', 'Priya Nair', 'Priya Nair'])
   })
-  it("on a call too: the call app's names stay, the pass's numbers are redone", async () => {
-    const passed = new Map<string, number>()
-    const s = setup({ speakers: ['Priya Nair', 'Speaker 5', 'Speaker 6', 'Speaker 5'], passed, tellApart: async (r) => ({ turns: r.spans.map((x, i) => ({ ...x, voice: [1, 0, 1, 0][i] })), voices: 2 }) })
-    passed.set(s.m.id, VOICES_VERSION - 1)
-    s.voices.catchUp(); await wait(20); await s.voices.settled(s.m.id)
-    expect(s.them()).toEqual(['Priya Nair', 'Speaker 1', 'Speaker 2', 'Speaker 1'])
-  })
-  it('not while its recording is gone, and one told apart by this grouping is left alone', async () => {
-    const gone = setup({ room: ['Speaker 1', 'Speaker 2', 'Speaker 1'], audio: () => null })
+  it('not while its recording is gone, and one told apart by this pass is left alone', async () => {
+    const gone = setup({ room: ['Speaker 1', 'Speaker 2', 'me'], audio: () => null })
     gone.passed.set(gone.m.id, VOICES_VERSION - 1)
     gone.voices.catchUp(); await wait(20)
     expect(gone.asked).toEqual([])
-    expect(gone.mic()).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1'])
-    const done = setup({ room: ['Speaker 1', 'Speaker 2', 'Speaker 1'] })
+    expect(gone.mic()).toEqual(['Speaker 1', 'Speaker 2', 'me'])
+    const done = setup({ room: ['Speaker 1', 'Speaker 2', 'me'] })
     done.passed.set(done.m.id, VOICES_VERSION)
     done.voices.catchUp(); await wait(20)
     expect(done.asked).toEqual([])

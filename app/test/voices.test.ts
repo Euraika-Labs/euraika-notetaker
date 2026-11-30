@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { clusterVoices, kmeans } from '../src/main/voices/cluster'
 import { nameVoices, voiceOfLines, type NamedLine } from '../src/main/voices/assign'
-import { voiceTurns, RATE, type Engine } from '../src/main/voices/run'
+import { placeShort, shortWindow, voiceTurns, RATE, SHORT_WIN_S, type Engine } from '../src/main/voices/run'
 import { foldSmall, VOICE_MIN_MS } from '../src/main/voices/floor'
 import type { VoiceTurn } from '../src/main/voices/run'
 
@@ -195,5 +195,78 @@ describe('with plenty of speech the floor changes nothing', () => {
     const r = foldSmall(lines)
     expect(r.count).toBe(3)
     expect(r.voices).toEqual(Array.from({ length: 30 }, (_, i) => [0, 1, 0, 2][i % 4]))
+  })
+})
+
+describe('lines too short to work the voices out from still get one', () => {
+  const span = (startMs: number, endMs: number) => ({ startMs, endMs })
+  it('what is listened to: around the line\'s middle, wider than its saved times, never into the lines either side', () => {
+    const lines = [span(0, 4000), span(6000, 6300), span(9000, 12_000)]
+    // room either side: the full width around the middle
+    expect(shortWindow(lines, 1)).toEqual([6.15 - SHORT_WIN_S / 2, 6.15 + SHORT_WIN_S / 2])
+    // the line before ends just ahead of it: not a sample of that line is taken
+    expect(shortWindow([span(0, 5900), span(6000, 6300), span(9000, 12_000)], 1)[0]).toBe(5.9)
+    expect(shortWindow([span(0, 4000), span(6000, 6300), span(6400, 9000)], 1)[1]).toBe(6.4)
+    // squeezed from both sides it is still its own saved stretch
+    expect(shortWindow([span(0, 6000), span(6000, 6300), span(6300, 9000)], 1)).toEqual([6, 6.3])
+    // the first and the last line
+    expect(shortWindow([span(100, 400)], 0)).toEqual([0, 0.25 + SHORT_WIN_S / 2])
+  })
+  const turns = [{ ...span(0, 4000), voice: 0 }, { ...span(5000, 9000), voice: 1 }, { ...span(20_000, 24_000), voice: 0 }]
+  const centres = [[1, 0, 0], [0, 1, 0]]
+  it('each goes to the voice its audio is nearest', () => {
+    const r = placeShort([{ ...span(4200, 4500), emb: [0.2, 0.9, 0.1] }, { ...span(9500, 9800), emb: [0.8, 0.3, 0] }], turns, centres)
+    expect(r.turns.map(t => t.voice)).toEqual([1, 0])
+    expect(r).toMatchObject({ byVoice: 2, byNeighbour: 0 })
+  })
+  it('with too little audio to hear a voice in, it goes with the line nearest it in time', () => {
+    const r = placeShort([{ ...span(9100, 9200), emb: null }, { ...span(19_000, 19_100), emb: null }], turns, centres)
+    expect(r.turns.map(t => t.voice)).toEqual([1, 0])
+    expect(r).toMatchObject({ byVoice: 0, byNeighbour: 2 })
+  })
+  it('with one voice there is nobody to tell it apart from: it stays as it is', () => {
+    expect(placeShort([{ ...span(4200, 4500), emb: [1, 0, 0] }], turns, [[1, 0, 0]])).toEqual({ turns: [], byVoice: 0, byNeighbour: 0 })
+  })
+  it('the pass after a meeting: short lines are left out of the grouping, then every one of them gets a voice', async () => {
+    // a minute of one voice, then a minute of another; a quick word from each inside the other's minute
+    const engine: Engine = { embed: samples => Float32Array.from(samples[Math.floor(samples.length / 2)] > 0 ? [1, 0.02, 0] : [0, 0.02, 1]) }
+    const long = Array.from({ length: 40 }, (_, i) => ({ startMs: i * 3000, endMs: i * 3000 + 2000 }))
+    const quick = [{ startMs: 8400, endMs: 8700 }, { startMs: 68_400, endMs: 68_650 }]
+    async function* audio() {
+      const x = new Float32Array(120 * RATE)
+      x.fill(0.5, 0, 60 * RATE); x.fill(-0.5, 60 * RATE)
+      // the quick words: the other voice, for half a second around the saved times
+      x.fill(-0.5, 8.3 * RATE, 8.8 * RATE); x.fill(0.5, 68.3 * RATE, 68.8 * RATE)
+      yield x.subarray(0, 50 * RATE); yield x.subarray(50 * RATE)
+    }
+    const r = await voiceTurns(audio(), [...long, ...quick], engine)
+    expect(r.voices).toBe(2)
+    expect(r.turns).toHaveLength(42)
+    expect(r.short).toEqual({ byVoice: 2, byNeighbour: 0 })
+    const of = (startMs: number) => r.turns.find(t => t.startMs === startMs)!.voice
+    expect(of(8400)).toBe(of(60_000)); expect(of(8400)).not.toBe(of(6000))
+    expect(of(68_400)).toBe(of(0)); expect(of(68_400)).not.toBe(of(66_000))
+    // and the long lines have the voices they would have had without them
+    const alone = await voiceTurns(audio(), long, engine)
+    expect(r.turns.filter(t => t.endMs - t.startMs >= 500)).toEqual(alone.turns)
+  })
+  it('one voice in the recording: short lines get none, as before', async () => {
+    const engine: Engine = { embed: () => Float32Array.from([1, 0, 0]) }
+    async function* audio() { yield new Float32Array(40 * RATE).fill(0.1) }
+    const r = await voiceTurns(audio(), [...Array.from({ length: 10 }, (_, i) => ({ startMs: i * 3000, endMs: i * 3000 + 2000 })), { startMs: 2300, endMs: 2600 }], engine)
+    expect(r.voices).toBe(1)
+    expect(r.turns).toHaveLength(10)
+  })
+})
+
+describe('filling in a meeting told apart before', () => {
+  const t = [turn(0, 10_000, 0), turn(10_000, 20_000, 1), turn(20_000, 30_000, 2)]
+  it('lines with no name take the name most of their voice has, even from one line; a voice with no name is left alone', () => {
+    const ls = [line(1, 0, 4000, 'Speaker 1'), line(2, 5000, 5300), line(3, 11_000, 15_000, 'Dana Lund'), line(4, 16_000, 16_300), line(5, 21_000, 21_300)]
+    expect(nameVoices(ls, t, 3, { fill: true })).toEqual([{ id: 2, speaker: 'Speaker 1' }, { id: 4, speaker: 'Dana Lund' }])
+  })
+  it('never a line that has a name, and never a new number', () => {
+    const ls = [line(1, 0, 4000, 'Speaker 1'), line(2, 5000, 9000, 'Speaker 2'), line(3, 11_000, 15_000), line(4, 21_000, 25_000)]
+    expect(nameVoices(ls, t, 3, { fill: true })).toEqual([])
   })
 })

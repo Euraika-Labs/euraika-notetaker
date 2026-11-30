@@ -2,7 +2,7 @@ import type { Store } from '../store'
 import type { Queue } from '../notes/queue'
 import type { VoicesProgress } from '../../shared/types'
 import { inRoom, micBlank } from '../../shared/micVoice'
-import { LABEL, nameVoices, unnamed } from './assign'
+import { nameVoices, unnamed } from './assign'
 import type { VoicesEvent, VoicesRequest } from './worker'
 
 /**
@@ -22,14 +22,15 @@ import type { VoicesEvent, VoicesRequest } from './worker'
 
 /**
  * The grouping in use. Raised when it changes, so meetings told apart by an older one are done again where their
- * recording is still on the computer (catchUp). Not raised so far: nothing is done again.
+ * recording is still on the computer (catchUp), filling in only the lines that have no name. 2: lines under half a
+ * second get a voice too (they were left as the person's own, or as Them).
  */
-export const VOICES_VERSION = 1
+export const VOICES_VERSION = 2
 
 /** The summary waits this long for the voices, so it is written with them; past it the summary goes first and the labels land after it */
 export const VOICES_WAIT_MS = 2 * 60_000
 
-type Told = { turns: Array<{ startMs: number; endMs: number; voice: number }>; voices: number }
+type Told = { turns: Array<{ startMs: number; endMs: number; voice: number }>; voices: number; short?: { byVoice: number; byNeighbour: number } }
 /** One recording's voices told apart (process.ts runs the worker); rejects when stopped through the signal */
 export type TellApart = (request: VoicesRequest, onProgress: (e: Extract<VoicesEvent, { type: 'progress' | 'grouping' }>) => void, signal: AbortSignal) => Promise<Told>
 
@@ -74,11 +75,9 @@ export function hookVoices(p: {
   const sideOf = (id: string) => {
     const all = p.store.segments(id), room = inRoom(all), track: 'me' | 'them' = room ? 'me' : 'them'
     const blank = room ? micBlank : unnamed
-    // told apart by an older grouping: the numbers that pass gave are given again. Only those: a name from the call
-    // app or one the person set never reads "Speaker 3", so it stays (and still carries to the rest of its voice)
-    const again = (p.passed?.version(id) ?? VOICES_VERSION) < VOICES_VERSION
-    const open = again ? (speaker: string | null) => blank(speaker) || LABEL.test(speaker ?? '') : blank
-    return { room, track, open, again, empty: room ? 'me' : null, lines: all.filter(s => s.track === track) }
+    // told apart by an older pass: only the lines it left with no name are filled in. Nothing that has a name changes
+    const fill = (p.passed?.version(id) ?? VOICES_VERSION) < VOICES_VERSION
+    return { room, track, open: blank, fill, lines: all.filter(s => s.track === track) }
   }
   /** a finished meeting with lines of the other side still to name */
   const due = (id: string) => {
@@ -104,25 +103,21 @@ export function hookVoices(p: {
       const total = Math.max(1, ...spans.map(s => s.endMs)) / 1000
       const onProgress = (e: Extract<VoicesEvent, { type: 'progress' | 'grouping' }>) =>
         tell(e.type === 'grouping' ? { meetingId: id, phase: 'grouping', fraction: 1 } : { meetingId: id, phase: 'listening', fraction: clamp(e.seconds / total) })
-      const { turns, voices } = p.fake ? await fakeVoices(spans, total, onProgress) : await p.tellApart({ file, helper: p.helper(), embedding, spans }, onProgress, signal)
+      const { turns, voices, short } = p.fake ? await fakeVoices(spans, total, onProgress) : await p.tellApart({ file, helper: p.helper(), embedding, spans }, onProgress, signal)
       // stopped for a recording: the queue runs it again from the start afterwards
       signal.throwIfAborted()
       // read again: the person may have named someone while this ran, and theirs stands
       const now = sideOf(id), lines = now.lines
       if (p.store.meeting(id)?.state === 'recording' || now.track !== track) return
-      const given = nameVoices(lines, turns, voices, { open: now.open })
-      // done again: a number from the older pass that no voice has now comes off, back to how the line was recorded
-      const got = new Set(given.map(n => n.id))
-      const off = now.again ? lines.filter(l => !got.has(l.id) && LABEL.test(l.speaker ?? '')).map(l => ({ id: l.id, speaker: now.empty })) : []
-      const named = given.filter(n => lines.find(l => l.id === n.id)?.speaker !== n.speaker)
-      if (named.length || off.length) {
-        p.store.setSegmentSpeakers([...named, ...off])
+      const named = nameVoices(lines, turns, voices, { open: now.open, fill: now.fill })
+      if (named.length) {
+        p.store.setSegmentSpeakers(named)
         for (const name of new Set(named.map(n => n.speaker))) p.store.speakerOrder(id, name)
         p.changed(id)
       }
       // counts only: main.log is pasted into public issues
       p.passed?.add(id, VOICES_VERSION)
-      log(`voices: ${voices} told apart in ${Math.round((Date.now() - started) / 1000)} s, ${given.length} of ${lines.length} lines of ${room ? 'the microphone (a room)' : 'the other side'} named${now.again ? ` (done again with the newer grouping: ${named.length} changed, ${off.length} numbers taken off)` : ''}`)
+      log(`voices: ${voices} told apart in ${Math.round((Date.now() - started) / 1000)} s, ${named.length} of ${lines.length} lines of ${room ? 'the microphone (a room)' : 'the other side'} named${short && voices >= 2 ? `; short lines: ${short.byVoice} by their own voice, ${short.byNeighbour} by the line next to them` : ''}${now.fill ? ' (told apart before: only lines with no name were filled in)' : ''}`)
     } finally {
       // also when stopped: no bar while it waits for its next turn
       if (now.has(id)) tell({ meetingId: id, phase: 'done' })
@@ -185,7 +180,7 @@ export function hookVoices(p: {
 export type Voices = ReturnType<typeof hookVoices>
 
 /** tests: the voices "heard" in a few steps, each line another voice in turn (two voices) */
-async function fakeVoices(spans: Array<{ startMs: number; endMs: number }>, total: number, onProgress: (e: Extract<VoicesEvent, { type: 'progress' | 'grouping' }>) => void) {
+async function fakeVoices(spans: Array<{ startMs: number; endMs: number }>, total: number, onProgress: (e: Extract<VoicesEvent, { type: 'progress' | 'grouping' }>) => void): Promise<Told> {
   for (let i = 1; i <= 4; i++) { await new Promise(r => setTimeout(r, 400)); onProgress({ type: 'progress', seconds: (total * i) / 4 }) }
   onProgress({ type: 'grouping' })
   await new Promise(r => setTimeout(r, 300))
