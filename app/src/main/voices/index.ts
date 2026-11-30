@@ -52,8 +52,6 @@ export function hookVoices(p: {
   /** a test's stand-in for the model: no download, no worker; each line of the other side another voice, in turn,
    * with the same progress, naming and refresh as the real thing */
   fake?: boolean
-  /** something to wait for before a meeting is looked at (the live labels given during the call are taken off first, liveHook.ts) */
-  before?: (id: string) => Promise<void>
   summaryWaitMs?: number
   log?: (msg: string) => void
 }) {
@@ -95,7 +93,7 @@ export function hookVoices(p: {
       const total = Math.max(1, ...spans.map(s => s.endMs)) / 1000
       const onProgress = (e: Extract<VoicesEvent, { type: 'progress' | 'grouping' }>) =>
         tell(e.type === 'grouping' ? { meetingId: id, phase: 'grouping', fraction: 1 } : { meetingId: id, phase: 'listening', fraction: clamp(e.seconds / total) })
-      const { turns, voices } = p.fake ? await fakeVoices(spans, total, onProgress) : await p.tellApart({ file, helper: p.helper(), embedding, spans }, onProgress, signal)
+      const { turns, voices } = p.fake ? await fakeVoices(spans, total, onProgress) : await p.tellApart({ file, helper: p.helper(), embedding, spans, room }, onProgress, signal)
       // stopped for a recording: the queue runs it again from the start afterwards
       signal.throwIfAborted()
       // read again: the person may have named someone while this ran, and theirs stands
@@ -121,8 +119,7 @@ export function hookVoices(p: {
     if (p.off || !p.on()) return Promise.resolve()
     const pending = runs.get(id)
     if (pending) return pending
-    const job = Promise.resolve().then(() => p.before?.(id)).catch(e => console.error('voices: waiting before the pass failed', e))
-      .then(() => {
+    const job = Promise.resolve().then(() => {
         if (!due(id)) return
         const queued = p.queue.enqueue(signal => pass(id, signal), 'voices', id)
         // low: behind everything else (a meeting from earlier, caught up on)
