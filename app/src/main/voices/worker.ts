@@ -9,7 +9,7 @@ import { sherpaEngine } from './sherpa'
  * long meeting, and the app stays responsive meanwhile. Asked once per recording, after it is finished (index.ts).
  */
 /** spans: the transcript's lines of the other side, on meeting time */
-export type VoicesRequest = { file: string; helper: string; embedding: string; spans: Span[]; /** a room heard on the microphone, not the other side of a call */ room?: boolean }
+export type VoicesRequest = { file: string; helper: string; embedding: string; spans: Span[] }
 export type VoicesEvent =
   | { type: 'progress'; seconds: number }
   | { type: 'grouping' }
@@ -35,7 +35,7 @@ process.parentPort.on('message', ({ data }: { data: VoicesRequest }) => {
   void (async () => {
     try {
       const audio = data.file.endsWith('.wav') ? wavStream(data.file) : helperDecode(data.helper, data.file)
-      const { turns, voices } = await voiceTurns(audio, data.spans, sherpaEngine(data.embedding, THREADS), seconds => send({ type: 'progress', seconds }), () => send({ type: 'grouping' }), !!data.room)
+      const { turns, voices } = await voiceTurns(audio, data.spans, sherpaEngine(data.embedding, THREADS), seconds => send({ type: 'progress', seconds }), () => send({ type: 'grouping' }))
       send({ type: 'result', turns, voices })
     } catch (e) {
       send({ type: 'error', message: e instanceof Error ? e.message : String(e) })

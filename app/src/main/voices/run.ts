@@ -1,5 +1,5 @@
 import { clusterVoices } from './cluster'
-import { foldSmall, linkVoices } from './link'
+import { foldSmall } from './floor'
 
 /**
  * Telling the voices of a recording apart, on its own audio: what each stretch of speech sounds like (NVIDIA TitaNet,
@@ -33,9 +33,9 @@ function windowsOf(a: number, b: number): number[] {
 
 /**
  * A voice for each stretch of speech, from a whole recording read piece by piece (16 kHz mono float32, on meeting
- * time). Stretches too short to hear a voice in get none. room: everyone on one microphone (the mic's track).
+ * time). Stretches too short to hear a voice in get none.
  */
-export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span[], engine: Engine, onProgress?: (seconds: number) => void, onGrouping?: () => void, room = false): Promise<{ turns: VoiceTurn[]; voices: number }> {
+export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span[], engine: Engine, onProgress?: (seconds: number) => void, onGrouping?: () => void): Promise<{ turns: VoiceTurn[]; voices: number }> {
   const sorted = spans.filter(s => s.endMs - s.startMs >= MIN_SPAN_S * 1000).sort((a, b) => a.startMs - b.startMs)
   // every window to take, in time order: [span, start s, end s]
   const wanted = sorted.flatMap((s, i) => windowsOf(s.startMs / 1000, s.endMs / 1000).map(a => [i, a, Math.min(s.endMs / 1000, a + WIN_S)] as const))
@@ -75,19 +75,13 @@ export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span
     return { ms: sorted[span].endMs - sorted[span].startMs, emb }
   }
   const heard = [...new Set(windows.map(w => w.span))]
-  let folded: { voices: number[]; count: number }
-  if (room) {
-    // a room on the microphone: grouped line by line (link.ts)
-    folded = linkVoices(heard.map(lineOf))
-  } else {
-    // the other side of a call: the windows grouped (cluster.ts), each line with the voice most of its windows have,
-    // then voices with too little speech to be someone put with the nearest that has enough
-    const anchors = windows.flatMap((w, i) => (sorted[w.span].endMs - sorted[w.span].startMs >= ANCHOR_S * 1000 ? [i] : []))
-    const { count, labels } = clusterVoices(windows.map(w => w.emb), anchors)
-    const votes = new Map<number, number[]>()
-    windows.forEach((w, i) => { const v = votes.get(w.span) ?? new Array(count).fill(0); v[labels[i]]++; votes.set(w.span, v) })
-    folded = foldSmall(heard.map(span => { const v = votes.get(span)!; return { ...lineOf(span), voice: v.indexOf(Math.max(...v)) } }))
-  }
+  // the windows grouped (cluster.ts), each line with the voice most of its windows have, then voices with too little
+  // speech to be someone put with the nearest that has enough (floor.ts)
+  const anchors = windows.flatMap((w, i) => (sorted[w.span].endMs - sorted[w.span].startMs >= ANCHOR_S * 1000 ? [i] : []))
+  const { count, labels } = clusterVoices(windows.map(w => w.emb), anchors)
+  const votes = new Map<number, number[]>()
+  windows.forEach((w, i) => { const v = votes.get(w.span) ?? new Array(count).fill(0); v[labels[i]]++; votes.set(w.span, v) })
+  const folded = foldSmall(heard.map(span => { const v = votes.get(span)!; return { ...lineOf(span), voice: v.indexOf(Math.max(...v)) } }))
   const voted = heard.map(span => ({ span }))
   const turns: VoiceTurn[] = voted.map(({ span }, i) => ({ ...sorted[span], voice: folded.voices[i] }))
   return { turns: turns.sort((a, b) => a.startMs - b.startMs), voices: folded.count }

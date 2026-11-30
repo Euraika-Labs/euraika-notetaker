@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { clusterVoices, kmeans } from '../src/main/voices/cluster'
 import { nameVoices, voiceOfLines, type NamedLine } from '../src/main/voices/assign'
 import { voiceTurns, RATE, type Engine } from '../src/main/voices/run'
-import { foldSmall, linkVoices, VOICE_MIN_MS } from '../src/main/voices/link'
+import { foldSmall, VOICE_MIN_MS } from '../src/main/voices/floor'
 import type { VoiceTurn } from '../src/main/voices/run'
 
 /** a seeded stand-in for a voice: embeddings scattered around a direction of its own */
@@ -189,56 +189,11 @@ describe('a voice needs enough speech to be someone', () => {
   })
 })
 
-describe('a room: lines joined into voices by how alike they are', () => {
-  /** a made-up voice by direction (degrees), with a wobble so no two lines are the same */
-  const at = (deg: number, wobble = 0, ms = 4000) => ({ ms, emb: [Math.cos((deg + wobble) * Math.PI / 180), Math.sin((deg + wobble) * Math.PI / 180), 0.05] })
-  const meeting = (lines: number) => Array.from({ length: lines }, (_, i) => at(i % 3 === 0 ? 85 : 0, (i % 5) * 4 - 8))
-  it('finds two voices and who is who, the one heard most first', () => {
-    const r = linkVoices(meeting(30))
-    expect(r.count).toBe(2)
-    expect(r.voices).toEqual(Array.from({ length: 30 }, (_, i) => (i % 3 === 0 ? 1 : 0)))
-  })
-  it('the same voices whatever the length of the meeting', () => {
-    for (const n of [9, 15, 40, 120]) expect(linkVoices(meeting(n)).count).toBe(2)
-  })
-  it('one person talking is one voice, however their voice wanders', () => {
-    expect(linkVoices(Array.from({ length: 40 }, (_, i) => at(0, (i % 9) * 5 - 20))).count).toBe(1)
-  })
-  it('a few seconds of something else never becomes a speaker', () => {
-    const r = linkVoices([...meeting(30), at(170, 0, 3000), { ms: 5000, emb: [0, 0, 1] }])
-    expect(r.count).toBe(2)
-  })
-  it('a line with two people in it takes the side it is nearer, and starts nothing', () => {
-    const r = linkVoices([...meeting(30), at(40, 0, 9000)])
-    expect(r.count).toBe(2)
-    expect(r.voices[30]).toBe(0)
-  })
-  it('short lines take the nearest voice; with nothing long enough to go by everything is one voice', () => {
-    const r = linkVoices([...meeting(30), at(84, 0, 700), at(2, 0, 700)])
-    expect(r.voices.slice(30)).toEqual([1, 0])
-    expect(linkVoices([at(0, 0, 900), at(85, 0, 900), at(0, 0, 900)])).toEqual({ voices: [0, 0, 0], count: 1 })
-    expect(linkVoices([])).toEqual({ voices: [], count: 0 })
-  })
-  it('voices that came out apart but sound alike are one', () => {
-    const r = foldSmall([
-      { voice: 0, ms: 9000, emb: [1, 0] }, { voice: 0, ms: 9000, emb: [1, 0.1] },
-      { voice: 1, ms: 5000, emb: [0.9, 0.4] }, { voice: 1, ms: 5000, emb: [0.9, 0.45] },
-      { voice: 2, ms: 6000, emb: [0, 1] }, { voice: 2, ms: 6000, emb: [0.1, 1] },
-    ])
-    expect(r).toEqual({ voices: [0, 0, 0, 0, 1, 1], count: 2 })
-  })
-  it('the pass after a meeting groups a room this way', async () => {
-    // the first half of each minute one voice, the second another; a third "voice" for one short stretch only
-    const engine: Engine = { embed: samples => Float32Array.from(samples[0] > 0.6 ? [0, 1, 0] : samples[0] > 0 ? [1, 0.05, 0] : [0, 0.05, 1]) }
-    const spans = Array.from({ length: 20 }, (_, i) => ({ startMs: i * 3000, endMs: i * 3000 + 2500 }))
-    async function* audio() {
-      const x = new Float32Array(60 * RATE)
-      for (let s = 0; s < 60; s++) x.fill(s >= 57 ? 0.9 : s < 30 ? 0.5 : -0.5, s * RATE, (s + 1) * RATE)
-      yield x
-    }
-    const r = await voiceTurns(audio(), spans, engine, undefined, undefined, true)
-    expect(r.voices).toBe(2)
-    expect(new Set(r.turns.slice(0, 10).map(t => t.voice)).size).toBe(1)
-    expect(r.turns[0].voice).not.toBe(r.turns[12].voice)
+describe('with plenty of speech the floor changes nothing', () => {
+  it('every line keeps the voice the grouping gave it, only numbered by how much each is heard', () => {
+    const lines = Array.from({ length: 30 }, (_, i) => ({ voice: [4, 9, 4, 2][i % 4], ms: 4000, emb: [[1, 0, 0], [0, 1, 0], [1, 0, 0], [0.6, 0.6, 0.5]][i % 4] }))
+    const r = foldSmall(lines)
+    expect(r.count).toBe(3)
+    expect(r.voices).toEqual(Array.from({ length: 30 }, (_, i) => [0, 1, 0, 2][i % 4]))
   })
 })

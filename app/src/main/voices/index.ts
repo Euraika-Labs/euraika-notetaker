@@ -22,9 +22,9 @@ import type { VoicesEvent, VoicesRequest } from './worker'
 
 /**
  * The grouping in use. Raised when it changes, so meetings told apart by an older one are done again where their
- * recording is still on the computer (catchUp). 2: a room grouped line by line, and a voice needs enough speech.
+ * recording is still on the computer (catchUp). Not raised so far: nothing is done again.
  */
-export const VOICES_VERSION = 2
+export const VOICES_VERSION = 1
 
 /** The summary waits this long for the voices, so it is written with them; past it the summary goes first and the labels land after it */
 export const VOICES_WAIT_MS = 2 * 60_000
@@ -104,7 +104,7 @@ export function hookVoices(p: {
       const total = Math.max(1, ...spans.map(s => s.endMs)) / 1000
       const onProgress = (e: Extract<VoicesEvent, { type: 'progress' | 'grouping' }>) =>
         tell(e.type === 'grouping' ? { meetingId: id, phase: 'grouping', fraction: 1 } : { meetingId: id, phase: 'listening', fraction: clamp(e.seconds / total) })
-      const { turns, voices } = p.fake ? await fakeVoices(spans, total, onProgress) : await p.tellApart({ file, helper: p.helper(), embedding, spans, room }, onProgress, signal)
+      const { turns, voices } = p.fake ? await fakeVoices(spans, total, onProgress) : await p.tellApart({ file, helper: p.helper(), embedding, spans }, onProgress, signal)
       // stopped for a recording: the queue runs it again from the start afterwards
       signal.throwIfAborted()
       // read again: the person may have named someone while this ran, and theirs stands
