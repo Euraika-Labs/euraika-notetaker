@@ -2,7 +2,7 @@ import type { Store } from '../store'
 import type { Queue } from '../notes/queue'
 import type { VoicesProgress } from '../../shared/types'
 import { inRoom, micBlank } from '../../shared/micVoice'
-import { nameVoices, unnamed } from './assign'
+import { LABEL, nameVoices, unnamed } from './assign'
 import type { VoicesEvent, VoicesRequest } from './worker'
 
 /**
@@ -19,6 +19,12 @@ import type { VoicesEvent, VoicesRequest } from './worker'
  * Each pass is a job in the model queue (notes/queue.ts), so it never runs next to the notes model's work, and on a
  * small Mac never while a meeting records.
  */
+
+/**
+ * The grouping in use. Raised when it changes, so meetings told apart by an older one are done again where their
+ * recording is still on the computer (catchUp). 2: a room grouped line by line, and a voice needs enough speech.
+ */
+export const VOICES_VERSION = 2
 
 /** The summary waits this long for the voices, so it is written with them; past it the summary goes first and the labels land after it */
 export const VOICES_WAIT_MS = 2 * 60_000
@@ -37,7 +43,7 @@ export function hookVoices(p: {
   /** a side's recording (the other side's on a call, the mic's for a room), or null when there is none */
   trackFile: (id: string, track: 'me' | 'them') => string | null
   /** the meetings that had a pass, kept between starts, so each is told apart once without being asked (passed.ts) */
-  passed?: { has(id: string): boolean; add(id: string): void }
+  passed?: { version(id: string): number | undefined; add(id: string, version: number): void }
   /** every finished meeting, newest first: the ones never told apart whose recording is still here are done by themselves */
   meetings?: () => string[]
   /** the recorder, which decodes its own files */
@@ -67,14 +73,19 @@ export function hookVoices(p: {
   /** the side to tell apart: the mic's in a room, the other side's on a call; and which of its lines have no name yet */
   const sideOf = (id: string) => {
     const all = p.store.segments(id), room = inRoom(all), track: 'me' | 'them' = room ? 'me' : 'them'
-    return { room, track, blank: room ? micBlank : unnamed, lines: all.filter(s => s.track === track) }
+    const blank = room ? micBlank : unnamed
+    // told apart by an older grouping: the numbers that pass gave are given again. Only those: a name from the call
+    // app or one the person set never reads "Speaker 3", so it stays (and still carries to the rest of its voice)
+    const again = (p.passed?.version(id) ?? VOICES_VERSION) < VOICES_VERSION
+    const open = again ? (speaker: string | null) => blank(speaker) || LABEL.test(speaker ?? '') : blank
+    return { room, track, open, again, empty: room ? 'me' : null, lines: all.filter(s => s.track === track) }
   }
   /** a finished meeting with lines of the other side still to name */
   const due = (id: string) => {
     const m = p.store.meeting(id)
     if (!m || m.state === 'recording') return false
     const side = sideOf(id)
-    return side.lines.some(s => side.blank(s.speaker))
+    return side.lines.some(s => side.open(s.speaker))
   }
 
   const pass = async (id: string, signal: AbortSignal) => {
@@ -99,15 +110,19 @@ export function hookVoices(p: {
       // read again: the person may have named someone while this ran, and theirs stands
       const now = sideOf(id), lines = now.lines
       if (p.store.meeting(id)?.state === 'recording' || now.track !== track) return
-      const named = nameVoices(lines, turns, voices, { open: now.blank })
-      if (named.length) {
-        p.store.setSegmentSpeakers(named)
+      const given = nameVoices(lines, turns, voices, { open: now.open })
+      // done again: a number from the older pass that no voice has now comes off, back to how the line was recorded
+      const got = new Set(given.map(n => n.id))
+      const off = now.again ? lines.filter(l => !got.has(l.id) && LABEL.test(l.speaker ?? '')).map(l => ({ id: l.id, speaker: now.empty })) : []
+      const named = given.filter(n => lines.find(l => l.id === n.id)?.speaker !== n.speaker)
+      if (named.length || off.length) {
+        p.store.setSegmentSpeakers([...named, ...off])
         for (const name of new Set(named.map(n => n.speaker))) p.store.speakerOrder(id, name)
         p.changed(id)
       }
       // counts only: main.log is pasted into public issues
-      p.passed?.add(id)
-      log(`voices: ${voices} told apart in ${Math.round((Date.now() - started) / 1000)} s, ${named.length} of ${lines.length} lines of ${room ? 'the microphone (a room)' : 'the other side'} named`)
+      p.passed?.add(id, VOICES_VERSION)
+      log(`voices: ${voices} told apart in ${Math.round((Date.now() - started) / 1000)} s, ${given.length} of ${lines.length} lines of ${room ? 'the microphone (a room)' : 'the other side'} named${now.again ? ` (done again with the newer grouping: ${named.length} changed, ${off.length} numbers taken off)` : ''}`)
     } finally {
       // also when stopped: no bar while it waits for its next turn
       if (now.has(id)) tell({ meetingId: id, phase: 'done' })
@@ -139,10 +154,10 @@ export function hookVoices(p: {
   const catchUp = () => {
     if (p.off || !p.on() || !p.passed || !p.meetings || (!p.fake && p.model() === undefined)) return
     for (const id of p.meetings()) {
-      if (p.passed.has(id) || runs.has(id)) continue
+      if ((p.passed.version(id) ?? 0) >= VOICES_VERSION || runs.has(id)) continue
       const m = p.store.meeting(id)
       if (!m || m.state === 'recording' || !due(id) || !p.trackFile(id, sideOf(id).track)) continue
-      log('voices: a meeting recorded earlier is told apart now')
+      log(p.passed.version(id) === undefined ? 'voices: a meeting recorded earlier is told apart now' : 'voices: a meeting told apart by an older grouping is done again')
       void run(id, true)
     }
   }

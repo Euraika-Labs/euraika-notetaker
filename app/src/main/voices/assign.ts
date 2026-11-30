@@ -19,7 +19,8 @@ const MIN_NAMED = 3
 const MOST = 0.6
 /** and no other name has this much of them: then two people may have been put together as one voice */
 const OTHER = 0.2
-const LABEL = /^Speaker (\d+)$/
+/** a voice's number, as this pass gives it */
+export const LABEL = /^Speaker (\d+)$/
 /** no one yet: Them on a call, Audio on an uploaded recording */
 export const unnamed = (speaker: string | null) => speaker === null || speaker === AUDIO_SPEAKER
 const unnamedThem = unnamed
@@ -72,7 +73,8 @@ export function nameVoices(lines: NamedLine[], turns: VoiceTurn[], voices: numbe
   const left = heard.filter(v => !nameOf.has(v))
   // one voice, nothing to carry over: telling it apart from no one adds nothing
   if (voices <= 1 && nameOf.size === 0) return []
-  let next = Math.max(0, ...lines.map(l => Number(LABEL.exec(l.speaker ?? '')?.[1] ?? 0))) + 1
+  // after the numbers that stand (a meeting recorded on); numbers being given again don't count
+  let next = Math.max(0, ...lines.map(l => (unnamed(l.speaker) ? 0 : Number(LABEL.exec(l.speaker ?? '')?.[1] ?? 0)))) + 1
   // voices come numbered by how much they are heard (cluster.ts), so Speaker 1 is the one heard most
   for (const v of left.sort((a, b) => a - b)) nameOf.set(v, `Speaker ${next++}`)
   return open.map(l => ({ id: l.id, speaker: nameOf.get(voiceOf.get(l.id)!)! }))

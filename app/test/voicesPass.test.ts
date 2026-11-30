@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { openStore, type Store } from '../src/main/store'
 import { createQueue } from '../src/main/notes/queue'
-import { hookVoices, VOICES_WAIT_MS, type TellApart } from '../src/main/voices'
+import { hookVoices, VOICES_VERSION, VOICES_WAIT_MS, type TellApart } from '../src/main/voices'
+import { passedMeetings } from '../src/main/voices/passed'
 import { voiceModel } from '../src/main/voices/model'
 import { nativeDir, workerEnv } from '../src/main/voices/process'
 import { tellsSpeakersApart } from '../src/main/settings'
@@ -29,7 +30,7 @@ const wait = (ms = 5) => new Promise((r) => setTimeout(r, ms))
 /** two voices taking turns: the lines of the other side, each a voice of its own in turn */
 const twoVoices: TellApart = async (request) => ({ turns: request.spans.map((s, i) => ({ ...s, voice: i % 2 })), voices: 2 })
 
-function setup(o: { tellApart?: TellApart; on?: () => boolean; model?: () => string | undefined; recording?: () => boolean; smallMac?: boolean; summaryWaitMs?: number; speakers?: Array<string | null>; room?: Array<string | null>; passed?: Set<string>; audio?: (track: string) => string | null } = {}) {
+function setup(o: { tellApart?: TellApart; on?: () => boolean; model?: () => string | undefined; recording?: () => boolean; smallMac?: boolean; summaryWaitMs?: number; speakers?: Array<string | null>; room?: Array<string | null>; passed?: Map<string, number>; audio?: (track: string) => string | null } = {}) {
   const store = openStore(join(tmp(), 'yogurt.db'))
   stores.push(store)
   const m = store.createMeeting({ title: 'Sync', startedAt: 1, endedAt: 2, eventId: null, app: null, attendees: [], state: 'stopped' })
@@ -40,13 +41,13 @@ function setup(o: { tellApart?: TellApart; on?: () => boolean; model?: () => str
   ])
   const queue = createQueue({ recording: o.recording ?? (() => false), smallMac: o.smallMac ?? false })
   const changed: string[] = [], progress: VoicesProgress[] = [], logs: string[] = []
-  const passed = o.passed ?? new Set<string>()
+  const passed = o.passed ?? new Map<string, number>()
   const asked: Array<Parameters<TellApart>[0]> = []
   const tellApart: TellApart = (request, onProgress, signal) => { asked.push(request); return (o.tellApart ?? twoVoices)(request, onProgress, signal) }
   const voices = hookVoices({
     store, queue, on: o.on ?? (() => true), model: o.model ?? (() => '/models/voices/voice.onnx'),
     trackFile: (_id, track) => (o.audio ? o.audio(track) : `/meetings/${track}.ogg`), helper: () => '/bin/yogurt-audio', tellApart,
-    passed: { has: (id) => passed.has(id), add: (id) => { passed.add(id) } }, meetings: () => store.meetings({ limit: 50 }).map((x) => x.id),
+    passed: { version: (id) => passed.get(id), add: (id, version) => { passed.set(id, version) } }, meetings: () => store.meetings({ limit: 50 }).map((x) => x.id),
     changed: (id) => changed.push(id), progress: (v) => progress.push(v), log: (s) => logs.push(s), summaryWaitMs: o.summaryWaitMs,
   })
   const them = () => store.segments(m.id).filter((s) => s.track === 'them').map((s) => s.speaker)
@@ -189,7 +190,7 @@ describe('meetings recorded earlier are told apart by themselves', () => {
     release(); await Promise.all([first, summary]); await s.voices.settled(s.m.id)
     expect(order).toEqual(['summary before voices: true'])
     expect(s.mic()).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
-    expect(s.passed.has(s.m.id)).toBe(true)
+    expect(s.passed.get(s.m.id)).toBe(VOICES_VERSION)
     // not again: the person may have put a line back since
     s.store.setSegmentSpeakers([{ id: s.store.segments(s.m.id)[0].id, speaker: 'me' }])
     s.voices.catchUp(); await wait(20)
@@ -202,6 +203,64 @@ describe('meetings recorded earlier are told apart by themselves', () => {
       expect(s.asked).toEqual([])
       expect(s.passed.size).toBe(0)
     }
+  })
+})
+
+describe('a meeting told apart by an older grouping is done again', () => {
+  const redone = async (room: Array<string | null>, tellApart: TellApart) => {
+    const passed = new Map<string, number>()
+    const s = setup({ room, tellApart, passed })
+    passed.set(s.m.id, VOICES_VERSION - 1)
+    s.voices.catchUp()
+    await wait(20); await s.voices.settled(s.m.id)
+    return s
+  }
+  it('the labels the pass itself gave are replaced; names set by hand stay and still carry to their voice', async () => {
+    // the old grouping heard three voices; the new one hears two, the first of them named Dana by hand since
+    const s = await redone(['Dana Lund', 'Speaker 2', 'Dana Lund', 'Speaker 3', 'Dana Lund', 'Speaker 2', 'Speaker 1', 'me'],
+      async (r) => ({ turns: r.spans.map((x, i) => ({ ...x, voice: [0, 1, 0, 1, 0, 1, 0, 1][i] })), voices: 2 }))
+    expect(s.mic()).toEqual(['Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1'])
+    expect(s.passed.get(s.m.id)).toBe(VOICES_VERSION)
+    expect(s.asked).toHaveLength(1)
+  })
+  it('when the new grouping hears one voice, the old numbers come off and the lines are as recorded again', async () => {
+    const s = await redone(['Speaker 1', 'Speaker 2', 'Speaker 1', 'me'], async (r) => ({ turns: r.spans.map((x) => ({ ...x, voice: 0 })), voices: 1 }))
+    expect(s.mic()).toEqual(['me', 'me', 'me', 'me'])
+    expect(s.passed.get(s.m.id)).toBe(VOICES_VERSION)
+  })
+  it('a line that had a number and is too short to get one now loses it, rather than keep a stale one', async () => {
+    const s = await redone(['Speaker 3', 'Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'],
+      async (r) => ({ turns: r.spans.slice(1).map((x, i) => ({ ...x, voice: i % 2 })), voices: 2 }))
+    expect(s.mic()).toEqual(['me', 'Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
+  })
+  it("on a call too: the call app's names stay, the pass's numbers are redone", async () => {
+    const passed = new Map<string, number>()
+    const s = setup({ speakers: ['Priya Nair', 'Speaker 5', 'Speaker 6', 'Speaker 5'], passed, tellApart: async (r) => ({ turns: r.spans.map((x, i) => ({ ...x, voice: [1, 0, 1, 0][i] })), voices: 2 }) })
+    passed.set(s.m.id, VOICES_VERSION - 1)
+    s.voices.catchUp(); await wait(20); await s.voices.settled(s.m.id)
+    expect(s.them()).toEqual(['Priya Nair', 'Speaker 1', 'Speaker 2', 'Speaker 1'])
+  })
+  it('not while its recording is gone, and one told apart by this grouping is left alone', async () => {
+    const gone = setup({ room: ['Speaker 1', 'Speaker 2', 'Speaker 1'], audio: () => null })
+    gone.passed.set(gone.m.id, VOICES_VERSION - 1)
+    gone.voices.catchUp(); await wait(20)
+    expect(gone.asked).toEqual([])
+    expect(gone.mic()).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1'])
+    const done = setup({ room: ['Speaker 1', 'Speaker 2', 'Speaker 1'] })
+    done.passed.set(done.m.id, VOICES_VERSION)
+    done.voices.catchUp(); await wait(20)
+    expect(done.asked).toEqual([])
+  })
+  it('the file of meetings told apart keeps the grouping each was done with; one written before that is an older one', () => {
+    const file = join(tmp(), 'voices-passed.json')
+    writeFileSync(file, JSON.stringify(['made-up-meeting-a', 'made-up-meeting-b']))
+    const passed = passedMeetings(file)
+    expect(passed.version('made-up-meeting-a')).toBe(1)
+    expect(passed.version('made-up-meeting-c')).toBeUndefined()
+    passed.add('made-up-meeting-a', 2); passed.add('made-up-meeting-c', 2)
+    const again = passedMeetings(file)
+    expect([again.version('made-up-meeting-a'), again.version('made-up-meeting-b'), again.version('made-up-meeting-c')]).toEqual([2, 1, 2])
+    expect(passedMeetings(join(tmp(), 'none.json')).version('x')).toBeUndefined()
   })
 })
 
