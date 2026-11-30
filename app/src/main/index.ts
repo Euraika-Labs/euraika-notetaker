@@ -792,35 +792,6 @@ app.whenReady().then(() => {
   })
   // Replay through the live channel so a stale async reply cannot overtake newer words or finals.
   ipcMain.on('transcript:subscribe', (e) => { for (const part of transcriptPartials()) e.sender.send('transcript:partial', part) })
-  // The person says who spoke: one turn's lines, or every line of a speaker. Not while recording: names from the call
-  // are still settling then. A name typed new joins the attendees, as people seen in the call do (callNames).
-  ipcMain.handle('transcript:set-speaker', (e, id: unknown, target: unknown, asked: unknown) => {
-    if (e.sender !== win?.webContents || !isId(id) || typeof asked !== 'string' || !target || typeof target !== 'object') return false
-    let to: string = asked
-    const m = store.meeting(id)
-    if (!m || m.state === 'recording') return false
-    const t = target as { ids?: unknown; from?: unknown; track?: unknown }
-    // a voice in a room is on the mic's track
-    const track = t.track === 'me' ? 'me' : 'them'
-    // their own name on a voice in the room: that voice is them, and reads You again
-    if (track === 'me' && [me(), macName(), 'you', 'me'].some(n => n?.trim().toLocaleLowerCase() === to.trim().toLocaleLowerCase())) to = 'me'
-    const ids = Array.isArray(t.ids) ? t.ids.filter((x): x is number => Number.isInteger(x)).slice(0, 5000) : null
-    const which: { ids: number[] } | { from: string | null } | null = ids ? { ids } : t.from === null || typeof t.from === 'string' ? { from: t.from as string | null } : null
-    if (!which || (ids && !ids.length)) return false
-    const changed = store.setSpeaker(id, which, to, track)
-    if (!changed) return changed === 0
-    const name = to.replace(/\s+/g, ' ').trim().slice(0, 200)
-    const known = new Set(m.attendees.map(a => a.name.toLocaleLowerCase()))
-    // a voice label (Speaker 2) moved onto another is not a person to add; a real name is
-    if (name !== 'me' && !known.has(name.toLocaleLowerCase()) && !/^Speaker \d+$/i.test(name) && ![me(), macName()].some(n => n?.toLocaleLowerCase() === name.toLocaleLowerCase()))
-      store.updateMeeting(id, { attendees: [...m.attendees, { name, email: null }] })
-    win?.webContents.send('transcript:speakers', id)
-    sendWidgetTranscript('transcript:speakers', id)
-    win?.webContents.send('meetings:changed')
-    notes.applyPeople(id)
-    void indexer.refresh()
-    return true
-  })
   // hidden echo lines back into the transcript (and search)
   ipcMain.handle('transcript:restore', (_e, id: unknown, ids: unknown) => {
     if (!isId(id)) return

@@ -9,7 +9,7 @@ import type { VoicesEvent, VoicesRequest } from './worker'
  * Who said what on the other side, told apart by voice once a meeting is over: never while it records. Runs after
  * the transcript is final and the call app's names are in, before the summary is written (the summary uses the names,
  * and a summarised meeting may have its audio removed). Only lines still marked Them get a name (assign.ts), so the
- * call app's names and the person's own fixes always stand. Nothing about a voice is kept: the embeddings live only
+ * call app's names always stand. Nothing about a voice is kept: the embeddings live only
  * in the utility process, for the length of one meeting.
  *
  * A room heard on one microphone (nothing from a call, shared/micVoice.ts inRoom) is told apart on the mic's track

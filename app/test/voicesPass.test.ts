@@ -65,11 +65,11 @@ describe('telling the voices of a finished meeting apart', () => {
     expect(s.asked[0]).toMatchObject({ file: '/meetings/them.ogg', helper: '/bin/yogurt-audio', embedding: '/models/voices/voice.onnx' })
     expect(s.progress.at(-1)).toEqual({ meetingId: s.m.id, phase: 'done' })
   })
-  it("never changes a line that has a name: the call app's, or one the person fixed while it ran", async () => {
-    let fix!: () => void
-    const s = setup({ speakers: ['Priya Nair', null, null, null], tellApart: async (r, p, signal) => { fix(); return twoVoices(r, p, signal) } })
-    // the person names the second line while the voices are being told apart
-    fix = () => s.store.setSpeaker(s.m.id, { ids: [s.store.segments(s.m.id).filter((x) => x.track === 'them')[1].id] }, 'Dana Lund')
+  it("never changes a line that has a name, also one that got its name from the call app while this ran", async () => {
+    let late!: () => void
+    const s = setup({ speakers: ['Priya Nair', null, null, null], tellApart: async (r, p, signal) => { late(); return twoVoices(r, p, signal) } })
+    // the call app's last look names the second line while the voices are being told apart
+    late = () => s.store.setSegmentSpeakers([{ id: s.store.segments(s.m.id).filter((x) => x.track === 'them')[1].id, speaker: 'Dana Lund' }])
     await s.voices.run(s.m.id)
     expect(s.them()).toEqual(['Priya Nair', 'Dana Lund', 'Speaker 1', 'Speaker 2'])
   })
@@ -165,17 +165,6 @@ describe('a room heard on one microphone', () => {
     expect(s.mic()).toEqual([null])
     expect(s.asked[0]).toMatchObject({ file: '/meetings/them.ogg' })
   })
-  it('a voice in the room can be renamed as a whole; their own name makes it them again; their own lines never as a whole', async () => {
-    const s = setup({ room: ['me', 'me', 'me', 'me'] })
-    await s.voices.run(s.m.id)
-    expect(s.store.setSpeaker(s.m.id, { from: 'Speaker 2' }, 'Dana Lund', 'me')).toBe(2)
-    expect(s.store.setSpeaker(s.m.id, { from: 'Speaker 1' }, 'me', 'me')).toBe(2)
-    expect(s.mic()).toEqual(['me', 'Dana Lund', 'me', 'Dana Lund'])
-    expect(s.store.setSpeaker(s.m.id, { from: 'me' }, 'Someone', 'me')).toBeNull()
-    expect(s.store.setSpeaker(s.m.id, { from: null }, 'Someone', 'me')).toBeNull()
-    // and a rename on the other side never touches the mic
-    expect(s.store.setSpeaker(s.m.id, { from: 'Dana Lund' }, 'Priya Nair')).toBe(0)
-  })
 })
 
 describe('meetings recorded earlier are told apart by themselves', () => {
@@ -217,7 +206,7 @@ describe('a meeting told apart by an older pass gets its leftover lines filled i
   }
   const voices = (order: number[], count = 2): TellApart => async (r) => ({ turns: r.spans.map((x, i) => ({ ...x, voice: order[i] })), voices: count })
   it('a line with no name gets the name the rest of its voice has; nothing that has a name changes', async () => {
-    // the older pass left the short lines as the person's own; one name was set by hand since, one voice was renamed
+    // the older pass left the short lines as the person's own; other lines have names from elsewhere
     const s = await redone({ room: ['Dana Lund', 'Speaker 2', 'me', 'Dana Lund', 'me', 'Speaker 2', 'Priya Nair', 'me'] }, voices([0, 1, 0, 0, 1, 1, 1, 1]))
     expect(s.mic()).toEqual(['Dana Lund', 'Speaker 2', 'Dana Lund', 'Dana Lund', 'Speaker 2', 'Speaker 2', 'Priya Nair', 'Speaker 2'])
     expect(s.passed.get(s.m.id)).toBe(VOICES_VERSION)

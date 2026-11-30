@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 /**
  * Who said what, after the meeting: voices told apart with a progress bar before the summary (voices/, here the
- * fake stand-in YOGURT_FAKE_VOICES), and names fixed from a turn's name.
+ * fake stand-in YOGURT_FAKE_VOICES).
  */
 const main = join(import.meta.dirname, '../out/main/index.js')
 const zoom = { bundleId: 'us.zoom.xos', name: 'zoom.us' }
@@ -71,47 +71,7 @@ test('without the voices, a meeting whose call app named no one stays Them, and 
   } finally { await app.close() }
 })
 
-test('a turn\'s name fixes who spoke: a new name for just that turn joins the attendees, then a whole speaker becomes them', async () => {
-  const { app, page } = await launch({ YOGURT_FAKE_AX: 'denied', YOGURT_FAKE_VOICES: '1' })
-  try {
-    await finished(app, page)
-    await page.getByTestId('note-transcript-toggle').click()
-    await expect(page.getByTestId('voices-progress')).toHaveCount(0, { timeout: 20_000 })
-    await expect(whoOf(page, 'She will send a draft')).toHaveText('Speaker 2')
-
-    // Speaker 2 was really Dana Lund: just this turn, a name typed new
-    await whoOf(page, 'She will send a draft').click()
-    const menu = page.getByTestId('speaker-menu')
-    await expect(menu).toBeVisible()
-    await expect(menu.getByTestId('speaker-option').filter({ hasText: 'Speaker 1' })).toBeVisible()
-    await menu.getByTestId('speaker-new').fill('Dana Lund')
-    await menu.getByTestId('speaker-new').press('Enter')
-    await expect(menu.getByTestId('speaker-back')).toContainText('Dana Lund')
-    await expect(menu.getByTestId('speaker-all-lines')).toHaveText("All of Speaker 2's lines")
-    await menu.getByTestId('speaker-this-turn').click()
-    await expect(menu).toHaveCount(0)
-    await expect(whoOf(page, 'She will send a draft')).toHaveText('Dana Lund')
-    await expect(whoOf(page, 'The site goes live on Tuesday')).toHaveText('Speaker 1')
-    // a real name typed new is someone at the meeting
-    await expect(page.getByTestId('note-attendees-summary')).toContainText('Dana')
-
-    // and Speaker 1 is her too: picked from the attendees, for all of Speaker 1's lines
-    await whoOf(page, 'The site goes live on Tuesday').click()
-    await expect(menu).toBeVisible()
-    await menu.getByTestId('speaker-option').filter({ hasText: 'Dana Lund' }).click()
-    await menu.getByTestId('speaker-all-lines').click()
-    await expect(whoOf(page, 'The site goes live on Tuesday')).toHaveText('Dana Lund')
-    await expect(page.getByTestId('transcript')).not.toContainText(/Speaker \d/)
-
-    // the current speaker can't be picked again
-    await whoOf(page, 'She will send a draft').click()
-    await expect(menu.getByTestId('speaker-option').filter({ hasText: 'Dana Lund' })).toBeDisabled()
-    await page.keyboard.press('Escape')
-    await expect(menu).toHaveCount(0)
-  } finally { await app.close() }
-})
-
-test('the mic\'s own turns are always You, with no menu to change them', async () => {
+test('the mic\'s own turns are always You, and no name can be clicked to change it', async () => {
   const { app, page } = await launch({ YOGURT_FAKE_AX: 'denied' })
   try {
     await finished(app, page)

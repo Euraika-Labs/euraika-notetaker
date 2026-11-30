@@ -4,10 +4,10 @@ import type { VoiceTurn } from './run'
 /**
  * From voices to names on the transcript's other side. Only lines that say nothing yet (Them, or Audio on an uploaded
  * recording) get one: a name from
- * the call app, a voice label from an earlier pass, or one the person set is never changed.
+ * the call app or a voice label from an earlier pass is never changed.
  *
  * A voice whose already-named lines are mostly one name, with no other name having a real share of them, is that
- * person, so the call app's names (or the person's fixes) carry over to that voice's unnamed lines. A wrong name is
+ * person, so the call app's names carry over to that voice's unnamed lines. A wrong name is
  * worse than none, so a voice with two names in it stays a number. Any other voice is "Speaker N", numbered after those already used,
  * the one heard most first. A recording with one voice and nothing named stays Them: there is no one to tell apart.
  */

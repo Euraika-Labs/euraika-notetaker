@@ -2,8 +2,7 @@ import { AUDIO_SPEAKER } from './audioUpload'
 
 /**
  * A room heard on one microphone: nobody on a call, so everyone is on the mic's track. Its voices can be told apart
- * like the other side of a call (main/voices), and then a mic line carries a name: "Speaker 2", or one the person
- * gave. Until then, and on every call, a mic line is the person's own and reads "You".
+ * like the other side of a call (main/voices), and then a mic line carries a name: "Speaker 2". Until then, and on every call, a mic line is the person's own and reads "You".
  *
  * A mic line's speaker: 'me' as recorded (or nothing), or the name of another voice in the room. No words here are
  * shown to anyone, so the speech engine can load this file too.
