@@ -27,7 +27,7 @@ import { basename, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { isFake, modelsFolder, userDataDir } from './paths'
 import { logToFile } from './log'
-import { detectsMeetings, includesRecordingCredit, tellsSpeakersApart, liveSpeakerLabelsOn, loadSettings, localeOf, keepsRecording, recordingReminderOn, spokenSetting, stopsWhenCallEnds, updateSettings, visibilityOf, summaryLanguageSetting } from './settings'
+import { detectsMeetings, includesRecordingCredit, tellsSpeakersApart, loadSettings, localeOf, keepsRecording, recordingReminderOn, spokenSetting, stopsWhenCallEnds, updateSettings, visibilityOf, summaryLanguageSetting } from './settings'
 import { CALL_GONE_MS, micPids, useCallApps, watchEveryMs, type MicApp } from './detect'
 import { systemLocale } from './locale'
 import { language as uiLanguage, onLanguage, setLanguage, t } from '../shared/i18n'
@@ -80,8 +80,7 @@ import { hookNotes } from './notes'
 import { hookVoices } from './voices'
 import { voiceModel } from './voices/model'
 import { passedMeetings } from './voices/passed'
-import { liveProcess, voicesProcess } from './voices/process'
-import { hookLiveVoices, type LiveVoices } from './voices/liveHook'
+import { voicesProcess } from './voices/process'
 import { hookReadAhead, readAheadAllowed } from './notes/readAhead'
 import { createQueue, isSmallMac, notesMemory } from './notes/queue'
 import type { ContextChip } from '../shared/askContext'
@@ -668,7 +667,6 @@ app.whenReady().then(() => {
   }) : null
   if (calendarLinks) setCalendarLinkSource(calendarLinks, { alongside: !caps.calendarLink })
   const usedGranola = isFake() ? process.env.YOGURT_FAKE_GRANOLA === '1' : granolaUsed()
-  let liveVoices: LiveVoices | undefined
   // set once the voice model's download exists, further down
   let speakersApartOn: (() => void) | undefined
   const preferences = hookPreferences({
@@ -800,8 +798,7 @@ app.whenReady().then(() => {
     if (e.sender !== win?.webContents || !isId(id) || typeof asked !== 'string' || !target || typeof target !== 'object') return false
     let to: string = asked
     const m = store.meeting(id)
-    // while it records only with the experimental live labels: a label given during the call can be fixed then
-    if (!m || (m.state === 'recording' && !liveVoices?.active(id))) return false
+    if (!m || m.state === 'recording') return false
     const t = target as { ids?: unknown; from?: unknown; track?: unknown }
     // a voice in a room is on the mic's track
     const track = t.track === 'me' ? 'me' : 'them'
@@ -810,8 +807,7 @@ app.whenReady().then(() => {
     const ids = Array.isArray(t.ids) ? t.ids.filter((x): x is number => Number.isInteger(x)).slice(0, 5000) : null
     const which: { ids: number[] } | { from: string | null } | null = ids ? { ids } : t.from === null || typeof t.from === 'string' ? { from: t.from as string | null } : null
     if (!which || (ids && !ids.length)) return false
-    const name0 = to
-    const changed = liveVoices ? liveVoices.fixing(id, () => store.setSpeaker(id, which, name0, track)) : store.setSpeaker(id, which, name0, track)
+    const changed = store.setSpeaker(id, which, to, track)
     if (!changed) return changed === 0
     const name = to.replace(/\s+/g, ' ').trim().slice(0, 200)
     const known = new Set(m.attendees.map(a => a.name.toLocaleLowerCase()))
@@ -901,18 +897,7 @@ app.whenReady().then(() => {
   const fetchVoiceModel = () => { if (setup.state.phase === 'ready') void voicesModel.ensure().then(() => voices.catchUp()) }
   setup.onState(fetchVoiceModel)
   speakersApartOn = fetchVoiceModel
-  // experimental, off unless turned on: provisional labels while a meeting records with live transcription (voices/liveHook.ts)
-  liveVoices = hookLiveVoices({
-    store, on: () => !isFake() && liveSpeakerLabelsOn(loadSettings(settingsFile)), model: voicesModel.path, backlogMs: transcriptionBacklogMs,
-    onStart: onMeetingStart, onStop: onMeetingStop,
-    onAudio: (fn) => onCaptureStart((c, id) => fn(id, (cb) => c.on('pcm', (track, ms, samples) => cb(track, ms, samples)))),
-    start: liveProcess(join(__dirname, 'voicesLive.js')),
-    settled: async (id) => { await recordingFinished(id); await transcriptFinished(id); await callNames.finished(id) },
-    changed: (id) => { win?.webContents.send('transcript:speakers', id); sendWidgetTranscript('transcript:speakers', id) },
-  })
-  const live = liveVoices
   const voices = hookVoices({
-    before: (id) => live.finished(id),
     store, queue, on: speakersApart, model: voicesModel.path, off: isFake() && process.env.YOGURT_FAKE_VOICES !== '1', fake: isFake(),
     trackFile: (id, track) => trackFile(meetingDir(id), track, audioKinds),
     passed: passedMeetings(join(userDataDir(), 'voices-passed.json')),

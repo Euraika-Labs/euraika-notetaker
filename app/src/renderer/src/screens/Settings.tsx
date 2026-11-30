@@ -309,21 +309,6 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             </div>
             <div className="settings-row">
               <div className="settings-row-copy">
-                <label htmlFor="live-speaker-labels" className="settings-label">{t('Label speakers during the call (experimental)')}</label>
-                <p id="live-speaker-labels-description" className="settings-description">{prefs && !prefs.tellSpeakersApart ? t('Turn on Tell speakers apart to use this.') : t('We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.')}</p>
-              </div>
-              <SettingsToggle id="live-speaker-labels" data-testid="live-speaker-labels-toggle" role="switch" aria-checked={!!prefs?.tellSpeakersApart && !!prefs.liveSpeakerLabels} aria-describedby="live-speaker-labels-description"
-                disabled={!prefs?.tellSpeakersApart} className="settings-toggle" onClick={() => {
-                  if (!prefs) return
-                  const on = !prefs.liveSpeakerLabels
-                  return general.save(async () => {
-                    await window.yogurt.settings.setLiveSpeakerLabels(on)
-                    setPrefs(p => p && { ...p, liveSpeakerLabels: on })
-                  }, 'live-speaker-labels-retry')
-                }}><span className="settings-toggle-knob" /></SettingsToggle>
-            </div>
-            <div className="settings-row">
-              <div className="settings-row-copy">
                 <p className="settings-label" data-settings-keywords={detectionOffText}>{t('Stop recording when the call ends')}</p>
                 <p id="auto-stop-description" className="settings-description">{detectionOff ? t('Turn on Detect meetings automatically in Notifications to use this.') : t('Automatically end the recording a few seconds after you hang up.')}</p>
               </div>

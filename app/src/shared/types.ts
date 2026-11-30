@@ -138,7 +138,7 @@ export type YogurtApi = {
     /** brings hidden lines back: the ones given, or all of the meeting's */
     restore(meetingId: string, ids?: number[]): Promise<void>
     /** who spoke, set by the person: one turn's lines (ids), or every line of a speaker (from; null: the lines marked Them).
-     * False when it couldn't be changed (recording without live speaker labels, an empty name, the meeting gone). */
+     * False when it couldn't be changed (recording, an empty name, the meeting gone). */
     setSpeaker(meetingId: string, target: ({ ids: number[] } | { from: string | null }) & { /** 'me': a voice told apart in a room, on the mic's track */ track?: 'me' | 'them' }, name: string): Promise<boolean>
     /** each line as it is saved (a me line a couple of seconds after it was said); returns the way to stop listening */
     onSegment(cb: (s: Omit<Segment, 'id'>) => void): () => void
@@ -334,7 +334,7 @@ export type YogurtApi = {
   settings: {
     /** myName: what the person is called in meetings (their Mac's full name, macName, when they never changed it) */
     setDetectMeetingsAutomatically(on: boolean): Promise<void>
-    get(): Promise<{ detectMeetingsAutomatically: boolean; theme: Theme; openAtLogin: boolean; showInMenuBar: boolean; showNextMeeting: boolean; showRecordingPill: boolean; appVisibility: AppVisibility; /** the language picked; '' follows the Mac */ language: string; /** the language in use */ locale: string; /** the Mac's language, among Yogurt's */ systemLocale: string; myName: string; macName: string; /** a recording stops by itself when its call ends (off: ask first) */ stopWhenCallEnds: boolean; recordingReminder: boolean; liveTranscript: boolean; transcriptionTiming: TranscriptionTiming; summaryTiming: SummaryTiming; includeRecordingCredit: boolean; /** after a meeting the other side's speakers are told apart by voice */ tellSpeakersApart: boolean; /** experimental: speaker labels during the call too */ liveSpeakerLabels: boolean; keepRecordings: boolean; /** personal jargon, spelled as typed */ jargon: string[]; /** the language people speak in meetings */ spoken: import('./spoken').Spoken; /** default summary language; '' follows the meeting */ summaryLanguage: string }>
+    get(): Promise<{ detectMeetingsAutomatically: boolean; theme: Theme; openAtLogin: boolean; showInMenuBar: boolean; showNextMeeting: boolean; showRecordingPill: boolean; appVisibility: AppVisibility; /** the language picked; '' follows the Mac */ language: string; /** the language in use */ locale: string; /** the Mac's language, among Yogurt's */ systemLocale: string; myName: string; macName: string; /** a recording stops by itself when its call ends (off: ask first) */ stopWhenCallEnds: boolean; recordingReminder: boolean; liveTranscript: boolean; transcriptionTiming: TranscriptionTiming; summaryTiming: SummaryTiming; includeRecordingCredit: boolean; /** after a meeting the other side's speakers are told apart by voice */ tellSpeakersApart: boolean; keepRecordings: boolean; /** personal jargon, spelled as typed */ jargon: string[]; /** the language people speak in meetings */ spoken: import('./spoken').Spoken; /** default summary language; '' follows the meeting */ summaryLanguage: string }>
     /** blank goes back to the Mac's full name */
     setName(name: string): Promise<void>
     setTheme(v: Theme): Promise<void>
@@ -350,7 +350,6 @@ export type YogurtApi = {
     setRecordingReminder(on: boolean): Promise<void>
     setIncludeRecordingCredit(on: boolean): Promise<void>
     setTellSpeakersApart(on: boolean): Promise<void>
-    setLiveSpeakerLabels(on: boolean): Promise<void>
     setKeepRecordings(on: boolean): Promise<void>
     /** saves the whole list; gives back what was kept */
     setJargon(terms: string[]): Promise<string[]>

@@ -938,8 +938,5 @@
   "Matching voices…": "Dopasowywanie głosów…",
   "Telling voices apart…": "Rozróżnianie głosów…",
   "Tell speakers apart": "Rozróżniaj mówców",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Po spotkaniu Yogurt rozróżnia głosy pozostałych osób i oznacza je jako Speaker 1, Speaker 2 i tak dalej. Nigdy nie zapisuje niczyjego głosu.",
-  "Label speakers during the call (experimental)": "Oznaczaj mówców w trakcie rozmowy (eksperymentalne)",
-  "Turn on Tell speakers apart to use this.": "Włącz Rozróżniaj mówców, aby z tego korzystać.",
-  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Wciąż to testujemy. Etykiety Speaker 1, Speaker 2 pojawiają się podczas nagrywania. Mogą być błędne lub się zmieniać, a Yogurt sprawdza je ponownie po spotkaniu."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Po spotkaniu Yogurt rozróżnia głosy pozostałych osób i oznacza je jako Speaker 1, Speaker 2 i tak dalej. Nigdy nie zapisuje niczyjego głosu."
 }

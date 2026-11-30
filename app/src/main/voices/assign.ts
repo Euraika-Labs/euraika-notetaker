@@ -25,7 +25,7 @@ export const unnamed = (speaker: string | null) => speaker === null || speaker =
 const unnamedThem = unnamed
 
 /** The name a voice's named lines give the rest of it (name → how many lines have it), or undefined when none is sure enough */
-export function carried(m: Map<string, number>): string | undefined {
+function carried(m: Map<string, number>): string | undefined {
   if (!m.size) return undefined
   const total = [...m.values()].reduce((a, b) => a + b, 0)
   const [[top, n], second] = [...m].sort((a, b) => b[1] - a[1])

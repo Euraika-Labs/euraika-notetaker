@@ -898,8 +898,5 @@
   "Matching voices…": "Itinutugma ang mga boses…",
   "Telling voices apart…": "Pinagbubukod ang mga boses…",
   "Tell speakers apart": "Kilalanin kung sino ang nagsasalita",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Pagkatapos ng meeting, pinag-iiba ng Yogurt ang mga boses ng iba at tinatawag silang Speaker 1, Speaker 2 at iba pa. Hindi nito sine-save ang boses ninuman.",
-  "Label speakers during the call (experimental)": "Lagyan ng label ang mga nagsasalita habang nasa tawag (eksperimental)",
-  "Turn on Tell speakers apart to use this.": "I-on ang Kilalanin kung sino ang nagsasalita para magamit ito.",
-  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Sinusubukan pa namin ito. Lumalabas ang mga label na Speaker 1, Speaker 2 habang nagre-record ka. Maaaring mali o magbago ang mga ito, at sinusuri ulit ng Yogurt pagkatapos ng meeting."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Pagkatapos ng meeting, pinag-iiba ng Yogurt ang mga boses ng iba at tinatawag silang Speaker 1, Speaker 2 at iba pa. Hindi nito sine-save ang boses ninuman."
 }

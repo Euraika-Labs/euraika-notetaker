@@ -198,10 +198,7 @@ export function Transcript({ id, notice, processing=false, replacing=false, reco
   const lines = useMemo(() => echoRuns(allLines).filter(run => !run.echo).flatMap(run => run.lines), [allLines])
   const [finding, setFinding] = useState(false)
   // who spoke can be fixed once the meeting is over and its lines are saved (not while a new transcript replaces them)
-  // with the experimental live labels on, also while it records: a wrong label can be fixed on the spot
-  const [liveLabels, setLiveLabels] = useState(false)
-  useEffect(() => { let on = true; void window.yogurt.settings.get().then(s => { if (on) setLiveLabels(s.tellSpeakersApart && s.liveSpeakerLabels) }, () => {}); return () => { on = false } }, [id, recording])
-  const editable = (!recording || liveLabels) && !replacing
+  const editable = !recording && !replacing
   const speakers = useMemo(() => [...new Set(allLines.flatMap(l => (l.track === 'them' ? (l.speaker ? [l.speaker] : []) : micVoice(l) ? [micVoice(l)!] : [])))], [allLines])
   // a long recording draws its latest lines; the earlier ones on request (recentRuns)
   const [showAll, setShowAll] = useState(false)

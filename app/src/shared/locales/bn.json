@@ -883,8 +883,5 @@
   "Matching voices…": "কণ্ঠ মেলানো হচ্ছে…",
   "Telling voices apart…": "কণ্ঠ আলাদা করা হচ্ছে…",
   "Tell speakers apart": "বক্তাদের আলাদা করুন",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "মিটিংয়ের পরে Yogurt অন্যদের কণ্ঠ আলাদা করে এবং তাদের Speaker 1, Speaker 2 ইত্যাদি নাম দেয়। এটি কখনও কারও কণ্ঠ সংরক্ষণ করে না।",
-  "Label speakers during the call (experimental)": "কলের সময় বক্তাদের লেবেল দিন (পরীক্ষামূলক)",
-  "Turn on Tell speakers apart to use this.": "এটি ব্যবহার করতে “বক্তাদের আলাদা করুন” চালু করুন।",
-  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "আমরা এখনও এটি পরীক্ষা করছি। রেকর্ড করার সময় Speaker 1, Speaker 2 লেবেল দেখা যায়। এগুলো ভুল হতে পারে বা বদলাতে পারে, আর মিটিংয়ের পরে Yogurt আবার যাচাই করে।"
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "মিটিংয়ের পরে Yogurt অন্যদের কণ্ঠ আলাদা করে এবং তাদের Speaker 1, Speaker 2 ইত্যাদি নাম দেয়। এটি কখনও কারও কণ্ঠ সংরক্ষণ করে না।"
 }

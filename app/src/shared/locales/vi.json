@@ -850,8 +850,5 @@
   "Matching voices…": "Đang khớp giọng nói…",
   "Telling voices apart…": "Đang phân biệt giọng nói…",
   "Tell speakers apart": "Phân biệt người nói",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Sau cuộc họp, Yogurt phân biệt giọng của những người khác và gắn nhãn Speaker 1, Speaker 2, v.v. Yogurt không bao giờ lưu giọng nói của ai.",
-  "Label speakers during the call (experimental)": "Gắn nhãn người nói trong cuộc gọi (thử nghiệm)",
-  "Turn on Tell speakers apart to use this.": "Bật Phân biệt người nói để dùng tính năng này.",
-  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Chúng tôi vẫn đang thử nghiệm tính năng này. Nhãn Speaker 1, Speaker 2 hiện ra trong lúc bạn ghi âm. Nhãn có thể sai hoặc thay đổi, và Yogurt kiểm tra lại sau cuộc họp."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Sau cuộc họp, Yogurt phân biệt giọng của những người khác và gắn nhãn Speaker 1, Speaker 2, v.v. Yogurt không bao giờ lưu giọng nói của ai."
 }

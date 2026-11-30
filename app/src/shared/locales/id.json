@@ -850,8 +850,5 @@
   "Matching voices…": "Mencocokkan suara…",
   "Telling voices apart…": "Membedakan suara…",
   "Tell speakers apart": "Bedakan pembicara",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Setelah rapat, Yogurt membedakan suara orang lain dan melabeli mereka Speaker 1, Speaker 2, dan seterusnya. Yogurt tidak pernah menyimpan suara siapa pun.",
-  "Label speakers during the call (experimental)": "Labeli pembicara selama panggilan (eksperimental)",
-  "Turn on Tell speakers apart to use this.": "Aktifkan Bedakan pembicara untuk menggunakan ini.",
-  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Kami masih mengujinya. Label Speaker 1, Speaker 2 muncul saat Anda merekam. Label bisa salah atau berubah, dan Yogurt memeriksanya lagi setelah rapat."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Setelah rapat, Yogurt membedakan suara orang lain dan melabeli mereka Speaker 1, Speaker 2, dan seterusnya. Yogurt tidak pernah menyimpan suara siapa pun."
 }

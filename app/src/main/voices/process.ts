@@ -2,8 +2,6 @@ import { utilityProcess } from 'electron'
 import { createRequire } from 'node:module'
 import { dirname } from 'node:path'
 import type { TellApart } from './index'
-import type { LiveWorker } from './liveHook'
-import type { LiveEvent } from './liveWorker'
 import type { VoicesEvent } from './worker'
 
 /**
@@ -47,25 +45,3 @@ export const voicesProcess = (workerPath: string, log: (msg: string) => void = (
   proc.on('exit', code => end(() => reject(new Error(`the voices process ended (${code})`))))
   proc.postMessage(request)
 })
-
-/**
- * The process that listens during one meeting for the experimental live labels (liveWorker.ts): one pass at a time.
- * workerPath: its bundle (out/main/voicesLive.js).
- */
-export const liveProcess = (workerPath: string) => (): LiveWorker => {
-  const proc = utilityProcess.fork(workerPath, [], { serviceName: 'Yogurt Live Voices', env: workerEnv(process.env) })
-  let waiting: { resolve(e: Extract<LiveEvent, { type: 'pass' }>): void; reject(e: Error): void } | undefined
-  const fail = (e: Error) => { waiting?.reject(e); waiting = undefined }
-  proc.on('message', (e: LiveEvent) => {
-    if (e.type === 'pass') { waiting?.resolve(e); waiting = undefined } else fail(new Error(e.message))
-  })
-  proc.on('exit', code => fail(new Error(`the live voices process ended (${code})`)))
-  return {
-    pass: (request) => new Promise((resolve, reject) => {
-      if (waiting) { reject(new Error('a pass is already running')); return }
-      waiting = { resolve, reject }
-      proc.postMessage(request)
-    }),
-    stop: () => { fail(new Error('stopped')); proc.kill() },
-  }
-}
