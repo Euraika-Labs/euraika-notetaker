@@ -87,6 +87,44 @@ describe('nameVoices', () => {
     const ls = [...[0, 1, 2].map(i => line(i, i * 10_000, i * 10_000 + 5000, 'Sara')), line(9, 50_000, 55_000), line(10, 150_000, 155_000)]
     expect(nameVoices(ls, t, 2)).toEqual([{ id: 9, speaker: 'Sara' }, { id: 10, speaker: 'Speaker 1' }])
   })
+  describe('a name carried over to the rest of its voice', () => {
+    const t = [turn(0, 100_000, 0), turn(100_000, 200_000, 1)]
+    /** voice 0: lines with these names, then two with none (ids 90, 91); voice 1: one line with none (id 99) */
+    const meeting = (names: string[]) => [
+      ...names.map((n, i) => line(i, i * 1000, i * 1000 + 900, n)),
+      line(90, 50_000, 55_000), line(91, 60_000, 65_000), line(99, 150_000, 155_000),
+    ]
+    const carried = (names: string[]) => nameVoices(meeting(names), t, 2).find(n => n.id === 90)?.speaker
+    it('needs at least three lines with the name', () => {
+      expect(carried(['Sara', 'Sara'])).toBe('Speaker 1')
+      expect(carried(['Sara', 'Sara', 'Sara'])).toBe('Sara')
+    })
+    it('not when another name has a real share of the voice: two people may have been put together', () => {
+      // three of four is most of them, but one in four being Ahmed is too many to call the voice Sara
+      expect(carried(['Sara', 'Sara', 'Sara', 'Ahmed'])).toBe('Speaker 1')
+      expect(carried(['Sara', 'Sara', 'Sara', 'Sara', 'Ahmed'])).toBe('Speaker 1')
+      expect(carried(['Sara', 'Sara', 'Sara', 'Sara', 'Sara', 'Sara', 'Ahmed', 'Ahmed'])).toBe('Speaker 1')
+    })
+    it('a stray line with another name in a long run of one name does not stop it', () => {
+      expect(carried([...new Array<string>(9).fill('Sara'), 'Ahmed'])).toBe('Sara')
+    })
+    it('not when no name has most of the lines', () => {
+      expect(carried(['Sara', 'Sara', 'Sara', 'Ahmed', 'Ahmed', 'Ahmed'])).toBe('Speaker 1')
+    })
+    it('the lines that had a name keep it, whatever their voice got', () => {
+      const ls = meeting(['Sara', 'Sara', 'Sara', 'Ahmed'])
+      const named = nameVoices(ls, t, 2)
+      expect(named.map(n => n.id).sort((a, b) => a - b)).toEqual([90, 91, 99])
+    })
+    it("a fix the person made is never changed, and counts like the call app's names", () => {
+      // ids 0-2 fixed by hand to Dana: only the lines with no name follow
+      const named = nameVoices(meeting(['Dana', 'Dana', 'Dana']), t, 2)
+      expect(named).toEqual([{ id: 90, speaker: 'Dana' }, { id: 91, speaker: 'Dana' }, { id: 99, speaker: 'Speaker 1' }])
+    })
+    it('a voice label from an earlier pass carries over like a name (a meeting recorded on)', () => {
+      expect(carried(['Speaker 2', 'Speaker 2', 'Speaker 2'])).toBe('Speaker 2')
+    })
+  })
   it('numbers new voices after the labels already used (a resumed meeting)', () => {
     const named = nameVoices([{ ...lines[2], speaker: 'Speaker 4' }, lines[4]], turns, 3)
     expect(named).toEqual([{ id: 5, speaker: 'Speaker 5' }])

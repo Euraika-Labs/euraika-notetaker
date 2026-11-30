@@ -6,8 +6,9 @@ import type { VoiceTurn } from './run'
  * recording) get one: a name from
  * the call app, a voice label from an earlier pass, or one the person set is never changed.
  *
- * A voice whose already-named lines are mostly one name is that person, so the call app's names (or the person's
- * fixes) carry over to that voice's unnamed lines. Any other voice is "Speaker N", numbered after those already used,
+ * A voice whose already-named lines are mostly one name, with no other name having a real share of them, is that
+ * person, so the call app's names (or the person's fixes) carry over to that voice's unnamed lines. A wrong name is
+ * worse than none, so a voice with two names in it stays a number. Any other voice is "Speaker N", numbered after those already used,
  * the one heard most first. A recording with one voice and nothing named stays Them: there is no one to tell apart.
  */
 
@@ -16,6 +17,8 @@ export type NamedLine = { id: number; startMs: number; endMs: number; speaker: s
 /** a name carries over to a voice's other lines when at least this many of its lines have it, and most of them */
 const MIN_NAMED = 3
 const MOST = 0.6
+/** and no other name has this much of them: then two people may have been put together as one voice */
+const OTHER = 0.2
 const LABEL = /^Speaker (\d+)$/
 /** no one yet: Them on a call, Audio on an uploaded recording */
 export const unnamed = (speaker: string | null) => speaker === null || speaker === AUDIO_SPEAKER
@@ -55,8 +58,8 @@ export function nameVoices(lines: NamedLine[], turns: VoiceTurn[], voices: numbe
   const nameOf = new Map<number, string>()
   for (const [v, m] of said) {
     const total = [...m.values()].reduce((a, b) => a + b, 0)
-    const [top, n] = [...m].sort((a, b) => b[1] - a[1])[0]
-    if (n >= MIN_NAMED && n / total >= MOST) nameOf.set(v, top)
+    const [[top, n], second] = [...m].sort((a, b) => b[1] - a[1])
+    if (n >= MIN_NAMED && n / total >= MOST && (second?.[1] ?? 0) / total < OTHER) nameOf.set(v, top)
   }
 
   const heard = [...new Set(open.map(l => voiceOf.get(l.id)!))]
