@@ -17,7 +17,7 @@ export function VoicesProgressBar({ meetingId }: { meetingId: string }) {
     return () => { on = false; off() }
   }, [meetingId])
   if (!v || v.phase === 'done') return null
-  const label = v.phase === 'downloading' ? t('Getting the voice model…') : v.phase === 'grouping' ? t('Matching voices…') : t('Telling voices apart…')
+  const label = v.phase === 'grouping' ? t('Matching voices…') : t('Telling voices apart…')
   const percent = Math.floor(v.fraction * 100)
   return (
     <div data-testid="voices-progress" data-phase={v.phase} role="status"

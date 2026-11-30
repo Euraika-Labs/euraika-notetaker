@@ -847,7 +847,8 @@
   "New name…": "新名字…",
   "Speakers": "发言人",
   "Who is speaking?": "谁在发言？",
-  "Getting the voice model…": "正在获取声音模型…",
   "Matching voices…": "正在匹配声音…",
-  "Telling voices apart…": "正在区分声音…"
+  "Telling voices apart…": "正在区分声音…",
+  "Tell speakers apart": "区分发言人",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "会议结束后，Yogurt 会分辨其他人的声音，并将他们标为 Speaker 1、Speaker 2 等。它绝不会保存任何人的声音。"
 }

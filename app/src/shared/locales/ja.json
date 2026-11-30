@@ -847,7 +847,8 @@
   "New name…": "新しい名前…",
   "Speakers": "話者",
   "Who is speaking?": "誰が話していますか？",
-  "Getting the voice model…": "音声モデルを取得中…",
   "Matching voices…": "声を照合中…",
-  "Telling voices apart…": "声を聞き分けています…"
+  "Telling voices apart…": "声を聞き分けています…",
+  "Tell speakers apart": "話者を区別する",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "会議のあと、Yogurt がほかの人の声を聞き分けて、Speaker 1、Speaker 2 のようにラベルを付けます。誰の声も保存しません。"
 }

@@ -294,6 +294,21 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             </div>
             <div className="settings-row">
               <div className="settings-row-copy">
+                <label htmlFor="tell-speakers-apart" className="settings-label">{t('Tell speakers apart')}</label>
+                <p id="tell-speakers-apart-description" className="settings-description">{t('After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.')}</p>
+              </div>
+              <SettingsToggle id="tell-speakers-apart" data-testid="tell-speakers-apart-toggle" role="switch" aria-checked={prefs?.tellSpeakersApart ?? true} aria-describedby="tell-speakers-apart-description"
+                disabled={!prefs} className="settings-toggle" onClick={() => {
+                  if (!prefs) return
+                  const on = !prefs.tellSpeakersApart
+                  return general.save(async () => {
+                    await window.yogurt.settings.setTellSpeakersApart(on)
+                    setPrefs(p => p && { ...p, tellSpeakersApart: on })
+                  }, 'tell-speakers-apart-retry')
+                }}><span className="settings-toggle-knob" /></SettingsToggle>
+            </div>
+            <div className="settings-row">
+              <div className="settings-row-copy">
                 <p className="settings-label" data-settings-keywords={detectionOffText}>{t('Stop recording when the call ends')}</p>
                 <p id="auto-stop-description" className="settings-description">{detectionOff ? t('Turn on Detect meetings automatically in Notifications to use this.') : t('Automatically end the recording a few seconds after you hang up.')}</p>
               </div>

@@ -927,7 +927,8 @@
   "New name…": "Нове ім’я…",
   "Speakers": "Мовці",
   "Who is speaking?": "Хто говорить?",
-  "Getting the voice model…": "Завантаження моделі голосів…",
   "Matching voices…": "Зіставлення голосів…",
-  "Telling voices apart…": "Розрізнення голосів…"
+  "Telling voices apart…": "Розрізнення голосів…",
+  "Tell speakers apart": "Розрізняти мовців",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Після зустрічі Yogurt розрізняє голоси інших учасників і позначає їх Speaker 1, Speaker 2 і так далі. Він ніколи не зберігає нічий голос."
 }

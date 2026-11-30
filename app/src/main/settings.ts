@@ -59,6 +59,8 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   liveTranscript?: boolean
   transcriptionTiming?: TranscriptionTiming
   summaryTiming?: SummaryTiming
+  /** after a meeting the other side's speakers are told apart by voice (voices/); on unless turned off */
+  tellSpeakersApart?: boolean
   /** Credit on copied summaries and saved Markdown; on unless turned off. */
   includeRecordingCredit?: boolean
   /** keep audio after its transcript and summary are saved; on unless turned off */
@@ -100,6 +102,8 @@ export const summaryLanguageSetting = (s: Settings): string => isLocale(s.summar
 export const stopsWhenCallEnds = (s: Settings): boolean => s.stopWhenCallEnds !== false
 export const detectsMeetings = (s: Settings): boolean => s.detectMeetingsAutomatically !== false
 export const includesRecordingCredit = (s: Settings): boolean => s.includeRecordingCredit !== false
+/** "Tell speakers apart": on by default */
+export const tellsSpeakersApart = (s: Settings): boolean => s.tellSpeakersApart !== false
 export const recordingReminderOn = (s: Settings): boolean => s.recordingReminder !== false
 /** Old recordings stay, even if their summaries are saved or rewritten after opting out. */
 export const keepsRecording = (s: Settings, endedAt: number | null): boolean =>

@@ -27,7 +27,7 @@ import { basename, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { isFake, modelsFolder, userDataDir } from './paths'
 import { logToFile } from './log'
-import { detectsMeetings, includesRecordingCredit, loadSettings, localeOf, keepsRecording, recordingReminderOn, spokenSetting, stopsWhenCallEnds, updateSettings, visibilityOf, summaryLanguageSetting } from './settings'
+import { detectsMeetings, includesRecordingCredit, tellsSpeakersApart, loadSettings, localeOf, keepsRecording, recordingReminderOn, spokenSetting, stopsWhenCallEnds, updateSettings, visibilityOf, summaryLanguageSetting } from './settings'
 import { CALL_GONE_MS, micPids, useCallApps, watchEveryMs, type MicApp } from './detect'
 import { systemLocale } from './locale'
 import { language as uiLanguage, onLanguage, setLanguage, t } from '../shared/i18n'
@@ -76,8 +76,10 @@ import { installAppMenu } from './appMenu'
 import { backendOrder, engineShim, SHIM, UtilityEngine } from './engine'
 import { createNotesModel } from './notes/model'
 import { FakeEngine } from './notes/fake'
-import { hookNotes, VOICES_WAIT_MS } from './notes'
+import { hookNotes } from './notes'
 import { hookVoices } from './voices'
+import { voiceModel } from './voices/model'
+import { voicesProcess } from './voices/process'
 import { hookReadAhead, readAheadAllowed } from './notes/readAhead'
 import { createQueue, isSmallMac, notesMemory } from './notes/queue'
 import type { ContextChip } from '../shared/askContext'
@@ -224,6 +226,12 @@ function createWindow() {
   presentMain()
 }
 
+/** how every model file is fetched */
+const modelDownloads = () => downloadDeps(proxyAwareFetch({
+  // behind a system proxy (Clash, v2rayN, a company's) the downloads go through it, as the browser does (#199)
+  resolveProxy: (url) => session.defaultSession.resolveProxy(url),
+  systemFetch: (url, init) => net.fetch(url, init),
+}))
 /** First-run downloads: speech, speaker and notes models. Fake mode swaps in instant downloads and a fixed Mac. */
 /** Windows and Linux: what graphics the notes engine can use; null when it can't tell (or crashed checking: it then runs without them) */
 let probeGpu: () => Promise<GpuProbe | null> = async () => null
@@ -241,11 +249,7 @@ function createSetup(): SetupController {
     getHardware: isFake() ? () => fakeHardware(platform) : async () => toHardware(await readSysInfo(userDataDir()), process.platform === 'darwin' ? undefined : await probeGpu()),
     // the one in this build: new models come with app updates
     getCatalog: async () => loadCatalog({ bundled: bundledCatalog, licenses }),
-    download: isFake() ? fakeDownloadDeps({ stepMs: Number(process.env.YOGURT_FAKE_STEP_MS ?? 5), notesMs: Number(process.env.YOGURT_FAKE_NOTES_MODEL_MS ?? 0), notesFailOnce: process.env.YOGURT_FAKE_NOTES_MODEL_FAIL_ONCE === '1' }) : downloadDeps(proxyAwareFetch({
-      // behind a system proxy (Clash, v2rayN, a company's) the downloads go through it, as the browser does (#199)
-      resolveProxy: (url) => session.defaultSession.resolveProxy(url),
-      systemFetch: (url, init) => net.fetch(url, init),
-    })),
+    download: isFake() ? fakeDownloadDeps({ stepMs: Number(process.env.YOGURT_FAKE_STEP_MS ?? 5), notesMs: Number(process.env.YOGURT_FAKE_NOTES_MODEL_MS ?? 0), notesFailOnce: process.env.YOGURT_FAKE_NOTES_MODEL_FAIL_ONCE === '1' }) : modelDownloads(),
     ...(isFake() ? { sha256Override: 'FAKE' } : {}),
     // Windows and Linux: speech models timed on this computer (asr/speedCheck.ts); a Mac never is
     ...(platform === 'darwin' ? {} : { speed: { ...speedStore(speedFile()), measure: isFake() ? fakeMeasure() : (model: string, o?: { cpu?: boolean }) => measureSpeed(model, { binary: whisperServerPath(), vadModel: vadModelPath(), clip: speedClipPath() ?? '', cpu: o?.cpu, pidFile: timingPid() }) } }),
@@ -662,7 +666,10 @@ app.whenReady().then(() => {
   }) : null
   if (calendarLinks) setCalendarLinkSource(calendarLinks, { alongside: !caps.calendarLink })
   const usedGranola = isFake() ? process.env.YOGURT_FAKE_GRANOLA === '1' : granolaUsed()
+  // set once the voice model's download exists, further down
+  let speakersApartOn: (() => void) | undefined
   const preferences = hookPreferences({
+    speakersApartChanged: on => { if (on) speakersApartOn?.() },
     detectionChanged: on => detectionChanged(on),
     usedGranola,
     recordingPillChanged: on => recordingPillChanged(on),
@@ -871,20 +878,33 @@ app.whenReady().then(() => {
   const removeRecording = (id: string, automatic = false) => deleteRecording(id, {
     store, dirOf: id => join(userDataDir(), 'meetings', id),
     busy: id => resumingId === id || stopSavePending(id),
-    settle: async id => { await rejoined; await recordingFinished(id); await transcriptFinished(id) },
+    // the voices are told apart from the recording: it stays until that is done
+    settle: async id => { await rejoined; await recordingFinished(id); await transcriptFinished(id); await voices.settled(id) },
     removed: id => { for (const w of BrowserWindow.getAllWindows()) w.webContents.send('audio:deleted', id) },
     ...(automatic ? { keep: endedAt => keepsRecording(loadSettings(settingsFile), endedAt) } : {}),
   })
   // who is who by voice on the other side, once a meeting is finished: before its summary (voices/)
+  const speakersApart = () => tellsSpeakersApart(loadSettings(settingsFile))
+  // its model comes in the background once recording works, like the other models after the first (never in fake mode)
+  const voicesModel = voiceModel({ item: bundledCatalog.voices, dir: modelsFolder(), download: modelDownloads(), on: () => !isFake() && speakersApart() })
+  const fetchVoiceModel = () => { if (setup.state.phase === 'ready') void voicesModel.ensure() }
+  setup.onState(fetchVoiceModel)
+  speakersApartOn = fetchVoiceModel
   const voices = hookVoices({
-    store, modelsDir: join(userDataDir(), 'models'), off: isFake() && process.env.YOGURT_FAKE_VOICES !== '1', fake: isFake(),
+    store, queue, on: speakersApart, model: voicesModel.path, off: isFake() && process.env.YOGURT_FAKE_VOICES !== '1', fake: isFake(),
     trackFile: (id) => trackFile(meetingDir(id), 'them', audioKinds),
-    helper: audioHelperPath, workerPath: join(__dirname, 'voices.js'),
+    helper: audioHelperPath, tellApart: voicesProcess(join(__dirname, 'voices.js')),
     progress: (v) => win?.webContents.send('voices:progress', v),
     changed: (id) => { win?.webContents.send('transcript:speakers', id); sendWidgetTranscript('transcript:speakers', id); win?.webContents.send('meetings:changed'); notes.applyPeople(id) },
   })
+  // every finished meeting, whenever its summary is written (or never): once its transcript and the call's names are in.
+  // One transcribed later from its recording gets its turn then (savedTranscriptions)
+  onMeetingStopSaved((m) => {
+    if (m.transcriptionDeferred) return
+    void recordingFinished(m.id).then(() => transcriptFinished(m.id)).then(() => callNames.finished(m.id)).then(() => voices.run(m.id)).catch((e) => console.error('voices: could not start after the meeting', e))
+  })
   const notes = hookNotes({
-    voiced: (id) => voices.run(id),
+    voiced: (id) => voices.forSummary(id),
     summarized: id => { folderSuggestions.schedule(id); void removeRecording(id, true) },
     // Windows and Linux: a note waiting while the model loads says so (a Mac shows what it always did)
     showLoading: platform !== 'darwin',
@@ -919,9 +939,10 @@ app.whenReady().then(() => {
       // read again with the bigger whisper: notes nobody edited were written from the small one's transcript, so they are written again
       if(replaced&&!store.meeting(id)?.summaryManual&&rereads?.reread(id)&&store.notes(id).enhanced?.trim()&&!store.notes(id).edited)void notes.writeAgain(id)
     },
-    // a recording transcribed from its saved audio (an upload, or one recorded before the speech model was in) is
-    // finished too: its voices are told apart before the summary, as after a meeting (notes/index.ts)
-    summarize: id => { void Promise.race([voices.run(id), new Promise<void>(r => setTimeout(r, VOICES_WAIT_MS))]).then(() => notes.writeAgain(id)); conversations.refresh() },
+    // a recording transcribed from its saved audio (an upload, a meeting transcribed after the call or by hand) is
+    // finished too: its voices are told apart then, and its summary waits for them as after a meeting (notes/index.ts)
+    transcribed: id => { void voices.run(id) },
+    summarize: id => { void voices.forSummary(id).then(() => notes.writeAgain(id)); conversations.refresh() },
   })
   const uploads = hookAudioUploads({
     root: join(userDataDir(), 'meetings'), store, window: () => win, exiting: () => allowQuit,

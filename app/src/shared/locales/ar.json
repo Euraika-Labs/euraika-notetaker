@@ -959,7 +959,8 @@
   "New name…": "اسم جديد…",
   "Speakers": "المتحدثون",
   "Who is speaking?": "من المتحدث؟",
-  "Getting the voice model…": "جارٍ تنزيل نموذج الأصوات…",
   "Matching voices…": "جارٍ مطابقة الأصوات…",
-  "Telling voices apart…": "جارٍ التمييز بين الأصوات…"
+  "Telling voices apart…": "جارٍ التمييز بين الأصوات…",
+  "Tell speakers apart": "التمييز بين المتحدثين",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "بعد الاجتماع، يميّز Yogurt بين أصوات الآخرين ويسمّيهم Speaker 1 و Speaker 2 وهكذا. ولا يحفظ صوت أي شخص أبدًا."
 }

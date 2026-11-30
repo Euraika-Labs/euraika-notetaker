@@ -847,7 +847,8 @@
   "New name…": "Nama baharu…",
   "Speakers": "Penutur",
   "Who is speaking?": "Siapa yang bercakap?",
-  "Getting the voice model…": "Mendapatkan model suara…",
   "Matching voices…": "Memadankan suara…",
-  "Telling voices apart…": "Membezakan suara…"
+  "Telling voices apart…": "Membezakan suara…",
+  "Tell speakers apart": "Bezakan penutur",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Selepas mesyuarat, Yogurt membezakan suara orang lain dan melabelkan mereka Speaker 1, Speaker 2 dan seterusnya. Yogurt tidak pernah menyimpan suara sesiapa."
 }

@@ -930,7 +930,8 @@
   "New name…": "Nové jméno…",
   "Speakers": "Mluvčí",
   "Who is speaking?": "Kdo mluví?",
-  "Getting the voice model…": "Stahuje se hlasový model…",
   "Matching voices…": "Párují se hlasy…",
-  "Telling voices apart…": "Rozlišují se hlasy…"
+  "Telling voices apart…": "Rozlišují se hlasy…",
+  "Tell speakers apart": "Rozlišovat mluvčí",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Po schůzce Yogurt rozliší hlasy ostatních a označí je Speaker 1, Speaker 2 a tak dále. Nikdy neukládá ničí hlas."
 }

@@ -847,7 +847,8 @@
   "New name…": "새 이름…",
   "Speakers": "화자",
   "Who is speaking?": "누가 말하고 있나요?",
-  "Getting the voice model…": "음성 모델 가져오는 중…",
   "Matching voices…": "목소리 맞추는 중…",
-  "Telling voices apart…": "목소리 구분하는 중…"
+  "Telling voices apart…": "목소리 구분하는 중…",
+  "Tell speakers apart": "화자 구분하기",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "회의가 끝나면 Yogurt가 다른 사람들의 목소리를 구분해 Speaker 1, Speaker 2 등으로 표시합니다. 누구의 목소리도 저장하지 않습니다."
 }

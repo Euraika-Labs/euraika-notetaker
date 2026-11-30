@@ -895,7 +895,8 @@
   "New name…": "Nytt navn…",
   "Speakers": "Talere",
   "Who is speaking?": "Hvem snakker?",
-  "Getting the voice model…": "Henter stemmemodellen…",
   "Matching voices…": "Matcher stemmer…",
-  "Telling voices apart…": "Skiller stemmer…"
+  "Telling voices apart…": "Skiller stemmer…",
+  "Tell speakers apart": "Skill mellom de som snakker",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Etter et møte skiller Yogurt mellom stemmene til de andre og kaller dem Speaker 1, Speaker 2 og så videre. Den lagrer aldri noens stemme."
 }

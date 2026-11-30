@@ -935,7 +935,8 @@
   "New name…": "Nowa nazwa…",
   "Speakers": "Mówcy",
   "Who is speaking?": "Kto mówi?",
-  "Getting the voice model…": "Pobieranie modelu głosów…",
   "Matching voices…": "Dopasowywanie głosów…",
-  "Telling voices apart…": "Rozróżnianie głosów…"
+  "Telling voices apart…": "Rozróżnianie głosów…",
+  "Tell speakers apart": "Rozróżniaj mówców",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Po spotkaniu Yogurt rozróżnia głosy pozostałych osób i oznacza je jako Speaker 1, Speaker 2 i tak dalej. Nigdy nie zapisuje niczyjego głosu."
 }

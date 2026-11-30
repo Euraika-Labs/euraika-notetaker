@@ -880,7 +880,8 @@
   "New name…": "Új név…",
   "Speakers": "Beszélők",
   "Who is speaking?": "Ki beszél?",
-  "Getting the voice model…": "Hangmodell letöltése…",
   "Matching voices…": "Hangok párosítása…",
-  "Telling voices apart…": "Hangok megkülönböztetése…"
+  "Telling voices apart…": "Hangok megkülönböztetése…",
+  "Tell speakers apart": "Beszélők megkülönböztetése",
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Megbeszélés után a Yogurt megkülönbözteti a többiek hangját, és Speaker 1, Speaker 2 stb. néven jelöli őket. Soha nem menti el senki hangját."
 }
