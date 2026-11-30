@@ -411,3 +411,13 @@ describe("where the worker finds sherpa-onnx's libraries", () => {
     expect(workerEnv(env, 'darwin', '/x/sherpa')).toBe(env)
   })
 })
+
+describe('the progress bar while voices are told apart', () => {
+  it('is drawn with the transcript only: the summary\'s tab keeps its own waiting state and says nothing of voices', () => {
+    const note = readFileSync(join(__dirname, '../src/renderer/src/screens/Note.tsx'), 'utf8')
+    const drawn = note.split('\n').filter((l) => l.includes('<VoicesProgressBar'))
+    expect(drawn).toHaveLength(1)
+    expect(drawn[0]).toContain("primary === 'transcript' && <VoicesProgressBar")
+    expect(drawn[0]).toContain('!recording')
+  })
+})

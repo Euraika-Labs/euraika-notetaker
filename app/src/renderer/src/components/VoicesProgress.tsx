@@ -4,8 +4,8 @@ import type { VoicesProgress } from '../../../shared/types'
 import { language, t } from '../../../shared/i18n'
 
 /**
- * While a finished meeting's voices are told apart (main/voices): what it is doing and how far, as a bar. The summary
- * waits for it, so this says why. Gone once it is over.
+ * While a finished meeting's voices are told apart (main/voices): what it is doing and how far, as a bar, on the
+ * transcript's tab (the names there are about to change). Gone once it is over.
  */
 export function VoicesProgressBar({ meetingId }: { meetingId: string }) {
   const [v, setV] = useState<VoicesProgress | null>(null)
