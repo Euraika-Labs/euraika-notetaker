@@ -916,5 +916,7 @@
   "Matching voices…": "Associando vozes…",
   "Telling voices apart…": "Distinguindo vozes…",
   "Tell speakers apart": "Diferenciar quem fala",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Depois de uma reunião, o Yogurt diferencia as vozes das outras pessoas e as identifica como Speaker 1, Speaker 2 e assim por diante. Ele nunca salva a voz de ninguém."
+  "Beta": "Beta",
+  "Try things we’re still working on. They may change or have rough edges.": "Experimente coisas em que ainda estamos trabalhando. Elas podem mudar ou ter arestas.",
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "Depois de uma reunião, o Yogurt diferencia as pessoas pela voz e as identifica como Speaker 1, Speaker 2 e assim por diante. Tudo acontece neste computador. Ativar isto baixa um modelo pequeno, de cerca de 100 MB."
 }

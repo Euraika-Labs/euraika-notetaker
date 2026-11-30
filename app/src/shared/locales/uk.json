@@ -930,5 +930,7 @@
   "Matching voices…": "Зіставлення голосів…",
   "Telling voices apart…": "Розрізнення голосів…",
   "Tell speakers apart": "Розрізняти мовців",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Після зустрічі Yogurt розрізняє голоси інших учасників і позначає їх Speaker 1, Speaker 2 і так далі. Він ніколи не зберігає нічий голос."
+  "Beta": "Бета",
+  "Try things we’re still working on. They may change or have rough edges.": "Спробуйте те, над чим ми ще працюємо. Воно може змінюватися або бути недосконалим.",
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "Після зустрічі Yogurt розрізняє людей за голосом і позначає їх Speaker 1, Speaker 2 і так далі. Усе відбувається на цьому комп’ютері. Після ввімкнення завантажується невелика модель, приблизно 100 МБ."
 }

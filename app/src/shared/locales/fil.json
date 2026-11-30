@@ -898,5 +898,7 @@
   "Matching voices…": "Itinutugma ang mga boses…",
   "Telling voices apart…": "Pinagbubukod ang mga boses…",
   "Tell speakers apart": "Kilalanin kung sino ang nagsasalita",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Pagkatapos ng meeting, pinag-iiba ng Yogurt ang mga boses ng iba at tinatawag silang Speaker 1, Speaker 2 at iba pa. Hindi nito sine-save ang boses ninuman."
+  "Beta": "Beta",
+  "Try things we’re still working on. They may change or have rough edges.": "Subukan ang mga bagay na ginagawa pa namin. Maaaring magbago ang mga ito o may kaunting gusot pa.",
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "Pagkatapos ng meeting, pinag-iiba ng Yogurt ang mga tao ayon sa boses nila at tinatawag silang Speaker 1, Speaker 2 at iba pa. Lahat ay nangyayari sa computer na ito. Kapag in-on mo ito, magda-download ng maliit na model, mga 100 MB."
 }

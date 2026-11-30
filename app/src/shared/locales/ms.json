@@ -850,5 +850,7 @@
   "Matching voices…": "Memadankan suara…",
   "Telling voices apart…": "Membezakan suara…",
   "Tell speakers apart": "Bezakan penutur",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Selepas mesyuarat, Yogurt membezakan suara orang lain dan melabelkan mereka Speaker 1, Speaker 2 dan seterusnya. Yogurt tidak pernah menyimpan suara sesiapa."
+  "Beta": "Beta",
+  "Try things we’re still working on. They may change or have rough edges.": "Cuba perkara yang masih kami usahakan. Ia mungkin berubah atau masih ada kekurangan.",
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "Selepas mesyuarat, Yogurt membezakan orang melalui suara mereka dan melabelkan mereka Speaker 1, Speaker 2 dan seterusnya. Semuanya berlaku pada komputer ini. Menghidupkannya akan memuat turun model kecil, kira-kira 100 MB."
 }

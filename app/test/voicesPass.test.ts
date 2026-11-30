@@ -299,9 +299,10 @@ describe('the summary waits for the voices, but not for long', () => {
 })
 
 describe('the setting', () => {
-  it('is on unless turned off', () => {
-    expect(tellsSpeakersApart({})).toBe(true)
+  it('is off unless turned on, also for settings saved before it existed', () => {
+    expect(tellsSpeakersApart({})).toBe(false)
     expect(tellsSpeakersApart({ tellSpeakersApart: false })).toBe(false)
+    expect(tellsSpeakersApart({ tellSpeakersApart: true })).toBe(true)
   })
 })
 

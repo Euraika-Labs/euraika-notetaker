@@ -850,5 +850,7 @@
   "Matching voices…": "Đang khớp giọng nói…",
   "Telling voices apart…": "Đang phân biệt giọng nói…",
   "Tell speakers apart": "Phân biệt người nói",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Sau cuộc họp, Yogurt phân biệt giọng của những người khác và gắn nhãn Speaker 1, Speaker 2, v.v. Yogurt không bao giờ lưu giọng nói của ai."
+  "Beta": "Beta",
+  "Try things we’re still working on. They may change or have rough edges.": "Dùng thử những thứ chúng tôi vẫn đang hoàn thiện. Chúng có thể thay đổi hoặc còn thô ráp.",
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "Sau cuộc họp, Yogurt phân biệt mọi người qua giọng nói và gắn nhãn Speaker 1, Speaker 2, v.v. Mọi thứ diễn ra trên máy tính này. Khi bật, một mô hình nhỏ khoảng 100 MB sẽ được tải về."
 }

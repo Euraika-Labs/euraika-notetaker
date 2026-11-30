@@ -1,6 +1,7 @@
 import type { SettingsSection } from '../../../shared/routes'
 import { TRASH_DAYS } from '../../../shared/trash'
 import { sectionFor, sections } from '../settingsSections'
+import { BETA_FEATURES } from '../../../shared/beta'
 import { ImportSettings } from '../components/GranolaImport'
 import { AboutYogurt } from '../components/AboutYogurt'
 import { retryToast, toasts } from '../components/TrashToast'
@@ -294,21 +295,6 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             </div>
             <div className="settings-row">
               <div className="settings-row-copy">
-                <label htmlFor="tell-speakers-apart" className="settings-label">{t('Tell speakers apart')}</label>
-                <p id="tell-speakers-apart-description" className="settings-description">{t('After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.')}</p>
-              </div>
-              <SettingsToggle id="tell-speakers-apart" data-testid="tell-speakers-apart-toggle" role="switch" aria-checked={prefs?.tellSpeakersApart ?? true} aria-describedby="tell-speakers-apart-description"
-                disabled={!prefs} className="settings-toggle" onClick={() => {
-                  if (!prefs) return
-                  const on = !prefs.tellSpeakersApart
-                  return general.save(async () => {
-                    await window.yogurt.settings.setTellSpeakersApart(on)
-                    setPrefs(p => p && { ...p, tellSpeakersApart: on })
-                  }, 'tell-speakers-apart-retry')
-                }}><span className="settings-toggle-knob" /></SettingsToggle>
-            </div>
-            <div className="settings-row">
-              <div className="settings-row-copy">
                 <p className="settings-label" data-settings-keywords={detectionOffText}>{t('Stop recording when the call ends')}</p>
                 <p id="auto-stop-description" className="settings-description">{detectionOff ? t('Turn on Detect meetings automatically in Notifications to use this.') : t('Automatically end the recording a few seconds after you hang up.')}</p>
               </div>
@@ -397,6 +383,30 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
           <Backup onImported={() => { void window.yogurt.settings.get().then(setPrefs) }} />
           <p className="settings-privacy">{t("Meetings you remove stay in the Trash for {count} days, then they're deleted for good.", { count: TRASH_DAYS })}</p>
           <p className="settings-privacy"><Lock size={12} aria-hidden="true" />{t('Yogurt stores your meetings, notes and audio on this computer.')}</p>
+        </>)}
+        {page('beta', () => <>
+          <p data-testid="settings-beta-intro" className="settings-description settings-beta-intro">{t('Try things we’re still working on. They may change or have rough edges.')}</p>
+          <div className="settings-group"><LoadingContent pending={!prefs} testId="settings-loading">
+            {BETA_FEATURES.map(({ key, title, description }) => {
+              const on = !!prefs?.beta?.[key]
+              return (
+                <div key={key} className="settings-row" data-testid={`settings-beta-${key}`}>
+                  <div className="settings-row-copy">
+                    <label htmlFor={`beta-${key}`} className="settings-label">{t(title)}</label>
+                    <p id={`beta-${key}-description`} className="settings-description">{t(description)}</p>
+                  </div>
+                  <SettingsToggle id={`beta-${key}`} data-testid={`settings-beta-${key}-toggle`} role="switch" aria-checked={on} aria-describedby={`beta-${key}-description`}
+                    disabled={!prefs} className="settings-toggle" onClick={() => {
+                      if (!prefs) return
+                      return general.save(async () => {
+                        await window.yogurt.settings.setBeta(key, !on)
+                        setPrefs(p => p && { ...p, beta: { ...p.beta, [key]: !on } })
+                      }, `beta-${key}-retry`)
+                    }}><span className="settings-toggle-knob" /></SettingsToggle>
+                </div>
+              )
+            })}
+          </LoadingContent></div>
         </>)}
       </div>
     </main>

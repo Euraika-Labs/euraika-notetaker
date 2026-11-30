@@ -1137,3 +1137,6 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 
 /* telling voices apart after a meeting (VoicesProgressBar): the download bar's look, sized for the note's hint pill */
 .voices-progress-bar { width:140px;flex-shrink:0;margin:0; }
+
+/* Settings → Beta: the line that says what the section is, above its switches */
+.settings-beta-intro { padding-inline:2px;margin-block-end:10px; }

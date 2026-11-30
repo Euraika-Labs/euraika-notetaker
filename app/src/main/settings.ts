@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { betaOn } from '../shared/beta'
 import { isLocale } from '../shared/i18n'
 import { spokenOf, type Spoken } from '../shared/spoken'
 import type { TranscriptionTiming, SummaryTiming } from '../shared/types'
@@ -59,7 +60,7 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   liveTranscript?: boolean
   transcriptionTiming?: TranscriptionTiming
   summaryTiming?: SummaryTiming
-  /** after a meeting the other side's speakers are told apart by voice (voices/); on unless turned off */
+  /** beta (shared/beta.ts): after a meeting the speakers are told apart by voice (voices/); off unless turned on */
   tellSpeakersApart?: boolean
   /** Credit on copied summaries and saved Markdown; on unless turned off. */
   includeRecordingCredit?: boolean
@@ -102,8 +103,8 @@ export const summaryLanguageSetting = (s: Settings): string => isLocale(s.summar
 export const stopsWhenCallEnds = (s: Settings): boolean => s.stopWhenCallEnds !== false
 export const detectsMeetings = (s: Settings): boolean => s.detectMeetingsAutomatically !== false
 export const includesRecordingCredit = (s: Settings): boolean => s.includeRecordingCredit !== false
-/** "Tell speakers apart": on by default */
-export const tellsSpeakersApart = (s: Settings): boolean => s.tellSpeakersApart !== false
+/** "Tell speakers apart", in Settings → Beta: off unless the person turned it on */
+export const tellsSpeakersApart = (s: Settings): boolean => betaOn(s, 'tellSpeakersApart')
 export const recordingReminderOn = (s: Settings): boolean => s.recordingReminder !== false
 /** Old recordings stay, even if their summaries are saved or rewritten after opting out. */
 export const keepsRecording = (s: Settings, endedAt: number | null): boolean =>

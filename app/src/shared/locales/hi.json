@@ -883,5 +883,7 @@
   "Matching voices…": "आवाज़ें मिलाई जा रही हैं…",
   "Telling voices apart…": "आवाज़ें अलग पहचानी जा रही हैं…",
   "Tell speakers apart": "वक्ताओं को अलग पहचानें",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "मीटिंग के बाद Yogurt दूसरों की आवाज़ों को अलग पहचानता है और उन्हें Speaker 1, Speaker 2 आदि नाम देता है। यह कभी किसी की आवाज़ सेव नहीं करता।"
+  "Beta": "बीटा",
+  "Try things we’re still working on. They may change or have rough edges.": "वे चीज़ें आज़माएँ जिन पर हम अभी काम कर रहे हैं। वे बदल सकती हैं या उनमें कुछ कमियाँ हो सकती हैं।",
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "मीटिंग के बाद Yogurt लोगों को उनकी आवाज़ से अलग पहचानता है और उन्हें Speaker 1, Speaker 2 आदि नाम देता है। यह सब इसी कंप्यूटर पर होता है। इसे चालू करने पर एक छोटा मॉडल डाउनलोड होता है, लगभग 100 MB।"
 }

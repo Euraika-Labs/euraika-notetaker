@@ -122,3 +122,22 @@ test('the mic\'s own turns are always You, with no menu to change them', async (
     expect(await mine.evaluate((el) => el.tagName)).toBe('SPAN')
   } finally { await app.close() }
 })
+
+test('Settings has a Beta section, last in the list, where Tell speakers apart is off until switched on', async () => {
+  const { app, page } = await launch()
+  try {
+    await fake(app, 'go', '/settings/beta')
+    const panel = page.getByTestId('settings-page-beta')
+    await expect(panel).toBeVisible()
+    await expect(page.getByTestId('settings-nav-beta')).toHaveAttribute('aria-current', 'page')
+    await expect(panel.getByTestId('settings-beta-intro')).toHaveText('Try things we’re still working on. They may change or have rough edges.')
+    const toggle = panel.getByTestId('settings-beta-tellSpeakersApart-toggle')
+    await expect(toggle).toHaveAttribute('aria-checked', 'false')
+    await expect(panel.getByTestId('settings-beta-tellSpeakersApart')).toContainText('downloads a small model, about 100 MB')
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-checked', 'true')
+    // and it is no longer under Recording
+    await fake(app, 'go', '/settings/recording')
+    await expect(page.getByTestId('settings-page-recording').getByText('Tell speakers apart', { exact: true })).toHaveCount(0)
+  } finally { await app.close() }
+})

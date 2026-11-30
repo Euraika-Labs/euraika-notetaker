@@ -670,7 +670,7 @@ app.whenReady().then(() => {
   // set once the voice model's download exists, further down
   let speakersApartOn: (() => void) | undefined
   const preferences = hookPreferences({
-    speakersApartChanged: on => { if (on) speakersApartOn?.() },
+    betaChanged: (key, on) => { if (key === 'tellSpeakersApart' && on) speakersApartOn?.() },
     detectionChanged: on => detectionChanged(on),
     usedGranola,
     recordingPillChanged: on => recordingPillChanged(on),
@@ -890,7 +890,8 @@ app.whenReady().then(() => {
     ...(automatic ? { keep: endedAt => keepsRecording(loadSettings(settingsFile), endedAt) } : {}),
   })
   // who is who by voice on the other side, once a meeting is finished: before its summary (voices/)
-  const speakersApart = () => tellsSpeakersApart(loadSettings(settingsFile))
+  // off unless turned on in Settings → Beta (a test asks for its stand-in with YOGURT_FAKE_VOICES)
+  const speakersApart = () => tellsSpeakersApart(loadSettings(settingsFile)) || (isFake() && process.env.YOGURT_FAKE_VOICES === '1')
   // its model comes in the background once recording works, like the other models after the first (never in fake mode)
   const voicesModel = voiceModel({ item: bundledCatalog.voices, dir: modelsFolder(), download: modelDownloads(), on: () => !isFake() && speakersApart() })
   // once it is here, meetings recorded earlier whose recording is still on the computer are told apart by themselves

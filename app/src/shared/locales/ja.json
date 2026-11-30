@@ -850,5 +850,7 @@
   "Matching voices…": "声を照合中…",
   "Telling voices apart…": "声を聞き分けています…",
   "Tell speakers apart": "話者を区別する",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "会議のあと、Yogurt がほかの人の声を聞き分けて、Speaker 1、Speaker 2 のようにラベルを付けます。誰の声も保存しません。"
+  "Beta": "ベータ",
+  "Try things we’re still working on. They may change or have rough edges.": "まだ開発中の機能を試せます。変更されたり、粗い部分があったりすることがあります。",
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "会議のあと、Yogurt が声で人を聞き分けて、Speaker 1、Speaker 2 のようにラベルを付けます。すべてこのコンピュータ上で行われます。オンにすると、約 100 MB の小さなモデルをダウンロードします。"
 }
