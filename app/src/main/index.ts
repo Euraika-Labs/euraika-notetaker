@@ -79,6 +79,7 @@ import { FakeEngine } from './notes/fake'
 import { hookNotes } from './notes'
 import { hookVoices } from './voices'
 import { voiceModel } from './voices/model'
+import { passedMeetings } from './voices/passed'
 import { liveProcess, voicesProcess } from './voices/process'
 import { hookLiveVoices, type LiveVoices } from './voices/liveHook'
 import { hookReadAhead, readAheadAllowed } from './notes/readAhead'
@@ -795,21 +796,27 @@ app.whenReady().then(() => {
   ipcMain.on('transcript:subscribe', (e) => { for (const part of transcriptPartials()) e.sender.send('transcript:partial', part) })
   // The person says who spoke: one turn's lines, or every line of a speaker. Not while recording: names from the call
   // are still settling then. A name typed new joins the attendees, as people seen in the call do (callNames).
-  ipcMain.handle('transcript:set-speaker', (e, id: unknown, target: unknown, to: unknown) => {
-    if (e.sender !== win?.webContents || !isId(id) || typeof to !== 'string' || !target || typeof target !== 'object') return false
+  ipcMain.handle('transcript:set-speaker', (e, id: unknown, target: unknown, asked: unknown) => {
+    if (e.sender !== win?.webContents || !isId(id) || typeof asked !== 'string' || !target || typeof target !== 'object') return false
+    let to: string = asked
     const m = store.meeting(id)
     // while it records only with the experimental live labels: a label given during the call can be fixed then
     if (!m || (m.state === 'recording' && !liveVoices?.active(id))) return false
-    const t = target as { ids?: unknown; from?: unknown }
+    const t = target as { ids?: unknown; from?: unknown; track?: unknown }
+    // a voice in a room is on the mic's track
+    const track = t.track === 'me' ? 'me' : 'them'
+    // their own name on a voice in the room: that voice is them, and reads You again
+    if (track === 'me' && [me(), macName(), 'you', 'me'].some(n => n?.trim().toLocaleLowerCase() === to.trim().toLocaleLowerCase())) to = 'me'
     const ids = Array.isArray(t.ids) ? t.ids.filter((x): x is number => Number.isInteger(x)).slice(0, 5000) : null
     const which: { ids: number[] } | { from: string | null } | null = ids ? { ids } : t.from === null || typeof t.from === 'string' ? { from: t.from as string | null } : null
     if (!which || (ids && !ids.length)) return false
-    const changed = liveVoices ? liveVoices.fixing(id, () => store.setSpeaker(id, which, to)) : store.setSpeaker(id, which, to)
+    const name0 = to
+    const changed = liveVoices ? liveVoices.fixing(id, () => store.setSpeaker(id, which, name0, track)) : store.setSpeaker(id, which, name0, track)
     if (!changed) return changed === 0
     const name = to.replace(/\s+/g, ' ').trim().slice(0, 200)
     const known = new Set(m.attendees.map(a => a.name.toLocaleLowerCase()))
     // a voice label (Speaker 2) moved onto another is not a person to add; a real name is
-    if (!known.has(name.toLocaleLowerCase()) && !/^Speaker \d+$/i.test(name) && ![me(), macName()].some(n => n?.toLocaleLowerCase() === name.toLocaleLowerCase()))
+    if (name !== 'me' && !known.has(name.toLocaleLowerCase()) && !/^Speaker \d+$/i.test(name) && ![me(), macName()].some(n => n?.toLocaleLowerCase() === name.toLocaleLowerCase()))
       store.updateMeeting(id, { attendees: [...m.attendees, { name, email: null }] })
     win?.webContents.send('transcript:speakers', id)
     sendWidgetTranscript('transcript:speakers', id)
@@ -890,14 +897,15 @@ app.whenReady().then(() => {
   const speakersApart = () => tellsSpeakersApart(loadSettings(settingsFile))
   // its model comes in the background once recording works, like the other models after the first (never in fake mode)
   const voicesModel = voiceModel({ item: bundledCatalog.voices, dir: modelsFolder(), download: modelDownloads(), on: () => !isFake() && speakersApart() })
-  const fetchVoiceModel = () => { if (setup.state.phase === 'ready') void voicesModel.ensure() }
+  // once it is here, meetings recorded earlier whose recording is still on the computer are told apart by themselves
+  const fetchVoiceModel = () => { if (setup.state.phase === 'ready') void voicesModel.ensure().then(() => voices.catchUp()) }
   setup.onState(fetchVoiceModel)
   speakersApartOn = fetchVoiceModel
   // experimental, off unless turned on: provisional labels while a meeting records with live transcription (voices/liveHook.ts)
   liveVoices = hookLiveVoices({
     store, on: () => !isFake() && liveSpeakerLabelsOn(loadSettings(settingsFile)), model: voicesModel.path, backlogMs: transcriptionBacklogMs,
     onStart: onMeetingStart, onStop: onMeetingStop,
-    onAudio: (fn) => onCaptureStart((c, id) => fn(id, (cb) => c.on('pcm', (track, ms, samples) => { if (track === 'them') cb(ms, samples) }))),
+    onAudio: (fn) => onCaptureStart((c, id) => fn(id, (cb) => c.on('pcm', (track, ms, samples) => cb(track, ms, samples)))),
     start: liveProcess(join(__dirname, 'voicesLive.js')),
     settled: async (id) => { await recordingFinished(id); await transcriptFinished(id); await callNames.finished(id) },
     changed: (id) => { win?.webContents.send('transcript:speakers', id); sendWidgetTranscript('transcript:speakers', id) },
@@ -906,7 +914,9 @@ app.whenReady().then(() => {
   const voices = hookVoices({
     before: (id) => live.finished(id),
     store, queue, on: speakersApart, model: voicesModel.path, off: isFake() && process.env.YOGURT_FAKE_VOICES !== '1', fake: isFake(),
-    trackFile: (id) => trackFile(meetingDir(id), 'them', audioKinds),
+    trackFile: (id, track) => trackFile(meetingDir(id), track, audioKinds),
+    passed: passedMeetings(join(userDataDir(), 'voices-passed.json')),
+    meetings: () => store.meetings({ limit: 1000 }).filter(m => m.state === 'stopped' || m.state === 'done').map(m => m.id),
     helper: audioHelperPath, tellApart: voicesProcess(join(__dirname, 'voices.js')),
     progress: (v) => win?.webContents.send('voices:progress', v),
     changed: (id) => { win?.webContents.send('transcript:speakers', id); sendWidgetTranscript('transcript:speakers', id); win?.webContents.send('meetings:changed'); notes.applyPeople(id) },
@@ -915,7 +925,7 @@ app.whenReady().then(() => {
   // One transcribed later from its recording gets its turn then (savedTranscriptions)
   onMeetingStopSaved((m) => {
     if (m.transcriptionDeferred) return
-    void recordingFinished(m.id).then(() => transcriptFinished(m.id)).then(() => callNames.finished(m.id)).then(() => voices.run(m.id)).catch((e) => console.error('voices: could not start after the meeting', e))
+    void recordingFinished(m.id).then(() => transcriptFinished(m.id)).then(() => callNames.finished(m.id)).then(() => voices.run(m.id)).then(() => voices.catchUp()).catch((e) => console.error('voices: could not start after the meeting', e))
   })
   const notes = hookNotes({
     voiced: (id) => voices.forSummary(id),

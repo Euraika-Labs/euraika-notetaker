@@ -102,7 +102,7 @@ export function stableNumbers(grouped: Array<[number, number]>, numbers: Map<num
   return { numberOf, next }
 }
 
-const open = (speaker: string | null) => speaker === null || speaker === AUDIO_SPEAKER
+const openThem = (speaker: string | null) => speaker === null || speaker === AUDIO_SPEAKER
 
 /**
  * The labels to write after a pass. Only lines with no name, or still carrying the label an earlier pass gave them
@@ -110,7 +110,9 @@ const open = (speaker: string | null) => speaker === null || speaker === AUDIO_S
  * named lines are surely one person (assign.ts carried) gives its unnamed lines that name instead of a number.
  * One voice and nobody named: nothing to tell apart yet.
  */
-export function liveLabels(lines: LiveLine[], grouped: Array<[number, number]>, voices: number, numberOf: Map<number, number>, provisional: Map<number, string>): Array<{ id: number; speaker: string }> {
+export function liveLabels(lines: LiveLine[], grouped: Array<[number, number]>, voices: number, numberOf: Map<number, number>, provisional: Map<number, string>,
+  o: { /** a line with no name (a room's mic lines: as recorded) */ open?: (speaker: string | null) => boolean } = {}): Array<{ id: number; speaker: string }> {
+  const open = o.open ?? openThem
   const voiceOf = new Map(grouped)
   const ours = (l: LiveLine) => open(l.speaker) || provisional.get(l.id) === l.speaker
   const said = new Map<number, Map<string, number>>()
@@ -139,12 +141,12 @@ export function liveLabels(lines: LiveLine[], grouped: Array<[number, number]>, 
  * are taken off (null), so that pass names those lines afresh; a name the person set during the call (fixed) is put
  * back wherever something else has since been written over it.
  */
-export function afterCall(lines: LiveLine[], provisional: Map<number, string>, fixed: Map<number, string>): Array<{ id: number; speaker: string | null }> {
+export function afterCall(lines: LiveLine[], provisional: Map<number, string>, fixed: Map<number, string>, blank: string | null = null): Array<{ id: number; speaker: string | null }> {
   const out: Array<{ id: number; speaker: string | null }> = []
   for (const l of lines) {
     const theirs = fixed.get(l.id)
     if (theirs !== undefined) { if (l.speaker !== theirs) out.push({ id: l.id, speaker: theirs }) }
-    else if (l.speaker !== null && provisional.get(l.id) === l.speaker) out.push({ id: l.id, speaker: null })
+    else if (l.speaker !== null && provisional.get(l.id) === l.speaker) out.push({ id: l.id, speaker: blank })
   }
   return out
 }

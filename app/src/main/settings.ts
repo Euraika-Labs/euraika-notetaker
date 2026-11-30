@@ -61,7 +61,7 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   summaryTiming?: SummaryTiming
   /** after a meeting the other side's speakers are told apart by voice (voices/); on unless turned off */
   tellSpeakersApart?: boolean
-  /** experimental: provisional speaker labels while a meeting records (voices/liveHook.ts); off unless turned on */
+  /** experimental: provisional speaker labels while a meeting records (voices/liveHook.ts); on in this test build unless turned off */
   liveSpeakerLabels?: boolean
   /** Credit on copied summaries and saved Markdown; on unless turned off. */
   includeRecordingCredit?: boolean
@@ -107,7 +107,7 @@ export const includesRecordingCredit = (s: Settings): boolean => s.includeRecord
 /** "Tell speakers apart": on by default */
 export const tellsSpeakersApart = (s: Settings): boolean => s.tellSpeakersApart !== false
 /** the experiment needs telling speakers apart itself to be on */
-export const liveSpeakerLabelsOn = (s: Settings): boolean => tellsSpeakersApart(s) && s.liveSpeakerLabels === true
+export const liveSpeakerLabelsOn = (s: Settings): boolean => tellsSpeakersApart(s) && s.liveSpeakerLabels !== false
 export const recordingReminderOn = (s: Settings): boolean => s.recordingReminder !== false
 /** Old recordings stay, even if their summaries are saved or rewritten after opting out. */
 export const keepsRecording = (s: Settings, endedAt: number | null): boolean =>

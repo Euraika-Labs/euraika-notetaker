@@ -7,15 +7,17 @@ import { useMyName } from './People'
 
 const same = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase()
 
-type Target = { ids: number[] } | { from: string | null }
+type Target = ({ ids: number[] } | { from: string | null }) & { track?: 'me' | 'them' }
 
 /**
  * Who said a turn of the other side, fixed by the person: its name opens a list of the meeting's attendees, the other
  * speakers in the transcript, and a new name. Once one is picked: just this turn (a wrong label), or every line of the
  * speaker it had (naming a voice, Speaker 3 → Ahmed). The mic's side is always them, so it never has one.
  */
-export function SpeakerMenu({ meetingId, current, currentName, ids, people, speakers, children, className, ...data }: {
+export function SpeakerMenu({ meetingId, track = 'them', current, currentName, ids, people, speakers, children, className, ...data }: {
   meetingId: string
+  /** 'me': a voice told apart in a room, on the mic's track */
+  track?: 'me' | 'them'
   /** the speaker the turn has now; null: Them */
   current: string | null
   /** how the turn's speaker reads (Audio for an uploaded recording's marker) */
@@ -41,7 +43,7 @@ export function SpeakerMenu({ meetingId, current, currentName, ids, people, spea
         <Popover.Positioner side="bottom" align="start" sideOffset={6} collisionPadding={12} positionMethod="fixed" className="speaker-menu-positioner">
           <Popover.Popup data-testid="speaker-menu" data-anchor="start" aria-label={t('Who is speaking?')} className="menu-entry speaker-menu">
             {/* only while open: a long transcript has a menu on every turn, and each would read Settings for the person's name */}
-            {open && <Choices meetingId={meetingId} current={current} currentName={currentName} ids={ids} people={people} speakers={speakers} onDone={() => setOpen(false)} />}
+            {open && <Choices meetingId={meetingId} track={track} current={current} currentName={currentName} ids={ids} people={people} speakers={speakers} onDone={() => setOpen(false)} />}
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>
@@ -49,8 +51,8 @@ export function SpeakerMenu({ meetingId, current, currentName, ids, people, spea
   )
 }
 
-function Choices({ meetingId, current, currentName, ids, people, speakers, onDone }: {
-  meetingId: string; current: string | null; currentName: string; ids: number[]; people: string[]; speakers: string[]; onDone: () => void
+function Choices({ meetingId, track, current, currentName, ids, people, speakers, onDone }: {
+  meetingId: string; track: 'me' | 'them'; current: string | null; currentName: string; ids: number[]; people: string[]; speakers: string[]; onDone: () => void
 }) {
   const myName = useMyName()
   const [picked, setPicked] = useState<string | null>(null)
@@ -87,9 +89,9 @@ function Choices({ meetingId, current, currentName, ids, people, speakers, onDon
       <ArrowLeft size={13} aria-hidden="true" />{t('Change to {name}', { name: picked })}
     </button>
     <button type="button" data-testid="speaker-this-turn" className="speaker-menu-item" disabled={saving}
-      onClick={() => void apply({ ids })}>{t('Just this turn')}</button>
+      onClick={() => void apply({ ids, track })}>{t('Just this turn')}</button>
     <button type="button" data-testid="speaker-all-lines" className="speaker-menu-item" disabled={saving}
-      onClick={() => void apply({ from: current })}>
+      onClick={() => void apply({ from: current, track })}>
       {current === null ? t('All lines marked Them') : t("All of {name}'s lines", { name: currentName })}
     </button>
   </>

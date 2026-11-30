@@ -24,9 +24,9 @@ const tone = (seconds: number, value: number) => new Float32Array(Math.round(sec
 const engine = (calls = { n: 0 }): Engine => ({ embed: (samples) => { calls.n++; return Float32Array.from(samples[0] > 0 ? [1, 0.02, 0] : [0, 0.02, 1]) } })
 
 describe('the setting', () => {
-  it('is off unless turned on, and needs telling speakers apart itself', () => {
-    expect(liveSpeakerLabelsOn({})).toBe(false)
-    expect(liveSpeakerLabelsOn({ liveSpeakerLabels: true })).toBe(true)
+  it('is on in this test build unless turned off, and needs telling speakers apart itself', () => {
+    expect(liveSpeakerLabelsOn({})).toBe(true)
+    expect(liveSpeakerLabelsOn({ liveSpeakerLabels: false })).toBe(false)
     expect(liveSpeakerLabelsOn({ liveSpeakerLabels: true, tellSpeakersApart: false })).toBe(false)
   })
 })
@@ -195,12 +195,14 @@ describe('when the meeting stops', () => {
 })
 
 describe('a call with live labels on, start to finish', () => {
-  function setup(o: { on?: () => boolean; model?: () => string | undefined; backlogMs?: () => number; deferred?: boolean } = {}) {
+  function setup(o: { on?: () => boolean; model?: () => string | undefined; backlogMs?: () => number; deferred?: boolean; room?: boolean } = {}) {
     const d = mkdtempSync(join(tmpdir(), 'yogurt-live-')); dirs.push(d)
     const store = openStore(join(d, 'yogurt.db')); stores.push(store)
     const m = store.createMeeting({ title: 'Sync', startedAt: 1, endedAt: null, eventId: null, app: null, attendees: [], state: 'recording' })
     const starts: Array<(m: { id: string; transcriptionDeferred?: boolean }) => void> = [], stops: Array<(m: { id: string }) => void> = []
-    let feed: (ms: number, samples: Float32Array) => void = () => {}
+    let feed: (track: 'me' | 'them', ms: number, samples: Float32Array) => void = () => {}
+    // a room: everyone is heard on the microphone, and its lines are saved as the person's own
+    let track: 'me' | 'them' = o.room ? 'me' : 'them'
     const logs: string[] = [], changed: string[] = []
     const heard = new LineVoices(), e = engine()
     const worker = { started: 0, stopped: 0, passes: 0, hold: undefined as Promise<void> | undefined }
@@ -221,12 +223,13 @@ describe('a call with live labels on, start to finish', () => {
     let at = 0
     /** the other side says a line: its audio comes in, then its saved line */
     const say = (voice: number, seconds = 2, speaker: string | null = null) => {
-      feed(at, tone(seconds, voice)); feed(at + seconds * 1000, tone(0.5, 0.001))
-      store.addSegments([{ meetingId: m.id, track: 'them', startMs: at, endMs: at + seconds * 1000, text: 'Made-up words.', speaker }])
+      feed(track, at, tone(seconds, voice)); feed(track, at + seconds * 1000, tone(0.5, 0.001))
+      store.addSegments([{ meetingId: m.id, track, startMs: at, endMs: at + seconds * 1000, text: 'Made-up words.', speaker: track === 'me' ? speaker ?? 'me' : speaker }])
       at += seconds * 1000 + 500
     }
     const them = () => store.segments(m.id).filter((s) => s.track === 'them')
-    return { store, m, live, logs, changed, worker, say, them, settle,
+    const mic = () => store.segments(m.id).filter((s) => s.track === 'me')
+    return { store, m, live, logs, changed, worker, say, them, mic, settle, call: () => { track = 'them' },
       begin: () => starts.forEach((f) => f({ id: m.id, transcriptionDeferred: o.deferred })),
       end: () => { store.updateMeeting(m.id, { state: 'stopped' }); stops.forEach((f) => f({ id: m.id })) } }
   }
@@ -238,11 +241,11 @@ describe('a call with live labels on, start to finish', () => {
     await s.live.passNow(s.m.id)
     expect(s.them().map((l) => l.speaker)).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
     expect(s.changed).toEqual([s.m.id])
-    expect(s.logs.at(-1)).toMatch(/^pass: 6 lines embedded \(6 so far\), 2 voices found, 6 labels changed, \d+ ms$/)
+    expect(s.logs.at(-1)).toMatch(/^pass \(call, other side\): 6 lines embedded \(6 so far\), 2 voices found, 6 labels changed, \d+ ms$/)
     // the next pass listens only to what is new, and the numbers stay
     s.say(0.5); s.say(-0.5); s.say(0.5, 0.8)
     await s.live.passNow(s.m.id)
-    expect(s.logs.at(-1)).toMatch(/^pass: 2 lines embedded \(8 so far\), 2 voices found, 2 labels changed/)
+    expect(s.logs.at(-1)).toMatch(/^pass \(call, other side\): 2 lines embedded \(8 so far\), 2 voices found, 2 labels changed/)
     expect(s.them().map((l) => l.speaker)).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2', 'Speaker 2', 'Speaker 1', null])
   })
   it("the voice model's process starts with the first pass that has lines, and goes when the meeting stops", async () => {
@@ -318,6 +321,37 @@ describe('a call with live labels on, start to finish', () => {
     // theirs are back, the live labels are gone, and the pass after the meeting named the rest from the names that stand
     expect(names).toEqual(['Priya Nair', 'Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1', 'Dana Lund', 'Dana Lund', 'Speaker 1'])
     expect(s.logs.at(-1)).toMatch(/^meeting over: \d+ provisional labels, \d+ taken off for the pass after the meeting, 3 names set by hand kept$/)
+  })
+  it('a room on one microphone: the mic\'s lines get the numbers, every voice one, and nobody is guessed to be You', async () => {
+    const s = setup({ room: true })
+    s.begin()
+    for (let i = 0; i < 6; i++) s.say(i % 2 ? 0.5 : -0.5)
+    await s.live.passNow(s.m.id)
+    expect(s.mic().map((l) => l.speaker)).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
+    expect(s.logs.at(-1)).toMatch(/^pass \(room, microphone\): 6 lines embedded \(6 so far\), 2 voices found, 6 labels changed, \d+ ms$/)
+    // one voice so far in another room: nothing to tell apart, the lines stay as recorded
+    const one = setup({ room: true })
+    one.begin()
+    for (let i = 0; i < 4; i++) one.say(0.5)
+    await one.live.passNow(one.m.id)
+    expect(one.mic().every((l) => l.speaker === 'me')).toBe(true)
+    // when the meeting stops the labels come off again (back to as recorded) for the pass after it
+    s.end(); s.settle()
+    await s.live.finished(s.m.id)
+    expect(s.mic().every((l) => l.speaker === 'me')).toBe(true)
+  })
+  it('a room that turns into a call: the mic is the person again, and the other side is told apart', async () => {
+    const s = setup({ room: true })
+    s.begin()
+    for (let i = 0; i < 4; i++) s.say(i % 2 ? 0.5 : -0.5)
+    await s.live.passNow(s.m.id)
+    expect(s.mic().map((l) => l.speaker)).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
+    s.call()
+    for (let i = 0; i < 6; i++) s.say(i % 2 ? 0.5 : -0.5)
+    await s.live.passNow(s.m.id)
+    expect(s.mic().every((l) => l.speaker === 'me')).toBe(true)
+    expect(s.them().map((l) => l.speaker)).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
+    expect(s.logs.some((l) => /^now a call: the other side is told apart \(4 labels taken off\)$/.test(l))).toBe(true)
   })
   it('a pass that fails changes nothing, and after three the rest of the meeting is left alone', async () => {
     const s = setup()

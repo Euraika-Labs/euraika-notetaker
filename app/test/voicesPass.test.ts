@@ -29,26 +29,29 @@ const wait = (ms = 5) => new Promise((r) => setTimeout(r, ms))
 /** two voices taking turns: the lines of the other side, each a voice of its own in turn */
 const twoVoices: TellApart = async (request) => ({ turns: request.spans.map((s, i) => ({ ...s, voice: i % 2 })), voices: 2 })
 
-function setup(o: { tellApart?: TellApart; on?: () => boolean; model?: () => string | undefined; recording?: () => boolean; smallMac?: boolean; summaryWaitMs?: number; speakers?: Array<string | null> } = {}) {
+function setup(o: { tellApart?: TellApart; on?: () => boolean; model?: () => string | undefined; recording?: () => boolean; smallMac?: boolean; summaryWaitMs?: number; speakers?: Array<string | null>; room?: Array<string | null>; passed?: Set<string>; audio?: (track: string) => string | null } = {}) {
   const store = openStore(join(tmp(), 'yogurt.db'))
   stores.push(store)
   const m = store.createMeeting({ title: 'Sync', startedAt: 1, endedAt: 2, eventId: null, app: null, attendees: [], state: 'stopped' })
   const speakers = o.speakers ?? [null, null, null, null]
   store.addSegments([
-    { meetingId: m.id, track: 'me', startMs: 0, endMs: 900, text: 'Shall we start?', speaker: null },
-    ...speakers.map((speaker, i) => ({ meetingId: m.id, track: 'them' as const, startMs: 1000 + i * 2000, endMs: 2800 + i * 2000, text: `Line ${i + 1}.`, speaker })),
+    ...(o.room ? o.room.map((speaker, i) => ({ meetingId: m.id, track: 'me' as const, startMs: 100_000 + i * 2000, endMs: 101_800 + i * 2000, text: `Room line ${i + 1}.`, speaker })) : [{ meetingId: m.id, track: 'me' as const, startMs: 0, endMs: 900, text: 'Shall we start?', speaker: null }]),
+    ...(o.room ? [] : speakers).map((speaker, i) => ({ meetingId: m.id, track: 'them' as const, startMs: 1000 + i * 2000, endMs: 2800 + i * 2000, text: `Line ${i + 1}.`, speaker })),
   ])
   const queue = createQueue({ recording: o.recording ?? (() => false), smallMac: o.smallMac ?? false })
   const changed: string[] = [], progress: VoicesProgress[] = [], logs: string[] = []
+  const passed = o.passed ?? new Set<string>()
   const asked: Array<Parameters<TellApart>[0]> = []
   const tellApart: TellApart = (request, onProgress, signal) => { asked.push(request); return (o.tellApart ?? twoVoices)(request, onProgress, signal) }
   const voices = hookVoices({
     store, queue, on: o.on ?? (() => true), model: o.model ?? (() => '/models/voices/voice.onnx'),
-    trackFile: () => '/meetings/them.ogg', helper: () => '/bin/yogurt-audio', tellApart,
+    trackFile: (_id, track) => (o.audio ? o.audio(track) : `/meetings/${track}.ogg`), helper: () => '/bin/yogurt-audio', tellApart,
+    passed: { has: (id) => passed.has(id), add: (id) => { passed.add(id) } }, meetings: () => store.meetings({ limit: 50 }).map((x) => x.id),
     changed: (id) => changed.push(id), progress: (v) => progress.push(v), log: (s) => logs.push(s), summaryWaitMs: o.summaryWaitMs,
   })
   const them = () => store.segments(m.id).filter((s) => s.track === 'them').map((s) => s.speaker)
-  return { store, m, queue, voices, changed, progress, logs, asked, them }
+  const mic = () => store.segments(m.id).filter((s) => s.track === 'me').map((s) => s.speaker)
+  return { store, m, queue, voices, changed, progress, logs, asked, them, mic, passed }
 }
 
 describe('telling the voices of a finished meeting apart', () => {
@@ -134,6 +137,71 @@ describe('telling the voices of a finished meeting apart', () => {
     await expect(s.voices.forSummary(s.m.id)).resolves.toBeUndefined()
     expect(s.them()).toEqual([null, null, null, null])
     expect(s.progress.at(-1)).toEqual({ meetingId: s.m.id, phase: 'done' })
+  })
+})
+
+describe('a room heard on one microphone', () => {
+  it('with two voices every one of them gets a number on the mic\'s lines: nobody is guessed to be You', async () => {
+    const s = setup({ room: ['me', 'me', null, 'me'] })
+    await s.voices.run(s.m.id)
+    expect(s.mic()).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
+    expect(s.asked[0]).toMatchObject({ file: '/meetings/me.ogg' })
+    expect(s.logs.at(-1)).toMatch(/4 of 4 lines of the microphone \(a room\) named/)
+  })
+  it('with one voice the lines stay as they are', async () => {
+    const s = setup({ room: ['me', 'me', 'me'], tellApart: async (r) => ({ turns: r.spans.map((x) => ({ ...x, voice: 0 })), voices: 1 }) })
+    await s.voices.run(s.m.id)
+    expect(s.mic()).toEqual(['me', 'me', 'me'])
+  })
+  it('a name the person gave a voice stands, and carries to the rest of that voice', async () => {
+    const s = setup({ room: ['Dana Lund', 'me', 'Dana Lund', 'me', 'Dana Lund', 'me', 'me'], tellApart: async (r) => ({ turns: r.spans.map((x, i) => ({ ...x, voice: [0, 1, 0, 1, 0, 1, 0][i] })), voices: 2 }) })
+    await s.voices.run(s.m.id)
+    expect(s.mic()).toEqual(['Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1', 'Dana Lund', 'Speaker 1', 'Dana Lund'])
+  })
+  it('on a call the mic is always the person: only the other side is told apart', async () => {
+    const s = setup()
+    await s.voices.run(s.m.id)
+    expect(s.mic()).toEqual([null])
+    expect(s.asked[0]).toMatchObject({ file: '/meetings/them.ogg' })
+  })
+  it('a voice in the room can be renamed as a whole; their own name makes it them again; their own lines never as a whole', async () => {
+    const s = setup({ room: ['me', 'me', 'me', 'me'] })
+    await s.voices.run(s.m.id)
+    expect(s.store.setSpeaker(s.m.id, { from: 'Speaker 2' }, 'Dana Lund', 'me')).toBe(2)
+    expect(s.store.setSpeaker(s.m.id, { from: 'Speaker 1' }, 'me', 'me')).toBe(2)
+    expect(s.mic()).toEqual(['me', 'Dana Lund', 'me', 'Dana Lund'])
+    expect(s.store.setSpeaker(s.m.id, { from: 'me' }, 'Someone', 'me')).toBeNull()
+    expect(s.store.setSpeaker(s.m.id, { from: null }, 'Someone', 'me')).toBeNull()
+    // and a rename on the other side never touches the mic
+    expect(s.store.setSpeaker(s.m.id, { from: 'Dana Lund' }, 'Priya Nair')).toBe(0)
+  })
+})
+
+describe('meetings recorded earlier are told apart by themselves', () => {
+  it('once each, when their recording is still here, behind other work', async () => {
+    const s = setup({ room: ['me', 'me', 'me', 'me'] })
+    const order: string[] = []
+    let release!: () => void
+    const first = s.queue.enqueue(() => new Promise<void>((r) => { release = r }), 'chat')
+    s.voices.catchUp()
+    await wait(10)
+    const summary = s.queue.enqueue(async () => { order.push(`summary before voices: ${s.mic()[0] === 'me'}`) }, 'enhance', 'other')
+    release(); await Promise.all([first, summary]); await s.voices.settled(s.m.id)
+    expect(order).toEqual(['summary before voices: true'])
+    expect(s.mic()).toEqual(['Speaker 1', 'Speaker 2', 'Speaker 1', 'Speaker 2'])
+    expect(s.passed.has(s.m.id)).toBe(true)
+    // not again: the person may have put a line back since
+    s.store.setSegmentSpeakers([{ id: s.store.segments(s.m.id)[0].id, speaker: 'me' }])
+    s.voices.catchUp(); await wait(20)
+    expect(s.asked).toHaveLength(1)
+  })
+  it('not when its recording is gone, the voice model is not here, or it is off', async () => {
+    for (const o of [{ audio: () => null }, { model: () => undefined }, { on: () => false }]) {
+      const s = setup({ room: ['me', 'me', 'me', 'me'], ...o })
+      s.voices.catchUp(); await wait(20)
+      expect(s.asked).toEqual([])
+      expect(s.passed.size).toBe(0)
+    }
   })
 })
 

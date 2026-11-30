@@ -1,4 +1,5 @@
 import { AUDIO_SPEAKER } from '../../shared/audioUpload'
+import { inRoom, micVoice } from '../../shared/micVoice'
 import { REWRITE_NOTE_MAX } from '../../shared/rewriteNote'
 import type { Person, Segment } from '../store'
 import { LOCALES } from '../../shared/i18n'
@@ -44,7 +45,7 @@ export function languageName(code: string | null | undefined): string {
 
 /** "You: …" for the mic, "<Name>: …" for the other side when the call app showed who talked, "Them: …" otherwise */
 export function transcriptText(segments: Segment[]): string {
-  const who = (s: Segment) => (s.speaker === AUDIO_SPEAKER ? 'Audio' : s.track === 'me' ? 'You' : s.speaker || 'Them')
+  const who = (s: Segment) => (s.speaker === AUDIO_SPEAKER ? 'Audio' : s.track === 'me' ? micVoice(s) ?? 'You' : s.speaker || 'Them')
   const turns: Array<{ who: string; text: string }> = []
   for (const s of segments) {
     const w = who(s)
@@ -362,14 +363,8 @@ export function reusable(lines: string[], earlier: PartSummary[]): PartSummary[]
   return out
 }
 
-/** under this share of the words from the computer's sound, nobody was on a call: a room heard on the mic (a standup had 1%) */
-const ONE_MIC_SHARE = 0.1
-const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length
-function oneMic(segments: Segment[]): boolean {
-  let me = 0, them = 0
-  for (const s of segments) if (s.track === 'me') me += wordCount(s.text); else them += wordCount(s.text)
-  return me > 0 && them < (me + them) * ONE_MIC_SHARE
-}
+/** everyone on one microphone and nobody told apart: every line says "You" whoever spoke (voices told apart have their own names) */
+const oneMic = (segments: Segment[]): boolean => inRoom(segments) && !segments.some((s) => micVoice(s))
 
 /**
  * The notes for one meeting. When the transcript fits the model's context it is read whole; otherwise each part is

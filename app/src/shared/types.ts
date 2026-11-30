@@ -139,7 +139,7 @@ export type YogurtApi = {
     restore(meetingId: string, ids?: number[]): Promise<void>
     /** who spoke, set by the person: one turn's lines (ids), or every line of a speaker (from; null: the lines marked Them).
      * False when it couldn't be changed (recording without live speaker labels, an empty name, the meeting gone). */
-    setSpeaker(meetingId: string, target: { ids: number[] } | { from: string | null }, name: string): Promise<boolean>
+    setSpeaker(meetingId: string, target: ({ ids: number[] } | { from: string | null }) & { /** 'me': a voice told apart in a room, on the mic's track */ track?: 'me' | 'them' }, name: string): Promise<boolean>
     /** each line as it is saved (a me line a couple of seconds after it was said); returns the way to stop listening */
     onSegment(cb: (s: Omit<Segment, 'id'>) => void): () => void
     /** the meeting's saved lines changed (names from the call after it, echo lines shown again): read them again with get */

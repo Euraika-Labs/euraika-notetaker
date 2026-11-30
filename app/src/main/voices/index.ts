@@ -1,6 +1,7 @@
 import type { Store } from '../store'
 import type { Queue } from '../notes/queue'
 import type { VoicesProgress } from '../../shared/types'
+import { inRoom, micBlank } from '../../shared/micVoice'
 import { nameVoices, unnamed } from './assign'
 import type { VoicesEvent, VoicesRequest } from './worker'
 
@@ -10,6 +11,10 @@ import type { VoicesEvent, VoicesRequest } from './worker'
  * and a summarised meeting may have its audio removed). Only lines still marked Them get a name (assign.ts), so the
  * call app's names and the person's own fixes always stand. Nothing about a voice is kept: the embeddings live only
  * in the utility process, for the length of one meeting.
+ *
+ * A room heard on one microphone (nothing from a call, shared/micVoice.ts inRoom) is told apart on the mic's track
+ * instead: with two or more voices every one of them gets a number, the person's own too (nobody is guessed to be
+ * "You"); with one voice the lines stay as they are. On a call the mic is always the person.
  *
  * Each pass is a job in the model queue (notes/queue.ts), so it never runs next to the notes model's work, and on a
  * small Mac never while a meeting records.
@@ -29,8 +34,12 @@ export function hookVoices(p: {
   on: () => boolean
   /** the voice model's file once it is downloaded and checked (model.ts) */
   model: () => string | undefined
-  /** the other side's recording, or null when there is none */
-  trackFile: (id: string) => string | null
+  /** a side's recording (the other side's on a call, the mic's for a room), or null when there is none */
+  trackFile: (id: string, track: 'me' | 'them') => string | null
+  /** the meetings that had a pass, kept between starts, so each is told apart once without being asked (passed.ts) */
+  passed?: { has(id: string): boolean; add(id: string): void }
+  /** every finished meeting, newest first: the ones never told apart whose recording is still here are done by themselves */
+  meetings?: () => string[]
   /** the recorder, which decodes its own files */
   helper: () => string
   tellApart: TellApart
@@ -57,24 +66,31 @@ export function hookVoices(p: {
     p.progress?.(v)
   }
   const clamp = (x: number) => Math.max(0, Math.min(1, x))
-  const them = (id: string) => p.store.segments(id).filter(s => s.track === 'them')
+  /** the side to tell apart: the mic's in a room, the other side's on a call; and which of its lines have no name yet */
+  const sideOf = (id: string) => {
+    const all = p.store.segments(id), room = inRoom(all), track: 'me' | 'them' = room ? 'me' : 'them'
+    return { room, track, blank: room ? micBlank : unnamed, lines: all.filter(s => s.track === track) }
+  }
   /** a finished meeting with lines of the other side still to name */
   const due = (id: string) => {
     const m = p.store.meeting(id)
-    return !!m && m.state !== 'recording' && them(id).some(s => unnamed(s.speaker))
+    if (!m || m.state === 'recording') return false
+    const side = sideOf(id)
+    return side.lines.some(s => side.blank(s.speaker))
   }
 
   const pass = async (id: string, signal: AbortSignal) => {
     if (!p.on() || !due(id)) return
     const embedding = p.fake ? '' : p.model()
     if (embedding === undefined) { log('voices: the voice model is not on this computer yet'); return }
-    const file = p.trackFile(id)
-    if (!file) { log('voices: no recording of the other side'); return }
+    const { room, track } = sideOf(id)
+    const file = p.trackFile(id, track)
+    if (!file) { log(`voices: no recording of ${room ? 'the microphone' : 'the other side'}`); return }
     const started = Date.now()
     tell({ meetingId: id, phase: 'listening', fraction: 0 })
     try {
       // every line of the other side, named or not: names already there carry over to the rest of their voice
-      const spans = them(id).map(s => ({ startMs: s.startMs, endMs: s.endMs }))
+      const spans = sideOf(id).lines.map(s => ({ startMs: s.startMs, endMs: s.endMs }))
       // the bar runs to the last line of the other side (the audio after it holds nothing to name)
       const total = Math.max(1, ...spans.map(s => s.endMs)) / 1000
       const onProgress = (e: Extract<VoicesEvent, { type: 'progress' | 'grouping' }>) =>
@@ -83,16 +99,17 @@ export function hookVoices(p: {
       // stopped for a recording: the queue runs it again from the start afterwards
       signal.throwIfAborted()
       // read again: the person may have named someone while this ran, and theirs stands
-      const lines = them(id)
-      if (p.store.meeting(id)?.state === 'recording') return
-      const named = nameVoices(lines, turns, voices)
+      const now = sideOf(id), lines = now.lines
+      if (p.store.meeting(id)?.state === 'recording' || now.track !== track) return
+      const named = nameVoices(lines, turns, voices, { open: now.blank })
       if (named.length) {
         p.store.setSegmentSpeakers(named)
         for (const name of new Set(named.map(n => n.speaker))) p.store.speakerOrder(id, name)
         p.changed(id)
       }
       // counts only: main.log is pasted into public issues
-      log(`voices: ${voices} told apart in ${Math.round((Date.now() - started) / 1000)} s, ${named.length} of ${lines.length} lines of the other side named`)
+      p.passed?.add(id)
+      log(`voices: ${voices} told apart in ${Math.round((Date.now() - started) / 1000)} s, ${named.length} of ${lines.length} lines of ${room ? 'the microphone (a room)' : 'the other side'} named`)
     } finally {
       // also when stopped: no bar while it waits for its next turn
       if (now.has(id)) tell({ meetingId: id, phase: 'done' })
@@ -100,20 +117,42 @@ export function hookVoices(p: {
   }
 
   /** tells the voices of a finished meeting apart (once at a time); resolves when its lines have their names, or it gave up. Never rejects */
-  const run = (id: string): Promise<void> => {
+  const run = (id: string, low = false): Promise<void> => {
     if (p.off || !p.on()) return Promise.resolve()
     const pending = runs.get(id)
     if (pending) return pending
     const job = Promise.resolve().then(() => p.before?.(id)).catch(e => console.error('voices: waiting before the pass failed', e))
-      .then(() => (due(id) ? p.queue.enqueue(signal => pass(id, signal), 'voices', id) : undefined))
+      .then(() => {
+        if (!due(id)) return
+        const queued = p.queue.enqueue(signal => pass(id, signal), 'voices', id)
+        // low: behind everything else (a meeting from earlier, caught up on)
+        if (low) p.queue.later(id, 'voices')
+        return queued
+      })
       .catch(e => console.error('voices: telling the voices apart failed', e))
       .finally(() => { runs.delete(id) })
     runs.set(id, job)
     return job
   }
 
+  /**
+   * Meetings recorded before this, or while the voice model was still downloading: each one whose recording is still
+   * on the computer is told apart once, by itself, behind everything else in the queue.
+   */
+  const catchUp = () => {
+    if (p.off || !p.on() || !p.passed || !p.meetings || (!p.fake && p.model() === undefined)) return
+    for (const id of p.meetings()) {
+      if (p.passed.has(id) || runs.has(id)) continue
+      const m = p.store.meeting(id)
+      if (!m || m.state === 'recording' || !due(id) || !p.trackFile(id, sideOf(id).track)) continue
+      log('voices: a meeting recorded earlier is told apart now')
+      void run(id, true)
+    }
+  }
+
   return {
     run,
+    catchUp,
     /**
      * For the summary: the same pass, waited on for at most VOICES_WAIT_MS. Past that it resolves anyway, and the pass
      * goes behind the summary in the queue: its labels land afterwards.

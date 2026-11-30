@@ -20,6 +20,7 @@ import { followGlide, scrollBehavior } from '../motion'
 import { followTarget, inView } from '../../../shared/follow'
 import { afterFinal, joinWords } from '../../../shared/liveWords'
 import { SpeakerMenu } from './SpeakerMenu'
+import { isMine, micVoice } from '../../../shared/micVoice'
 
 type Line = Omit<Segment, 'id'> & { id?: number; previous?:boolean }
 const key = (l: { track: string; startMs: number }) => `${l.track}:${l.startMs}`
@@ -201,7 +202,7 @@ export function Transcript({ id, notice, processing=false, replacing=false, reco
   const [liveLabels, setLiveLabels] = useState(false)
   useEffect(() => { let on = true; void window.yogurt.settings.get().then(s => { if (on) setLiveLabels(s.tellSpeakersApart && s.liveSpeakerLabels) }, () => {}); return () => { on = false } }, [id, recording])
   const editable = (!recording || liveLabels) && !replacing
-  const speakers = useMemo(() => [...new Set(allLines.filter(l => l.track === 'them' && l.speaker).map(l => l.speaker!))], [allLines])
+  const speakers = useMemo(() => [...new Set(allLines.flatMap(l => (l.track === 'them' ? (l.speaker ? [l.speaker] : []) : micVoice(l) ? [micVoice(l)!] : [])))], [allLines])
   // a long recording draws its latest lines; the earlier ones on request (recentRuns)
   const [showAll, setShowAll] = useState(false)
   useEffect(() => { setFinding(false); setShowAll(false) }, [id])
@@ -424,7 +425,8 @@ export function Transcript({ id, notice, processing=false, replacing=false, reco
           {drawn.earlier > 0 && <li className="flex justify-center"><button data-testid="transcript-earlier" onClick={() => { visibility.current?.programmatic(); stick.current = false; setShowAll(true) }} className="ghost-btn">{t('Show earlier lines')}</button></li>}
           {drawn.runs.map(run => <Fragment key={run.rowKey}>
             {turns(run.lines).map((turn, i, groups) => {
-            const me = turn[0].track === 'me', first = turn[0]
+            // the person's own lines; another voice in a room (told apart on the mic) is drawn like the other side of a call
+            const first = turn[0], me = isMine(first)
             const color = me || !('speakerColor' in first) ? undefined : first.speakerColor
             // a name comes with the first final line; until then its place is kept, so nothing moves when it shows
             const named = turn.some((x) => !('live' in x))
@@ -436,7 +438,7 @@ export function Transcript({ id, notice, processing=false, replacing=false, reco
                     const ids = turn.flatMap(x => 'live' in x || x.previous || !x.id || x.id < 0 ? [] : [x.id])
                     const attrs = { 'data-color': color, 'data-folder-color': color === undefined ? undefined : SPEAKER_COLORS[color], className: `line-who font-medium ${me ? '' : 'text-muted'} ${named ? 'name-in' : 'invisible'}` }
                     return !me && editable && named && ids.length === turn.length
-                      ? <SpeakerMenu meetingId={id} current={first.speaker} currentName={who(first)} ids={ids} people={people} speakers={speakers} {...attrs}>{who(first)}</SpeakerMenu>
+                      ? <SpeakerMenu meetingId={id} track={first.track} current={first.speaker} currentName={who(first)} ids={ids} people={people} speakers={speakers} {...attrs}>{who(first)}</SpeakerMenu>
                       : <span data-testid="transcript-who" {...attrs}>{who(first)}</span>
                   })()}
                   <time className="turn-time tabular-nums text-muted">{clock(first.startMs)}</time>

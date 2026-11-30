@@ -22,6 +22,7 @@ const OTHER = 0.2
 const LABEL = /^Speaker (\d+)$/
 /** no one yet: Them on a call, Audio on an uploaded recording */
 export const unnamed = (speaker: string | null) => speaker === null || speaker === AUDIO_SPEAKER
+const unnamedThem = unnamed
 
 /** The name a voice's named lines give the rest of it (name → how many lines have it), or undefined when none is sure enough */
 export function carried(m: Map<string, number>): string | undefined {
@@ -49,7 +50,8 @@ export function voiceOfLines(lines: NamedLine[], turns: VoiceTurn[]): Map<number
 }
 
 /** The names to give the lines that have none: [{ id, speaker }] */
-export function nameVoices(lines: NamedLine[], turns: VoiceTurn[], voices: number): Array<{ id: number; speaker: string }> {
+export function nameVoices(lines: NamedLine[], turns: VoiceTurn[], voices: number, o: { /** a line with no name yet (the mic's lines in a room: as recorded) */ open?: (speaker: string | null) => boolean } = {}): Array<{ id: number; speaker: string }> {
+  const unnamed = o.open ?? unnamedThem
   const voiceOf = voiceOfLines(lines, turns)
   const open = lines.filter(l => unnamed(l.speaker) && voiceOf.get(l.id) != null)
   if (!open.length) return []
