@@ -916,5 +916,8 @@
   "Matching voices…": "Association des voix…",
   "Telling voices apart…": "Distinction des voix…",
   "Tell speakers apart": "Distinguer les intervenants",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Après une réunion, Yogurt distingue les voix des autres personnes et les nomme Speaker 1, Speaker 2, etc. Il n’enregistre jamais la voix de qui que ce soit."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Après une réunion, Yogurt distingue les voix des autres personnes et les nomme Speaker 1, Speaker 2, etc. Il n’enregistre jamais la voix de qui que ce soit.",
+  "Label speakers during the call (experimental)": "Nommer les intervenants pendant l’appel (expérimental)",
+  "Turn on Tell speakers apart to use this.": "Activez Distinguer les intervenants pour l’utiliser.",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Nous testons encore cette option. Les noms Speaker 1, Speaker 2 apparaissent pendant l’enregistrement. Ils peuvent être faux ou changer, et Yogurt les vérifie à nouveau après la réunion."
 }

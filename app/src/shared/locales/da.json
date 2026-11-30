@@ -898,5 +898,8 @@
   "Matching voices…": "Matcher stemmer…",
   "Telling voices apart…": "Skelner mellem stemmer…",
   "Tell speakers apart": "Skeln mellem talere",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Efter et møde skelner Yogurt mellem de andres stemmer og kalder dem Speaker 1, Speaker 2 og så videre. Den gemmer aldrig nogens stemme."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Efter et møde skelner Yogurt mellem de andres stemmer og kalder dem Speaker 1, Speaker 2 og så videre. Den gemmer aldrig nogens stemme.",
+  "Label speakers during the call (experimental)": "Mærk talere under opkaldet (eksperimentel)",
+  "Turn on Tell speakers apart to use this.": "Slå Skeln mellem talere til for at bruge dette.",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Vi tester stadig dette. Mærkerne Speaker 1, Speaker 2 vises, mens du optager. De kan være forkerte eller ændre sig, og Yogurt tjekker dem igen efter mødet."
 }

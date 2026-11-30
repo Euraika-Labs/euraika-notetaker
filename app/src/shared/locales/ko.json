@@ -850,5 +850,8 @@
   "Matching voices…": "목소리 맞추는 중…",
   "Telling voices apart…": "목소리 구분하는 중…",
   "Tell speakers apart": "화자 구분하기",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "회의가 끝나면 Yogurt가 다른 사람들의 목소리를 구분해 Speaker 1, Speaker 2 등으로 표시합니다. 누구의 목소리도 저장하지 않습니다."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "회의가 끝나면 Yogurt가 다른 사람들의 목소리를 구분해 Speaker 1, Speaker 2 등으로 표시합니다. 누구의 목소리도 저장하지 않습니다.",
+  "Label speakers during the call (experimental)": "통화 중 화자 표시하기(실험적)",
+  "Turn on Tell speakers apart to use this.": "사용하려면 ‘화자 구분하기’를 켜세요.",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "아직 테스트 중인 기능입니다. 녹음하는 동안 Speaker 1, Speaker 2 표시가 나타납니다. 틀리거나 바뀔 수 있으며, 회의가 끝나면 Yogurt가 다시 확인합니다."
 }

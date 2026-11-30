@@ -23,6 +23,14 @@ const LABEL = /^Speaker (\d+)$/
 /** no one yet: Them on a call, Audio on an uploaded recording */
 export const unnamed = (speaker: string | null) => speaker === null || speaker === AUDIO_SPEAKER
 
+/** The name a voice's named lines give the rest of it (name → how many lines have it), or undefined when none is sure enough */
+export function carried(m: Map<string, number>): string | undefined {
+  if (!m.size) return undefined
+  const total = [...m.values()].reduce((a, b) => a + b, 0)
+  const [[top, n], second] = [...m].sort((a, b) => b[1] - a[1])
+  return n >= MIN_NAMED && n / total >= MOST && (second?.[1] ?? 0) / total < OTHER ? top : undefined
+}
+
 /** The voice heard most over each line, or null when no turn covers it */
 export function voiceOfLines(lines: NamedLine[], turns: VoiceTurn[]): Map<number, number | null> {
   const sorted = [...turns].sort((a, b) => a.startMs - b.startMs)
@@ -56,11 +64,7 @@ export function nameVoices(lines: NamedLine[], turns: VoiceTurn[], voices: numbe
     said.set(v, m)
   }
   const nameOf = new Map<number, string>()
-  for (const [v, m] of said) {
-    const total = [...m.values()].reduce((a, b) => a + b, 0)
-    const [[top, n], second] = [...m].sort((a, b) => b[1] - a[1])
-    if (n >= MIN_NAMED && n / total >= MOST && (second?.[1] ?? 0) / total < OTHER) nameOf.set(v, top)
-  }
+  for (const [v, m] of said) { const name = carried(m); if (name) nameOf.set(v, name) }
 
   const heard = [...new Set(open.map(l => voiceOf.get(l.id)!))]
   const left = heard.filter(v => !nameOf.has(v))

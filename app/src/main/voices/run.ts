@@ -22,7 +22,7 @@ export type VoiceTurn = Span & { voice: number }
 export type Engine = { embed(samples: Float32Array): Float32Array }
 
 /** where the windows of a stretch start, in seconds */
-function windowsOf(a: number, b: number): number[] {
+export function windowsOf(a: number, b: number): number[] {
   if (b - a <= WIN_S) return [a]
   const starts: number[] = []
   for (let t = a; t + WIN_S <= b + 1e-6; t += HOP_S) starts.push(t)

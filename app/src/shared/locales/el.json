@@ -901,5 +901,8 @@
   "Matching voices…": "Αντιστοίχιση φωνών…",
   "Telling voices apart…": "Διάκριση φωνών…",
   "Tell speakers apart": "Διάκριση ομιλητών",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Μετά από μια σύσκεψη, το Yogurt ξεχωρίζει τις φωνές των άλλων και τους ονομάζει Speaker 1, Speaker 2 και ούτω καθεξής. Δεν αποθηκεύει ποτέ τη φωνή κανενός."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Μετά από μια σύσκεψη, το Yogurt ξεχωρίζει τις φωνές των άλλων και τους ονομάζει Speaker 1, Speaker 2 και ούτω καθεξής. Δεν αποθηκεύει ποτέ τη φωνή κανενός.",
+  "Label speakers during the call (experimental)": "Ετικέτες ομιλητών κατά την κλήση (πειραματικό)",
+  "Turn on Tell speakers apart to use this.": "Ενεργοποιήστε τη «Διάκριση ομιλητών» για να το χρησιμοποιήσετε.",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Το δοκιμάζουμε ακόμη. Οι ετικέτες Speaker 1, Speaker 2 εμφανίζονται ενώ ηχογραφείτε. Μπορεί να είναι λάθος ή να αλλάξουν, και το Yogurt τις ελέγχει ξανά μετά τη σύσκεψη."
 }

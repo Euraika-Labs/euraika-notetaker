@@ -84,9 +84,10 @@ function spectral(affinity: number[][], p: number): { k: number; ratio: number; 
 /**
  * Speaker labels (0 = the one heard most) for each embedding, and how many speakers.
  * `anchors`: the embeddings to build the groups from (windows of longer turns, which carry a clearer voice); the
- * others take the nearest group. All of them when left out.
+ * others take the nearest group. All of them when left out. maxPoints: the most the groups are built from (the live
+ * pass during a call uses fewer, to stay quick).
  */
-export function clusterVoices(embeddings: Vec[], anchors?: number[]): { count: number; labels: number[] } {
+export function clusterVoices(embeddings: Vec[], anchors?: number[], maxPoints = MAX_POINTS): { count: number; labels: number[] } {
   const n = embeddings.length
   if (n === 0) return { count: 0, labels: [] }
   const dim = embeddings[0].length
@@ -95,7 +96,7 @@ export function clusterVoices(embeddings: Vec[], anchors?: number[]): { count: n
   const centre = mean(raw, dim)
   const x = raw.map(v => unit(v.map((c, i) => c - centre[i])))
   let use = anchors && anchors.length >= 10 ? anchors : raw.map((_, i) => i)
-  if (use.length > MAX_POINTS) { const step = use.length / MAX_POINTS; use = Array.from({ length: MAX_POINTS }, (_, i) => use[Math.floor(i * step)]) }
+  if (use.length > maxPoints) { const step = use.length / maxPoints; use = Array.from({ length: maxPoints }, (_, i) => use[Math.floor(i * step)]) }
   if (use.length < 4) return { count: 1, labels: new Array(n).fill(0) }
 
   const pts = use.map(i => x[i])

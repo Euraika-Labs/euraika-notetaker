@@ -910,5 +910,8 @@
   "Matching voices…": "מתאימים בין הקולות…",
   "Telling voices apart…": "מבחינים בין הקולות…",
   "Tell speakers apart": "הבחנה בין דוברים",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "אחרי פגישה, Yogurt מבחין בין הקולות של האחרים ומסמן אותם Speaker 1,‏ Speaker 2 וכן הלאה. הוא אף פעם לא שומר קול של אף אחד."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "אחרי פגישה, Yogurt מבחין בין הקולות של האחרים ומסמן אותם Speaker 1,‏ Speaker 2 וכן הלאה. הוא אף פעם לא שומר קול של אף אחד.",
+  "Label speakers during the call (experimental)": "תיוג דוברים במהלך השיחה (ניסיוני)",
+  "Turn on Tell speakers apart to use this.": "יש להפעיל את 'הבחנה בין דוברים' כדי להשתמש בזה.",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "אנחנו עדיין בודקים את זה. התוויות Speaker 1,‏ Speaker 2 מופיעות בזמן ההקלטה. הן עלולות להיות שגויות או להשתנות, ו-Yogurt בודק אותן שוב אחרי הפגישה."
 }

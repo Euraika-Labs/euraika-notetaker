@@ -850,5 +850,8 @@
   "Matching voices…": "声を照合中…",
   "Telling voices apart…": "声を聞き分けています…",
   "Tell speakers apart": "話者を区別する",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "会議のあと、Yogurt がほかの人の声を聞き分けて、Speaker 1、Speaker 2 のようにラベルを付けます。誰の声も保存しません。"
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "会議のあと、Yogurt がほかの人の声を聞き分けて、Speaker 1、Speaker 2 のようにラベルを付けます。誰の声も保存しません。",
+  "Label speakers during the call (experimental)": "通話中に話者にラベルを付ける（試験的）",
+  "Turn on Tell speakers apart to use this.": "これを使うには「話者を区別する」をオンにしてください。",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "まだテスト中の機能です。録音中に Speaker 1、Speaker 2 のラベルが表示されます。間違っていたり変わったりすることがあり、会議のあとに Yogurt がもう一度確認します。"
 }

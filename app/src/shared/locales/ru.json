@@ -930,5 +930,8 @@
   "Matching voices…": "Сопоставление голосов…",
   "Telling voices apart…": "Различение голосов…",
   "Tell speakers apart": "Различать говорящих",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "После встречи Yogurt различает голоса других участников и подписывает их Speaker 1, Speaker 2 и так далее. Он никогда не сохраняет ничей голос."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "После встречи Yogurt различает голоса других участников и подписывает их Speaker 1, Speaker 2 и так далее. Он никогда не сохраняет ничей голос.",
+  "Label speakers during the call (experimental)": "Подписывать говорящих во время звонка (экспериментально)",
+  "Turn on Tell speakers apart to use this.": "Чтобы пользоваться этим, включите «Различать говорящих».",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Мы ещё тестируем эту функцию. Подписи Speaker 1, Speaker 2 появляются во время записи. Они могут быть неверными или меняться, а после встречи Yogurt проверяет их ещё раз."
 }

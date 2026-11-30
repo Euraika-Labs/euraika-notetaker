@@ -883,5 +883,8 @@
   "Matching voices…": "Sesler eşleştiriliyor…",
   "Telling voices apart…": "Sesler ayırt ediliyor…",
   "Tell speakers apart": "Konuşmacıları ayırt et",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Toplantıdan sonra Yogurt diğer kişilerin seslerini ayırt eder ve onları Speaker 1, Speaker 2 şeklinde etiketler. Kimsenin sesini asla kaydetmez."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Toplantıdan sonra Yogurt diğer kişilerin seslerini ayırt eder ve onları Speaker 1, Speaker 2 şeklinde etiketler. Kimsenin sesini asla kaydetmez.",
+  "Label speakers during the call (experimental)": "Görüşme sırasında konuşmacıları etiketle (deneysel)",
+  "Turn on Tell speakers apart to use this.": "Bunu kullanmak için Konuşmacıları ayırt et’i açın.",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Bunu hâlâ test ediyoruz. Speaker 1, Speaker 2 etiketleri kayıt sırasında görünür. Yanlış olabilir veya değişebilirler; Yogurt toplantıdan sonra bunları yeniden kontrol eder."
 }

@@ -883,5 +883,8 @@
   "Matching voices…": "Hangok párosítása…",
   "Telling voices apart…": "Hangok megkülönböztetése…",
   "Tell speakers apart": "Beszélők megkülönböztetése",
-  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Megbeszélés után a Yogurt megkülönbözteti a többiek hangját, és Speaker 1, Speaker 2 stb. néven jelöli őket. Soha nem menti el senki hangját."
+  "After a meeting, Yogurt tells the other people’s voices apart and labels them Speaker 1, Speaker 2 and so on. It never saves anyone’s voice.": "Megbeszélés után a Yogurt megkülönbözteti a többiek hangját, és Speaker 1, Speaker 2 stb. néven jelöli őket. Soha nem menti el senki hangját.",
+  "Label speakers during the call (experimental)": "Beszélők címkézése hívás közben (kísérleti)",
+  "Turn on Tell speakers apart to use this.": "A használatához kapcsold be a Beszélők megkülönböztetése beállítást.",
+  "We’re still testing this. Speaker 1, Speaker 2 labels show up while you record. They can be wrong or change, and Yogurt checks them again after the meeting.": "Ezt még teszteljük. A Speaker 1, Speaker 2 címkék már felvétel közben megjelennek. Lehetnek hibásak vagy változhatnak, és a Yogurt a megbeszélés után újra ellenőrzi őket."
 }

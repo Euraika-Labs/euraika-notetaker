@@ -43,6 +43,8 @@ export function hookVoices(p: {
   /** a test's stand-in for the model: no download, no worker; each line of the other side another voice, in turn,
    * with the same progress, naming and refresh as the real thing */
   fake?: boolean
+  /** something to wait for before a meeting is looked at (the live labels given during the call are taken off first, liveHook.ts) */
+  before?: (id: string) => Promise<void>
   summaryWaitMs?: number
   log?: (msg: string) => void
 }) {
@@ -102,8 +104,8 @@ export function hookVoices(p: {
     if (p.off || !p.on()) return Promise.resolve()
     const pending = runs.get(id)
     if (pending) return pending
-    if (!due(id)) return Promise.resolve()
-    const job = p.queue.enqueue(signal => pass(id, signal), 'voices', id)
+    const job = Promise.resolve().then(() => p.before?.(id)).catch(e => console.error('voices: waiting before the pass failed', e))
+      .then(() => (due(id) ? p.queue.enqueue(signal => pass(id, signal), 'voices', id) : undefined))
       .catch(e => console.error('voices: telling the voices apart failed', e))
       .finally(() => { runs.delete(id) })
     runs.set(id, job)
