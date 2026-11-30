@@ -1,4 +1,4 @@
-import { LineVoices } from './live'
+import { LineVoices } from './liveLines'
 import type { Engine } from './run'
 import { sherpaEngine } from './sherpa'
 

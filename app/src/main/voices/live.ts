@@ -1,24 +1,19 @@
 import { AUDIO_SPEAKER } from '../../shared/audioUpload'
 import { carried } from './assign'
-import { clusterVoices } from './cluster'
-import { RATE, windowsOf, type Engine } from './run'
 
 /**
- * Experimental: speaker labels while a meeting records. The plain steps, shared by the main process (liveHook.ts) and
- * the utility process (liveWorker.ts). Every pass looks only at the other side's new lines, keeps one embedding per
+ * Experimental: speaker labels while a meeting records. The main process's plain steps (liveHook.ts); the listening
+ * itself is in liveLines.ts, for the utility process (liveWorker.ts). Every pass looks only at the other side's new lines, keeps one embedding per
  * line so nothing is worked out twice, groups all of them again, and keeps each voice's number from pass to pass.
  * The labels are provisional: the pass after the meeting (index.ts) goes over the whole recording and replaces them.
  */
 
+// the recorder's rate (run.ts RATE; not imported, so the main process doesn't load the grouping code with it)
+const RATE = 16000
 /** how much of the other side's audio is kept to cut new lines from; a line older than this by the time it is looked at stays unlabelled */
 export const KEEP_S = 180
 /** a line shorter than this is too little voice to judge during the call */
 export const LIVE_MIN_MS = 1500
-/** at most this many windows of a line are listened to: a long monologue costs no more than a short answer */
-const MAX_WINDOWS = 6
-const WIN_S = 1.5
-/** the groups are built from at most this many lines (the rest join the nearest), so a pass stays well under a second of grouping */
-export const LIVE_MAX_POINTS = 300
 /** a pass is skipped while transcription has more than this much audio waiting: it comes first */
 export const LIVE_BACKLOG_MS = 10_000
 
@@ -55,44 +50,6 @@ export class RecentAudio {
     const a = Math.round((startMs / 1000) * RATE) - this.from, b = Math.round((endMs / 1000) * RATE) - this.from
     if (a < 0 || b > this.filled || b <= a) return null
     return this.buf.slice(a, b)
-  }
-}
-
-/** One vector for a line: its windows' voices, averaged. Long lines are sampled evenly */
-export function embedLine(samples: Float32Array, engine: Engine): Float32Array | null {
-  const seconds = samples.length / RATE
-  let starts = windowsOf(0, seconds)
-  if (starts.length > MAX_WINDOWS) starts = Array.from({ length: MAX_WINDOWS }, (_, i) => starts[Math.floor((i * starts.length) / MAX_WINDOWS)])
-  let sum: Float32Array | null = null
-  for (const a of starts) {
-    const e = engine.embed(samples.subarray(Math.floor(a * RATE), Math.floor(Math.min(seconds, a + WIN_S) * RATE)))
-    const n = Math.hypot(...e) || 1
-    sum ??= new Float32Array(e.length)
-    for (let i = 0; i < e.length; i++) sum[i] += e[i] / n
-  }
-  return sum
-}
-
-/** The meeting's lines heard so far, one embedding each, never worked out twice */
-export class LineVoices {
-  private byLine = new Map<number, Float32Array>()
-  get size() { return this.byLine.size }
-  has(id: number) { return this.byLine.has(id) }
-  /** embeds the lines not heard yet; returns how many were new */
-  add(clips: Array<{ id: number; samples: Float32Array }>, engine: Engine): number {
-    let added = 0
-    for (const c of clips) {
-      if (this.byLine.has(c.id)) continue
-      const e = embedLine(c.samples, engine)
-      if (e) { this.byLine.set(c.id, e); added++ }
-    }
-    return added
-  }
-  /** every line heard so far put into voices: [line id, voice] and how many voices */
-  group(): { voices: number; lines: Array<[number, number]> } {
-    const ids = [...this.byLine.keys()]
-    const { count, labels } = clusterVoices(ids.map(id => this.byLine.get(id)!), undefined, LIVE_MAX_POINTS)
-    return { voices: count, lines: ids.map((id, i) => [id, labels[i]]) }
   }
 }
 
