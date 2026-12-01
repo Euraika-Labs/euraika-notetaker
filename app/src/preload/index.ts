@@ -4,7 +4,7 @@ import type { WidgetLayout } from '../shared/widgetMorph'
 import { contextBridge, ipcRenderer } from 'electron'
 import { capabilities, platformOf } from '../shared/platform'
 import { phoneCompanionOn, type CompanionStatus } from '../shared/companion'
-import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, SetupState, UpdateStatus, VoicesProgress, WidgetView, YogurtApi } from '../shared/types'
+import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, SetupState, UpdateStatus, WidgetView, YogurtApi } from '../shared/types'
 
 const api: YogurtApi = {
   reportRendererError: report => ipcRenderer.send('renderer:error', report),
@@ -92,10 +92,6 @@ const api: YogurtApi = {
       ipcRenderer.on('meetings:changed', on)
       return () => { ipcRenderer.removeListener('meetings:changed', on) }
     },
-  },
-  voices: {
-    progress: id => ipcRenderer.invoke('voices:progress', id),
-    onProgress: cb => { const on = (_e: unknown, v: VoicesProgress) => cb(v); ipcRenderer.on('voices:progress', on); return () => { ipcRenderer.removeListener('voices:progress', on) } },
   },
   transcript: {
     draft:id=>ipcRenderer.invoke('transcript:draft',id),

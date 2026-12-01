@@ -56,8 +56,9 @@ export function kmeans(points: number[][], k: number, starts = KMEANS_STARTS, se
   return best!.labels
 }
 
+export type Level = { k: number; ratio: number; labels: number[] }
 /** One pruning level: the count from the eigengap, how well it separates (smaller is better), and the labels */
-function spectral(affinity: number[][], p: number): { k: number; ratio: number; labels: number[] } {
+export function spectral(affinity: number[][], p: number): Level {
   const n = affinity.length, keep = Math.max(2, Math.floor(p * n))
   // each row keeps only its strongest links, then made symmetric
   const pruned = affinity.map(row => {
@@ -87,8 +88,24 @@ function spectral(affinity: number[][], p: number): { k: number; ratio: number; 
  * others take the nearest group. All of them when left out.
  */
 export function clusterVoices(embeddings: Vec[], anchors?: number[]): { count: number; labels: number[] } {
+  const s = prepare(embeddings, anchors)
+  return 'done' in s ? s.done : s.finish(PRUNING.map(p => spectral(s.affinity, p)))
+}
+
+/**
+ * The same grouping with the pruning levels worked out by `level`, all at once: each is an eigendecomposition of up
+ * to 800 by 800, and one after another they were most of the wait once the listening is done early (11 of 14
+ * seconds on a 29-minute meeting). The answer is the same: the same levels, compared in the same order.
+ */
+export async function clusterVoicesWith(embeddings: Vec[], anchors: number[] | undefined, level: (affinity: number[][], p: number) => Promise<Level>): Promise<{ count: number; labels: number[] }> {
+  const s = prepare(embeddings, anchors)
+  return 'done' in s ? s.done : s.finish(await Promise.all(PRUNING.map(p => level(s.affinity, p))))
+}
+
+type Result = { count: number; labels: number[] }
+function prepare(embeddings: Vec[], anchors?: number[]): { done: Result } | { affinity: number[][]; finish(levels: Level[]): Result } {
   const n = embeddings.length
-  if (n === 0) return { count: 0, labels: [] }
+  if (n === 0) return { done: { count: 0, labels: [] } }
   const dim = embeddings[0].length
   const raw = embeddings.map(e => unit(Array.from(e)))
   // centred: what every window shares (the call's codec, the room) is taken off, leaving the voice
@@ -96,11 +113,12 @@ export function clusterVoices(embeddings: Vec[], anchors?: number[]): { count: n
   const x = raw.map(v => unit(v.map((c, i) => c - centre[i])))
   let use = anchors && anchors.length >= 10 ? anchors : raw.map((_, i) => i)
   if (use.length > MAX_POINTS) { const step = use.length / MAX_POINTS; use = Array.from({ length: MAX_POINTS }, (_, i) => use[Math.floor(i * step)]) }
-  if (use.length < 4) return { count: 1, labels: new Array(n).fill(0) }
+  if (use.length < 4) return { done: { count: 1, labels: new Array(n).fill(0) } }
 
   const pts = use.map(i => x[i])
   const affinity = pts.map(a => pts.map(b => Math.max(0, dot(a, b))))
-  const best = PRUNING.map(p => spectral(affinity, p)).reduce((a, b) => (b.ratio < a.ratio ? b : a))
+  return { affinity, finish: (levels) => {
+  const best = levels.reduce((a, b) => (b.ratio < a.ratio ? b : a))
 
   // every embedding joins the nearest group centre
   const centres = (labels: number[], k: number) => Array.from({ length: k }, (_, c) => unit(mean(use.filter((_, j) => labels[j] === c).map(i => x[i]), dim)))
@@ -122,4 +140,5 @@ export function clusterVoices(embeddings: Vec[], anchors?: number[]): { count: n
   for (const l of labels) size.set(l, (size.get(l) ?? 0) + 1)
   const rank = new Map([...size].sort((a, b) => b[1] - a[1]).map(([g], i) => [g, i]))
   return { count: rank.size, labels: labels.map(l => rank.get(l)!) }
+  } }
 }

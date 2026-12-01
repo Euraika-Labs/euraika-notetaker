@@ -1,4 +1,4 @@
-import { clusterVoices } from './cluster'
+import { clusterVoices, clusterVoicesWith, type Level } from './cluster'
 import { foldSmall } from './floor'
 
 /**
@@ -75,37 +75,57 @@ export function placeShort(short: Array<Span & { emb: ArrayLike<number> | null }
   return { turns: out, byVoice, byNeighbour }
 }
 
-export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span[], engine: Engine, onProgress?: (seconds: number) => void, onGrouping?: () => void): Promise<{ turns: VoiceTurn[]; voices: number; /** short lines given a voice afterwards: by their own audio, or by the line next to them */ short?: { byVoice: number; byNeighbour: number } }> {
+/** how a window of audio is known: its start and end on meeting time, in ms */
+export const windowKey = (a: number, b: number): string => `${Math.round(a * 1000)}-${Math.round(b * 1000)}`
+
+/**
+ * Every window of audio the pass listens to, for these lines: 1.5 s windows over each line long enough to work the
+ * voices out from, and one window around each line too short for that. In time order. The same lines give the same
+ * windows, so one embedded while the meeting was recorded (precompute.ts) is known again by its key afterwards.
+ * span: the line (its place among the long ones, or -1 - its place among the short ones); slot: a long window's place
+ * in the order the grouping sees them.
+ */
+export function planWindows(spans: Span[]) {
   const all = [...spans].sort((a, b) => a.startMs - b.startMs)
   const sorted = all.filter(s => s.endMs - s.startMs >= MIN_SPAN_S * 1000)
-  // every window to take, in time order: [span, start s, end s]; a short line's one window has its place in `brief`
-  const brief = all.flatMap((s, i) => (s.endMs - s.startMs >= MIN_SPAN_S * 1000 ? [] : [{ ...s, at: shortWindow(all, i), emb: null as Float32Array | null }]))
+  const brief = all.flatMap((s, i) => (s.endMs - s.startMs >= MIN_SPAN_S * 1000 ? [] : [{ ...s, at: shortWindow(all, i), last: i === all.length - 1, emb: null as Float32Array | null }]))
   const long = sorted.flatMap((s, i) => windowsOf(s.startMs / 1000, s.endMs / 1000).map(a => [i, a, Math.min(s.endMs / 1000, a + WIN_S)] as const))
-  // slot: where a long line's window goes, so the grouping sees them in the order it always did whatever is read first
   const wanted = [
-    ...long.map(([span, a, b], slot) => [span, a, b, slot] as const),
-    ...brief.flatMap((b, i) => (b.at[1] - b.at[0] >= SHORT_MIN_S ? [[-1 - i, b.at[0], b.at[1], -1] as const] : [])),
-  ].sort((a, b) => a[1] - b[1])
-  const slots: Array<{ span: number; emb: Float32Array } | undefined> = new Array(long.length)
+    ...long.map(([span, a, b], slot) => ({ span, a, b, slot, key: windowKey(a, b) })),
+    ...brief.flatMap((b, i) => (b.at[1] - b.at[0] >= SHORT_MIN_S ? [{ span: -1 - i, a: b.at[0], b: b.at[1], slot: -1, key: windowKey(b.at[0], b.at[1]) }] : [])),
+  ].sort((x, y) => x.a - y.a)
+  return { sorted, brief, wanted, slots: long.length }
+}
+
+/**
+ * known: the embedding of a window worked out earlier, by its key. With every window known the recording is not read
+ * at all. level: the grouping's pruning levels worked out side by side (cluster.ts clusterVoicesWith), where that can be.
+ */
+export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span[], engine: Engine, onProgress?: (seconds: number) => void, known?: (key: string) => Float32Array | undefined, level?: (affinity: number[][], p: number) => Promise<Level>): Promise<{ turns: VoiceTurn[]; voices: number; /** short lines given a voice afterwards: by their own audio, or by the line next to them */ short?: { byVoice: number; byNeighbour: number }; /** windows listened to now, and ones known from earlier */ windows?: { embedded: number; known: number } }> {
+  const plan = planWindows(spans), { sorted, brief } = plan
+  const slots: Array<{ span: number; emb: Float32Array } | undefined> = new Array(plan.slots)
+  const put = (w: { span: number; slot: number }, emb: Float32Array) => { if (w.span < 0) brief[-1 - w.span].emb = emb; else slots[w.slot] = { span: w.span, emb } }
+  let reused = 0, embedded = 0
+  // what was listened to earlier is taken as it is; the rest is cut from the recording
+  const wanted = plan.wanted.filter((w) => { const e = known?.(w.key); if (!e) return true; put(w, e); reused++; return false })
 
   // the audio kept: from where the next window starts; a window waits until the audio reaches its end
   let kept = new Float32Array(0), keptFrom = 0, next = 0, read = 0
   const take = (upTo: number) => {
-    while (next < wanted.length && wanted[next][2] <= upTo) {
-      const [span, a, b, slot] = wanted[next++]
-      const from = Math.max(0, Math.floor(a * RATE) - keptFrom), to = Math.min(kept.length, Math.floor(b * RATE) - keptFrom)
-      if (to - from < SHORT_MIN_S * RATE && span < 0) continue
+    while (next < wanted.length && wanted[next].b <= upTo) {
+      const w = wanted[next++]
+      const from = Math.max(0, Math.floor(w.a * RATE) - keptFrom), to = Math.min(kept.length, Math.floor(w.b * RATE) - keptFrom)
+      if (to - from < SHORT_MIN_S * RATE && w.span < 0) continue
       if (to <= from) continue
-      const emb = engine.embed(kept.slice(from, to))
-      if (span < 0) brief[-1 - span].emb = emb; else slots[slot] = { span, emb }
+      put(w, engine.embed(kept.slice(from, to))); embedded++
     }
     // what no window still needs is let go
-    const need = next < wanted.length ? Math.floor(wanted[next][1] * RATE) : keptFrom + kept.length
+    const need = next < wanted.length ? Math.floor(wanted[next].a * RATE) : keptFrom + kept.length
     const drop = Math.min(kept.length, Math.max(0, need - keptFrom))
     if (drop) { kept = kept.slice(drop); keptFrom += drop }
   }
   let sinceProgress = 0
-  for await (const part of audio) {
+  if (wanted.length) for await (const part of audio) {
     const grown = new Float32Array(kept.length + part.length)
     grown.set(kept); grown.set(part, kept.length)
     kept = grown
@@ -117,7 +137,6 @@ export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span
   onProgress?.(read)
   const windows = slots.filter((w): w is { span: number; emb: Float32Array } => !!w)
   if (!windows.length) return { turns: [], voices: 0 }
-  onGrouping?.()
 
   // each line's own average of its windows
   const lineOf = (span: number) => {
@@ -129,7 +148,7 @@ export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span
   // the windows grouped (cluster.ts), each line with the voice most of its windows have, then voices with too little
   // speech to be someone put with the nearest that has enough (floor.ts)
   const anchors = windows.flatMap((w, i) => (sorted[w.span].endMs - sorted[w.span].startMs >= ANCHOR_S * 1000 ? [i] : []))
-  const { count, labels } = clusterVoices(windows.map(w => w.emb), anchors)
+  const { count, labels } = level ? await clusterVoicesWith(windows.map(w => w.emb), anchors, level) : clusterVoices(windows.map(w => w.emb), anchors)
   const votes = new Map<number, number[]>()
   windows.forEach((w, i) => { const v = votes.get(w.span) ?? new Array(count).fill(0); v[labels[i]]++; votes.set(w.span, v) })
   const folded = foldSmall(heard.map(span => { const v = votes.get(span)!; return { ...lineOf(span), voice: v.indexOf(Math.max(...v)) } }))
@@ -141,5 +160,5 @@ export async function voiceTurns(audio: AsyncIterable<Float32Array>, spans: Span
     return sum
   })
   const placed = placeShort(brief, turns, centres)
-  return { turns: [...turns, ...placed.turns].sort((a, b) => a.startMs - b.startMs), voices: folded.count, short: { byVoice: placed.byVoice, byNeighbour: placed.byNeighbour } }
+  return { turns: [...turns, ...placed.turns].sort((a, b) => a.startMs - b.startMs), voices: folded.count, short: { byVoice: placed.byVoice, byNeighbour: placed.byNeighbour }, windows: { embedded, known: reused } }
 }

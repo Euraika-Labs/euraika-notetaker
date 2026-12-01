@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 /**
- * Who said what, after the meeting: voices told apart with a progress bar before the summary (voices/, here the
- * fake stand-in YOGURT_FAKE_VOICES).
+ * Who said what, after the meeting: voices told apart before the summary (voices/, here the fake stand-in
+ * YOGURT_FAKE_VOICES).
  */
 const main = join(import.meta.dirname, '../out/main/index.js')
 const zoom = { bundleId: 'us.zoom.xos', name: 'zoom.us' }
@@ -35,39 +35,26 @@ async function finished(app: ElectronApplication, page: Page) {
   await (await windowOf(app, '#prompt')).getByTestId('prompt-take-notes').click()
   await page.getByRole('tab', { name: 'Transcript', exact: true }).click()
   await expect(page.getByTestId('transcript-line').filter({ hasText: 'She will send a draft' })).toBeVisible({ timeout: 40_000 })
-  // nothing is told apart while it records
-  await expect(page.getByTestId('voices-progress')).toHaveCount(0)
   await page.getByTestId('note-stop').click()
 }
 
-test('once the meeting is over its voices are told apart, with a progress bar on the transcript tab only, and the turns get Speaker 1 and 2', async () => {
+test('once the meeting is over its voices are told apart, and the turns get Speaker 1 and 2', async () => {
   const { app, page } = await launch({ YOGURT_FAKE_AX: 'denied', YOGURT_FAKE_VOICES: '1' })
   try {
     await finished(app, page)
-    // the bar is on the transcript's tab, whose names it is about to change
     await page.getByTestId('note-transcript-toggle').click()
-    const bar = page.getByTestId('voices-progress')
-    await expect(bar).toBeVisible({ timeout: 20_000 })
-    await expect(bar).toContainText('Telling voices apart')
-    await expect(bar.getByRole('progressbar')).toHaveAttribute('aria-valuenow', /^(?:[1-9]\d?|100)$/)
-    // the summary's tab says nothing of voices, also while they are still being told apart
-    await page.getByTestId('note-summary-tab').click()
-    await expect(bar).toHaveCount(0)
-    await page.getByTestId('note-transcript-toggle').click()
-    await expect(bar).toHaveCount(0, { timeout: 10_000 })
     await expect(whoOf(page, 'The site goes live on Tuesday')).toHaveText('Speaker 1')
     await expect(whoOf(page, 'She will send a draft')).toHaveText('Speaker 2')
   } finally { await app.close() }
 })
 
-test('without the voices, a meeting whose call app named no one stays Them, and no bar shows', async () => {
+test('without the voices, a meeting whose call app named no one stays Them', async () => {
   const { app, page } = await launch({ YOGURT_FAKE_AX: 'denied' })
   try {
     await finished(app, page)
     await page.getByTestId('note-transcript-toggle').click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', /^(stopped|done)$/)
     await expect(whoOf(page, 'The site goes live on Tuesday')).toHaveText('Them')
-    await expect(page.getByTestId('voices-progress')).toHaveCount(0)
   } finally { await app.close() }
 })
 

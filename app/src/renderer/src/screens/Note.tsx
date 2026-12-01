@@ -29,7 +29,6 @@ import { RecordingTime } from '../components/RecordingTime'
 import { MicToggle, MicFeedback } from '../components/MicToggle'
 import { RecordingAction } from '../components/RecordingAction'
 import { ShareMenu } from '../components/ShareMenu'
-import { VoicesProgressBar } from '../components/VoicesProgress'
 import { NoteMenu, summaryAction } from '../components/NoteMenu'
 import { DeleteNote } from '../components/DeleteNote'
 import { openAudioUpload } from '../components/AudioUpload'
@@ -511,9 +510,6 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
                 }}>{retryingStop ? t('Saving…') : t('Try again')}</button>
               </InlineError>
             )}
-          {/* who said what, worked out by voice once the meeting is over: shown with the transcript, whose names it changes.
-              The summary's tab keeps its own waiting state and says nothing of voices */}
-          {!recording && primary === 'transcript' && <VoicesProgressBar meetingId={id} />}
           {primary === 'notes' && shown === 'enhanced' && notes.status === 'done' && notes.peopleChanged && !rewriteOpen && (
             <div data-testid="note-people-changed" className="pointer-events-auto mx-auto mt-3 flex w-fit max-w-[calc(100%-32px)] items-center gap-3 rounded-xl border border-line bg-float ps-4 pe-2.5 py-2 text-[13px] shadow-[var(--shadow)]">
               <div className="flex min-w-0 flex-wrap items-center gap-3">

@@ -2,7 +2,7 @@ import { utilityProcess } from 'electron'
 import { createRequire } from 'node:module'
 import { dirname } from 'node:path'
 import type { TellApart } from './index'
-import type { VoicesEvent } from './worker'
+import type { EmbedRequest, VoicesEvent } from './worker'
 
 /**
  * Where sherpa-onnx's addon and the libraries beside it are on disk (outside app.asar, see asarUnpack), or undefined
@@ -26,7 +26,7 @@ export function workerEnv(env: NodeJS.ProcessEnv, platform: string = process.pla
  * recording started on a small Mac, the meeting deleted): the process is killed and this rejects.
  * workerPath: the worker's bundle (out/main/voices.js).
  */
-export const voicesProcess = (workerPath: string, log: (msg: string) => void = (s) => console.info(s)): TellApart => (request, onProgress, signal) => new Promise((resolve, reject) => {
+export const voicesProcess = (workerPath: string, log: (msg: string) => void = (s) => console.info(s)): TellApart => (request, signal) => new Promise((resolve, reject) => {
   if (signal.aborted) { reject(new Error('stopped')); return }
   const proc = utilityProcess.fork(workerPath, [], { serviceName: 'Yogurt Voices', env: workerEnv(process.env) })
   let done = false, logged = 0
@@ -34,14 +34,25 @@ export const voicesProcess = (workerPath: string, log: (msg: string) => void = (
   const stop = () => end(() => reject(new Error('stopped')))
   signal.addEventListener('abort', stop)
   proc.on('message', (e: VoicesEvent) => {
-    if (e.type === 'progress' || e.type === 'grouping') {
-      onProgress(e)
-      if (e.type === 'progress' && e.seconds - logged >= 600) { logged = e.seconds; log(`voices: ${Math.round(e.seconds / 60)} min read`) }
-      return
-    }
+    // main.log says how far a long recording has been read, every ten minutes of it
+    if (e.type === 'progress') { if (e.seconds - logged >= 600) { logged = e.seconds; log(`voices: ${Math.round(e.seconds / 60)} min read`) } return }
     if (e.type === 'result') end(() => resolve(e))
-    else end(() => reject(new Error(e.message)))
+    else end(() => reject(new Error(e.type === 'error' ? e.message : 'an answer that was not asked for')))
   })
+  proc.on('exit', code => end(() => reject(new Error(`the voices process ended (${code})`))))
+  proc.postMessage(request)
+})
+
+/**
+ * A round of embedding while a meeting is recorded (precompute.ts): the same worker in a process of its own, there
+ * for the round only. The model loads in a tenth of a second, so nothing is kept loaded between rounds: about 270 MB
+ * for the seconds a round takes, and none the rest of the time.
+ */
+export const embedProcess = (workerPath: string) => (request: EmbedRequest): Promise<Array<[string, Float32Array]>> => new Promise((resolve, reject) => {
+  const proc = utilityProcess.fork(workerPath, [], { serviceName: 'Yogurt Voices', env: workerEnv(process.env) })
+  let done = false
+  const end = (fn: () => void) => { if (done) return; done = true; proc.kill(); fn() }
+  proc.on('message', (e: VoicesEvent) => end(() => (e.type === 'embedded' ? resolve(e.windows) : reject(new Error(e.type === 'error' ? e.message : 'an answer that was not asked for')))))
   proc.on('exit', code => end(() => reject(new Error(`the voices process ended (${code})`))))
   proc.postMessage(request)
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clusterVoices, kmeans } from '../src/main/voices/cluster'
+import { clusterVoices, clusterVoicesWith, kmeans, spectral } from '../src/main/voices/cluster'
 import { nameVoices, voiceOfLines, type NamedLine } from '../src/main/voices/assign'
 import { placeShort, shortWindow, voiceTurns, RATE, SHORT_WIN_S, type Engine } from '../src/main/voices/run'
 import { foldSmall, VOICE_MIN_MS } from '../src/main/voices/floor'
@@ -45,6 +45,16 @@ describe('clusterVoices', () => {
   it('comes out the same each time', () => {
     const { emb } = voices([50, 40, 30])
     expect(clusterVoices(emb)).toEqual(clusterVoices(emb))
+  })
+  it('with its levels worked out side by side the answer is the same, whatever order they finish in', async () => {
+    for (const sizes of [[80, 60], [90, 70, 50], [150]]) {
+      const { emb } = voices(sizes)
+      let n = 0
+      // later levels answer first
+      const level = (affinity: number[][], p: number) => new Promise<ReturnType<typeof spectral>>((r) => setTimeout(() => r(spectral(affinity, p)), 20 - 2 * n++))
+      expect(await clusterVoicesWith(emb, undefined, level)).toEqual(clusterVoices(emb))
+    }
+    expect(await clusterVoicesWith([], undefined, async () => { throw new Error('not asked') })).toEqual({ count: 0, labels: [] })
   })
   it('handles nothing and almost nothing', () => {
     expect(clusterVoices([])).toEqual({ count: 0, labels: [] })

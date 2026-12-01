@@ -79,8 +79,9 @@ import { FakeEngine } from './notes/fake'
 import { hookNotes } from './notes'
 import { hookVoices } from './voices'
 import { voiceModel } from './voices/model'
+import { hookPrecompute } from './voices/precompute'
 import { passedMeetings } from './voices/passed'
-import { voicesProcess } from './voices/process'
+import { embedProcess, voicesProcess } from './voices/process'
 import { hookReadAhead, readAheadAllowed } from './notes/readAhead'
 import { createQueue, isSmallMac, notesMemory } from './notes/queue'
 import type { ContextChip } from '../shared/askContext'
@@ -869,13 +870,21 @@ app.whenReady().then(() => {
   const fetchVoiceModel = () => { if (setup.state.phase === 'ready') void voicesModel.ensure().then(() => voices.catchUp()) }
   setup.onState(fetchVoiceModel)
   speakersApartOn = fetchVoiceModel
+  // the slow part, listening, is done while the meeting records, so little is left when it stops (voices/precompute.ts).
+  // Not on a small Mac: the speech models need its memory while it records, and the pass does it all afterwards
+  const early = hookPrecompute({
+    store, on: () => !isFake() && !smallMac && speakersApart(), model: voicesModel.path, backlogMs: transcriptionBacklogMs,
+    onStart: onMeetingStart, onStop: onMeetingStop,
+    onAudio: (fn) => onCaptureStart((c, id) => fn(id, (cb) => c.on('pcm', (track, ms, samples) => cb(track, ms, samples)))),
+    embed: embedProcess(join(__dirname, 'voices.js')), dirOf: (id) => join(userDataDir(), 'meetings', id),
+  })
   const voices = hookVoices({
+    early,
     store, queue, on: speakersApart, model: voicesModel.path, off: isFake() && process.env.YOGURT_FAKE_VOICES !== '1', fake: isFake(),
     trackFile: (id, track) => trackFile(meetingDir(id), track, audioKinds),
     passed: passedMeetings(join(userDataDir(), 'voices-passed.json')),
     meetings: () => store.meetings({ limit: 1000 }).filter(m => m.state === 'stopped' || m.state === 'done').map(m => m.id),
     helper: audioHelperPath, tellApart: voicesProcess(join(__dirname, 'voices.js')),
-    progress: (v) => win?.webContents.send('voices:progress', v),
     changed: (id) => { win?.webContents.send('transcript:speakers', id); sendWidgetTranscript('transcript:speakers', id); win?.webContents.send('meetings:changed'); notes.applyPeople(id) },
   })
   // every finished meeting, whenever its summary is written (or never): once its transcript and the call's names are in.
@@ -1133,7 +1142,6 @@ app.whenReady().then(() => {
   // notes only for a meeting that exists: saving one for an unknown id would throw (its row must exist)
   const known = (id: unknown): id is string => isId(id) && !!store.meeting(id)
   ipcMain.handle('notes:get', (_e, id: unknown) => (isId(id) ? notes.view(id) : undefined))
-  ipcMain.handle('voices:progress', (_e, id: unknown) => (isId(id) ? voices.progress(id) : null))
   const saveEdit = (id: unknown, side: unknown, md: unknown, revision: unknown): NoteSaveResult => {
     if (!isId(id) || typeof md !== 'string' || !Number.isSafeInteger(revision) || Number(revision) < 1 || (side !== 'mine' && side !== 'enhanced')) return { revision: Number(revision) || 0, status: 'failed', retained: false }
     return side === 'mine' ? notes.setMine(id, md, Number(revision)) : notes.setEnhanced(id, md, Number(revision))

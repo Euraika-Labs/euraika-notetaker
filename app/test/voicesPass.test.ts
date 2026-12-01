@@ -10,7 +10,6 @@ import { voiceModel } from '../src/main/voices/model'
 import { nativeDir, workerEnv } from '../src/main/voices/process'
 import { tellsSpeakersApart } from '../src/main/settings'
 import type { DownloadDeps } from '../src/main/downloader'
-import type { VoicesProgress } from '../src/shared/types'
 import bundled from '../../catalog/catalog.json'
 import licenses from '../../catalog/licenses.json'
 
@@ -40,19 +39,19 @@ function setup(o: { tellApart?: TellApart; on?: () => boolean; model?: () => str
     ...(o.room ? [] : speakers).map((speaker, i) => ({ meetingId: m.id, track: 'them' as const, startMs: 1000 + i * 2000, endMs: 2800 + i * 2000, text: `Line ${i + 1}.`, speaker })),
   ])
   const queue = createQueue({ recording: o.recording ?? (() => false), smallMac: o.smallMac ?? false })
-  const changed: string[] = [], progress: VoicesProgress[] = [], logs: string[] = []
+  const changed: string[] = [], logs: string[] = []
   const passed = o.passed ?? new Map<string, number>()
   const asked: Array<Parameters<TellApart>[0]> = []
-  const tellApart: TellApart = (request, onProgress, signal) => { asked.push(request); return (o.tellApart ?? twoVoices)(request, onProgress, signal) }
+  const tellApart: TellApart = (request, signal) => { asked.push(request); return (o.tellApart ?? twoVoices)(request, signal) }
   const voices = hookVoices({
     store, queue, on: o.on ?? (() => true), model: o.model ?? (() => '/models/voices/voice.onnx'),
     trackFile: (_id, track) => (o.audio ? o.audio(track) : `/meetings/${track}.ogg`), helper: () => '/bin/yogurt-audio', tellApart,
     passed: { version: (id) => passed.get(id), add: (id, version) => { passed.set(id, version) } }, meetings: () => store.meetings({ limit: 50 }).map((x) => x.id),
-    changed: (id) => changed.push(id), progress: (v) => progress.push(v), log: (s) => logs.push(s), summaryWaitMs: o.summaryWaitMs,
+    changed: (id) => changed.push(id), log: (s) => logs.push(s), summaryWaitMs: o.summaryWaitMs,
   })
   const them = () => store.segments(m.id).filter((s) => s.track === 'them').map((s) => s.speaker)
   const mic = () => store.segments(m.id).filter((s) => s.track === 'me').map((s) => s.speaker)
-  return { store, m, queue, voices, changed, progress, logs, asked, them, mic, passed }
+  return { store, m, queue, voices, changed, logs, asked, them, mic, passed }
 }
 
 describe('telling the voices of a finished meeting apart', () => {
@@ -63,11 +62,10 @@ describe('telling the voices of a finished meeting apart', () => {
     expect(s.store.segments(s.m.id).find((x) => x.track === 'me')?.speaker).toBeNull()
     expect(s.changed).toEqual([s.m.id])
     expect(s.asked[0]).toMatchObject({ file: '/meetings/them.ogg', helper: '/bin/yogurt-audio', embedding: '/models/voices/voice.onnx' })
-    expect(s.progress.at(-1)).toEqual({ meetingId: s.m.id, phase: 'done' })
   })
   it("never changes a line that has a name, also one that got its name from the call app while this ran", async () => {
     let late!: () => void
-    const s = setup({ speakers: ['Priya Nair', null, null, null], tellApart: async (r, p, signal) => { late(); return twoVoices(r, p, signal) } })
+    const s = setup({ speakers: ['Priya Nair', null, null, null], tellApart: async (r, signal) => { late(); return twoVoices(r, signal) } })
     // the call app's last look names the second line while the voices are being told apart
     late = () => s.store.setSegmentSpeakers([{ id: s.store.segments(s.m.id).filter((x) => x.track === 'them')[1].id, speaker: 'Dana Lund' }])
     await s.voices.run(s.m.id)
@@ -105,7 +103,7 @@ describe('telling the voices of a finished meeting apart', () => {
   it('goes through the model queue: never next to a notes job', async () => {
     const order: string[] = []
     let release!: () => void
-    const s = setup({ tellApart: async (r, p, signal) => { order.push('voices'); return twoVoices(r, p, signal) } })
+    const s = setup({ tellApart: async (r, signal) => { order.push('voices'); return twoVoices(r, signal) } })
     const summary = s.queue.enqueue(async () => { order.push('summary starts'); await new Promise<void>((r) => { release = r }); order.push('summary ends') }, 'enhance', 'other')
     const run = s.voices.run(s.m.id)
     await wait(20)
@@ -116,16 +114,14 @@ describe('telling the voices of a finished meeting apart', () => {
   it('on a small Mac a recording that starts stops it, and it runs again once the recording is over', async () => {
     let recording = false, tries = 0
     const stopped: boolean[] = []
-    const s = setup({ recording: () => recording, smallMac: true, tellApart: (r, p, signal) => new Promise((resolve, reject) => {
-      if (++tries === 2) return resolve(twoVoices(r, p, signal))
+    const s = setup({ recording: () => recording, smallMac: true, tellApart: (r, signal) => new Promise((resolve, reject) => {
+      if (++tries === 2) return resolve(twoVoices(r, signal))
       signal.addEventListener('abort', () => { stopped.push(true); reject(new Error('stopped')) })
     }) })
     const run = s.voices.run(s.m.id)
     await until(() => expect(tries).toBe(1))
     recording = true; s.queue.recordingChanged()
     await until(() => expect(stopped).toEqual([true]))
-    // the bar goes while it waits
-    expect(s.progress.at(-1)).toEqual({ meetingId: s.m.id, phase: 'done' })
     expect(s.them()).toEqual([null, null, null, null])
     recording = false; s.queue.recordingChanged()
     await run
@@ -137,7 +133,6 @@ describe('telling the voices of a finished meeting apart', () => {
     await expect(s.voices.run(s.m.id)).resolves.toBeUndefined()
     await expect(s.voices.forSummary(s.m.id)).resolves.toBeUndefined()
     expect(s.them()).toEqual([null, null, null, null])
-    expect(s.progress.at(-1)).toEqual({ meetingId: s.m.id, phase: 'done' })
   })
 })
 
@@ -257,9 +252,9 @@ describe('the summary waits for the voices, but not for long', () => {
   it('a slow pass is put behind the summary, and its labels land afterwards', async () => {
     const order: string[] = []
     let tries = 0
-    const s = setup({ summaryWaitMs: 30, tellApart: (r, p, signal) => new Promise((resolve, reject) => {
+    const s = setup({ summaryWaitMs: 30, tellApart: (r, signal) => new Promise((resolve, reject) => {
       order.push(`voices ${++tries}`)
-      if (tries === 2) return resolve(twoVoices(r, p, signal))
+      if (tries === 2) return resolve(twoVoices(r, signal))
       signal.addEventListener('abort', () => reject(new Error('stopped')))
     }) })
     await s.voices.forSummary(s.m.id)
@@ -396,15 +391,5 @@ describe("where the worker finds sherpa-onnx's libraries", () => {
     expect(workerEnv({}, 'linux', '/x/sherpa').LD_LIBRARY_PATH).toBe('/x/sherpa')
     const env = { PATH: '/bin' }
     expect(workerEnv(env, 'darwin', '/x/sherpa')).toBe(env)
-  })
-})
-
-describe('the progress bar while voices are told apart', () => {
-  it('is drawn with the transcript only: the summary\'s tab keeps its own waiting state and says nothing of voices', () => {
-    const note = readFileSync(join(__dirname, '../src/renderer/src/screens/Note.tsx'), 'utf8')
-    const drawn = note.split('\n').filter((l) => l.includes('<VoicesProgressBar'))
-    expect(drawn).toHaveLength(1)
-    expect(drawn[0]).toContain("primary === 'transcript' && <VoicesProgressBar")
-    expect(drawn[0]).toContain('!recording')
   })
 })
