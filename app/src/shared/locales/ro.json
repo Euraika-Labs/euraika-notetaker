@@ -907,5 +907,10 @@
   "Tell speakers apart": "Deosebește vorbitorii",
   "Beta": "Beta",
   "Try things we’re still working on. They may change or have rough edges.": "Încearcă lucruri la care încă lucrăm. Se pot schimba sau pot avea mici neajunsuri.",
-  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "După o întâlnire, Yogurt deosebește oamenii după voce și îi etichetează Speaker 1, Speaker 2 și așa mai departe. Totul se întâmplă pe acest computer. Activarea descarcă un model mic, de aproximativ 100 MB."
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "După o întâlnire, Yogurt deosebește oamenii după voce și îi etichetează Speaker 1, Speaker 2 și așa mai departe. Totul se întâmplă pe acest computer. Activarea descarcă un model mic, de aproximativ 100 MB.",
+  "The voice model is downloading ({percent}).": "Modelul vocal se descarcă ({percent}).",
+  "Waiting to download": "În așteptarea descărcării",
+  "Downloading · {percent}": "Se descarcă · {percent}",
+  "Ready": "Gata",
+  "Couldn't download": "Descărcarea a eșuat"
 }

@@ -51,6 +51,11 @@ export type YogurtApi = {
     downloadUpgrade(): Promise<void>
     removeUpgrade(): Promise<void>
   }
+  voiceModel: {
+    state(): Promise<import('./beta').VoiceModelState>
+    onState(cb: (state: import('./beta').VoiceModelState) => void): () => void
+    retry(): Promise<void>
+  }
   /** the "Take notes?" and "Stop recording?" card */
   prompt: {
     state(): Promise<PromptView | null>

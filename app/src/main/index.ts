@@ -669,9 +669,9 @@ app.whenReady().then(() => {
   if (calendarLinks) setCalendarLinkSource(calendarLinks, { alongside: !caps.calendarLink })
   const usedGranola = isFake() ? process.env.YOGURT_FAKE_GRANOLA === '1' : granolaUsed()
   // set once the voice model's download exists, further down
-  let speakersApartOn: (() => void) | undefined
+  let speakersApartChanged: (() => void) | undefined
   const preferences = hookPreferences({
-    betaChanged: (key, on) => { if (key === 'tellSpeakersApart' && on) speakersApartOn?.() },
+    betaChanged: (key) => { if (key === 'tellSpeakersApart') speakersApartChanged?.() },
     detectionChanged: on => detectionChanged(on),
     usedGranola,
     recordingPillChanged: on => recordingPillChanged(on),
@@ -865,11 +865,17 @@ app.whenReady().then(() => {
   // off unless turned on in Settings → Beta (a test asks for its stand-in with YOGURT_FAKE_VOICES)
   const speakersApart = () => tellsSpeakersApart(loadSettings(settingsFile)) || (isFake() && process.env.YOGURT_FAKE_VOICES === '1')
   // its model comes in the background once recording works, like the other models after the first (never in fake mode)
-  const voicesModel = voiceModel({ item: bundledCatalog.voices, dir: modelsFolder(), download: modelDownloads(), on: () => !isFake() && speakersApart() })
+  const voicesModel = voiceModel({
+    item: bundledCatalog.voices, dir: modelsFolder(), download: modelDownloads(), on: speakersApart,
+    ready: () => !isFake() && setup.state.phase === 'ready',
+    changed: state => win?.webContents.send('voices:state', state),
+  })
   // once it is here, meetings recorded earlier whose recording is still on the computer are told apart by themselves
   const fetchVoiceModel = () => { if (setup.state.phase === 'ready') void voicesModel.ensure().then(() => voices.catchUp()) }
   setup.onState(fetchVoiceModel)
-  speakersApartOn = fetchVoiceModel
+  speakersApartChanged = () => { win?.webContents.send('voices:state', voicesModel.state()); fetchVoiceModel() }
+  ipcMain.handle('voices:state', () => voicesModel.state())
+  ipcMain.handle('voices:retry', () => { void voicesModel.retry().then(() => voices.catchUp()) })
   // the slow part, listening, is done while the meeting records, so little is left when it stops (voices/precompute.ts).
   // Not on a small Mac: the speech models need its memory while it records, and the pass does it all afterwards
   const early = hookPrecompute({

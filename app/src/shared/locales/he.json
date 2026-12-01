@@ -900,5 +900,10 @@
   "Tell speakers apart": "הבחנה בין דוברים",
   "Beta": "בטא",
   "Try things we’re still working on. They may change or have rough edges.": "נסו דברים שאנחנו עדיין עובדים עליהם. הם עשויים להשתנות או להיות לא מלוטשים.",
-  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "אחרי פגישה, Yogurt מבחין בין האנשים לפי הקול שלהם ומסמן אותם Speaker 1,‏ Speaker 2 וכן הלאה. הכול קורה במחשב הזה. הפעלה מורידה מודל קטן, כ-100 מ״ב."
+  "After a meeting, Yogurt tells people apart by their voices and labels them Speaker 1, Speaker 2 and so on. It all happens on this computer. Turning this on downloads a small model, about 100 MB.": "אחרי פגישה, Yogurt מבחין בין האנשים לפי הקול שלהם ומסמן אותם Speaker 1,‏ Speaker 2 וכן הלאה. הכול קורה במחשב הזה. הפעלה מורידה מודל קטן, כ-100 מ״ב.",
+  "The voice model is downloading ({percent}).": "מודל הקול יורד ({percent}).",
+  "Waiting to download": "ממתין להורדה",
+  "Downloading · {percent}": "בהורדה · {percent}",
+  "Ready": "מוכן",
+  "Couldn't download": "ההורדה נכשלה"
 }
