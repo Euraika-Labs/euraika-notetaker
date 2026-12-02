@@ -52,3 +52,11 @@ ios/YogurtKit/.swiftpm/
 docs/superpowers/
 AGENTS.md
 CLAUDE.md
+
+# Android
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.kotlin/
+*.keystore
+*.jks
