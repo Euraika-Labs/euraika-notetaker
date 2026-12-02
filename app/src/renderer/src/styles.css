@@ -19,12 +19,12 @@
   --ink: #23242A;
   --muted: #6E6F7B;
   --line: #E6E6EC;
-  --accent: #6F00FF;
-  --primary: #6F00FF;
+  --accent: #001C3A;
+  --primary: var(--accent);
   --primary-hover: color-mix(in srgb, var(--primary) 92%, black);
   --focus: var(--accent);
-  /* The recording pill is dark in both themes, so its accent stays the light brand purple. */
-  --pill-accent: #B780FF;
+  /* The recording pill is dark in both themes, so its accent stays Euraika Gold. */
+  --pill-accent: #F4A616;
   --primary-ink: #FFFFFF;
   --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--bg));
   --status-live: #416D48;
@@ -47,7 +47,8 @@
     --ink: #EEEFF4;
     --muted: #9A9BA9;
     --line: #32333D;
-    --accent: #B780FF;
+    --accent: #F4A616;
+    --primary-ink: #001C3A;
     --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--bg));
     --status-live: #AED4B5;
     --danger: #F28798;

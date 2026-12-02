@@ -1,8 +1,8 @@
-# Yogurt for iPhone
+# Euraika-Notetaker for iPhone
 
-Yogurt on your iPhone works on its own: it records, writes the transcript and draft notes, searches and answers questions, all on the phone. If you also use Yogurt on your computer, the two connect over your Wi-Fi and stay in sync. Nothing goes through the internet.
+Euraika-Notetaker on your iPhone works on its own: it records, writes the transcript and draft notes, searches and answers questions, all on the phone. If you also use Yogurt on your computer, the two connect over your Wi-Fi and stay in sync. Nothing goes through the internet.
 
-There's no App Store version yet. You install it yourself from Xcode onto your own iPhone.
+There's no public App Store release yet. Internal TestFlight builds are used for validation before App Review.
 
 ## What you need
 
@@ -17,7 +17,7 @@ There's no App Store version yet. You install it yourself from Xcode onto your o
 2. **Plug in your iPhone** and unlock it. Tap **Trust** if it asks.
 3. **Turn on Developer Mode** on the iPhone: Settings → Privacy & Security → Developer Mode → on. The iPhone restarts; confirm when it asks. (The option shows up after the iPhone has been plugged into Xcode once.)
 4. **Open the project:** double-click `ios/Yogurt.xcodeproj` in this repository.
-5. **Pick your team:** click **Yogurt** at the top of the file list, then the **Yogurt** target, then **Signing & Capabilities**. Under Team, choose `2JNSQVN3N8` if it's yours, otherwise your own name (Personal Team). If Xcode says the bundle identifier is taken, change `so.yogurt.ios` to something of your own, like `so.yogurt.ios.yourname`.
+5. **Pick your team:** click **Yogurt** at the top of the file list, then the **Yogurt** target, then **Signing & Capabilities**. The project is configured for team `6PN95G2SDA` and bundle identifier `net.euraika.notetaker`. To publish under another team, choose that team and register a unique bundle identifier of your own.
 6. **Pick your iPhone** in the device menu at the top of the window.
 7. Click **Run** (the play button, or Cmd-R). The first build takes a few minutes.
 8. The first time, the iPhone won't open the app until you trust yourself as a developer: Settings → General → VPN & Device Management → your Apple Account → **Trust**. Then tap Yogurt.
@@ -66,7 +66,7 @@ UDID=$(xcrun simctl create yogurt-shots com.apple.CoreSimulator.SimDeviceType.iP
 xcrun simctl boot $UDID && xcrun simctl bootstatus $UDID -b
 xcrun simctl install $UDID /tmp/yogurt-sim/Build/Products/Debug-iphonesimulator/Yogurt.app
 xcrun simctl ui $UDID appearance dark        # or light
-xcrun simctl launch $UDID so.yogurt.ios -onboarded YES -sample YES -openAsk "What did we decide about pricing?"
+xcrun simctl launch $UDID net.euraika.notetaker -onboarded YES -sample YES -openAsk "What did we decide about pricing?"
 sleep 5 && xcrun simctl io $UDID screenshot ask.png
 xcrun simctl delete $UDID                    # when done (shut it down first)
 ```

@@ -11,13 +11,13 @@ const helper = findHelper();
 if (!helper) {
   offline(
     process.env.YOGURT_MCP_HELPER &&
-      `YOGURT_MCP_HELPER is set to ${process.env.YOGURT_MCP_HELPER}, and there is no program there. Remove it to use the installed Yogurt, then restart this app.`,
+      `YOGURT_MCP_HELPER is set to ${process.env.YOGURT_MCP_HELPER}, and there is no program there. Remove it to use the installed Euraika-Notetaker, then restart this app.`,
   );
 } else {
   // it never started, so nothing was read from the AI app yet
   const broken = () =>
     offline(
-      `Yogurt's helper at ${helper} couldn't be started. Installing Yogurt again from ${DOWNLOAD} should fix it. Then restart this app.`,
+      `Euraika-Notetaker's helper at ${helper} couldn't be started. Installing Euraika-Notetaker again from ${DOWNLOAD} should fix it. Then restart this app.`,
     );
   try {
     const child = spawn(helper, process.argv.slice(2), {

@@ -8,6 +8,8 @@ import {
 import { refusal, states, YogurtError } from "./errors";
 
 export const helperPath =
+  "/Applications/Euraika-Notetaker.app/Contents/Resources/bin/yogurt-mcp";
+const legacyHelperPath =
   "/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp";
 export type Call = (
   name: string,
@@ -20,17 +22,23 @@ type Options = { server: StdioServerParameters; timeout?: number };
 // Each operation owns its helper so navigation, errors, and timeouts cannot leave a relay behind.
 export function createCaller(options?: Options): Call {
   return async (name, args = {}, signal) => {
+    let command = options?.server.command ?? helperPath;
     if (!options) {
       if (process.env.NODE_ENV === "test")
         throw new Error("Tests must provide a stub MCP server.");
       try {
-        await access(helperPath, constants.X_OK);
+        await access(command, constants.X_OK);
       } catch {
-        throw new YogurtError(states.missing);
+        try {
+          await access(legacyHelperPath, constants.X_OK);
+          command = legacyHelperPath;
+        } catch {
+          throw new YogurtError(states.missing);
+        }
       }
     }
     signal?.throwIfAborted();
-    const server = options?.server ?? { command: helperPath };
+    const server = options?.server ?? { command };
     const transport = new StdioClientTransport({
       ...server,
       env: { ...server.env, YOGURT_MCP_NO_LAUNCH: "1" },

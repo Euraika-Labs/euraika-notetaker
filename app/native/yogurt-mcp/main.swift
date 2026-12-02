@@ -12,19 +12,26 @@ signal(SIGPIPE, SIG_IGN)
 func fail(_ s: String) -> Never { FileHandle.standardError.write((s + "\n").data(using: .utf8)!); exit(1) }
 
 let env = ProcessInfo.processInfo.environment
-let profile = env["YOGURT_USER_DATA"] ?? (NSHomeDirectory() + "/Library/Application Support/Yogurt")
-let path = profile + "/mcp.sock"
-/// Yogurt leaves this in the profile when the person quits it, and removes it when they open it again (#147)
-let quitMarker = profile + "/" + "quit-by-user"
-func quitByPerson() -> Bool { FileManager.default.fileExists(atPath: quitMarker) }
+let QUIT_MARKER = "quit-by-user"
+func defaultProfile() -> String {
+  let base = NSHomeDirectory() + "/Library/Application Support"
+  let current = base + "/Euraika-Notetaker", legacy = base + "/Yogurt"
+  let fm = FileManager.default
+  return fm.fileExists(atPath: current) || !fm.fileExists(atPath: legacy) ? current : legacy
+}
+func profile() -> String { env["YOGURT_USER_DATA"] ?? defaultProfile() }
+/// Recomputed for every connection: launching the app may rename Yogurt to Euraika-Notetaker.
+func socketPath() -> String { profile() + "/mcp.sock" }
+func quitByPerson() -> Bool { FileManager.default.fileExists(atPath: profile() + "/" + QUIT_MARKER) }
 
 func connectOnce() -> Int32? {
   let fd = socket(AF_UNIX, SOCK_STREAM, 0)
   if fd < 0 { return nil }
   var addr = sockaddr_un()
   addr.sun_family = sa_family_t(AF_UNIX)
+  let path = socketPath()
   let bytes = Array(path.utf8)
-  guard bytes.count < MemoryLayout.size(ofValue: addr.sun_path) else { fail("Yogurt's folder path is too long for its connection.") }
+  guard bytes.count < MemoryLayout.size(ofValue: addr.sun_path) else { fail("Euraika-Notetaker's folder path is too long for its connection.") }
   withUnsafeMutableBytes(of: &addr.sun_path) { buf in for (i, b) in bytes.enumerated() { buf[i] = b }; buf[bytes.count] = 0 }
   let ok = withUnsafePointer(to: &addr) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { connect(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) } }
   if ok == 0 { return fd }
@@ -54,16 +61,23 @@ func waitForYogurt(tries: Int) -> Int32? {
 var fd = connectOnce()
 if fd == nil && env["YOGURT_MCP_NO_LAUNCH"] == nil {
   // the person quit Yogurt: an AI app doesn't bring it back until they open it themselves (#147)
-  if quitByPerson() { fail("Yogurt is closed. Open Yogurt to use your meetings.") }
+  if quitByPerson() { fail("Euraika-Notetaker is closed. Open Euraika-Notetaker to use your meetings.") }
   // -g: in the background, so starting a chat never pulls Yogurt in front; --hidden: and Yogurt opens no window (#54)
   // --started-by=ai-app: and it watches for no calls until the person opens it (#147)
   let open = Process()
   open.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-  open.arguments = ["-g", "-b", "so.yogurt.app", "--args", "--hidden", "--started-by=ai-app"]
+  open.arguments = ["-g", "-b", "net.euraika.notetaker", "--args", "--hidden", "--started-by=ai-app"]
   try? open.run(); open.waitUntilExit()
+  if open.terminationStatus != 0 {
+    // Existing installations keep working while the user moves to the new app identity.
+    let legacy = Process()
+    legacy.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+    legacy.arguments = ["-g", "-b", "so.yogurt.app", "--args", "--hidden", "--started-by=ai-app"]
+    try? legacy.run(); legacy.waitUntilExit()
+  }
   fd = waitForYogurt(tries: 60)
 }
-guard let first = fd else { fail("Yogurt isn't running, and it couldn't be opened. Open Yogurt, then try again.") }
+guard let first = fd else { fail("Euraika-Notetaker isn't running, and it couldn't be opened. Open Euraika-Notetaker, then try again.") }
 
 // sock and initialize change together, under state
 let state = NSCondition()

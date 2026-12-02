@@ -5,7 +5,7 @@ import UIKit
 import UserNotifications
 import YogurtKit
 
-private let log = Logger(subsystem: "so.yogurt.ios", category: "recording")
+private let log = Logger(subsystem: "net.euraika.notetaker", category: "recording")
 
 /// Where recordings made on this iPhone are kept until the computer has them.
 enum RecordingsFolder {

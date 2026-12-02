@@ -69,14 +69,14 @@ function PhoneSection() {
       <TriangleAlert size={18} aria-hidden="true" />
       <div className="phone-network-copy">
         {globalThis.window?.yogurt?.platform === 'darwin' ? <>
-          <p className="phone-network-title">{t('Yogurt needs Local Network access')}</p>
-          <p className="phone-network-body">{t('Allow Yogurt in Local Network settings. If it isn’t listed, restart Yogurt.')}</p>
+          <p className="phone-network-title">{t('Euraika-Notetaker needs Local Network access')}</p>
+          <p className="phone-network-body">{t('Allow Euraika-Notetaker in Local Network settings. If it isn’t listed, restart Euraika-Notetaker.')}</p>
           <button type="button" data-settings-item data-testid="phone-network-settings" className="workspace-button" onClick={() => void window.yogurt.companion.openNetworkSettings().catch(() => {})}>{t('Open Privacy & Security settings')}</button>
-        </> : <p>{t("Your iPhone can't see this computer. Allow Yogurt through your firewall on private networks.")}</p>}
+        </> : <p>{t("Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.")}</p>}
       </div>
     </div>
-  const notice = status?.error === 'keychain' ? t("Yogurt couldn't reach this computer's secure storage, so it can't pair right now.")
-    : failed || status?.error === 'listen' ? t("Yogurt couldn't start pairing. Try again.")
+  const notice = status?.error === 'keychain' ? t("Euraika-Notetaker couldn't reach this computer's secure storage, so it can't pair right now.")
+    : failed || status?.error === 'listen' ? t("Euraika-Notetaker couldn't start pairing. Try again.")
     : status?.pairingClosed === 'tooMany' ? t('Too many wrong codes. Start pairing again.')
     : status?.pairingClosed === 'expired' ? t('The code ran out. Start pairing again.')
     : ''
@@ -87,7 +87,7 @@ function PhoneSection() {
     <div className="settings-group">
       {pairing ? <div data-testid="phone-pairing" className="settings-row">
         <div className="settings-row-copy">
-          <p className="settings-label">{t('Open Yogurt on your iPhone and type this code')}</p>
+          <p className="settings-label">{t('Open Euraika-Notetaker on your iPhone and type this code')}</p>
           <p data-testid="phone-code" dir="ltr" aria-label={pairing.code.split('').join(' ')} className="my-2 flex gap-3 font-mono text-[28px] leading-[36px] font-semibold tracking-[0.12em] tabular-nums">
             <span>{pairing.code.slice(0, 3)}</span><span>{pairing.code.slice(3)}</span>
           </p>
@@ -105,7 +105,7 @@ function PhoneSection() {
               {status.connected && <span data-testid="phone-live-dot" aria-hidden="true" className="phone-live-dot inline-block size-2 shrink-0 rounded-full" style={{ backgroundColor: 'var(--status-live)' }} />}
               {status.connected ? t('Connected') : paired.lastSeen == null ? t('Not connected yet') : lastSeen(paired.lastSeen, now)}
             </p>}
-          {status.error === 'listen' && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{t("Your iPhone can't reach this computer right now. Try restarting Yogurt.")}</p>}
+          {status.error === 'listen' && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{t("Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.")}</p>}
         </div>
         {confirming ? <div className="flex shrink-0 gap-2">
           <button type="button" data-testid="phone-unpair-cancel" disabled={busy} onClick={() => setConfirming(false)} className="workspace-button">{t('Cancel')}</button>
@@ -116,7 +116,7 @@ function PhoneSection() {
       : <div data-testid="phone-unpaired" className="settings-row">
         <Smartphone size={16} aria-hidden="true" className="shrink-0 text-muted" />
         <div className="settings-row-copy">
-          <p className="settings-label">{t('Already have Yogurt on your iPhone?')}</p>
+          <p className="settings-label">{t('Already have Euraika-Notetaker on your iPhone?')}</p>
           {notice && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{notice}</p>}
         </div>
         {status?.error !== 'keychain' && pairButton}

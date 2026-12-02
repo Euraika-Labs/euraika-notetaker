@@ -34,7 +34,7 @@ const meetings = [
 ];
 if (scenario === "closed") {
   process.stderr.write(
-    "Yogurt isn't running, and it couldn't be opened. Open Yogurt, then try again.\n",
+    "Euraika-Notetaker isn't running, and it couldn't be opened. Open Euraika-Notetaker, then try again.\n",
   );
   process.exit(1);
 }
@@ -72,7 +72,7 @@ input.on("line", (line) => {
     send(
       message.id,
       content(
-        "Yogurt has connecting AI apps turned off. The person can turn it on in Yogurt: Settings, AI apps.",
+        "Euraika-Notetaker has connecting AI apps turned off. The person can turn it on in Euraika-Notetaker: Settings, AI apps.",
         true,
       ),
     );
@@ -82,7 +82,7 @@ input.on("line", (line) => {
     send(
       message.id,
       content(
-        'Yogurt lets AI apps read meetings but not change them. The person can allow changes in Yogurt: Settings, AI apps, "Let AI apps make changes".',
+        'Euraika-Notetaker lets AI apps read meetings but not change them. The person can allow changes in Euraika-Notetaker: Settings, AI apps, "Let AI apps make changes".',
         true,
       ),
     );
@@ -182,7 +182,7 @@ input.on("line", (line) => {
         send(
           message.id,
           content(
-            "Yogurt can't read the calendar (it has no access). The person can connect it in Yogurt: Settings, Calendars.",
+            "Euraika-Notetaker can't read the calendar (it has no access). The person can connect it in Euraika-Notetaker: Settings, Calendars.",
           ),
         );
         return;
@@ -233,7 +233,7 @@ input.on("line", (line) => {
       send(
         message.id,
         content(
-          'Stopped recording "Community garden". Yogurt is finishing the transcript and writing the summary.',
+          'Stopped recording "Community garden". Euraika-Notetaker is finishing the transcript and writing the summary.',
         ),
       );
       return;

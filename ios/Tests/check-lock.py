@@ -31,15 +31,18 @@ mark = story.find('.//imageView[@id="launch-symbol"]')
 assert mark.get('image') == 'LaunchMark'
 width = float(re.search(r'static let width: CGFloat = ([\d.]+)',source).group(1))
 assert float(mark.find('.//constraint[@id="symbol-width"]').get('constant')) == width == 48
-assert abs(float(mark.find('.//constraint[@id="symbol-height"]').get('constant'))-width*325.014519338/363)<1e-6
+assert float(mark.find('.//constraint[@id="symbol-height"]').get('constant')) == width, 'The Euraika mark is square'
 for ident in ('symbol-center-x','symbol-center-y',*(f'background-{edge}' for edge in ('top','bottom','leading','trailing'))):
     assert story.find(f'.//constraint[@id="{ident}"]').get('secondItem') == 'launch-view'
 for name in ('LaunchMark','LaunchGradient'):
     folder = ios/f'Yogurt/Assets.xcassets/{name}.imageset'
     asset = json.loads((folder/'Contents.json').read_text())
-    assert asset['properties']['preserves-vector-representation']
+    if name == 'LaunchGradient':
+        assert asset['properties']['preserves-vector-representation']
+    else:
+        assert asset['images'][0]['filename'] == 'LaunchMark.png'
     assert all((folder/image['filename']).is_file() for image in asset['images'])
-print('PASS: product launch configuration, retained vector resources, 48pt mark and full-root geometry',flush=True)
+print('PASS: product launch configuration, retained gradient vector and 48pt square Euraika mark',flush=True)
 fixture = (Path(__file__).parent/'LockControllerChecks.swift').read_text()
 assert fixture.count('// PRODUCTION CONTROLLER') == 1
 with tempfile.TemporaryDirectory(prefix='yogurt-lock-check-') as temporary:

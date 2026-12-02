@@ -7,7 +7,7 @@ struct Transaction { var disablesAnimations = false }
 func withTransaction(_ transaction: Transaction, _ body: () -> Void) { precondition(transaction.disablesAnimations); body() }
 enum Policy { case deviceOwnerAuthentication }
 enum S { static let unlockReason = "Unlock test"; static let unlockFailed = "Failed test" }
-let lockPurple = 0
+let lockBlue = 0
 
 @MainActor final class UserDefaults {
     static let standard = UserDefaults()

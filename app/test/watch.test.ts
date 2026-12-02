@@ -147,7 +147,7 @@ describe('start cards', () => {
     await w.tick()
     expect(w.dismissed.has('app:us.zoom.xos')).toBe(true)
   })
-  it('finishing in Yogurt while the call app still holds the mic: no card for that call, and the next call still gets one', async () => {
+  it('finishing in Euraika-Notetaker while the call app still holds the mic: no card for that call, and the next call still gets one', async () => {
     reading = { micApps: [zoom], events: [] }
     active = meeting()
     await w.tick(); await w.tick()

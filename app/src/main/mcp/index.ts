@@ -51,7 +51,7 @@ export async function hookMcp(d: {
   } catch (e) { console.error('mcp: could not open its socket', e) }
   // what the helper starts when Yogurt is closed (Windows, Linux): recorded each launch, as an AppImage can move
   const launch = launchCommand(process.platform, app.isPackaged, process.execPath, process.env)
-  if (launch) { try { writeWhole(join(d.profile, LAUNCH_FILE), launch) } catch (e) { console.error('mcp: could not record how to open Yogurt', e) } }
+  if (launch) { try { writeWhole(join(d.profile, LAUNCH_FILE), launch) } catch (e) { console.error('mcp: could not record how to open Euraika-Notetaker', e) } }
   const copy = copyHelper(d.profile)
   const status = () => ({ enabled: d.enabled(), changes: d.changesEnabled(), clients: server?.clients() ?? [], command: copy ?? mcpHelperPath() })
   ipcMain.handle('mcp:status', status)

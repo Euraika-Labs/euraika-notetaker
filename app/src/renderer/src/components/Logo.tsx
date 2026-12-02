@@ -1,21 +1,17 @@
 import tile from '../../../../build/icons/128x128.png'
-import { MARK, MARK_FIT, WORD } from '../../../shared/logo'
+import mark from '../assets/euraika-mark.png'
 
-/** The Yogurt mark. */
-export function Logo({ size = 28, className = 'text-accent' }: { size?: number; className?: string }) {
-  return (
-    <svg data-testid="logo" role="img" aria-label="Yogurt" width={size} height={size} viewBox="0 0 100 100" className={`shrink-0 ${className}`}>
-      <path fill="currentColor" fillRule="evenodd" transform={MARK_FIT} d={MARK} />
-    </svg>
-  )
+/** The official Euraika mark. */
+export function Logo({ size = 28, className = '' }: { size?: number; className?: string }) {
+  return <img data-testid="logo" role="img" aria-label="Euraika-Notetaker" src={mark} width={size} height={size} className={`shrink-0 ${className}`} />
 }
 
-/** The mark with the name next to it, as on the website. Sized by its height. */
+/** The mark with the public product name next to it. Sized by its height. */
 export function Wordmark({ height = 32 }: { height?: number }) {
   return (
-    <svg data-testid="wordmark" role="img" aria-label="Yogurt" height={height} width={height * 786.465752994 / 177.905} viewBox="0 0 786.465752994 177.905" fillRule="evenodd" className="shrink-0">
-      <path fill="var(--accent)" transform="translate(-24.470906765 -0.0254777349527) scale(0.470594360865)" d={MARK} />
-      <path className="fill-[#1C1C1E] dark:fill-[#F2F2F3]" transform="translate(209.465752994 0.905) scale(1)" d={WORD} />
+    <svg data-testid="wordmark" role="img" aria-label="Euraika-Notetaker" height={height} width={height * 8} viewBox="0 0 800 100" className="shrink-0 text-[#1C1C1E] dark:text-[#F2F2F3]">
+      <image href={mark} x="0" y="0" width="100" height="100" />
+      <text x="118" y="68" fill="currentColor" fontFamily="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fontSize="48" fontWeight="650" letterSpacing="-1.5">Euraika-Notetaker</text>
     </svg>
   )
 }

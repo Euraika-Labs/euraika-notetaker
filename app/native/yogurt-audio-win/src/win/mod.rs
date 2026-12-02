@@ -393,7 +393,7 @@ fn start_output(lane: usize, id: Option<String>, process: bool, tx: Sender<Ev>, 
                 match process_loopback(parent) {
                     Ok(client) => match initialize(&client, true) {
                         Ok(ch) => {
-                            log("system audio: every app except Yogurt");
+                            log("system audio: every app except Euraika-Notetaker");
                             return Ok((client, ch, true));
                         }
                         Err(e) => log(&format!("process loopback didn't start ({e}): recording the whole output")),
@@ -411,7 +411,7 @@ fn start_output(lane: usize, id: Option<String>, process: bool, tx: Sender<Ev>, 
             let ch = initialize(&client, true).map_err(start_error)?;
             let name = friendly_name(&dev).unwrap_or_default();
             if lane == 0 {
-                log(&format!("system audio: the whole output, Yogurt's own sound included ({name})"));
+                log(&format!("system audio: the whole output, Euraika-Notetaker's own sound included ({name})"));
             } else {
                 log(&format!("system audio: the communication device too, where calls play ({name})"));
             }

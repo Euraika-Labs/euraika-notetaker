@@ -13,12 +13,12 @@ use std::sync::Arc;
 use std::thread;
 use std::time::Duration;
 
-const NOT_RUNNING: &str = "Yogurt isn't running, and it couldn't be opened. Open Yogurt, then try again.";
-const CLOSED: &str = "Yogurt is closed. Open Yogurt to use your meetings.";
+const NOT_RUNNING: &str = "Euraika-Notetaker isn't running, and it couldn't be opened. Open Euraika-Notetaker, then try again.";
+const CLOSED: &str = "Euraika-Notetaker is closed. Open Euraika-Notetaker to use your meetings.";
 /// Yogurt leaves this in the profile when the person quits it, and removes it when they open it again
 const QUIT_MARKER: &str = "quit-by-user";
 #[cfg_attr(windows, allow(dead_code))]
-const TOO_LONG: &str = "Yogurt's folder path is too long for its connection.";
+const TOO_LONG: &str = "Euraika-Notetaker's folder path is too long for its connection.";
 #[cfg_attr(unix, allow(dead_code))]
 const PIPE_PREFIX: &str = r"\\.\pipe\yogurt-mcp-";
 #[cfg_attr(windows, allow(dead_code))]
@@ -30,20 +30,27 @@ fn fail(s: &str) -> ! {
     exit(1)
 }
 
-/// The profile folder, where Electron puts it (appData + "Yogurt"): %APPDATA%\Yogurt on Windows,
-/// $XDG_CONFIG_HOME/Yogurt or ~/.config/Yogurt on Linux. YOGURT_USER_DATA uses a separate one (tests).
+/// New profiles use Euraika-Notetaker. Before the app renames an existing Yogurt profile, helpers keep using it.
+fn preferred_profile(base: PathBuf) -> PathBuf {
+    let current = base.join("Euraika-Notetaker");
+    let legacy = base.join("Yogurt");
+    if current.exists() || !legacy.exists() { current } else { legacy }
+}
+
+/// The profile folder: %APPDATA%\Euraika-Notetaker on Windows,
+/// $XDG_CONFIG_HOME/Euraika-Notetaker or ~/.config/Euraika-Notetaker on Linux. YOGURT_USER_DATA overrides it (tests).
 fn profile(windows: bool, var: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
     let set = |k: &str| var(k).filter(|v| !v.is_empty());
     if let Some(p) = set("YOGURT_USER_DATA") {
         return Some(p.into());
     }
     if windows {
-        return set("APPDATA").map(|a| PathBuf::from(a).join("Yogurt"));
+        return set("APPDATA").map(|a| preferred_profile(PathBuf::from(a)));
     }
     set("XDG_CONFIG_HOME")
         .map(PathBuf::from)
         .or_else(|| set("HOME").map(|h| PathBuf::from(h).join(".config")))
-        .map(|c| c.join("Yogurt"))
+        .map(preferred_profile)
 }
 
 #[cfg_attr(unix, allow(dead_code))]
@@ -54,8 +61,8 @@ fn pipe_name(file: &str) -> Option<&str> {
     (!id.is_empty() && id.len() <= 64 && id.bytes().all(|b| b.is_ascii_hexdigit())).then_some(name)
 }
 
-/// What starts Yogurt: the program Yogurt recorded in mcp-launch when it last opened (the installed Yogurt.exe,
-/// or the AppImage, which may have moved since). Windows without one: Yogurt.exe next to the resources folder
+/// What starts Yogurt: the program Yogurt recorded in mcp-launch when it last opened (the installed Euraika-Notetaker.exe,
+/// or the AppImage, which may have moved since). Windows without one: Euraika-Notetaker.exe next to the resources folder
 /// this helper is in (Yogurt\resources\bin\yogurt-mcp.exe).
 fn launch_target(windows: bool, recorded: Option<String>, exe: Option<PathBuf>) -> Option<PathBuf> {
     if let Some(r) = recorded.as_deref().map(str::trim).filter(|r| !r.is_empty()) {
@@ -68,7 +75,17 @@ fn launch_target(windows: bool, recorded: Option<String>, exe: Option<PathBuf>) 
     let bin = exe.parent()?;
     let resources = bin.parent()?;
     let named = |p: &Path, n: &str| p.file_name().is_some_and(|f| f.eq_ignore_ascii_case(n));
-    (named(bin, "bin") && named(resources, "resources")).then(|| resources.parent().map(|app| app.join("Yogurt.exe")))?
+    if !named(bin, "bin") || !named(resources, "resources") {
+        return None;
+    }
+    let app = resources.parent()?;
+    let current = app.join("Euraika-Notetaker.exe");
+    if current.exists() {
+        return Some(current);
+    }
+    // An existing installation may not have been moved to the new identity yet.
+    let legacy = app.join("Yogurt.exe");
+    legacy.exists().then_some(legacy)
 }
 
 #[cfg_attr(windows, allow(dead_code))]
@@ -345,13 +362,24 @@ mod tests {
     #[test]
     fn profile_is_where_electron_puts_it() {
         let win = env_of(&[("APPDATA", r"C:\Users\sam\AppData\Roaming"), ("HOME", "/h")]);
-        assert_eq!(profile(true, &win), Some(PathBuf::from(r"C:\Users\sam\AppData\Roaming").join("Yogurt")));
-        assert_eq!(profile(false, env_of(&[("HOME", "/home/sam")])), Some(PathBuf::from("/home/sam/.config/Yogurt")));
-        assert_eq!(profile(false, env_of(&[("HOME", "/home/sam"), ("XDG_CONFIG_HOME", "/cfg")])), Some(PathBuf::from("/cfg/Yogurt")));
+        assert_eq!(profile(true, &win), Some(PathBuf::from(r"C:\Users\sam\AppData\Roaming").join("Euraika-Notetaker")));
+        assert_eq!(profile(false, env_of(&[("HOME", "/home/sam")])), Some(PathBuf::from("/home/sam/.config/Euraika-Notetaker")));
+        assert_eq!(profile(false, env_of(&[("HOME", "/home/sam"), ("XDG_CONFIG_HOME", "/cfg")])), Some(PathBuf::from("/cfg/Euraika-Notetaker")));
         // empty means not set, as for Electron
-        assert_eq!(profile(false, env_of(&[("HOME", "/home/sam"), ("XDG_CONFIG_HOME", "")])), Some(PathBuf::from("/home/sam/.config/Yogurt")));
+        assert_eq!(profile(false, env_of(&[("HOME", "/home/sam"), ("XDG_CONFIG_HOME", "")])), Some(PathBuf::from("/home/sam/.config/Euraika-Notetaker")));
         assert_eq!(profile(true, env_of(&[])), None);
     }
+
+    #[test]
+    fn an_existing_yogurt_profile_is_found_until_the_new_one_exists() {
+        let home = env::temp_dir().join(format!("ym-profile-{}", std::process::id()));
+        let config = home.join(".config");
+        std::fs::create_dir_all(config.join("Yogurt")).unwrap();
+        let e = env_of(&[("HOME", home.to_str().unwrap())]);
+        assert_eq!(profile(false, &e), Some(config.join("Yogurt")));
+        std::fs::create_dir(config.join("Euraika-Notetaker")).unwrap();
+        assert_eq!(profile(false, &e), Some(config.join("Euraika-Notetaker")));
+        std::fs::remove_dir_all(&home).unwrap();
 
     #[test]
     fn a_separate_profile_wins() {
@@ -372,8 +400,8 @@ mod tests {
 
     #[test]
     fn yogurt_is_started_from_where_it_said() {
-        assert_eq!(launch_target(false, Some("/home/sam/Apps/Yogurt.AppImage\n".into()), None), Some(PathBuf::from("/home/sam/Apps/Yogurt.AppImage")));
-        assert_eq!(launch_target(true, Some(r"D:\Yogurt\Yogurt.exe".into()), None), Some(PathBuf::from(r"D:\Yogurt\Yogurt.exe")));
+        assert_eq!(launch_target(false, Some("/home/sam/Apps/Euraika-Notetaker.AppImage\n".into()), None), Some(PathBuf::from("/home/sam/Apps/Euraika-Notetaker.AppImage")));
+        assert_eq!(launch_target(true, Some(r"D:\Yogurt\Euraika-Notetaker.exe".into()), None), Some(PathBuf::from(r"D:\Yogurt\Euraika-Notetaker.exe")));
         // Linux with nothing recorded: no idea where the AppImage is
         assert_eq!(launch_target(false, None, Some("/home/sam/.config/Yogurt/bin/yogurt-mcp".into())), None);
         assert_eq!(launch_target(false, Some("  ".into()), None), None);
@@ -382,9 +410,20 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn windows_falls_back_to_the_install_folder() {
-        let exe = PathBuf::from(r"C:\Users\sam\AppData\Local\Programs\Yogurt\resources\bin\yogurt-mcp.exe");
-        assert_eq!(launch_target(true, None, Some(exe)), Some(PathBuf::from(r"C:\Users\sam\AppData\Local\Programs\Yogurt\Yogurt.exe")));
-        assert_eq!(launch_target(true, None, Some(PathBuf::from(r"C:\tools\yogurt-mcp.exe"))), None);
+        let root = env::temp_dir().join(format!("ym-launch-{}", std::process::id()));
+        let app = root.join("Euraika-Notetaker");
+        let bin = app.join("resources").join("bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        let exe = bin.join("yogurt-mcp.exe");
+        assert_eq!(launch_target(true, None, Some(exe.clone())), None);
+        let legacy = app.join("Yogurt.exe");
+        std::fs::write(&legacy, "").unwrap();
+        assert_eq!(launch_target(true, None, Some(exe.clone())), Some(legacy));
+        let current = app.join("Euraika-Notetaker.exe");
+        std::fs::write(&current, "").unwrap();
+        assert_eq!(launch_target(true, None, Some(exe)), Some(current));
+        assert_eq!(launch_target(true, None, Some(root.join("tools").join("yogurt-mcp.exe"))), None);
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
@@ -404,7 +443,7 @@ mod tests {
         assert_eq!(may_start(&dir, true), Ok(false));
         std::fs::write(dir.join(QUIT_MARKER), "").unwrap();
         assert_eq!(may_start(&dir, false), Err(CLOSED));
-        assert_eq!(CLOSED, "Yogurt is closed. Open Yogurt to use your meetings.");
+        assert_eq!(CLOSED, "Euraika-Notetaker is closed. Open Euraika-Notetaker to use your meetings.");
         assert_eq!(may_start(&dir, true), Ok(false));
         std::fs::remove_dir_all(&dir).unwrap();
     }

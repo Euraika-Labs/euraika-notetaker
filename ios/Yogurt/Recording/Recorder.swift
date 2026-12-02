@@ -3,7 +3,7 @@ import os
 import Synchronization
 import YogurtKit
 
-private let log = Logger(subsystem: "so.yogurt.ios", category: "recorder")
+private let log = Logger(subsystem: "net.euraika.notetaker", category: "recorder")
 
 /// The microphone to an m4a file. AVAudioEngine's input tap goes to AAC through AVAssetWriter in movie fragments, so
 /// the file is playable up to the last few seconds even if Yogurt is killed mid-meeting. The same buffers go to the

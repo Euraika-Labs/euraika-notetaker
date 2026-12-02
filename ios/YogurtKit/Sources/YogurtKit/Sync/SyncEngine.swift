@@ -86,10 +86,10 @@ public struct SyncConfig: Sendable {
     /// raw bytes per uploadAudio: base64 of 44000 bytes keeps each message under the 60000-byte chunking limit
     public var audioChunk = 44000
     /// the computer's audio fetched to play here; what isn't played for `keepAudioFor` is removed at launch
-    public var audioFolder = URL.cachesDirectory.appending(path: "Yogurt audio", directoryHint: .isDirectory)
+    public var audioFolder = URL.cachesDirectory.appending(path: "Euraika-Notetaker audio", directoryHint: .isDirectory)
     public var keepAudioFor: TimeInterval = 7 * 86400
     /// a recording's WAV while it goes to the computer; emptied at launch
-    public var uploadFolder = FileManager.default.temporaryDirectory.appending(path: "Yogurt uploads", directoryHint: .isDirectory)
+    public var uploadFolder = FileManager.default.temporaryDirectory.appending(path: "Euraika-Notetaker uploads", directoryHint: .isDirectory)
     /// bytes free where the WAV is made (nil when iOS won't say)
     public var freeSpace: @Sendable () -> Int64? = {
         (try? FileManager.default.temporaryDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?
@@ -106,15 +106,15 @@ public struct SyncConfig: Sendable {
 @MainActor @Observable
 public final class SyncEngine: SyncEngineProtocol {
     public static let unrecognised = String(localized: "This computer doesn't recognise this iPhone any more. Pair again.")
-    public static let localNetwork = String(localized: "Allow Local Network for Yogurt in Settings to reach your computer.")
-    public static let updateNeeded = String(localized: "Update Yogurt on your iPhone or computer so they can sync again.")
+    public static let localNetwork = String(localized: "Allow Local Network for Euraika-Notetaker in Settings to reach your computer.")
+    public static let updateNeeded = String(localized: "Update Euraika-Notetaker on your iPhone or computer so they can sync again.")
     static func syncFailed(_ name: String) -> String { String(localized: "Couldn't sync with \(name) just now. Trying again soon.") }
     static func uploadFailed(_ name: String) -> String { String(localized: "Couldn't send a recording to \(name). Trying again soon.") }
 
     public private(set) var status: ConnectionStatus
     public private(set) var discovered: [DiscoveredDesktop] = []
     public private(set) var revision = 0
-    /// iOS refuses the local network for Yogurt: nothing can be found until it's allowed in Settings
+    /// iOS refuses the local network for Euraika-Notetaker: nothing can be found until it's allowed in Settings
     public private(set) var localNetworkDenied = false
 
     @ObservationIgnored private let store: Store
@@ -332,7 +332,7 @@ public final class SyncEngine: SyncEngineProtocol {
             }
             log.notice("connect failed: \(String(describing: error), privacy: .public)")
             // the two speak different versions of sync: no retry helps until one is updated (tried again next time
-            // Yogurt comes to the front)
+            // Euraika-Notetaker comes to the front)
             if error as? SyncError == .remote("schema") {
                 refused = true
                 offlineTimer?.cancel()
