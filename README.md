@@ -1,10 +1,10 @@
-<p align="center"><a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=yogurt"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-app-dark.webp"><img src="docs/assets/readme-banner-app-light.webp" width="880" alt="Euraika-Notetaker. AI meeting notes without a bot. The app showing a launch planning meeting with Ask open."></picture></a></p>
+<p align="center"><a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-app-dark.webp"><img src="docs/assets/readme-banner-app-light.webp" width="880" alt="Euraika-Notetaker. AI meeting notes without a bot. The app showing a launch planning meeting with Ask open."></picture></a></p>
 
 <div align="center"><strong>Euraika-Notetaker</strong></div>
 <div align="center">Private AI meeting notes, with no bot in your call.<br />A free, open-source alternative to Granola, Otter and Fireflies.</div>
 <br />
 <div align="center">
-<a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=yogurt">Website</a>
+<a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker">Website</a>
 <span> · </span>
 <a href="https://github.com/Euraika-Labs/euraika-notetaker">GitHub</a>
 </div>
@@ -21,12 +21,6 @@ Our conversations should be our own business. Good notes shouldn't need third-pa
 
 Euraika-Notetaker is free for [Mac](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-mac-arm64.dmg), [Windows](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-windows-x64-setup.exe) and [Linux](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-linux-x86_64-setup.AppImage).
 
-On a Mac you can also use [Homebrew](https://brew.sh).
-
-```sh
-brew install --cask frigadehq/yogurt/yogurt
-```
-
 ## What it does
 
 - **Live transcripts.** Euraika-Notetaker records calls and turns speech into text as you talk.
@@ -41,10 +35,6 @@ brew install --cask frigadehq/yogurt/yogurt
 - **Copy and export.** You can copy notes or transcripts, or save both as Markdown.
 - **Local MCP server.** When you turn this on, apps on your computer can read your notes, transcripts, saved audio and each meeting's calendar details (attendees' names and emails).
 - **Automatic stop.** By default, Euraika-Notetaker stops recording when it detects that your call has ended. A recording you start yourself with New note asks first instead, since it may not be a call.
-
-## Watch the demo
-
-https://github.com/user-attachments/assets/da16b894-beb1-491a-89e1-fd10666dc9b8
 
 ## How it works
 
@@ -233,4 +223,4 @@ On the first launch after upgrading, an existing `Yogurt` profile is renamed to 
 
 ---
 
-Made by [Frigade](https://frigade.com?utm_source=github&utm_medium=readme&utm_campaign=yogurt), [MIT license](LICENSE).
+Made by [Frigade](https://frigade.com?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker), [MIT license](LICENSE).

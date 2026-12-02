@@ -1,4 +1,4 @@
-# Build and run Yogurt locally
+# Build and run Euraika-Notetaker locally
 
 ## You need
 
@@ -17,11 +17,11 @@ On Linux, clone into a folder whose path has no spaces: Electron's sandbox can't
 ## Run it
 
 ```sh
-git clone https://github.com/FrigadeHQ/yogurt.git
-cd yogurt
+git clone https://github.com/Euraika-Labs/euraika-notetaker.git
+cd euraika-notetaker
 pnpm install --frozen-lockfile
 pnpm -C app native   # builds the audio, system and transcription helpers (first time, and after they change)
-pnpm dev             # opens Yogurt from source
+pnpm dev             # opens Euraika-Notetaker from source
 ```
 
 The first run downloads the AI models, like the installed app.

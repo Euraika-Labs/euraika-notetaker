@@ -1,6 +1,6 @@
 # Euraika-Notetaker for iPhone
 
-Euraika-Notetaker on your iPhone works on its own: it records, writes the transcript and draft notes, searches and answers questions, all on the phone. If you also use Yogurt on your computer, the two connect over your Wi-Fi and stay in sync. Nothing goes through the internet.
+Euraika-Notetaker on your iPhone works on its own: it records, writes the transcript and draft notes, searches and answers questions, all on the phone. If you also use Euraika-Notetaker on your computer, the two connect over your Wi-Fi and stay in sync. Nothing goes through the internet.
 
 There's no public App Store release yet. Internal TestFlight builds are used for validation before App Review.
 
@@ -20,14 +20,14 @@ There's no public App Store release yet. Internal TestFlight builds are used for
 5. **Pick your team:** click **Yogurt** at the top of the file list, then the **Yogurt** target, then **Signing & Capabilities**. The project is configured for team `6PN95G2SDA` and bundle identifier `net.euraika.notetaker`. To publish under another team, choose that team and register a unique bundle identifier of your own.
 6. **Pick your iPhone** in the device menu at the top of the window.
 7. Click **Run** (the play button, or Cmd-R). The first build takes a few minutes.
-8. The first time, the iPhone won't open the app until you trust yourself as a developer: Settings → General → VPN & Device Management → your Apple Account → **Trust**. Then tap Yogurt.
+8. The first time, the iPhone won't open the app until you trust yourself as a developer: Settings → General → VPN & Device Management → your Apple Account → **Trust**. Then tap Euraika-Notetaker.
 
-## Connect it to Yogurt on your computer (optional)
+## Connect it to Euraika-Notetaker on your computer (optional)
 
-On Mac, pairing is available in Settings. For development on Windows or Linux, start Yogurt with `YOGURT_PHONE=1`.
+On Mac, pairing is available in Settings. For development on Windows or Linux, start Euraika-Notetaker with `YOGURT_PHONE=1`.
 
-1. Open Yogurt on your computer.
-2. In Yogurt on the computer, open **Settings → iPhone** and click **Pair a phone**. A 6-digit code shows.
+1. Open Euraika-Notetaker on your computer.
+2. In Euraika-Notetaker on the computer, open **Settings → iPhone** and click **Pair a phone**. A 6-digit code shows.
 3. On the iPhone, tap the status pill at the top of Home ("On this iPhone only"), or go to Settings → Connect to your computer.
 4. Tap **Allow** when the iPhone asks to find devices on your network, pick your computer, and type the code.
 
@@ -35,8 +35,8 @@ Both need to be on the same Wi-Fi. Your meetings come over, and what you record 
 
 If the iPhone stays on "Looking for computers…":
 
-- **Mac:** System Settings → Privacy & Security → Local Network: turn on Yogurt (under `pnpm dev` it's listed as Electron, or as your terminal app).
-- **Windows:** when Windows Firewall asks about Yogurt, allow it on private networks, and check that your Wi-Fi is set to Private.
+- **Mac:** System Settings → Privacy & Security → Local Network: turn on Euraika-Notetaker (under `pnpm dev` it's listed as Electron, or as your terminal app).
+- **Windows:** when Windows Firewall asks about Euraika-Notetaker, allow it on private networks, and check that your Wi-Fi is set to Private.
 
 ## For developers
 
@@ -82,6 +82,6 @@ Useful launch arguments (DEBUG builds only):
 
 ### Launch, lock and unlock
 
-`LaunchGradient.storyboard` and `LaunchCover` share the gradient and the white mark, and lock and unlock use the same cover. After Face ID succeeds, the lock window hides and the cover fades over 200 ms. Everyone gets the same quiet fade, including with Reduce Motion on.
+`LaunchGradient.storyboard` and `LaunchCover` share the gradient and the official Euraika mark, and lock and unlock use the same cover. After Face ID succeeds, the lock window hides and the cover fades over 200 ms. Everyone gets the same quiet fade, including with Reduce Motion on.
 
 Run `python3 ios/Tests/check-lock.py` to check the launch resources and the lock controller's lifecycle without opening the app or a simulator. Add `--disable-macro-sandbox` if the Swift macro host can't create a nested sandbox.
