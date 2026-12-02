@@ -4,7 +4,18 @@ import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.withContext
+import android.os.Build
+import android.provider.Settings
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import so.yogurt.android.AndroidSodium
+import so.yogurt.android.data.AndroidPathWatcher
 import so.yogurt.android.data.AndroidSqlDatabase
+import so.yogurt.android.data.PrefsKeyValueStore
+import so.yogurt.kit.sync.LiveNetwork
+import so.yogurt.kit.sync.SyncConfig
+import so.yogurt.kit.sync.SyncEngine
 import so.yogurt.android.sync.KeystoreVault
 import so.yogurt.android.sync.NsdBrowser
 import so.yogurt.kit.store.Store
@@ -20,13 +31,13 @@ import java.util.concurrent.Executors
  */
 class Library(context: Context, dbName: String, val folder: File) {
     val store: Store
-    private val readerDb by lazy { Store(AndroidSqlDatabase(context.applicationContext, dbName), folder) }
+    private val readerDb by lazy { Store(AndroidSqlDatabase.open(context.applicationContext.getDatabasePath(dbName)), folder) }
     private val readThread = Executors.newSingleThreadExecutor { r -> Thread(r, "yogurt-reader").apply { isDaemon = true } }
         .asCoroutineDispatcher()
 
     init {
         folder.mkdirs()
-        store = Store(AndroidSqlDatabase(context.applicationContext, dbName), folder).also { s ->
+        store = Store(AndroidSqlDatabase.open(context.applicationContext.getDatabasePath(dbName)), folder).also { s ->
             s.log = { Log.i("Yogurt", it) }
         }
     }
@@ -59,11 +70,34 @@ class AppContainer(val context: Context) {
         const val DB_NAME = "yogurt.db"
 
         /**
-         * The one place the sync engine is chosen. For now a phone on its own; swap in the real SyncEngine here (it gets
-         * the Store, the Keystore-backed vault and the NSD browser).
+         * The one place the sync engine is made: the real SyncEngine over Wi-Fi (NSD + Noise), confined to the main
+         * thread like the iPhone's main actor. MainActivity drives it with setForeground on start and stop.
          */
-        fun createSyncEngine(context: Context, store: Store, vault: PairingVault, browser: DesktopBrowser): SyncEngineApi =
-            OfflineSyncEngine(store)
+        fun createSyncEngine(context: Context, store: Store, vault: PairingVault, browser: DesktopBrowser): SyncEngineApi {
+            val app = context.applicationContext
+            val version = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).versionName }.getOrNull() ?: "0"
+            return SyncEngine(
+                store = store,
+                vault = vault,
+                network = LiveNetwork(AndroidSodium, browser, AndroidPathWatcher(app)),
+                sodium = AndroidSodium,
+                prefs = PrefsKeyValueStore(app),
+                scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+                config = SyncConfig(
+                    audioFolder = app.cacheDir.resolve("Yogurt audio"),
+                    appVersion = version,
+                    phoneName = phoneName(app),
+                ),
+                log = { Log.i("YogurtSync", it) },
+            )
+        }
+
+        /** The name the person gave the phone (Settings → About), else its model, as the computer lists it. */
+        fun phoneName(context: Context): String =
+            runCatching { Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME) }.getOrNull()
+                ?.takeIf { it.isNotBlank() }
+                ?: Build.MODEL.takeIf { it.isNotBlank() }
+                ?: "Android phone"
 
         fun isDebuggable(context: Context): Boolean =
             (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0

@@ -35,28 +35,18 @@ class PhoneRecordings(private val model: AppModel) {
         uploadPending()
     }
 
-    /** Sends every recording the computer doesn't have yet, when it is connected. */
+    /**
+     * Sends every recording the computer doesn't have yet, when it is connected. The engine owns uploads (each sync
+     * round sends what's waiting, with its own retries), so this only starts a round.
+     */
     fun uploadPending() {
         val engine = model.engine
         if (engine.status.value !is ConnectionStatus.Connected) return
         val store = model.store
-        for (rec in store.localRecordings()) {
-            if (rec.uploadedAt != null || rec.id in uploading || store.staysOnPhone(rec.id) || engine.holdsUpload(rec.id)) continue
-            if (!rec.audioFile.exists()) continue
-            uploading.add(rec.id)
-            model.scope.launch {
-                try {
-                    engine.upload(rec)
-                } catch (c: CancellationException) {
-                    throw c
-                } catch (e: Exception) {
-                    Log.w("Yogurt", "upload of ${rec.id} didn't finish", e)
-                } finally {
-                    uploading.remove(rec.id)
-                    model.edited()
-                }
-            }
+        val waiting = store.localRecordings().any {
+            it.uploadedAt == null && !store.staysOnPhone(it.id) && !engine.holdsUpload(it.id) && it.audioFile.exists()
         }
+        if (waiting) model.scope.launch { engine.syncNow(); model.edited() }
     }
 
     private fun recover() {
