@@ -92,7 +92,7 @@ export function CornerMenu({ visible, section, recording, go, shortcuts }: { vis
     else if (next !== 'settings' || section !== '/settings') go('/' + next)
   }
   const labels = {
-    news: t("What's new"), github: t('Star us on GitHub'), discord: t('Join Discord'),
+    news: t("What's new"), github: t('Star us on GitHub'),
     shortcuts: t('Keyboard shortcuts'), feedback: t('Send feedback'), settings: t('Settings'), trash: t('Trash'),
   }
   const glyphs = { news: Megaphone, shortcuts: Keyboard, feedback: MessageCircle, settings: Settings, trash: Trash2 }
@@ -122,7 +122,7 @@ export function CornerMenu({ visible, section, recording, go, shortcuts }: { vis
               }}
               finalFocus={destination.current ? false : undefined}>
               {cornerRows.map(id => {
-                const Icon = id === 'github' || id === 'discord' ? null : glyphs[id]
+                const Icon = id === 'github' ? null : glyphs[id]
                 const icon = Icon ? <Icon size={15} aria-hidden="true" /> : <span className={'corner-mark ' + id} aria-hidden="true" />
                 if (id === 'settings' || id === 'trash' || id === 'shortcuts') {
                   return <Menu.Item key={id} label={labels[id]} data-testid={id === 'settings' ? 'settings-open' : id === 'trash' ? 'nav-trash' : 'corner-shortcuts'}

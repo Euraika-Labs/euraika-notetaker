@@ -1,12 +1,12 @@
-<p align="center"><a href="https://yogurt.so?utm_source=github&utm_medium=readme&utm_campaign=yogurt"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-app-dark.webp"><img src="docs/assets/readme-banner-app-light.webp" width="880" alt="Euraika-Notetaker. AI meeting notes without a bot. The app showing a launch planning meeting with Ask open."></picture></a></p>
+<p align="center"><a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=yogurt"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-app-dark.webp"><img src="docs/assets/readme-banner-app-light.webp" width="880" alt="Euraika-Notetaker. AI meeting notes without a bot. The app showing a launch planning meeting with Ask open."></picture></a></p>
 
 <div align="center"><strong>Euraika-Notetaker</strong></div>
 <div align="center">Private AI meeting notes, with no bot in your call.<br />A free, open-source alternative to Granola, Otter and Fireflies.</div>
 <br />
 <div align="center">
-<a href="https://yogurt.so?utm_source=github&utm_medium=readme&utm_campaign=yogurt">Website</a>
+<a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=yogurt">Website</a>
 <span> · </span>
-<a href="https://github.com/FrigadeHQ/yogurt">GitHub</a>
+<a href="https://github.com/Euraika-Labs/euraika-notetaker">GitHub</a>
 </div>
 
 ## Introduction
@@ -223,8 +223,8 @@ On the first launch after upgrading, an existing `Yogurt` profile is renamed to 
 ## Support
 
 - [Help](docs/README.md)
-- [Discord](https://yogurt.so/discord)
-- [Report a bug](https://github.com/FrigadeHQ/yogurt/issues)
+- [Discord](https://www.euraika-labs.net/discord)
+- [Report a bug](https://github.com/Euraika-Labs/euraika-notetaker/issues)
 
 ## Development
 
