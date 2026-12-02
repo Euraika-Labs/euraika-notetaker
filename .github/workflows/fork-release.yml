@@ -99,8 +99,11 @@ jobs:
       version: ${{ needs.plan.outputs.version }}
     secrets: inherit
 
+  # publishes what was built: macOS runners are scarce on this org's plan, so a missing Mac or iPhone build doesn't hold
+  # back the rest; running this again later adds it to the same release
   publish:
     needs: [plan, mac, other, phones]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -118,12 +121,25 @@ jobs:
           # only what people install; update feeds (latest*.yml) and blockmaps stay with upstream
           rm -f latest*.yml *.blockmap
           ls -la
-          for f in Yogurt-android.apk Yogurt-ios-unsigned.ipa; do [ -f "$f" ] || { echo "::error::$f is missing"; exit 1; }; done
-          ls *.dmg >/dev/null && ls *.AppImage >/dev/null && ls *.exe >/dev/null || { echo "::error::a desktop build is missing"; exit 1; }
+          missing=""
+          for p in '*.dmg:Mac' '*.exe:Windows' '*.AppImage:Linux' 'Yogurt-android.apk:Android' 'Yogurt-ios-unsigned.ipa:iPhone'; do
+            ls ${p%%:*} >/dev/null 2>&1 || { missing="$missing ${p#*:}"; echo "::warning::No ${p#*:} build this time"; }
+          done
+          [ "$(ls | wc -l)" -gt 0 ] || { echo "::error::Nothing was built"; exit 1; }
           notes=$(printf 'Yogurt %s for every platform, built from [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) %s plus the Android app.\n\n| Platform | File |\n|---|---|\n| Mac (Apple Silicon) | `.dmg` |\n| Windows (x64) | `-setup.exe` |\n| Linux (x86_64) | `.AppImage` |\n| Android 10+ | `Yogurt-android.apk` |\n| iPhone (iOS 26+) | `Yogurt-ios-unsigned.ipa`: re-sign or install with Xcode (ios/README.md) |\n\nDesktop builds are not signed by Euraika: macOS needs right-click → Open the first time, Windows SmartScreen needs More info → Run anyway.' "$VERSION" "v$VERSION")
+          if [ -n "$missing" ]; then notes="$notes$(printf '\n\nStill to come:%s (waiting for a macOS build machine).' "$missing")"; fi
           flags=""; [ "$PRE" = true ] && flags="--prerelease"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" * --repo "$GITHUB_REPOSITORY" --clobber
+            # what this release now holds, Mac and iPhone included once they're there
+            have=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+            missing=""
+            for p in '\.dmg$:Mac' '\.exe$:Windows' '\.AppImage$:Linux' '^Yogurt-android\.apk$:Android' '^Yogurt-ios-unsigned\.ipa$:iPhone'; do
+              echo "$have" | grep -qE "${p%%:*}" || missing="$missing ${p#*:}"
+            done
+            notes="${notes%%$'\n\n'Still to come:*}"
+            if [ -n "$missing" ]; then notes="$notes$(printf '\n\nStill to come:%s (waiting for a macOS build machine).' "$missing")"; fi
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes "$notes"
           else
             gh release create "$TAG" * --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Yogurt $VERSION (Euraika)" --notes "$notes" --latest $flags
           fi
