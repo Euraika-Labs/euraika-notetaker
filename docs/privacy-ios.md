@@ -1,16 +1,16 @@
-# Yogurt for iPhone privacy policy
+# Euraika-Notetaker for iPhone privacy policy
 
 **Effective date:** 2 December 2026
 
-This privacy policy explains how Yogurt for iPhone handles information. The app is published by **Euraika**, including its Euraika Labs research lab (“we”, “us”, “the publisher”).
+This privacy policy explains how Euraika-Notetaker for iPhone handles information. The app is published by **Euraika**, including its Euraika Labs research lab (“we”, “us”, “the publisher”).
 
 ## The short version
 
-Yogurt is designed to process meetings locally. It does not require an account, and the iPhone app does not send recordings, transcripts, notes, questions or answers to a server operated by the publisher. The app contains no advertising or analytics SDK and does not track you across other companies’ apps or websites.
+Euraika-Notetaker is designed to process meetings locally. It does not require an account, and the iPhone app does not send recordings, transcripts, notes, questions or answers to a server operated by the publisher. The app contains no advertising or analytics SDK and does not track you across other companies’ apps or websites.
 
 ## Information stored on your iPhone
 
-To provide the app’s features, Yogurt stores the information you create or import on your iPhone, including:
+To provide the app’s features, Euraika-Notetaker stores the information you create or import on your iPhone, including:
 
 - meeting titles, dates, attendees, folders and settings;
 - audio recordings you make;
@@ -22,19 +22,19 @@ This information remains in the app’s local storage until you delete it, delet
 
 ## Microphone and speech recognition
 
-Yogurt accesses the microphone only when you start or resume a recording. The microphone is used to record the meeting and produce its transcript. You can stop or pause recording in the app and can revoke Microphone access in iOS Settings.
+Euraika-Notetaker accesses the microphone only when you start or resume a recording. The microphone is used to record the meeting and produce its transcript. You can stop or pause recording in the app and can revoke Microphone access in iOS Settings.
 
-Live transcription uses Apple’s speech-recognition technologies. Yogurt requests on-device recognition where supported. Availability depends on the iPhone, iOS version, language and installed speech assets. If on-device transcription is unavailable, recording still works; transcription may be unavailable or may be completed later by a paired computer.
+Live transcription uses Apple’s speech-recognition technologies. Euraika-Notetaker requests on-device recognition where supported. Availability depends on the iPhone, iOS version, language and installed speech assets. If on-device transcription is unavailable, recording still works; transcription may be unavailable or may be completed later by a paired computer.
 
 ## Notes and Ask
 
-On compatible iPhones with Apple Intelligence enabled, Yogurt can generate summaries and answers using Apple’s on-device Foundation Models. The app supplies relevant meeting text to that local model to produce the requested result.
+On compatible iPhones with Apple Intelligence enabled, Euraika-Notetaker can generate summaries and answers using Apple’s on-device Foundation Models. The app supplies relevant meeting text to that local model to produce the requested result.
 
-If you pair Yogurt with your own computer, the paired computer may instead generate notes or answers from the meetings you synchronize. These features do not require a Yogurt account or a publisher-operated AI server.
+If you pair Euraika-Notetaker with your own computer, the paired computer may instead generate notes or answers from the meetings you synchronize. These features do not require a Euraika-Notetaker account or a publisher-operated AI server.
 
 ## Optional computer synchronization
 
-If you choose “Connect to your computer”, Yogurt uses Local Network access and Bonjour to discover a computer running Yogurt on the same Wi-Fi network. Pairing requires a short code shown by the desktop app.
+If you choose “Connect to your computer”, Euraika-Notetaker uses Local Network access and Bonjour to discover a computer running Euraika-Notetaker on the same Wi-Fi network. Pairing requires a short code shown by the desktop app.
 
 After pairing, the iPhone and desktop apps exchange meeting records, notes, transcripts, edits and recordings needed for synchronization and playback. This communication uses authenticated, encrypted local connections. It does not use a publisher-operated internet relay or cloud-synchronization service.
 
@@ -42,11 +42,11 @@ Information synchronized to a computer is also subject to that computer’s own 
 
 ## Face ID
 
-If you enable the optional app lock, Yogurt asks iOS to authenticate you before showing your meetings. Face ID is handled by iOS. Yogurt does not receive or store a face image, Face ID template or biometric measurement. It receives only the authentication result.
+If you enable the optional app lock, Euraika-Notetaker asks iOS to authenticate you before showing your meetings. Face ID is handled by iOS. Euraika-Notetaker does not receive or store a face image, Face ID template or biometric measurement. It receives only the authentication result.
 
 ## Sharing and exporting
 
-Yogurt shares or exports meeting content only when you choose an action such as Share or Export and select a destination in iOS. Information you send to another app or service becomes subject to that recipient’s own privacy practices. Do not share confidential meeting content with a destination you do not trust.
+Euraika-Notetaker shares or exports meeting content only when you choose an action such as Share or Export and select a destination in iOS. Information you send to another app or service becomes subject to that recipient’s own privacy practices. Do not share confidential meeting content with a destination you do not trust.
 
 ## Information not collected by the publisher
 
@@ -62,11 +62,11 @@ Cached audio fetched from a paired computer is temporary and is periodically pru
 
 ## Security
 
-Yogurt uses iOS storage and Keychain protections, optional biometric app locking, authenticated pairing and encrypted local synchronization. No method of storage or transmission is guaranteed to be completely secure. Protect your iPhone with a passcode and keep iOS and the app up to date.
+Euraika-Notetaker uses iOS storage and Keychain protections, optional biometric app locking, authenticated pairing and encrypted local synchronization. No method of storage or transmission is guaranteed to be completely secure. Protect your iPhone with a passcode and keep iOS and the app up to date.
 
 ## Children
 
-Yogurt does not ask users to provide their age or identity to the publisher and does not knowingly collect children’s personal information through a publisher-operated server. Meeting recordings should be made and managed only with appropriate permission and in accordance with applicable law.
+Euraika-Notetaker does not ask users to provide their age or identity to the publisher and does not knowingly collect children’s personal information through a publisher-operated server. Meeting recordings should be made and managed only with appropriate permission and in accordance with applicable law.
 
 ## Your choices and rights
 
