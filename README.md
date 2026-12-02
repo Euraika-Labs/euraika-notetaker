@@ -19,7 +19,7 @@ Our conversations should be our own business. Good notes shouldn't need third-pa
 
 ## Download
 
-Euraika-Notetaker is free for [Mac](https://github.com/Euraika-Labs/yogurt/releases/latest/download/Euraika-Notetaker-mac-arm64.dmg), [Windows](https://github.com/Euraika-Labs/yogurt/releases/latest/download/Euraika-Notetaker-windows-x64-setup.exe) and [Linux](https://github.com/Euraika-Labs/yogurt/releases/latest/download/Euraika-Notetaker-linux-x86_64-setup.AppImage).
+Euraika-Notetaker is free for [Mac](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-mac-arm64.dmg), [Windows](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-windows-x64-setup.exe) and [Linux](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-linux-x86_64-setup.AppImage).
 
 On a Mac you can also use [Homebrew](https://brew.sh).
 
