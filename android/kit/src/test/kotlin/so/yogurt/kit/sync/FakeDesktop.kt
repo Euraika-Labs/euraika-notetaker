@@ -35,12 +35,12 @@ class FakeDesktop(private val sodium: Sodium = JvmSodium) {
     var epoch = "epoch-1"
     val key: KeyPair = KeyPair.generate(sodium)
     /** the code now; null when pairing is closed */
-    var code: String? = "482913"
+    @Volatile var code: String? = "482913"
     /** answer every pairHello with this pairFail reason, while set */
-    var refusePairing: String? = null
-    var phoneKey: ByteArray? = null
+    @Volatile var refusePairing: String? = null
+    @Volatile var phoneKey: ByteArray? = null
     /** the pairDone box, opened */
-    var phone: JsonObject? = null
+    @Volatile var phone: JsonObject? = null
     var pairFails = Collections.synchronizedList(mutableListOf<String>())
     var rekeyBytes = 1L shl 30
     @Volatile var phoneRekeys = 0
