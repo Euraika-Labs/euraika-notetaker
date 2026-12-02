@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.FrigadeHQ/yogurt",
+  "name": "io.github.Euraika-Labs/euraika-notetaker",
   "title": "Euraika-Notetaker",
   "description": "Read and search your meeting notes and transcripts from Euraika-Notetaker, the free local meeting notes app.",
-  "websiteUrl": "https://yogurt.so",
+  "websiteUrl": "https://www.euraika-labs.net",
   "repository": {
-    "url": "https://github.com/FrigadeHQ/yogurt",
+    "url": "https://github.com/Euraika-Labs/euraika-notetaker",
     "source": "github",
     "subfolder": "integrations/mcp"
   },

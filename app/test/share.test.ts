@@ -62,7 +62,7 @@ describe('share:app-link', () => {
     vi.stubGlobal('process', Object.create(process, { platform: { value: 'darwin' } }))
     const open = handlers.get('share:app-link')!
     expect(open(event, 20.5, 42, 'unrelated renderer data')).toBe(true)
-    expect(shareMenus).toEqual([{ urls: ['https://yogurt.so'] }])
+    expect(shareMenus).toEqual([{ urls: ['https://www.euraika-labs.net'] }])
     expect(popup).toHaveBeenCalledWith({ window, x: 31, y: 63 })
     expect(open(event, -3, 501)).toBe(true)
     expect(popup).toHaveBeenLastCalledWith({ window, x: 0, y: 399 })
@@ -91,9 +91,9 @@ describe('share:copy', () => {
     includeCredit = on
     store.notes = () => ({ mine: 'my line', enhanced: '## Plan', edited: true })
     expect(await call('share:copy', 'm', 'notes', 'enhanced')).toBe('copied')
-    expect(written.at(-1)!['text/plain']).toBe(on ? 'Plan\n\nRecorded with Euraika-Notetaker · yogurt.so' : 'Plan')
+    expect(written.at(-1)!['text/plain']).toBe(on ? 'Plan\n\nRecorded with Euraika-Notetaker · www.euraika-labs.net' : 'Plan')
     if (on) {
-      expect(written.at(-1)!['text/html']).toMatch(/^<h2>Plan<\/h2><p[^>]*><small>Recorded with <a href="https:\/\/yogurt\.so"[^>]*>Euraika-Notetaker<\/a> · yogurt\.so<\/small><\/p>$/)
+      expect(written.at(-1)!['text/html']).toMatch(/^<h2>Plan<\/h2><p[^>]*><small>Recorded with <a href="https:\/\/www.euraika-labs.net"[^>]*>Euraika-Notetaker<\/a> · www.euraika-labs.net<\/small><\/p>$/)
     } else {
       expect(written.at(-1)!['text/html']).toBe('<h2>Plan</h2>')
     }
@@ -147,7 +147,7 @@ describe('share:save', () => {
   it('reads the current credit preference for each Markdown export, including My notes', async () => {
     expect(await call('share:save', 'm', 'mine')).toBe('saved')
     const credited = readFileSync(state.dialog.filePath!, 'utf8')
-    const credit = ' · Recorded with [Euraika-Notetaker](https://yogurt.so)'
+    const credit = ' · Recorded with [Euraika-Notetaker](https://www.euraika-labs.net)'
     expect(credited.split('\n')[2]).toContain(credit)
     includeCredit = false
     expect(await call('share:save', 'm', 'mine')).toBe('saved')
