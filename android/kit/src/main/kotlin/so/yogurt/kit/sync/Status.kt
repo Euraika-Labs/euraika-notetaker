@@ -127,14 +127,6 @@ fun relativeTime(dateMs: Long, nowMs: Long = System.currentTimeMillis(), strings
     }
 }
 
-/** A computer running Yogurt seen on this Wi-Fi (the discovery agent's; kept here as the iPhone does). */
-data class DiscoveredDesktop(
-    val id: String,
-    val name: String,
-    /** its Phone settings are open and showing a code */
-    val pairing: Boolean,
-)
-
 /** What `ask` covers; null asks across everything. */
 @Serializable
 data class AskScope(val folderId: String? = null, val meetingIds: List<String>? = null)
