@@ -380,6 +380,7 @@ mod tests {
         std::fs::create_dir(config.join("Euraika-Notetaker")).unwrap();
         assert_eq!(profile(false, &e), Some(config.join("Euraika-Notetaker")));
         std::fs::remove_dir_all(&home).unwrap();
+    }
 
     #[test]
     fn a_separate_profile_wins() {
