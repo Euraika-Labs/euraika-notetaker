@@ -37,6 +37,21 @@ async function make(o: Partial<CompanionDeps> = {}) {
 const devices = (store: ReturnType<typeof openStore>) => store.db.prepare('SELECT id, name, public_key FROM companion_devices').all()
 
 describe('companion pairing', () => {
+  it('reads the current desktop name at pairing and keeps it out of the advert', async () => {
+    let name = 'Old fixture name'
+    const { c, adverts } = await make({ deviceName: () => name })
+    name = "Alex's MacBook Pro"
+    const { code } = await c.startPairing()
+    const result = await pairAsPhone(c.port()!, code, generateKeyPair())
+    expect(result.result.type).toBe('pairOk')
+    expect(result.desktop!.name).toBe(name)
+    expect(JSON.stringify(result.start)).not.toContain(name)
+    for (const advert of adverts.filter(a => a !== null)) {
+      expect(advert.name).toBe(`Euraika-Notetaker ${c.desktopId.slice(0, 8)}`)
+      expect(Object.keys(advert.txt).sort()).toEqual(['id', 'pairing', 'v'])
+    }
+  })
+
   it('binds the default listener to every IPv4 interface rather than the startup address', async () => {
     const realListen = Server.prototype.listen
     using listen = vi.spyOn(Server.prototype, 'listen').mockImplementation(function (this: Server, ...args: unknown[]) {
