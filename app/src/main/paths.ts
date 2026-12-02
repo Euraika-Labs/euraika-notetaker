@@ -1,10 +1,40 @@
 // a default import, so plain Node (local recording checks) can load this file too
 import electron from 'electron'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, renameSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
+import { LEGACY_PROFILE_NAME, PROFILE_NAME } from '../shared/brand'
 
-/** One profile folder however Yogurt is started (dev, packaged): ~/Library/Application Support/Yogurt. YOGURT_USER_DATA uses a separate one (tests) */
-export const userDataDir = (): string => process.env.YOGURT_USER_DATA ?? join(electron.app.getPath('appData'), 'Yogurt')
+function profilePaths(appData: string): { current: string; legacy: string } {
+  return { current: join(appData, PROFILE_NAME), legacy: join(appData, LEGACY_PROFILE_NAME) }
+}
+
+/** New installs use Euraika-Notetaker. Before migration, helpers still find an existing Yogurt profile. */
+export function defaultUserDataDir(appData: string): string {
+  const { current, legacy } = profilePaths(appData)
+  return existsSync(current) || !existsSync(legacy) ? current : legacy
+}
+
+function appDataDir(): string {
+  // Lets startup tests migrate a disposable profile without changing the whole HOME seen by Chromium.
+  return process.env.YOGURT_APP_DATA ?? electron.app.getPath('appData')
+}
+
+export const userDataDir = (): string => process.env.YOGURT_USER_DATA ?? defaultUserDataDir(appDataDir())
+
+export type ProfileMigration = { path: string; migrated: boolean; error?: unknown }
+
+/** Rename the whole profile in place, never merge or delete it. A failed rename keeps using the old profile. */
+export function migrateUserDataDir(appData = appDataDir(), rename: typeof renameSync = renameSync): ProfileMigration {
+  if (process.env.YOGURT_USER_DATA) return { path: process.env.YOGURT_USER_DATA, migrated: false }
+  const { current, legacy } = profilePaths(appData)
+  if (existsSync(current) || !existsSync(legacy)) return { path: current, migrated: false }
+  try {
+    rename(legacy, current)
+    return { path: current, migrated: true }
+  } catch (error) {
+    return { path: legacy, migrated: false, error }
+  }
+}
 
 /**
  * Where the downloaded models live (5 to 12 GB): YOGURT_MODELS_DIR, else the folder the Windows installer asked for

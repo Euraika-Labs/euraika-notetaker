@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,6 +44,8 @@ const nowhere = { YOGURT_MCP_HELPER: here("no-such-helper") };
 
 test("a Mac: Yogurt in Applications, then the person's own Applications", () => {
   assert.deepEqual(helperPlaces("darwin", {}, "/Users/sam"), [
+    "/Applications/Euraika-Notetaker.app/Contents/Resources/bin/yogurt-mcp",
+    "/Users/sam/Applications/Euraika-Notetaker.app/Contents/Resources/bin/yogurt-mcp",
     "/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp",
     "/Users/sam/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp",
   ]);
@@ -55,26 +57,43 @@ test("Windows: where Yogurt last said it is installed, then the usual folder", (
     LOCALAPPDATA: "C:\\Users\\sam\\AppData\\Local",
   };
   const read = (file) =>
-    file === "C:\\Users\\sam\\AppData\\Roaming\\Yogurt\\mcp-launch"
-      ? "D:\\Apps\\Yogurt\\Yogurt.exe\n"
+    file === "C:\\Users\\sam\\AppData\\Roaming\\Euraika-Notetaker\\mcp-launch"
+      ? "D:\\Apps\\Yogurt\\Euraika-Notetaker.exe\n"
       : undefined;
   assert.deepEqual(helperPlaces("win32", env, "C:\\Users\\sam", read), [
     "D:\\Apps\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
+    "C:\\Users\\sam\\AppData\\Local\\Programs\\Euraika-Notetaker\\resources\\bin\\yogurt-mcp.exe",
     "C:\\Users\\sam\\AppData\\Local\\Programs\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
   ]);
   assert.deepEqual(helperPlaces("win32", env, "C:\\Users\\sam", () => undefined), [
+    "C:\\Users\\sam\\AppData\\Local\\Programs\\Euraika-Notetaker\\resources\\bin\\yogurt-mcp.exe",
     "C:\\Users\\sam\\AppData\\Local\\Programs\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
   ]);
 });
 
 test("Linux: the copy the AppImage leaves in the profile folder", () => {
   assert.deepEqual(helperPlaces("linux", {}, "/home/sam"), [
-    "/home/sam/.config/Yogurt/bin/yogurt-mcp",
+    "/home/sam/.config/Euraika-Notetaker/bin/yogurt-mcp",
   ]);
   assert.deepEqual(
     helperPlaces("linux", { XDG_CONFIG_HOME: "/data/config" }, "/home/sam"),
-    ["/data/config/Yogurt/bin/yogurt-mcp"],
+    ["/data/config/Euraika-Notetaker/bin/yogurt-mcp"],
   );
+});
+
+test("an existing Yogurt profile is found until the new one exists", () => {
+  const home = mkdtempSync(join(tmpdir(), "euraika-mcp-profile-"));
+  try {
+    const config = join(home, ".config");
+    const legacy = join(config, "Yogurt");
+    mkdirSync(legacy, { recursive: true });
+    assert.equal(profileFolder("linux", {}, home), legacy);
+    const current = join(config, "Euraika-Notetaker");
+    mkdirSync(current);
+    assert.equal(profileFolder("linux", {}, home), current);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
 });
 
 test("the profile folder follows YOGURT_USER_DATA, like the helper", () => {
@@ -86,7 +105,7 @@ test("the profile folder follows YOGURT_USER_DATA, like the helper", () => {
 });
 
 test("the first place with a program wins, and YOGURT_MCP_HELPER replaces them all", () => {
-  const second = "/Users/sam/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp";
+  const second = "/Users/sam/Applications/Euraika-Notetaker.app/Contents/Resources/bin/yogurt-mcp";
   const find = (env, there) =>
     findHelper({
       platform: "darwin",
@@ -128,10 +147,10 @@ test("without Yogurt it still answers as Yogurt's server, with the app's own too
   ]);
   const { version } = JSON.parse(readFileSync(here("../package.json"), "utf8"));
   assert.deepEqual(replies, [
-    { jsonrpc: "2.0", id: 1, result: { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "yogurt", title: "Yogurt", version }, instructions: copy.instructions } },
+    { jsonrpc: "2.0", id: 1, result: { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "yogurt", title: "Euraika-Notetaker", version }, instructions: copy.instructions } },
     { jsonrpc: "2.0", id: 2, result: { tools: copy.tools } },
     { jsonrpc: "2.0", id: 3, result: {} },
-    { jsonrpc: "2.0", id: 4, error: { code: -32601, message: "Yogurt doesn't do resources/list" } },
+    { jsonrpc: "2.0", id: 4, error: { code: -32601, message: "Euraika-Notetaker doesn't do resources/list" } },
     { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Not JSON" } },
   ]);
   assert.equal(code, 0);

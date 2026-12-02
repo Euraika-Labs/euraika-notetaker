@@ -35,7 +35,7 @@ export function publishPipe(platform: string, profile: string, address: string, 
 }
 
 /**
- * What the helper starts when Yogurt is closed. Windows: the installed Yogurt.exe. Linux: the AppImage, wherever
+ * What the helper starts when Yogurt is closed. Windows: the installed Euraika-Notetaker.exe. Linux: the AppImage, wherever
  * it was started from this time. A Mac opens Yogurt by its bundle id, and a dev or test run would start a bare Electron.
  */
 export function launchCommand(platform: string, packaged: boolean, execPath: string, env: Record<string, string | undefined>): string | undefined {

@@ -12,10 +12,10 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    DEVELOPMENT_TEAM: 2JNSQVN3N8
+    DEVELOPMENT_TEAM: 6PN95G2SDA
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "11"
+    CURRENT_PROJECT_VERSION: "13"
 targets:
   Yogurt:
     type: application
@@ -26,7 +26,7 @@ targets:
       - package: YogurtKit
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: so.yogurt.ios
+        PRODUCT_BUNDLE_IDENTIFIER: net.euraika.notetaker
         PRODUCT_NAME: Yogurt
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -37,7 +37,8 @@ targets:
     info:
       path: Yogurt/Info.plist
       properties:
-        CFBundleDisplayName: Yogurt
+        CFBundleName: Euraika-Notetaker
+        CFBundleDisplayName: Euraika-Notetaker
         # the languages Localizable.xcstrings has, the same as desktop Yogurt's: iOS shows its per-app Language picker
         CFBundleLocalizations:
           - en

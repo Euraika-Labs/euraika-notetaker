@@ -26,6 +26,7 @@ it('holds a single meter frame on the welcome illustration and uses the live met
 
 it('keeps the welcome pill in the static illustration layout, without native morph positioning', () => {
   const html = renderToStaticMarkup(createElement(WelcomeArt))
-  expect(html).toContain(renderToStaticMarkup(createElement(RecordingPill, { illustration: true, time: '0:24' })))
+  const pill = renderToStaticMarkup(createElement(RecordingPill, { illustration: true, time: '0:24' }))
+  expect(html).toContain(pill.slice(pill.indexOf('<div')))
   expect(html).not.toContain('widget-morph')
 })

@@ -118,7 +118,7 @@ export async function hookUpdates(d: { file: string; available: boolean; recordi
   updater.on('update-downloaded', (info) => {
     set('ready', info.version)
     if (!Notification.isSupported() || d.quiet?.()) return
-    new Notification({ title: t('Yogurt {version} is ready', { version: info.version }), body: t('It installs the next time you quit Yogurt.') }).show()
+    new Notification({ title: t('Euraika-Notetaker {version} is ready', { version: info.version }), body: t('It installs the next time you quit Euraika-Notetaker.') }).show()
   })
   updater.on('error', (err) => {
     console.warn('checking for a new version failed', err.message)

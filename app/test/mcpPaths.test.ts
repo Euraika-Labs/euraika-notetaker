@@ -44,14 +44,14 @@ describe('the pipe name file (Windows)', () => {
 
 describe('what the helper opens when Yogurt is closed', () => {
   it('is nothing to record on a Mac (it opens Yogurt by its bundle id)', () => {
-    expect(launchCommand('darwin', true, '/Applications/Yogurt.app/Contents/MacOS/Yogurt', {})).toBeUndefined()
+    expect(launchCommand('darwin', true, '/Applications/Euraika-Notetaker.app/Contents/MacOS/Yogurt', {})).toBeUndefined()
   })
-  it('is the installed Yogurt.exe on Windows', () => {
-    const exe = 'C:\\Users\\sam\\AppData\\Local\\Programs\\Yogurt\\Yogurt.exe'
+  it('is the installed Euraika-Notetaker.exe on Windows', () => {
+    const exe = 'C:\\Users\\sam\\AppData\\Local\\Programs\\Yogurt\\Euraika-Notetaker.exe'
     expect(launchCommand('win32', true, exe, {})).toBe(exe)
   })
   it('is the AppImage on Linux, wherever it was started from this time', () => {
-    expect(launchCommand('linux', true, '/tmp/.mount_Yogurt1/yogurt', { APPIMAGE: '/home/sam/Apps/Yogurt.AppImage' })).toBe('/home/sam/Apps/Yogurt.AppImage')
+    expect(launchCommand('linux', true, '/tmp/.mount_Yogurt1/yogurt', { APPIMAGE: '/home/sam/Apps/Euraika-Notetaker.AppImage' })).toBe('/home/sam/Apps/Euraika-Notetaker.AppImage')
     // not from an AppImage: the mount path would be gone next time
     expect(launchCommand('linux', true, '/opt/Yogurt/yogurt', {})).toBeUndefined()
   })
@@ -60,7 +60,7 @@ describe('what the helper opens when Yogurt is closed', () => {
     expect(launchCommand('linux', false, '/dev/electron', { APPIMAGE: '/x.AppImage' })).toBeUndefined()
   })
   it('starts without a window when the helper asks, a Mac too (an AI app session no longer pops Yogurt up, #54)', () => {
-    expect(startedHidden('win32', ['Yogurt.exe', '--hidden'])).toBe(true)
+    expect(startedHidden('win32', ['Euraika-Notetaker.exe', '--hidden'])).toBe(true)
     expect(startedHidden('linux', ['yogurt', '--hidden'])).toBe(true)
     expect(startedHidden('linux', ['yogurt'])).toBe(false)
     expect(startedHidden('darwin', ['Yogurt', '--hidden'])).toBe(true)

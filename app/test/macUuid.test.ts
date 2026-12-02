@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url)
 const { uuidCommands, buildUuid, rewriteUuids, checkUuids, checkApp } = require('../scripts/mac-uuid.cjs')
 const afterPack = require('../scripts/after-pack.cjs')
 
-const id = 'so.yogurt.app'
+const id = 'net.euraika.notetaker'
 const stock = Buffer.from('4c4c447a55553144a1216e56c3462d63', 'hex')
 const arm64 = 0x0100000c, x64 = 0x01000007
 
@@ -70,10 +70,10 @@ it.each(['thin arm64', 'fat', 'fat64'])('rewrites only LC_UUID bytes in a %s fix
 })
 
 it('uses an independently calculated UUID v5 for the app and architecture', () => {
-  // Python uuid.uuid5(uuid.NAMESPACE_DNS, '["so.yogurt.app",16777228,0]')
+  // Python uuid.uuid5(uuid.NAMESPACE_DNS, '["net.euraika.notetaker",16777228,0]')
   expect(buildUuid(id, arm64, 0)).not.toEqual(buildUuid(id, x64, 0))
   expect(buildUuid(id, arm64, 0)).not.toEqual(buildUuid(id, arm64, 1))
-  expect(buildUuid(id, arm64, 0).toString('hex')).toBe('0d85195c34515340a0bf891a38e63e06')
+  expect(buildUuid(id, arm64, 0).toString('hex')).toBe('b795b3a93f8857019c4daee3d45d4ada')
 })
 
 it('rejects stock, framework, wrong-app and duplicated architecture UUIDs', () => {
@@ -171,5 +171,5 @@ it('keeps the Linux launcher hook and leaves Windows alone', async () => {
 
 it('checks packaged UUIDs in both local and CI release paths', () => {
   expect(readFileSync(join(__dirname, '../scripts/release-mac.sh'), 'utf8')).toContain('node scripts/mac-uuid.cjs "$APP"')
-  expect(readFileSync(join(__dirname, '../../.github/workflows/release.yml'), 'utf8')).toContain('node app/scripts/mac-uuid.cjs app/dist/mac-arm64/Yogurt.app')
+  expect(readFileSync(join(__dirname, '../../.github/workflows/release.yml'), 'utf8')).toContain('node app/scripts/mac-uuid.cjs app/dist/mac-arm64/Euraika-Notetaker.app')
 })

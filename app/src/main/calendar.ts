@@ -36,7 +36,7 @@ export function createHelperRunner(path: () => string) {
     const child = execFile(path(), args, { timeout: 150_000, maxBuffer: 16 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
       running.delete(child)
       if (err) return reject(new Error(stderr.trim() || err.message))
-      try { resolve(JSON.parse(stdout)) } catch { reject(new Error('The Mac helper gave an answer Yogurt could not read.')) }
+      try { resolve(JSON.parse(stdout)) } catch { reject(new Error('The Mac helper gave an answer Euraika-Notetaker could not read.')) }
     })
     running.add(child)
   })

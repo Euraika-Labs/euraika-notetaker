@@ -1,15 +1,21 @@
-import { accessSync, constants, readFileSync } from "node:fs";
+import { accessSync, constants, existsSync, readFileSync } from "node:fs";
 import nodePath from "node:path";
 
-// Where Yogurt keeps its own files, the same places its helper looks.
+// New profiles use Euraika-Notetaker; before the app renames it, an existing Yogurt profile is still found.
+function preferredProfile(path, base) {
+  const current = path.join(base, "Euraika-Notetaker");
+  const legacy = path.join(base, "Yogurt");
+  return existsSync(current) || !existsSync(legacy) ? current : legacy;
+}
+
 export function profileFolder(platform, env, home) {
   const path = platform === "win32" ? nodePath.win32 : nodePath.posix;
   if (env.YOGURT_USER_DATA) return env.YOGURT_USER_DATA;
   if (platform === "darwin")
-    return path.join(home, "Library", "Application Support", "Yogurt");
+    return preferredProfile(path, path.join(home, "Library", "Application Support"));
   if (platform === "win32")
-    return env.APPDATA ? path.join(env.APPDATA, "Yogurt") : undefined;
-  return path.join(env.XDG_CONFIG_HOME || path.join(home, ".config"), "Yogurt");
+    return env.APPDATA ? preferredProfile(path, env.APPDATA) : undefined;
+  return preferredProfile(path, env.XDG_CONFIG_HOME || path.join(home, ".config"));
 }
 
 // Every place the installed helper can be, most likely first.
@@ -17,10 +23,14 @@ export function helperPlaces(platform, env, home, read = readText) {
   const path = platform === "win32" ? nodePath.win32 : nodePath.posix;
   const profile = profileFolder(platform, env, home);
   if (platform === "darwin") {
-    const inside = ["Yogurt.app", "Contents", "Resources", "bin", "yogurt-mcp"];
     return [
-      path.join("/Applications", ...inside),
-      path.join(home, "Applications", ...inside),
+      ...["Euraika-Notetaker.app", "Yogurt.app"].flatMap((app) => {
+        const inside = [app, "Contents", "Resources", "bin", "yogurt-mcp"];
+        return [
+          path.join("/Applications", ...inside),
+          path.join(home, "Applications", ...inside),
+        ];
+      }),
     ];
   }
   if (platform === "win32") {
@@ -29,8 +39,10 @@ export function helperPlaces(platform, env, home, read = readText) {
     const exe = profile && read(path.join(profile, "mcp-launch"))?.trim();
     return [
       exe && path.join(path.dirname(exe), ...inside),
-      env.LOCALAPPDATA &&
-        path.join(env.LOCALAPPDATA, "Programs", "Yogurt", ...inside),
+      ...["Euraika-Notetaker", "Yogurt"].map((app) =>
+        env.LOCALAPPDATA &&
+        path.join(env.LOCALAPPDATA, "Programs", app, ...inside)
+      ),
     ].filter(Boolean);
   }
   // Linux: the AppImage mounts somewhere new each time, so Yogurt keeps a copy of the helper in its profile folder.

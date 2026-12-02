@@ -1,8 +1,8 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "yogurt",
-  "title": "Yogurt",
-  "description": "Search your meeting notes, ask questions across meetings, and control recording in Yogurt.",
+  "title": "Euraika-Notetaker",
+  "description": "Search your meeting notes, ask questions across meetings, and control recording in Euraika-Notetaker.",
   "keywords": [
     "meeting notes",
     "notetaker",
@@ -45,13 +45,13 @@
     {
       "name": "start-recording",
       "title": "Start Recording",
-      "description": "Start recording a meeting in Yogurt.",
+      "description": "Start recording a meeting in Euraika-Notetaker.",
       "mode": "no-view"
     },
     {
       "name": "stop-recording",
       "title": "Stop Recording",
-      "description": "Stop recording and let Yogurt finish the notes.",
+      "description": "Stop recording and let Euraika-Notetaker finish the notes.",
       "mode": "no-view"
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "name": "ask-yogurt",
-      "title": "Ask Yogurt",
+      "title": "Ask Euraika-Notetaker",
       "description": "Ask a question across your meetings and see the meetings behind the answer.",
       "mode": "view"
     }
@@ -91,8 +91,8 @@
     },
     {
       "name": "ask",
-      "title": "Ask Yogurt",
-      "description": "Have Yogurt answer a question across meetings locally, with numbered meeting sources."
+      "title": "Ask Euraika-Notetaker",
+      "description": "Have Euraika-Notetaker answer a question across meetings locally, with numbered meeting sources."
     },
     {
       "name": "list-meetings",

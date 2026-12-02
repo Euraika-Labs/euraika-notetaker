@@ -14,16 +14,17 @@ enum Theme {
     /// the written summary, a step softer than ink
     static let written = dynamic(0x54545A, 0xC6C3CC)
     static let line = dynamic(0xE6E6E8, 0x343436)
-    static let accent = dynamic(0x6F00FF, 0xB780FF)
-    static let accentSoft = dynamic(0xF1E6FF, 0x2C164A)
-    static let onAccent = dynamic(0xFFFFFF, 0x1B1B1D)
+    /// Euraika brand tokens: Blue for primary actions in light mode, Gold for contrast in dark mode.
+    static let accent = dynamic(0x001C3A, 0xF4A616)
+    static let accentSoft = dynamic(0xF1F5FC, 0x00295C)
+    static let onAccent = dynamic(0xFFFFFF, 0x001C3A)
     static let control = dynamic(0xECECEE, 0x333335)
     static let rowPressed = dynamic(0xF0F0F1, 0x262628)
     static let live = dynamic(0x416D48, 0xAED4B5)
     static let danger = dynamic(0xB63C4D, 0xF098A5)
-    /// the onboarding pictures' purple, as on desktop's first run
-    static let art = dynamic(0x7142E8, 0xA48BF4)
-    static let artSoft = dynamic(0xEEE9FC, 0x2D2445)
+    /// Blue Light on light surfaces; Euraika Gold highlights on dark surfaces.
+    static let art = dynamic(0x003369, 0xF4A616)
+    static let artSoft = dynamic(0xF1F5FC, 0x00295C)
 
     private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
@@ -37,7 +38,7 @@ extension UIColor {
     }
 }
 
-/// A full-width purple button, like desktop's primary buttons.
+/// A full-width Euraika Blue (or dark-mode Gold) primary button.
 struct PrimaryButtonStyle: ButtonStyle {
     var background: Color = Theme.accent
     var foreground: Color = Theme.onAccent

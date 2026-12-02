@@ -3,7 +3,7 @@ import os
 @preconcurrency import Speech
 import YogurtKit
 
-private let log = Logger(subsystem: "so.yogurt.ios", category: "transcript")
+private let log = Logger(subsystem: "net.euraika.notetaker", category: "transcript")
 
 /// What the screen hears from the live transcript. Called on the main actor.
 struct TranscriberEvents: Sendable {

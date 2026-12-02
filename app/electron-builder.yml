@@ -1,13 +1,13 @@
-appId: so.yogurt.app
-productName: Yogurt
-copyright: Copyright © 2026 Frigade
+appId: net.euraika.notetaker
+productName: Euraika-Notetaker
+copyright: Copyright © 2026 Euraika
 # GitHub Releases: every v* tag builds Mac, Windows and Linux (.github/workflows/release.yml).
-# Fixed file names, so releases/latest/download/Yogurt-mac-arm64.dmg (and the Windows and Linux ones) point at the newest.
+# Fixed file names, so releases/latest/download/Euraika-Notetaker-mac-arm64.dmg (and the Windows and Linux ones) point at the newest.
 # Installed copies update from the same release (latest-mac.yml, latest.yml, latest-linux.yml; src/main/updates.ts).
 # The website links the .dmg and, on Windows and Linux, the -setup copies release.yml adds; latest*.yml keep these names.
 publish:
   provider: github
-  owner: FrigadeHQ
+  owner: Euraika-Labs
   repo: yogurt
   releaseType: release
 extraMetadata:
@@ -68,7 +68,7 @@ mac:
     - "!**/node_modules/node-llama-cpp/bins/{linux,win,mac-x64}*/**"
     # and only the Apple Silicon build of sherpa-onnx (telling speakers apart)
     - "!**/node_modules/sherpa-onnx-{linux,win,darwin-x64}*/**"
-  artifactName: Yogurt-mac-${arch}.${ext}
+  artifactName: Euraika-Notetaker-mac-${arch}.${ext}
   target:
     - target: dmg
       arch: [arm64]
@@ -87,19 +87,19 @@ mac:
   extendInfo:
     # a Dock app, with its menu bar icon too
     LSUIElement: false
-    NSMicrophoneUsageDescription: Yogurt records your voice in meetings so it can write the transcript and your notes. Nothing leaves your Mac.
-    NSAudioCaptureUsageDescription: Yogurt records the sound of your calls so it can write down what others say. Nothing leaves your Mac.
-    NSCalendarsFullAccessUsageDescription: Yogurt reads your calendar to name your notes after the meeting and to know who is in it. Nothing leaves your Mac.
-    NSCalendarsUsageDescription: Yogurt reads your calendar to name your notes after the meeting and to know who is in it. Nothing leaves your Mac.
-    NSAppleEventsUsageDescription: Yogurt checks the browser tab's name to tell when you're in a call, and pauses your music while it records.
+    NSMicrophoneUsageDescription: Euraika-Notetaker records your voice in meetings so it can write the transcript and your notes. Nothing leaves your Mac.
+    NSAudioCaptureUsageDescription: Euraika-Notetaker records the sound of your calls so it can write down what others say. Nothing leaves your Mac.
+    NSCalendarsFullAccessUsageDescription: Euraika-Notetaker reads your calendar to name your notes after the meeting and to know who is in it. Nothing leaves your Mac.
+    NSCalendarsUsageDescription: Euraika-Notetaker reads your calendar to name your notes after the meeting and to know who is in it. Nothing leaves your Mac.
+    NSAppleEventsUsageDescription: Euraika-Notetaker checks the browser tab's name to tell when you're in a call, and pauses your music while it records.
     # macOS 15 and later ask before an app can be found on the local network (Bonjour), which the iPhone app needs
-    NSLocalNetworkUsageDescription: Yogurt lets your iPhone find this computer on your Wi-Fi so your notes can sync. Nothing goes through the internet.
+    NSLocalNetworkUsageDescription: Euraika-Notetaker lets your iPhone find this computer on your Wi-Fi so your notes can sync. Nothing goes through the internet.
     NSBonjourServices:
       - _yogurt._tcp
-    # Electron's own defaults ("This app needs access to..."): Yogurt never asks for these, so plain words instead
-    NSCameraUsageDescription: Yogurt doesn't use the camera.
-    NSBluetoothAlwaysUsageDescription: Yogurt doesn't use Bluetooth.
-    NSBluetoothPeripheralUsageDescription: Yogurt doesn't use Bluetooth.
+    # Electron's own defaults ("This app needs access to..."): Euraika-Notetaker never asks for these, so plain words instead
+    NSCameraUsageDescription: Euraika-Notetaker doesn't use the camera.
+    NSBluetoothAlwaysUsageDescription: Euraika-Notetaker doesn't use Bluetooth.
+    NSBluetoothPeripheralUsageDescription: Euraika-Notetaker doesn't use Bluetooth.
   # signs with the Developer ID certificate in the keychain (or CSC_LINK on CI); notarized by scripts/release-mac.sh or CI
 # Windows and Linux: unsigned, built by .github/workflows/preview.yml (by hand, or for a release from release.yml).
 win:
@@ -116,7 +116,7 @@ win:
     - { from: resources/dict, to: dict }
     # the tray's colour icons (tray.ts; @2x next to them), a Mac uses its template tray.png
     - { from: resources, to: ., filter: ["tray-color*.png", "tray-recording*.png"] }
-  artifactName: Yogurt-windows-${arch}.${ext}
+  artifactName: Euraika-Notetaker-windows-${arch}.${ext}
   # a release signs the DLLs and native modules too, not just the programs: with Windows Code Integrity on, an unsigned
   # whisper.dll or ggml.dll is blocked from loading and speech setup fails (#99)
   signExts: [".dll", ".node"]
@@ -150,7 +150,7 @@ linux:
     - { from: resources/dict, to: dict }
     # the tray's colour icons (tray.ts; @2x next to them), a Mac uses its template tray.png
     - { from: resources, to: ., filter: ["tray-color*.png", "tray-recording*.png"] }
-  artifactName: Yogurt-linux-${arch}.${ext}
+  artifactName: Euraika-Notetaker-linux-${arch}.${ext}
   target:
     - target: AppImage
       arch: [x64]
@@ -161,7 +161,7 @@ linux:
   icon: build/icons
   category: Office
 dmg:
-  title: Yogurt
+  title: Euraika-Notetaker
   # build/background.png (+ @2x), from build/dmg-background.svg
   background: build/background.png
   iconSize: 128

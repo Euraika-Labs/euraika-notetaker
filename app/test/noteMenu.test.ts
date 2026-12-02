@@ -30,7 +30,7 @@ it('shows the correct action for existing summaries and source content, hiding e
 
 it('explains disabled actions, prioritizing recording and model download over queued writing', () => {
   expect(summaryAction({ ...available, recording: true, busy: true, downloading: true })?.reason).toBe('Available after recording')
-  expect(summaryAction({ ...available, busy: true, downloading: true })?.reason).toBe('Waiting for Yogurt AI to download')
+  expect(summaryAction({ ...available, busy: true, downloading: true })?.reason).toBe('Waiting for Euraika-Notetaker AI to download')
   expect(summaryAction({ ...available, busy: true })?.reason).toBe('Writing the summary')
 })
 

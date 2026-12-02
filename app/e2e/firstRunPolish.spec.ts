@@ -2,7 +2,6 @@ import { _electron as electron, expect, test } from '@playwright/test'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { MARK_FIT } from '../src/shared/logo'
 
 const before = process.env.YOGURT_UI_REVIEW === 'before'
 const main = join(import.meta.dirname, '../out/main/index.js')
@@ -21,10 +20,10 @@ test('download progress keeps its geometry as percentages and phases change', as
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
       if (!before) {
-        const accent = colorScheme === 'dark' ? 'rgb(183, 128, 255)' : 'rgb(111, 0, 255)'
-        await expect(page.getByTestId('wordmark').locator('path').first()).toHaveCSS('fill', accent)
-        await expect(page.getByTestId('wordmark').locator('path').last()).toHaveCSS('fill', colorScheme === 'dark' ? 'rgb(242, 242, 243)' : 'rgb(28, 28, 30)')
-        await expect(page.locator('.crisp-mark path')).toHaveAttribute('transform', MARK_FIT)
+        const accent = colorScheme === 'dark' ? 'rgb(244, 166, 22)' : 'rgb(0, 28, 58)'
+        await expect(page.getByTestId('wordmark').locator('image')).toBeVisible()
+        await expect(page.getByTestId('wordmark').locator('text')).toHaveCSS('fill', colorScheme === 'dark' ? 'rgb(242, 242, 243)' : 'rgb(28, 28, 30)')
+        expect(await page.locator('.crisp-mark image').getAttribute('href')).toContain('euraika-mark')
         await expect(page.getByTestId('download-blob').locator('.icon-art stop[offset=".45"]').first()).toHaveCSS('stop-color', accent)
       }
       let initial: { x: number; y: number; width: number; height: number } | undefined

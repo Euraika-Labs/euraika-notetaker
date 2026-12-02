@@ -2,12 +2,12 @@
   "colors": [
     {
       "color": {
-        "color-space": "display-p3",
+        "color-space": "srgb",
         "components": {
           "alpha": "1.000",
-          "red": "0.396963894367218",
-          "green": "0.06350919604301453",
-          "blue": "0.9608615040779114"
+          "red": "0x00",
+          "green": "0x1C",
+          "blue": "0x3A"
         }
       },
       "idiom": "universal"

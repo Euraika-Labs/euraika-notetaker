@@ -57,9 +57,9 @@
     "yauzl": "3.4.0",
     "yazl": "3.3.1"
   },
-  "productName": "Yogurt",
-  "desktopName": "yogurt.desktop",
+  "productName": "Euraika-Notetaker",
+  "desktopName": "euraika-notetaker.desktop",
   "description": "Free, private, open-source AI meeting notes for Mac, Windows and Linux.",
-  "author": "Frigade",
+  "author": "Euraika",
   "license": "MIT"
 }

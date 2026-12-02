@@ -242,8 +242,8 @@ struct RootView: View {
     }
 }
 
-// Launch assets use P3; in-app lock surfaces retain the original sRGB purple.
-private let lockPurple = Color(.sRGB, red: 111.0 / 255, green: 0, blue: 1, opacity: 1)
+// Launch and lock surfaces use Euraika Blue in sRGB.
+private let lockBlue = Color(.sRGB, red: 0, green: 0x1C / 255, blue: 0x3A / 255, opacity: 1)
 
 /// The Face ID lock, above sheets. Background snapshots get a cover; temporary system alerts leave the UI alone.
 @MainActor @Observable
@@ -274,8 +274,8 @@ final class LockController: NSObject {
         w.windowLevel = .alert + 1
         let host = UIHostingController(rootView: LockLayer(lock: self))
         // opaque from the first frame, so the app switcher never catches it half drawn
-        host.view.backgroundColor = UIColor(lockPurple)
-        w.backgroundColor = UIColor(lockPurple)
+        host.view.backgroundColor = UIColor(lockBlue)
+        w.backgroundColor = UIColor(lockBlue)
         w.rootViewController = host
         w.isHidden = true
         window = w
@@ -412,7 +412,7 @@ struct LockLayer: View {
     var body: some View {
         ZStack {
             if lock.showing {
-                lockPurple.ignoresSafeArea()
+                lockBlue.ignoresSafeArea()
                 if lock.covered || !lock.locked {
                     LaunchCover()
                 } else {
@@ -539,7 +539,7 @@ struct LockView: View {
         }
         .buttonStyle(PrimaryButtonStyle(
             background: .white,
-            foreground: lockPurple))
+            foreground: lockBlue))
         .accessibilityIdentifier("unlock")
         .padding(.bottom, 24)
     }

@@ -48,10 +48,10 @@ describe('parakeet-server', () => {
       for (const no of ['-bs', '--vad', '-vm']) expect(a).not.toContain(no)
     } finally { await s.stop() }
   })
-  it('one left over from a Yogurt that was killed is cleaned up like a whisper-server; another program with that pid is left alone', () => {
+  it('one left over from a Euraika-Notetaker that was killed is cleaned up like a whisper-server; another program with that pid is left alone', () => {
     const killed: number[] = []
     const run = (name: string) => { const f = join(dir(), 'x.pid'); writeFileSync(f, '4242'); killStale(f, { name: () => name, kill: (pid) => killed.push(pid) }); return existsSync(f) }
-    expect(run('/Applications/Yogurt.app/Contents/Resources/bin/parakeet-server')).toBe(false)
+    expect(run('/Applications/Euraika-Notetaker.app/Contents/Resources/bin/parakeet-server')).toBe(false)
     expect(run('parakeet-server.exe')).toBe(false)
     expect(killed).toEqual([4242, 4242])
     run('Safari')
@@ -59,7 +59,7 @@ describe('parakeet-server', () => {
   })
   it('is signed like whisper-server: with no entitlements of its own', () => {
     const { helperEntitlements } = createRequire(import.meta.url)('../scripts/sign.cjs') as { helperEntitlements(file: string, buildDir: string): string | null }
-    expect(helperEntitlements('/x/Yogurt.app/Contents/Resources/bin/parakeet-server', '/build')).toBe(join('/build', 'entitlements.none.plist'))
+    expect(helperEntitlements('/x/Euraika-Notetaker.app/Contents/Resources/bin/parakeet-server', '/build')).toBe(join('/build', 'entitlements.none.plist'))
   })
 })
 

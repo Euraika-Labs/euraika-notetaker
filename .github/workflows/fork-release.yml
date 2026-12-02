@@ -3,8 +3,7 @@
 # The tag deliberately doesn't start with v, so upstream's release.yml (tags v*) never runs on it.
 #
 # sync-upstream.yml starts this whenever upstream's app version moves; it also runs by hand.
-# Desktop builds are unsigned unless this repo has upstream's signing secrets/variables; installed desktop copies keep
-# updating themselves from FrigadeHQ/yogurt's releases (app/electron-builder.yml).
+# Desktop builds are unsigned unless this repo has signing secrets/variables; desktop updates use Euraika-Labs/yogurt releases.
 name: Euraika release
 
 on:
@@ -12,6 +11,10 @@ on:
     inputs:
       prerelease:
         description: Mark as a pre-release
+        type: boolean
+        default: false
+      draft:
+        description: Prepare a draft release instead of publishing it
         type: boolean
         default: false
 
@@ -71,15 +74,17 @@ jobs:
           cd app && pnpm exec electron-builder --mac --publish never $extra
       - name: Check the app
         run: |
-          node app/scripts/mac-uuid.cjs app/dist/mac-arm64/Yogurt.app
-          node app/scripts/asar-check.mjs app/dist/mac-arm64/Yogurt.app/Contents/Resources/app.asar
-          pnpm -C app exec electron scripts/engine-smoke.cjs dist/mac-arm64/Yogurt.app/Contents/Resources/app.asar
+          node app/scripts/mac-uuid.cjs app/dist/mac-arm64/Euraika-Notetaker.app
+          node app/scripts/asar-check.mjs app/dist/mac-arm64/Euraika-Notetaker.app/Contents/Resources/app.asar
+          pnpm -C app exec electron scripts/engine-smoke.cjs dist/mac-arm64/Euraika-Notetaker.app/Contents/Resources/app.asar
       - uses: actions/upload-artifact@v4
         with:
           name: yogurt-mac
           path: |
             app/dist/*.dmg
             app/dist/*.zip
+            app/dist/*.blockmap
+            app/dist/latest-mac.yml
           if-no-files-found: error
 
   # Windows and Linux: upstream's preview build with its install checks
@@ -116,19 +121,21 @@ jobs:
           TAG: ${{ needs.plan.outputs.tag }}
           VERSION: ${{ needs.plan.outputs.version }}
           PRE: ${{ inputs.prerelease }}
+          DRAFT: ${{ inputs.draft }}
         run: |
           cd files
-          # only what people install; update feeds (latest*.yml) and blockmaps stay with upstream
-          rm -f latest*.yml *.blockmap
+          # Published Euraika bundles keep only installers; a draft for the desktop updater also carries feeds and blockmaps.
+          if [ "$DRAFT" != true ]; then rm -f latest*.yml *.blockmap; fi
           ls -la
           missing=""
           for p in '*.dmg:Mac' '*.exe:Windows' '*.AppImage:Linux' 'Yogurt-android.apk:Android' 'Yogurt-ios-unsigned.ipa:iPhone'; do
             ls ${p%%:*} >/dev/null 2>&1 || { missing="$missing ${p#*:}"; echo "::warning::No ${p#*:} build this time"; }
           done
           [ "$(ls | wc -l)" -gt 0 ] || { echo "::error::Nothing was built"; exit 1; }
-          notes=$(printf 'Yogurt %s for every platform, built from [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) %s plus the Android app.\n\n| Platform | File |\n|---|---|\n| Mac (Apple Silicon) | `.dmg` |\n| Windows (x64) | `-setup.exe` |\n| Linux (x86_64) | `.AppImage` |\n| Android 10+ | `Yogurt-android.apk` |\n| iPhone (iOS 26+) | `Yogurt-ios-unsigned.ipa`: re-sign or install with Xcode (ios/README.md) |\n\nDesktop builds are not signed by Euraika: macOS needs right-click → Open the first time, Windows SmartScreen needs More info → Run anyway.' "$VERSION" "v$VERSION")
+          notes=$(printf 'Euraika-Notetaker %s for every platform, built from [Euraika-Labs/yogurt](https://github.com/Euraika-Labs/yogurt) %s plus the Android app.\n\n| Platform | File |\n|---|---|\n| Mac (Apple Silicon) | `.dmg` |\n| Windows (x64) | `-setup.exe` |\n| Linux (x86_64) | `.AppImage` |\n| Android 10+ | `Yogurt-android.apk` |\n| iPhone (iOS 26+) | `Yogurt-ios-unsigned.ipa`: re-sign or install with Xcode (ios/README.md) |\n\nDesktop builds are not signed by Euraika: macOS needs right-click → Open the first time, Windows SmartScreen needs More info → Run anyway.' "$VERSION" "v$VERSION")
           if [ -n "$missing" ]; then notes="$notes$(printf '\n\nStill to come:%s (waiting for a macOS build machine).' "$missing")"; fi
           flags=""; [ "$PRE" = true ] && flags="--prerelease"
+          if [ "$DRAFT" = true ]; then flags="$flags --draft"; else flags="$flags --latest"; fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" * --repo "$GITHUB_REPOSITORY" --clobber
             # what this release now holds, Mac and iPhone included once they're there
@@ -141,5 +148,5 @@ jobs:
             if [ -n "$missing" ]; then notes="$notes$(printf '\n\nStill to come:%s (waiting for a macOS build machine).' "$missing")"; fi
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes "$notes"
           else
-            gh release create "$TAG" * --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Yogurt $VERSION (Euraika)" --notes "$notes" --latest $flags
+            gh release create "$TAG" * --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Euraika-Notetaker $VERSION" --notes "$notes" $flags
           fi

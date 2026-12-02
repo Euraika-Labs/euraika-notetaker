@@ -95,7 +95,7 @@ export function SpokenPicker({ state: [spoken, pick], settings = false }: { stat
   const name = spoken === 'en' ? (settings ? t('English only') : t('English')) : picked
   const row = 'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-start text-sm hover:bg-[var(--line)] focus-visible:bg-[var(--line)] focus-visible:outline-none'
   const tick = (on: boolean) => <Check size={15} aria-hidden="true" className={`ms-auto shrink-0 ${on ? '' : 'invisible'}`} />
-  const about = t('Yogurt listens for the language being spoken. Pick it for meetings that are not in English.')
+  const about = t('Euraika-Notetaker listens for the language being spoken. Pick it for meetings that are not in English.')
   const toggle = (e: React.MouseEvent) => { setListing(false); setOpen((o) => o ? false : e.detail > 0 ? 'pointer' : 'keyboard') }
   const place = settings ? 'top-full end-0 mt-1' : 'bottom-full start-0 mb-2'
   const anchor = settings ? 'end' : 'bottom-start'

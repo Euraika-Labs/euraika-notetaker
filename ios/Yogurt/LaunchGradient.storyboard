@@ -22,12 +22,12 @@
                                 <rect key="frame" x="177" y="415.511436738" width="48" height="42.977126524"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="48" id="symbol-width"/>
-                                    <constraint firstAttribute="height" constant="42.977126524" id="symbol-height"/>
+                                    <constraint firstAttribute="height" constant="48" id="symbol-height"/>
                                 </constraints>
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="launch-safe-area"/>
-                        <color key="backgroundColor" name="LaunchPurple"/>
+                        <color key="backgroundColor" name="LaunchBlue"/>
                         <constraints>
                             <constraint firstItem="launch-background" firstAttribute="top" secondItem="launch-view" secondAttribute="top" id="background-top"/>
                             <constraint firstItem="launch-background" firstAttribute="bottom" secondItem="launch-view" secondAttribute="bottom" id="background-bottom"/>
@@ -44,9 +44,9 @@
     </scenes>
     <resources>
         <image name="LaunchGradient" width="402" height="874"/>
-        <image name="LaunchMark" width="64" height="57.302835365"/>
-        <namedColor name="LaunchPurple">
-            <color red="0.396963894367218" green="0.06350919604301453" blue="0.9608615040779114" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        <image name="LaunchMark" width="64" height="64"/>
+        <namedColor name="LaunchBlue">
+            <color red="0" green="0.10980392156862745" blue="0.22745098039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

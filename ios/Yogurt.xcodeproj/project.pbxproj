@@ -240,7 +240,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					3C00A94D6F4AE6F626FF6915 = {
-						DevelopmentTeam = 2JNSQVN3N8;
+						DevelopmentTeam = 6PN95G2SDA;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -370,7 +370,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = so.yogurt.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = net.euraika.notetaker;
 				PRODUCT_NAME = Yogurt;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -412,9 +412,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 13;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 2JNSQVN3N8;
+				DEVELOPMENT_TEAM = 6PN95G2SDA;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -472,9 +472,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 13;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 2JNSQVN3N8;
+				DEVELOPMENT_TEAM = 6PN95G2SDA;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -517,7 +517,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = so.yogurt.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = net.euraika.notetaker;
 				PRODUCT_NAME = Yogurt;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;

@@ -22,7 +22,7 @@ export function createQuietStart(o: { reason: StartReason; quit(): void; busy():
       timer = undefined
       if (!quiet || connected > 0) return
       if (o.busy()) { arm(); return }
-      console.info('APP no AI app connected to the Yogurt one started: quitting')
+      console.info('APP no AI app connected to the Euraika-Notetaker one started: quitting')
       o.quit()
     }, QUIT_AFTER_MS)
     timer.unref?.()
