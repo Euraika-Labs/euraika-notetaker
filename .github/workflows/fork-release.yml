@@ -38,12 +38,16 @@ jobs:
 
   mac:
     needs: plan
-    runs-on: macos-26
+    runs-on: ${{ vars.MAC_RUNNER || 'macos-15' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Xcode
-        run: sudo xcode-select -s /Applications/Xcode_26.4.1.app && xcodebuild -version
+        # the newest Xcode 26 on the runner (iOS 26 / macOS 26 SDKs); macos-26 runners aren't always available to this org
+        run: |
+          x=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$x" ] || { echo "::error::No Xcode 26 on this runner"; ls /Applications | grep -i xcode; exit 1; }
+          sudo xcode-select -s "$x" && xcodebuild -version
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
