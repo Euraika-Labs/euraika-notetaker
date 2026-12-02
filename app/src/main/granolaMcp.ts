@@ -202,7 +202,9 @@ export async function granolaMcpItems(o: { signal?: AbortSignal; token(refresh: 
   }
   const listed = new Map<string, Obj>()
   cursors.clear()
+  let pages = 0
   do {
+    pages++
     let result: unknown
     try { result = await call(list, args) }
     catch (e) {
@@ -222,6 +224,8 @@ export async function granolaMcpItems(o: { signal?: AbortSignal; token(refresh: 
       args.cursor = cursor; cursors.add(cursor)
     }
   } while (cursor)
+  // for reports of an import that brought in fewer meetings than Granola has (#219): what was asked for, and what came back
+  console.info(`GRANOLA Connect listed ${listed.size} meetings in ${pages} page(s), asked for ${args.time_range ?? "Granola's default range"}${words ? '' : ', notes only'}`)
   const items: GranolaItem[] = []
   const missing: [string, Obj][] = []
   for (const [id, row] of listed) {
