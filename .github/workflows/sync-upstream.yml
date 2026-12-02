@@ -1,0 +1,68 @@
+# Keeps Euraika-Labs/yogurt's main in step with FrigadeHQ/yogurt's main.
+# Runs every hour (and by hand). Our own additions (android/, these workflows) stay: the
+# merge-upstream API fast-forwards when it can and makes a merge commit when we have commits of our own.
+#
+# GITHUB_TOKEN may not push commits that change .github/workflows/, and upstream does that now and then.
+# Add a fine-grained token with Contents + Workflows (read/write) on this repo as the SYNC_TOKEN secret
+# so those syncs go through too; without it they fail and this workflow opens an issue.
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Euraika-Labs/yogurt'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge FrigadeHQ/yogurt main into main
+        id: merge
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+        run: |
+          set -o pipefail
+          before=$(gh api repos/${{ github.repository }}/commits/main --jq .sha)
+          if ! out=$(gh api -X POST repos/${{ github.repository }}/merge-upstream -f branch=main 2>&1); then
+            echo "$out"
+            echo "error<<EOF" >> "$GITHUB_OUTPUT"; echo "$out" >> "$GITHUB_OUTPUT"; echo "EOF" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo "$out"
+          after=$(gh api repos/${{ github.repository }}/commits/main --jq .sha)
+          echo "changed=$([ "$before" != "$after" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      # pushes made with GITHUB_TOKEN don't start other workflows, so start the mobile builds here
+      - name: Build the phone apps on the new main
+        if: steps.merge.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in mobile.yml; do
+            if gh api repos/${{ github.repository }}/actions/workflows/$wf >/dev/null 2>&1; then
+              gh workflow run $wf --repo ${{ github.repository }} --ref main
+            fi
+          done
+
+      - name: Open an issue when the sync can't go through
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ERR: ${{ steps.merge.outputs.error }}
+        run: |
+          title="Upstream sync failed"
+          if gh issue list --repo ${{ github.repository }} --state open --search "\"$title\" in:title" --json number --jq '.[0].number' | grep -q .; then
+            exit 0
+          fi
+          body=$(printf 'The hourly merge of FrigadeHQ/yogurt main into main failed.\n\n```\n%s\n```\n\nA 409 means a merge conflict with our own commits: merge `upstream/main` by hand. A refusal about workflows means upstream changed `.github/workflows/`: add a `SYNC_TOKEN` secret (fine-grained token with Contents and Workflows write on this repo).\n\nRun: %s/%s/actions/runs/%s' "$ERR" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
+          gh issue create --repo ${{ github.repository }} --title "$title" --body "$body"
