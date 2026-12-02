@@ -1,23 +1,23 @@
-# Yogurt for Android
+# Euraika-Notetaker for Android
 
-Yogurt on your Android phone works the way the iPhone app does. It records meetings and shows a live transcript on the phone. If you also use Yogurt on your computer, the two connect over your Wi-Fi and stay in sync, with nothing going through the internet. Notes and answers to Ask come from the computer.
+Euraika-Notetaker on your Android phone works the way the iPhone app does. It records meetings and shows a live transcript on the phone. If you also use Euraika-Notetaker on your computer, the two connect over your Wi-Fi and stay in sync, with nothing going through the internet. Notes and answers to Ask come from the computer.
 
 ## Install it
 
 1. Download `Yogurt-android.apk` from the latest [Euraika release](https://github.com/Euraika-Labs/euraika-notetaker/releases).
 2. Open it on the phone. Android asks to allow installing apps from your browser or file manager; allow it once.
-3. Open Yogurt.
+3. Open Euraika-Notetaker.
 
 You need Android 10 or newer. For a live transcript while recording, you need Android 13 or newer with on-device speech recognition (most Pixel and Samsung phones). Without it, recording still works, and the computer writes the transcript once the recording reaches it.
 
-## Connect it to Yogurt on your computer (optional)
+## Connect it to Euraika-Notetaker on your computer (optional)
 
-1. Open Yogurt on your computer, go to **Settings → Phone** and click **Pair a phone**. A 6-digit code shows.
-   On Windows and Linux, phone pairing is still behind a switch: start Yogurt with `YOGURT_PHONE=1`.
+1. Open Euraika-Notetaker on your computer, go to **Settings → Phone** and click **Pair a phone**. A 6-digit code shows.
+   On Windows and Linux, phone pairing is still behind a switch: start Euraika-Notetaker with `YOGURT_PHONE=1`.
 2. On the phone, open **Settings → Connect to your computer** and allow **Nearby devices**.
 3. Pick your computer and type the code.
 
-Both need to be on the same Wi-Fi. If the phone stays on "Looking for your computer…", check the computer's firewall (Windows: allow Yogurt on private networks, and set the Wi-Fi to Private).
+Both need to be on the same Wi-Fi. If the phone stays on "Looking for your computer…", check the computer's firewall (Windows: allow Euraika-Notetaker on private networks, and set the Wi-Fi to Private).
 
 ## For developers
 
