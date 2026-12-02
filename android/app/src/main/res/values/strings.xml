@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yogurt</string>
+    <string name="recording_channel">Recording</string>
+    <string name="recording_now">Yogurt is recording</string>
+    <string name="recording_tap_to_open">Tap to open</string>
+</resources>
