@@ -3,7 +3,7 @@
 # The tag deliberately doesn't start with v, so upstream's release.yml (tags v*) never runs on it.
 #
 # sync-upstream.yml starts this whenever upstream's app version moves; it also runs by hand.
-# Desktop builds are unsigned unless this repo has signing secrets/variables; desktop updates use Euraika-Labs/yogurt releases.
+# Desktop builds are unsigned unless this repo has signing secrets/variables; desktop updates use Euraika-Labs/euraika-notetaker releases.
 name: Euraika release
 
 on:
@@ -132,7 +132,7 @@ jobs:
             ls ${p%%:*} >/dev/null 2>&1 || { missing="$missing ${p#*:}"; echo "::warning::No ${p#*:} build this time"; }
           done
           [ "$(ls | wc -l)" -gt 0 ] || { echo "::error::Nothing was built"; exit 1; }
-          notes=$(printf 'Euraika-Notetaker %s for every platform, built from [Euraika-Labs/yogurt](https://github.com/Euraika-Labs/yogurt) %s plus the Android app.\n\n| Platform | File |\n|---|---|\n| Mac (Apple Silicon) | `.dmg` |\n| Windows (x64) | `-setup.exe` |\n| Linux (x86_64) | `.AppImage` |\n| Android 10+ | `Yogurt-android.apk` |\n| iPhone (iOS 26+) | `Yogurt-ios-unsigned.ipa`: re-sign or install with Xcode (ios/README.md) |\n\nDesktop builds are not signed by Euraika: macOS needs right-click → Open the first time, Windows SmartScreen needs More info → Run anyway.' "$VERSION" "v$VERSION")
+          notes=$(printf 'Euraika-Notetaker %s for every platform, built from [Euraika-Labs/euraika-notetaker](https://github.com/Euraika-Labs/euraika-notetaker) %s plus the Android app.\n\n| Platform | File |\n|---|---|\n| Mac (Apple Silicon) | `.dmg` |\n| Windows (x64) | `-setup.exe` |\n| Linux (x86_64) | `.AppImage` |\n| Android 10+ | `Yogurt-android.apk` |\n| iPhone (iOS 26+) | `Yogurt-ios-unsigned.ipa`: re-sign or install with Xcode (ios/README.md) |\n\nDesktop builds are not signed by Euraika: macOS needs right-click → Open the first time, Windows SmartScreen needs More info → Run anyway.' "$VERSION" "v$VERSION")
           if [ -n "$missing" ]; then notes="$notes$(printf '\n\nStill to come:%s (waiting for a macOS build machine).' "$missing")"; fi
           flags=""; [ "$PRE" = true ] && flags="--prerelease"
           if [ "$DRAFT" = true ]; then flags="$flags --draft"; else flags="$flags --latest"; fi

@@ -1,4 +1,4 @@
-# Keeps Euraika-Labs/yogurt's main in step with FrigadeHQ/yogurt's main.
+# Keeps Euraika-Labs/euraika-notetaker's main in step with FrigadeHQ/yogurt's main.
 # Runs every hour (and by hand). Our own additions (android/, these workflows) stay: the
 # merge-upstream API fast-forwards when it can and makes a merge commit when we have commits of our own.
 #
@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'Euraika-Labs/yogurt'
+    if: github.repository == 'Euraika-Labs/euraika-notetaker'
     runs-on: ubuntu-latest
     steps:
       - name: Merge FrigadeHQ/yogurt main into main

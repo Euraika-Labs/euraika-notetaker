@@ -4,7 +4,7 @@ Euraika-Notetaker records your microphone and call audio, transcribes the meetin
 
 ## Install
 
-Download Euraika-Notetaker from [GitHub Releases](https://github.com/Euraika-Labs/yogurt/releases/latest). Every computer needs at least 8 GB of memory.
+Download Euraika-Notetaker from [GitHub Releases](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest). Every computer needs at least 8 GB of memory.
 
 - **Mac:** Apple Silicon, macOS 14.4 or later. Open the DMG, drag Euraika-Notetaker into Applications, then open it from Applications.
 - **Windows:** Windows 10 version 2004 or later, x64. Run the `.exe` installer. It's signed by Frigade Inc.

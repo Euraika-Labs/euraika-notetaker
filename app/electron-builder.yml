@@ -8,7 +8,7 @@ copyright: Copyright © 2026 Euraika
 publish:
   provider: github
   owner: Euraika-Labs
-  repo: yogurt
+  repo: euraika-notetaker
   releaseType: release
 extraMetadata:
   name: yogurt
