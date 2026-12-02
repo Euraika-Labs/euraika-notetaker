@@ -1,0 +1,115 @@
+# The phone apps: Android (android/, Kotlin + Compose) and iPhone (ios/, SwiftUI).
+# Runs on changes to either, after every upstream sync (sync-upstream.yml starts it), by hand, and from
+# fork-release.yml. Both apps are attached to the run as yogurt-android and yogurt-ios.
+#
+# Android is signed with the keystore in the ANDROID_KEYSTORE_BASE64 secret (+ ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD) so each build installs over the last; without it, with a throwaway debug key.
+# The iPhone build is unsigned (no Apple certificate here): install it with Xcode or re-sign it (ios/README.md).
+name: Phone apps
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', 'ios/**', '.github/workflows/mobile.yml']
+  pull_request:
+    paths: ['android/**', 'ios/**', '.github/workflows/mobile.yml']
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      version:
+        description: Version name for the apps (e.g. 0.3.103)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      # the desktop's companion server, for the kit's interop test against it (DesktopServerInteropTests)
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - name: Version
+        id: v
+        run: |
+          v="${{ inputs.version }}"
+          [ -n "$v" ] || v=$(node -p "require('./app/package.json').version")
+          # 0.3.103 → 310300, plus the run number's last two digits, so a new version is always a higher code
+          code=$(( $(echo "$v" | awk -F. '{print $1*10000000 + $2*100000 + $3*100}') + GITHUB_RUN_NUMBER % 100 ))
+          echo "name=$v" >> "$GITHUB_OUTPUT"; echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Keystore
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/yogurt.jks"
+            echo "YOGURT_KEYSTORE=$RUNNER_TEMP/yogurt.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set: the APK is signed with a throwaway key and won't install over an earlier build"
+          fi
+      - name: Test and build
+        working-directory: android
+        env:
+          YOGURT_VERSION_NAME: ${{ steps.v.outputs.name }}
+          YOGURT_VERSION_CODE: ${{ steps.v.outputs.code }}
+          YOGURT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          YOGURT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          YOGURT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon :kit:test :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease
+      - name: Collect
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/release/app-release.apk out/Yogurt-android.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab out/Yogurt-android.aab
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yogurt-android
+          path: out/*
+          if-no-files-found: error
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.4.1.app && xcodebuild -version
+      - name: YogurtKit tests
+        working-directory: ios/YogurtKit
+        run: swift test
+      - name: Build (unsigned)
+        working-directory: ios
+        run: |
+          xcodebuild -project Yogurt.xcodeproj -scheme Yogurt -configuration Release -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -20
+      - name: Package
+        run: |
+          mkdir -p out Payload
+          cp -R "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/Yogurt.app" Payload/
+          zip -qry out/Yogurt-ios-unsigned.ipa Payload
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yogurt-ios
+          path: out/*
+          if-no-files-found: error

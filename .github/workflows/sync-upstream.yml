@@ -54,6 +54,22 @@ jobs:
             fi
           done
 
+      # a new upstream version gets a Euraika release with every platform (fork-release.yml), once
+      - name: Release a new version
+        if: steps.merge.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          v=$(gh api "repos/$REPO/contents/app/package.json?ref=main" --jq .content | base64 -d | jq -r .version)
+          if gh release view "euraika-v$v" --repo "$REPO" >/dev/null 2>&1; then
+            echo "euraika-v$v is released already"; exit 0
+          fi
+          if gh api repos/$REPO/actions/workflows/fork-release.yml >/dev/null 2>&1; then
+            gh workflow run fork-release.yml --repo "$REPO" --ref main
+            echo "::notice::Started the Euraika release of $v"
+          fi
+
       - name: Open an issue when the sync can't go through
         if: failure()
         env:
