@@ -15,7 +15,7 @@
         android:name=".YogurtApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Yogurt"
+        android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.Yogurt">
         <activity
@@ -27,6 +27,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Share: other apps read only the exports in the cache, and only the file they were handed -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
         <service
             android:name=".recording.RecordingService"
             android:exported="false"
