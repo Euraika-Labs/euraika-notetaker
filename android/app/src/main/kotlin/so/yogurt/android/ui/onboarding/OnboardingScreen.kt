@@ -199,10 +199,10 @@ private fun Steps(n: Int, total: Int) {
 @Composable
 fun Wordmark() {
     val y = Theme.colors
-    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = "Yogurt" }, verticalAlignment = Alignment.CenterVertically,
+    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = "Euraika-Notetaker" }, verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Image(painterResource(R.mipmap.ic_launcher), null, Modifier.size(26.dp).clip(RoundedCornerShape(6.dp)))
-        Text("Yogurt", style = Type.title3, color = y.heading)
+        Text(stringResource(R.string.app_name), style = Type.title3, color = y.heading)
     }
 }
 

@@ -186,7 +186,7 @@ private fun NavHostController.atHome() = currentDestination?.route == Routes.HOM
 private fun LockScreen(lock: LockController, unlock: () -> Unit) {
     // nothing behind the lock can be reached with Back
     BackHandler {}
-    Box(Modifier.fillMaxSize().background(LockPurple), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(LockBlue), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(painterResource(R.mipmap.ic_launcher), null, Modifier.size(64.dp).clip(RoundedCornerShape(14.dp)))
             Spacer(Modifier.height(24.dp))
@@ -200,7 +200,7 @@ private fun LockScreen(lock: LockController, unlock: () -> Unit) {
             Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(horizontal = 32.dp, vertical = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 lock.failure?.let { Text(it, style = Type.subheadline, color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.padding(bottom = 16.dp)) }
-                PrimaryButton(stringResource(R.string.unlock), unlock, background = Color.White, foreground = LockPurple)
+                PrimaryButton(stringResource(R.string.unlock), unlock, background = Color.White, foreground = LockBlue)
             }
         }
     }

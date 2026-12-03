@@ -80,7 +80,7 @@ jobs:
         run: |
           v=$(gh api "repos/$REPO/contents/app/package.json?ref=main" --jq .content | base64 -d | jq -r .version)
           assets=$(gh release view "euraika-v$v" --repo "$REPO" --json assets --jq '.assets[].name' 2>/dev/null) || exit 0
-          if echo "$assets" | grep -qE '\.dmg$' && echo "$assets" | grep -qx 'Yogurt-ios-unsigned.ipa'; then exit 0; fi
+          if echo "$assets" | grep -qE '\.dmg$' && echo "$assets" | grep -qx 'Euraika-Notetaker-ios-unsigned.ipa'; then exit 0; fi
           last=$(gh run list --repo "$REPO" --workflow fork-release.yml --limit 1 --json createdAt,status --jq '.[0] | "\(.createdAt) \(.status)"')
           case "$last" in *queued*|*in_progress*|*waiting*) echo "a release run is going"; exit 0;; esac
           since=$(( $(date +%s) - $(date -d "${last%% *}" +%s) ))

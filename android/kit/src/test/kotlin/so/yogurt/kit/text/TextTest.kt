@@ -100,11 +100,11 @@ class ShareExportTest {
     @Test fun summaryHasTitleDatePeopleSummaryThenMyNotesThenTheCredit() {
         val md = export().summary("## Plan\n- ship", "<mine>call Maya</mine>")
         val order = listOf("# Weekly sync", "October 29, 2026", "With: Maya Chen, Sam", "## Plan\n- ship", "## My notes\n\ncall Maya",
-            "Recorded with [Yogurt](https://yogurt.so)")
+            "Recorded with [Euraika-Notetaker](https://www.euraika-labs.net)")
         val at = order.map { md.indexOf(it) }
         assertTrue(at.all { it >= 0 }, md)
         assertEquals(at.sorted(), at)
-        assertTrue(md.endsWith("Recorded with [Yogurt](https://yogurt.so)\n"))
+        assertTrue(md.endsWith("Recorded with [Euraika-Notetaker](https://www.euraika-labs.net)\n"))
         assertFalse(md.contains("<mine>"))
     }
 
@@ -124,7 +124,7 @@ class ShareExportTest {
         val md = export().transcript(segments)
         assertTrue(md.startsWith("# Weekly sync\n\n$`when`\n\nWith: Maya Chen, Sam\n\n## Transcript\n\n"), md)
         assertTrue(md.contains("**You** (0:00)\n\nHi all. Starting now.\n\n**Maya** (0:06)\n\nHello \\*there\\*\n\n**Them** (1:10)\n\nHm."), md)
-        assertTrue(md.endsWith("Hm.\n\nRecorded with [Yogurt](https://yogurt.so)\n"))
+        assertTrue(md.endsWith("Hm.\n\nRecorded with [Euraika-Notetaker](https://www.euraika-labs.net)\n"))
     }
 
     @Test fun aLongPauseStartsANewTurnSoTheTimeShowsAgain() {
