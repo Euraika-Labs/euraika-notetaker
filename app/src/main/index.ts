@@ -99,7 +99,7 @@ import { hookNowledge } from './nowledgeIpc'
 import { hookFolders } from './foldersIpc'
 import { granolaUsed } from './granola'
 import { hookGranola } from './granolaIpc'
-import { meetingImporter } from './mcp/importMeeting'
+import { garbledPeople, meetingImporter } from './mcp/importMeeting'
 import type { McpApp } from './mcp/server'
 import { hookMcp } from './mcp'
 import { createQuietStart } from './quietStart'
@@ -1171,9 +1171,11 @@ app.whenReady().then(() => {
     setSummaryTiming: v => preferences.setSummaryTiming(v),
   }
   const importer = meetingImporter({ store, me, app: meetingActions }, () => undefined, () => {})
+  const granolaRows = () => store.db.prepare("SELECT source_id, attendees FROM meetings WHERE source = 'import' AND source_id GLOB 'granola:*'").all() as { source_id: string; attendees: string }[]
   hookGranola({
     settingsFile, usedGranola, window: () => win, save: importer.one,
-    sourceIds: () => (store.db.prepare("SELECT source_id FROM meetings WHERE source = 'import' AND source_id GLOB 'granola:*'").all() as { source_id: string }[]).map(row => row.source_id),
+    sourceIds: () => granolaRows().map(row => row.source_id),
+    garbledSourceIds: () => granolaRows().filter(row => garbledPeople(JSON.parse(row.attendees))).map(row => row.source_id),
     recording: () => !!activeMeeting() || !!resumingId,
     previouslyImported: () => !!store.db.prepare("SELECT 1 FROM meetings WHERE source = 'import' AND source_id GLOB 'granola:*' LIMIT 1").get(),
   })
