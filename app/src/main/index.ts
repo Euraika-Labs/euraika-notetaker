@@ -1048,7 +1048,8 @@ app.whenReady().then(() => {
   const conversations = hookConversations({
     betaEnabled: () => true,
     locale: () => app.getSystemLocale(),
-    agentEnabled: () => agentEnabled(true, bundledCatalog.models.find(m => m.builds.some(b => basename(setup.notesPath() ?? '') === b.url.split('/').pop()))?.id),
+    // test mode's stand-in model makes no tool calls: it answers the one-shot way
+    agentEnabled: () => !isFake() && agentEnabled(true, bundledCatalog.models.find(m => m.builds.some(b => basename(setup.notesPath() ?? '') === b.url.split('/').pop()))?.id),
     store, library, indexer, embedder, queue, model,
     send: (v) => {
       win?.webContents.send('conversations:changed', v)

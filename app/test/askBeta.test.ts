@@ -75,6 +75,8 @@ it('Ask uses tool calls for everyone: no Beta switch for it, and settings saved 
   expect(BETA_FEATURES.some(f => (f.key as string) === 'askAgent')).toBe(false)
   const source = readFileSync(new URL('../src/main/index.ts', import.meta.url), 'utf8')
   expect(source).toContain('betaEnabled: () => true,')
+  // the stand-in model of test mode makes no tool calls, so tests ask the one-shot way it can answer
+  expect(source).toContain('agentEnabled: () => !isFake() && agentEnabled(')
   expect(source).not.toContain("'askAgent'")
   expect(source).not.toContain('EURAIKA_NOTETAKER_ASK_AGENT')
 })
