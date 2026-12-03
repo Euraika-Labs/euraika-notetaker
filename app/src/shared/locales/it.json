@@ -995,8 +995,6 @@
   "There were no meetings from {from} to {to}.": "Non ci sono state riunioni dal {from} al {to}.",
   "These meetings do not have summaries yet.": "Queste riunioni non hanno ancora un riepilogo.",
   "There are too many meetings in this period. Try a shorter period.": "Ci sono troppe riunioni in questo periodo. Prova un periodo più breve.",
-  "Improved Ask": "Ask migliorato",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Stiamo creando un Ask migliore che usa chiamate a strumenti per cercare nelle tue riunioni e mostra ogni passaggio mentre risponde, tutto su questo computer. È ancora in beta e presto sarà disponibile per tutti. Attivalo per accedervi in anteprima.",
   "Keep meetings in Nowledge Mem": "Conserva le riunioni in Nowledge Mem",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Impossibile raggiungere Nowledge Mem. Nuovo tentativo tra un minuto.",
   "Each folder gets a Space of its own.": "Ogni cartella ha il suo Space.",

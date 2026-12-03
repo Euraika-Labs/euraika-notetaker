@@ -950,8 +950,6 @@
   "There were no meetings from {from} to {to}.": "{from} থেকে {to} পর্যন্ত কোনো মিটিং ছিল না।",
   "These meetings do not have summaries yet.": "এই মিটিংগুলোর সারাংশ এখনও নেই।",
   "There are too many meetings in this period. Try a shorter period.": "এই সময়ে অনেক বেশি মিটিং আছে। ছোট সময়সীমা বেছে নিন।",
-  "Improved Ask": "উন্নত Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "আমরা আরও উন্নত Ask তৈরি করছি, যা টুল কল ব্যবহার করে আপনার মিটিং খুঁজবে এবং উত্তর দেওয়ার সময় প্রতিটি ধাপ দেখাবে, সবই এই কম্পিউটারে। এটি এখনও বিটা পর্যায়ে আছে এবং শীঘ্রই সবার জন্য আসছে। আগেভাগে ব্যবহার করতে এটি চালু করুন।",
   "Keep meetings in Nowledge Mem": "মিটিং Nowledge Mem-এ রাখুন",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem-এ পৌঁছানো যায়নি। এক মিনিট পরে আবার চেষ্টা করা হবে।",
   "Each folder gets a Space of its own.": "প্রতিটি ফোল্ডার নিজস্ব Space পায়।",

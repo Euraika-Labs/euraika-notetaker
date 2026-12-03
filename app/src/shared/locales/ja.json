@@ -917,8 +917,6 @@
   "There were no meetings from {from} to {to}.": "{from}から{to}までの会議はありませんでした。",
   "These meetings do not have summaries yet.": "これらの会議にはまだ要約がありません。",
   "There are too many meetings in this period. Try a shorter period.": "この期間には会議が多すぎます。期間を短くしてお試しください。",
-  "Improved Ask": "改善版Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "ツール呼び出しで会議を検索し、回答までの各ステップを表示する、より使いやすいAskを開発しています。すべてこのコンピュータ上で動作します。現在はベータ版ですが、まもなくすべての方に提供されます。オンにすると先行して利用できます。",
   "Keep meetings in Nowledge Mem": "会議を Nowledge Mem に保存",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem に接続できませんでした。1 分後に再試行します。",
   "Each folder gets a Space of its own.": "フォルダごとに専用の Space が作られます。",

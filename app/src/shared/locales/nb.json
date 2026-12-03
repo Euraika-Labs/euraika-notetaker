@@ -974,8 +974,6 @@
   "There were no meetings from {from} to {to}.": "Det var ingen møter fra {from} til {to}.",
   "These meetings do not have summaries yet.": "Disse møtene har ikke sammendrag ennå.",
   "There are too many meetings in this period. Try a shorter period.": "Det er for mange møter i denne perioden. Prøv en kortere periode.",
-  "Improved Ask": "Forbedret Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Vi lager en bedre Ask som bruker verktøykall til å søke i møtene dine og viser hvert trinn mens den svarer, alt på denne datamaskinen. Den er fortsatt i beta og blir snart tilgjengelig for alle. Slå den på for å få tidlig tilgang.",
   "Keep meetings in Nowledge Mem": "Ta vare på møter i Nowledge Mem",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Fikk ikke kontakt med Nowledge Mem. Prøver igjen om et minutt.",
   "Each folder gets a Space of its own.": "Hver mappe får sitt eget Space.",

@@ -993,8 +993,6 @@
   "There were no meetings from {from} to {to}.": "Nu au fost întâlniri de la {from} până la {to}.",
   "These meetings do not have summaries yet.": "Aceste întâlniri nu au încă rezumate.",
   "There are too many meetings in this period. Try a shorter period.": "Sunt prea multe întâlniri în această perioadă. Încercați o perioadă mai scurtă.",
-  "Improved Ask": "Ask îmbunătățit",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Construim un Ask mai bun, care folosește apeluri de instrumente pentru a căuta în întâlnirile tale și arată fiecare pas în timp ce răspunde, totul pe acest computer. Este încă în versiune beta și va fi disponibil în curând pentru toată lumea. Activează-l pentru acces anticipat.",
   "Keep meetings in Nowledge Mem": "Păstrează ședințele în Nowledge Mem",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem nu poate fi accesat. Se reîncearcă peste un minut.",
   "Each folder gets a Space of its own.": "Fiecare dosar primește propriul Space.",

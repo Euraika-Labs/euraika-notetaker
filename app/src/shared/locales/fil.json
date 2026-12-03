@@ -965,8 +965,6 @@
   "There were no meetings from {from} to {to}.": "Walang mga pulong mula {from} hanggang {to}.",
   "These meetings do not have summaries yet.": "Wala pang mga buod ang mga pulong na ito.",
   "There are too many meetings in this period. Try a shorter period.": "Masyadong maraming pulong sa panahong ito. Subukan ang mas maikling panahon.",
-  "Improved Ask": "Pinahusay na Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Bumubuo kami ng mas mahusay na Ask na gumagamit ng mga tool call para maghanap sa mga pulong mo at ipinapakita ang bawat hakbang habang sumasagot, lahat sa computer na ito. Nasa beta pa ito at magiging available sa lahat sa lalong madaling panahon. I-on ito para magamit nang mas maaga.",
   "Keep meetings in Nowledge Mem": "Itago ang mga meeting sa Nowledge Mem",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Hindi maabot ang Nowledge Mem. Susubukan ulit sa loob ng isang minuto.",
   "Each folder gets a Space of its own.": "Bawat folder ay may sariling Space.",

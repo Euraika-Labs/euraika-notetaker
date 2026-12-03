@@ -63,7 +63,6 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   /** beta (shared/beta.ts): after a meeting the speakers are told apart by voice (voices/); off unless turned on */
   tellSpeakersApart?: boolean
   /** Beta Ask, off unless enabled in Settings. */
-  askAgent?: boolean
   /** Credit on copied summaries and saved Markdown; on unless turned off. */
   includeRecordingCredit?: boolean
   /** keep audio after its transcript and summary are saved; on unless turned off */

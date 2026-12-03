@@ -680,7 +680,7 @@ app.whenReady().then(() => {
   // set once the voice model's download exists, further down
   let speakersApartChanged: (() => void) | undefined
   const preferences = hookPreferences({
-    betaChanged: (key) => { if (key === 'tellSpeakersApart') speakersApartChanged?.(); if (key === 'askAgent') conversations.refresh() },
+    betaChanged: (key) => { if (key === 'tellSpeakersApart') speakersApartChanged?.(); },
     detectionChanged: on => detectionChanged(on),
     usedGranola,
     recordingPillChanged: on => recordingPillChanged(on),
@@ -1046,7 +1046,7 @@ app.whenReady().then(() => {
   }
   // Both Ask surfaces share saved conversations and the same recording-first model queue.
   const conversations = hookConversations({
-    betaEnabled: () => betaOn(loadSettings(settingsFile), 'askAgent'),
+    betaEnabled: () => true,
     locale: () => app.getSystemLocale(),
     agentEnabled: () => agentEnabled(true, bundledCatalog.models.find(m => m.builds.some(b => basename(setup.notesPath() ?? '') === b.url.split('/').pop()))?.id),
     store, library, indexer, embedder, queue, model,

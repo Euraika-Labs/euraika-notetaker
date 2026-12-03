@@ -917,8 +917,6 @@
   "There were no meetings from {from} to {to}.": "Không có cuộc họp nào từ {from} đến {to}.",
   "These meetings do not have summaries yet.": "Các cuộc họp này chưa có bản tóm tắt.",
   "There are too many meetings in this period. Try a shorter period.": "Có quá nhiều cuộc họp trong khoảng này. Hãy thử khoảng thời gian ngắn hơn.",
-  "Improved Ask": "Ask cải tiến",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Chúng tôi đang xây dựng Ask tốt hơn, sử dụng lệnh gọi công cụ để tìm trong các cuộc họp của bạn và hiển thị từng bước khi trả lời, tất cả trên máy tính này. Tính năng này vẫn đang ở giai đoạn beta và sắp được cung cấp cho mọi người. Bật để truy cập sớm.",
   "Keep meetings in Nowledge Mem": "Lưu cuộc họp vào Nowledge Mem",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Không kết nối được với Nowledge Mem. Sẽ thử lại sau một phút.",
   "Each folder gets a Space of its own.": "Mỗi thư mục có một Space riêng.",

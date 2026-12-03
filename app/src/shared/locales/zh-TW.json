@@ -917,8 +917,6 @@
   "There were no meetings from {from} to {to}.": "從{from}到{to}沒有會議。",
   "These meetings do not have summaries yet.": "這些會議還沒有摘要。",
   "There are too many meetings in this period. Try a shorter period.": "這段期間的會議太多。請嘗試較短的時間範圍。",
-  "Improved Ask": "改進版 Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "我們正在打造更好的 Ask，透過工具呼叫搜尋你的會議，並在回答時顯示每一步，所有操作都在這部電腦上完成。目前仍處於測試階段，很快將向所有人開放。開啟即可搶先體驗。",
   "Keep meetings in Nowledge Mem": "在 Nowledge Mem 中保留會議",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "無法連線至 Nowledge Mem。將在一分鐘後重試。",
   "Each folder gets a Space of its own.": "每個資料夾都有自己的 Space。",

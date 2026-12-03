@@ -977,8 +977,6 @@
   "There were no meetings from {from} to {to}.": "Δεν υπήρχαν συναντήσεις από {from} έως {to}.",
   "These meetings do not have summaries yet.": "Αυτές οι συναντήσεις δεν έχουν ακόμη περιλήψεις.",
   "There are too many meetings in this period. Try a shorter period.": "Υπάρχουν πάρα πολλές συναντήσεις σε αυτή την περίοδο. Δοκιμάστε μικρότερη περίοδο.",
-  "Improved Ask": "Βελτιωμένο Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Δημιουργούμε ένα καλύτερο Ask που χρησιμοποιεί κλήσεις εργαλείων για να αναζητά στις συναντήσεις σας και δείχνει κάθε βήμα καθώς απαντά, όλα σε αυτόν τον υπολογιστή. Είναι ακόμα σε beta και σύντομα θα είναι διαθέσιμο σε όλους. Ενεργοποιήστε το για πρώιμη πρόσβαση.",
   "Keep meetings in Nowledge Mem": "Διατήρηση συσκέψεων στο Nowledge Mem",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Δεν ήταν δυνατή η σύνδεση με το Nowledge Mem. Νέα προσπάθεια σε ένα λεπτό.",
   "Each folder gets a Space of its own.": "Κάθε φάκελος αποκτά δικό του Space.",

@@ -1012,8 +1012,6 @@
   "There were no meetings from {from} to {to}.": "С {from} по {to} встреч не было.",
   "These meetings do not have summaries yet.": "У этих встреч пока нет сводок.",
   "There are too many meetings in this period. Try a shorter period.": "В этом периоде слишком много встреч. Попробуйте более короткий период.",
-  "Improved Ask": "Улучшенный Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Мы создаём улучшенный Ask, который использует вызовы инструментов для поиска по вашим встречам и показывает каждый шаг при ответе, всё на этом компьютере. Он пока в бета-версии и скоро станет доступен всем. Включите его, чтобы получить ранний доступ.",
   "Keep meetings in Nowledge Mem": "Сохранять встречи в Nowledge Mem",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Не удалось подключиться к Nowledge Mem. Повторная попытка через минуту.",
   "Each folder gets a Space of its own.": "Каждая папка получает свой Space.",

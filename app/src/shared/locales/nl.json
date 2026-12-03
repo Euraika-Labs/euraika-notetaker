@@ -974,8 +974,6 @@
   "There were no meetings from {from} to {to}.": "Er waren geen vergaderingen van {from} tot {to}.",
   "These meetings do not have summaries yet.": "Deze vergaderingen hebben nog geen samenvatting.",
   "There are too many meetings in this period. Try a shorter period.": "Er zijn te veel vergaderingen in deze periode. Probeer een kortere periode.",
-  "Improved Ask": "Verbeterde Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "We bouwen een betere Ask die toolaanroepen gebruikt om je vergaderingen te doorzoeken en elke stap laat zien tijdens het antwoorden, allemaal op deze computer. De functie is nog in bèta en komt binnenkort voor iedereen beschikbaar. Zet deze aan voor vroege toegang.",
   "Keep meetings in Nowledge Mem": "Meetings bijhouden in Nowledge Mem",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem is niet bereikbaar. Nieuwe poging over een minuut.",
   "Each folder gets a Space of its own.": "Elke map krijgt een eigen Space.",
