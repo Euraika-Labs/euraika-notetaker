@@ -203,6 +203,20 @@ final class WatchRecorder: NSObject, AVAudioRecorderDelegate {
         do {
             let entry = try JSONDecoder().decode(Active.self, from: Data(contentsOf: journal))
             active = entry
+            let url = outbox.folder.appending(path: entry.id.uuidString.lowercased() + ".m4a")
+            // Allow 4 KiB for AAC/MP4 metadata and padding; size alone never proves an empty recording.
+            if !outbox.contains(entry.id),
+               let bytes = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize, bytes <= 4096,
+               try (bytes == 0 || AVAudioFile(forReading: url).length == 0) {
+                // Remove the journal first so a partial cleanup cannot strand a missing audio file.
+                try FileManager.default.removeItem(at: journal)
+                active = nil; heldDuration = 0; screen = .home
+                notice = "Couldn't start recording. Try again."
+                do { try FileManager.default.removeItem(at: url) }
+                catch { logRecordingError(error, step: "removeEmptyAudio") }
+                recordingLog.notice("Cleared empty recording recovery")
+                return
+            }
             try finalize(entry)
             active = nil; screen = .saved
             notice = "An interrupted recording was saved on this watch."
