@@ -51,6 +51,13 @@ describe('people in a question', () => {
     expect(f('will we ship on time?').people).toEqual([])
     expect(f('what did Will say?').people).toEqual(['Will Ford'])
   })
+  it('a name that starts with a word every question uses (a room called "Meeting Room") is not read into "in some meeting"', () => {
+    const g = (q: string) => parseFilters(q, { now, names: [...names, 'Meeting Room', 'Call Bridge'] })
+    expect(g('what was the thing about android we talked about in some meeting').people).toEqual([])
+    expect(g('what did we say on that call about pricing?').people).toEqual([])
+    expect(g('what did Tarun say in that meeting?').people).toEqual(['Tarun Shah'])
+    expect(g('what did Meeting Room say?').people).toEqual(['Meeting Room'])
+  })
 })
 
 describe('the kind of question', () => {

@@ -217,6 +217,8 @@ it('asks the model to search incomplete evidence instead of reusing the closed o
     expect(req.history[0].type).toBe('system')
     const text = JSON.stringify(req.history)
     expect(text).toContain('before saying the notes do not hold the answer')
+    expect(text).toContain("I couldn't find anything about")
+    expect(text).not.toContain("Your notes don't hold that answer.")
     expect(text).toContain('initial summaries are not a complete search')
     expect(text).not.toContain('Use only what is in these parts')
     expect(text).not.toContain('<meetings>')
