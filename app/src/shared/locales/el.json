@@ -167,6 +167,7 @@
   "Everything stays on your Mac.": "Όλα μένουν στο Mac σας.",
   "Everything stays on your computer.": "Όλα μένουν στον υπολογιστή σας.",
   "Show sidebar": "Εμφάνιση πλαϊνής στήλης",
+  "Resize sidebar": "Αλλαγή πλάτους πλαϊνής στήλης",
   "Exported {count} meetings": {
     "one": "Εξήχθη {count} σύσκεψη",
     "other": "Εξήχθησαν {count} συσκέψεις"

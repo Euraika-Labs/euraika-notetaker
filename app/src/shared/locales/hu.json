@@ -167,6 +167,7 @@
   "Everything stays on your Mac.": "Minden a Maceden marad.",
   "Everything stays on your computer.": "Minden a számítógépeden marad.",
   "Show sidebar": "Oldalsáv megjelenítése",
+  "Resize sidebar": "Oldalsáv átméretezése",
   "Exported {count} meetings": {
     "one": "{count} megbeszélés exportálva",
     "other": "{count} megbeszélés exportálva"

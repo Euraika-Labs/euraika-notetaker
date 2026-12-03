@@ -167,6 +167,7 @@
   "Everything stays on your Mac.": "Her şey Mac’inizde kalır.",
   "Everything stays on your computer.": "Her şey bilgisayarınızda kalır.",
   "Show sidebar": "Kenar çubuğunu göster",
+  "Resize sidebar": "Kenar çubuğunu yeniden boyutlandır",
   "Exported {count} meetings": {
     "one": "{count} toplantı dışa aktarıldı",
     "other": "{count} toplantı dışa aktarıldı"

@@ -6,7 +6,7 @@
 /* The Mac title bar is one opaque surface in the sidebar's colour, edge to edge, ruled off from the page; native glass remains below it. */
 :root:not([data-chrome=overlay]) .workspace { background:linear-gradient(var(--chrome) 0 52px,transparent 52px),var(--chrome-glass); }
 /* One stationary drag region; later no-drag controls cut holes in it for native clicks. */
-.workspace-window-bar { width:208px;min-width:124px;position:absolute;left:0;top:0;height:52px;z-index:55;background:transparent;border-bottom:1px solid var(--line); }
+.workspace-window-bar { width:var(--sidebar-width,208px);min-width:124px;position:absolute;left:0;top:0;height:52px;z-index:55;background:transparent;border-bottom:1px solid var(--line); }
 .workspace-drag-region { position:absolute;left:0;top:0;width:100vw;height:100%;pointer-events:none; }
 .sidebar-collapsed .workspace-window-bar { width:124px;border-bottom:1px solid var(--line); }
 .workspace-sidebar-toggle { position:absolute;left:88px;top:13px;-webkit-app-region:no-drag; }
@@ -18,8 +18,8 @@
 .workspace [hidden] { display:none!important; }
 .workspace-sidebar { z-index:2;position:absolute;inset-block:52px 0;inset-inline-start:0;display:flex;flex-direction:column;background:transparent;border-inline-end:1px solid transparent; }
 .workspace-sidebar::after { content:"";position:absolute;inset-block:0;inset-inline-end:-1px;width:1px;background:var(--line);pointer-events:none; }
-/* Local widths avoid invalidating inherited styles across a long transcript. */
-.workspace-sidebar,.workspace-sidebar-gap { width:208px; }
+/* Local widths avoid invalidating inherited styles across a long transcript: --sidebar-width is set on these parts only. */
+.workspace-sidebar,.workspace-sidebar-gap { width:var(--sidebar-width,208px); }
 .sidebar-collapsed .workspace-sidebar-gap { width:0px; }
 .workspace-sidebar-gap { flex:none; }
 .workspace-sidebar-inner { display:flex;flex-direction:column;height:100%;min-height:0; }
@@ -27,6 +27,13 @@
 .workspace-sidebar[inert] { transform:translateX(-100%);pointer-events:none; }
 .workspace-sidebar[inert]::after { visibility:hidden; }
 .workspace:dir(rtl) .workspace-sidebar[inert] { transform:translateX(100%); }
+/* The sidebar's edge drags wider or narrower; a line shows there once the pointer rests on it, and while it is dragged. */
+.workspace-sidebar-resize { position:absolute;inset-block:0;inset-inline-end:-4px;width:7px;z-index:3;cursor:col-resize;touch-action:none;outline:none;-webkit-app-region:no-drag; }
+.workspace-sidebar-resize::after { content:"";position:absolute;inset-block:0;inset-inline-start:2px;width:3px;border-radius:2px;background:var(--accent);opacity:0;transition:opacity 120ms; }
+.workspace-sidebar-resize:hover::after { opacity:.5;transition-delay:150ms; }
+.workspace[data-resizing=true] .workspace-sidebar-resize::after { opacity:.5;transition-delay:0s; }
+.workspace-sidebar-resize:focus-visible::after { opacity:.8; }
+.workspace[data-resizing=true] { cursor:col-resize;user-select:none; }
 .workspace[data-peeking=true] .workspace-sidebar-inner { box-shadow:var(--shadow); }
 .sidebar-collapsed .workspace-sidebar { z-index:4; }
 .sidebar-collapsed .workspace-sidebar-inner { background-color:var(--chrome);border-end-end-radius:8px; }
@@ -638,7 +645,7 @@
 :root[data-chrome=overlay] .workspace:dir(ltr) .note-topbar { right:calc(16px + var(--controls-end)); }
 :root[data-chrome=overlay] .sidebar-collapsed .workspace-toolbar { padding-left:calc(56px + var(--controls-start)); }
 /* In RTL the sidebar already occupies part of the native window-controls inset. */
-:root[data-chrome=overlay] .workspace:dir(rtl) .workspace-toolbar:has(.notes-download-status) { right:max(0px,calc(var(--controls-end) - 208px)); }
+:root[data-chrome=overlay] .workspace:dir(rtl) .workspace-toolbar:has(.notes-download-status) { right:max(0px,calc(var(--controls-end) - var(--sidebar-width,208px))); }
 :root[data-chrome=overlay] .workspace:dir(rtl).sidebar-collapsed .workspace-toolbar:has(.notes-download-status) { right:var(--controls-end); }
 
 /* The scroll viewport meets the tab/footer borders; spacing belongs inside the scrolled content. */

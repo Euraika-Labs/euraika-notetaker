@@ -168,6 +168,7 @@
   "Everything stays on your Mac.": "Todo se queda en tu Mac.",
   "Everything stays on your computer.": "Todo se queda en tu ordenador.",
   "Show sidebar": "Mostrar barra lateral",
+  "Resize sidebar": "Cambiar el tamaño de la barra lateral",
   "Exported {count} meetings": {
     "one": "Se exportó {count} reunión",
     "many": "Se exportaron {count} reuniones",

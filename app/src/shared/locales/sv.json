@@ -167,6 +167,7 @@
   "Everything stays on your Mac.": "Allt stannar på din Mac.",
   "Everything stays on your computer.": "Allt stannar på din dator.",
   "Show sidebar": "Visa sidofältet",
+  "Resize sidebar": "Ändra storlek på sidofältet",
   "Exported {count} meetings": {
     "one": "{count} möte har exporterats",
     "other": "{count} möten har exporterats"

@@ -167,6 +167,7 @@
   "Everything stays on your Mac.": "Kaikki pysyy Macillasi.",
   "Everything stays on your computer.": "Kaikki pysyy tietokoneellasi.",
   "Show sidebar": "Näytä sivupalkki",
+  "Resize sidebar": "Muuta sivupalkin leveyttä",
   "Exported {count} meetings": {
     "one": "{count} kokous viety",
     "other": "{count} kokousta viety"

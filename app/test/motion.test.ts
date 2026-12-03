@@ -139,7 +139,8 @@ it('keeps the anchored panel curve monotonic with a shorter close', () => {
 it('moves the sidebar and page together with the original timing and child layout', () => {
   const css = readFileSync(new URL('../src/renderer/src/workspace.css', import.meta.url), 'utf8')
   const source = readFileSync(new URL('../src/renderer/src/components/Workspace.tsx', import.meta.url), 'utf8')
-  expect(source).toContain('duration: sidebarMotion ? 0.2 : 0, ease: [0.22, 1, 0.36, 1]')
+  // the same timing, held still while the edge is dragged so the page keeps up with the pointer
+  expect(source).toContain('duration: sidebarMotion && !resizing ? 0.2 : 0, ease: [0.22, 1, 0.36, 1]')
   expect(source).toContain('<Sidebar.Gap className="workspace-sidebar-gap" transition={sidebarTransition}')
   expect(css).toContain('.workspace-sidebar[inert] { transform:translateX(-100%)')
   expect(css).toContain('.workspace:dir(rtl) .workspace-sidebar[inert] { transform:translateX(100%)')

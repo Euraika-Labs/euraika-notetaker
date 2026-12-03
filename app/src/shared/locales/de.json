@@ -167,6 +167,7 @@
   "Everything stays on your Mac.": "Alles bleibt auf deinem Mac.",
   "Everything stays on your computer.": "Alles bleibt auf deinem Computer.",
   "Show sidebar": "Seitenleiste einblenden",
+  "Resize sidebar": "Seitenleistenbreite ändern",
   "Exported {count} meetings": {
     "one": "1 Meeting exportiert",
     "other": "{count} Meetings exportiert"

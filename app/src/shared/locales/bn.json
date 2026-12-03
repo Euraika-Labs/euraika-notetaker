@@ -167,6 +167,7 @@
   "Everything stays on your Mac.": "সবকিছু আপনার Mac-এই থাকে।",
   "Everything stays on your computer.": "সবকিছু আপনার কম্পিউটারেই থাকে।",
   "Show sidebar": "সাইডবার দেখান",
+  "Resize sidebar": "সাইডবারের আকার বদলান",
   "Exported {count} meetings": {
     "one": "{count}টি মিটিং এক্সপোর্ট হয়েছে",
     "other": "{count}টি মিটিং এক্সপোর্ট হয়েছে"

@@ -167,6 +167,7 @@
   "Everything stays on your Mac.": "Alt bliver på din Mac.",
   "Everything stays on your computer.": "Alt bliver på din computer.",
   "Show sidebar": "Vis indholdsoversigt",
+  "Resize sidebar": "Tilpas bredden af indholdsoversigten",
   "Exported {count} meetings": {
     "one": "{count} møde blev eksporteret",
     "other": "{count} møder blev eksporteret"
