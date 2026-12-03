@@ -1,4 +1,4 @@
-<p align="center"><a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-app-dark.webp"><img src="docs/assets/readme-banner-app-light.webp" width="880" alt="Euraika-Notetaker. AI meeting notes without a bot. The app showing a launch planning meeting with Ask open."></picture></a></p>
+<p align="center"><a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/euraika-notetaker-banner-dark.webp"><img src="docs/assets/euraika-notetaker-banner-light.webp" width="880" alt="Euraika-Notetaker. AI meeting notes without a bot. Your meeting data stays on your computer."></picture></a></p>
 
 <div align="center"><strong>Euraika-Notetaker</strong></div>
 <div align="center">Private AI meeting notes, with no bot in your call.<br />A free, open-source alternative to Granola, Otter and Fireflies.</div>
