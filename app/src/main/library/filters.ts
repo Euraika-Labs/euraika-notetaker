@@ -13,9 +13,6 @@ const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'frida
 /** first names that are also everyday words: a person only when written with a capital */
 const EVERYDAY = new Set(['will', 'may', 'mark', 'bill', 'june', 'april', 'august', 'art', 'grace', 'hope', 'joy', 'rose', 'max', 'sky', 'dawn', 'faith', 'frank', 'pat', 'sue', 'ray', 'rob', 'jack', 'chase', 'drew', 'gene', 'guy', 'lane', 'skip', 'sunny', 'summer', 'river', 'page', 'wade', 'win'])
 
-/** words that say nothing about what to find */
-export const STOP = new Set(('what when where which while who whom whose why how did does doing done the and for about say said says tell told was were are is that this these those with from have has had having our ours my mine you your yours they them their there here been being will would could should can may might any all some also into just like then than out get got its his her hers she him one two from please give show list want need know meeting meetings call calls talk talked talking mention mentioned think thought anything something everything really very much many more most other others same such only own over under again further once ' +
-  'did not yes went going goes gone felt feel').split(' '))
 const midnight = (t: number) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
 /** a local day moved by n days (daylight saving keeps it at midnight) */
 const addDays = (t: number, n: number) => { const d = new Date(t); d.setDate(d.getDate() + n); d.setHours(0, 0, 0, 0); return d.getTime() }
@@ -78,10 +75,8 @@ export function parseFilters(question: string, o: { now: number; names: string[]
     const whole = new RegExp(`(?<![\\p{L}\\p{N}])${escape(name)}(?![\\p{L}\\p{N}])`, 'iu')
     // a two-letter first name (Bo, Al) or an everyday word (Will) only with its capital
     const exact = EVERYDAY.has(first.toLowerCase()) || first.length < 3
-    // a name starting with a word questions are made of ("Meeting Room") only in full: "in some meeting" is no one
-    const asking = !EVERYDAY.has(first.toLowerCase()) && STOP.has(first.toLowerCase())
     const firstRe = new RegExp(`(?<![\\p{L}\\p{N}])${escape(first)}(?![\\p{L}\\p{N}])`, exact ? 'u' : 'iu')
-    if (whole.test(question) || (!asking && first.length >= 2 && firstRe.test(question))) people.push(name)
+    if (whole.test(question) || (first.length >= 2 && firstRe.test(question))) people.push(name)
   }
   // in the order the question names them
   const at = (n: string) => { const i = question.toLowerCase().indexOf(n.split(/\s+/)[0].toLowerCase()); return i < 0 ? Infinity : i }

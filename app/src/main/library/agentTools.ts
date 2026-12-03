@@ -3,7 +3,7 @@ import type { Store } from '../store'
 import type { Library } from './store'
 import type { Indexer } from './indexer'
 import type { Embedder } from './embedder'
-import { wordsOf, type Item } from './retrieve'
+import { namesHold, wordsOf, type Item } from './retrieve'
 import { parseSearchQuery } from '../../shared/searchQuery'
 import { questionKind } from './kind'
 import { parseFilters } from './filters'
@@ -55,7 +55,11 @@ export function createAskTools(d: Deps, o: { now: number; scope?: string[]; loca
       const titled = meetings.filter(m => titleMatch(titleQuestion, m.title) || titleWords(m.title).some(w => !filters.people.some(p => titleMatch(p, w)) && titleMatch(titleQuestion, w)))
       if (titled.length) meetings = titled
       if (filters.from !== undefined) meetings = meetings.filter(m => m.startedAt >= filters.from! && m.startedAt < filters.to!)
-      if (filters.people.length) meetings = meetings.filter(m => filters.people.every(p => names(m).includes(p)))
+      if (filters.people.length) {
+        const theirs = meetings.filter(m => filters.people.every(p => names(m).includes(p)))
+        if (namesHold(d.library, filters.people, filters.rest, theirs.map(m => m.id))) meetings = theirs
+        else filters.people = []
+      }
       let followed = false
       if (!titled.length && filters.from === undefined && !filters.people.length) {
         const prior = follow?.length ? follow : previousQuestion ? this.headStart(previousQuestion).meetings?.map(m => m.id) : undefined
