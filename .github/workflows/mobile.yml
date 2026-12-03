@@ -98,6 +98,15 @@ jobs:
           x=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
           [ -n "$x" ] || { echo "::error::No Xcode 26 on this runner"; ls /Applications | grep -i xcode; exit 1; }
           sudo xcode-select -s "$x" && xcodebuild -version
+      # the desktop's companion code, for YogurtKit's interop tests against it (InteropTests.swift)
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       - name: YogurtKit tests
         working-directory: ios/YogurtKit
         run: swift test
