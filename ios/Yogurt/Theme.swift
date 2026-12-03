@@ -22,9 +22,6 @@ enum Theme {
     static let rowPressed = dynamic(0xF0F0F1, 0x262628)
     static let live = dynamic(0x416D48, 0xAED4B5)
     static let danger = dynamic(0xB63C4D, 0xF098A5)
-    /// Blue Light on light surfaces; Euraika Gold highlights on dark surfaces.
-    static let art = dynamic(0x003369, 0xF4A616)
-    static let artSoft = dynamic(0xF1F5FC, 0x00295C)
 
     private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })

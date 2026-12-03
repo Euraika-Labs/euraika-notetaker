@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "filename": "BrandLockup-light.png",
+      "idiom": "universal"
+    },
+    {
+      "filename": "BrandLockup-dark.png",
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

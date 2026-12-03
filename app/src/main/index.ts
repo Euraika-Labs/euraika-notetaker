@@ -108,6 +108,7 @@ import { deleteRecording } from './deleteRecording'
 import { AUDIO_SCHEME, audioExts, createAudioHandler, playbackFile, trackFile, type AudioExt } from './audio'
 import { helperDecode, wavDecode } from './asr/backfill'
 import { finishQuit, hookUpdates, isPreviewBuild, updatesOn } from './updates'
+import { companionDeviceName } from './companion/deviceName'
 import { createCompanion, type Companion } from './companion'
 import { askSources } from './companion/handlers'
 import { hookCompanion } from './companion/ipc'
@@ -1415,7 +1416,7 @@ app.whenReady().then(() => {
   if (companionOn && !safeStorage.isEncryptionAvailable()) console.warn('COMPANION key not sealed: no system keychain')
   const companionReady = !companionOn ? Promise.resolve(undefined) : createCompanion({
     store, userDataDir: userDataDir(), seal: sealSecret, open: openSecret, appVersion: app.getVersion(),
-    deviceName: () => os.hostname().replace(/\.local$/i, ''), recording: () => !!activeMeeting(),
+    deviceName: companionDeviceName, recording: () => !!activeMeeting(),
     log: (...parts) => console.info(...parts),
     // the phone's question asked like one in Ask (it is kept there too), answered once it's written
     ask: async (question, scope) => {

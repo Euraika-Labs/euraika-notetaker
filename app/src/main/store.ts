@@ -376,6 +376,9 @@ export class Store {
       return true
     })
   }
+  hasPersonDisplayName(email: string): boolean {
+    return !!this.db.prepare('SELECT 1 FROM people WHERE email = ? AND display_name IS NOT NULL').get(personEmail(email))
+  }
   ownEmails(): string[] {
     return this.db.prepare('SELECT email FROM own_emails ORDER BY email').all().map(r => String(r.email))
   }

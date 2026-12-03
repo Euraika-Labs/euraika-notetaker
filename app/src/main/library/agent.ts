@@ -13,7 +13,7 @@ export const agentEnabled = (enabled: boolean, modelId?: string): boolean => ena
 export const AGENT_ROUNDS = 4
 export const AGENT_MS = 60000
 export const RESULT_TOKENS = 1500
-export type AgentReadTrace = Partial<ReadSelection> & { name: string; args: unknown; status: 'executed' | 'rejected' | 'failed' | 'unavailable' | 'skipped'; origin?: 'follow-up'; result?: unknown; error?: string }
+export type AgentReadTrace = Partial<ReadSelection> & { name: string; args: unknown; status: 'executed' | 'rejected' | 'failed' | 'unavailable' | 'skipped'; origin?: 'follow-up' | 'scope'; result?: unknown; error?: string }
 export type AgentCall = { name: string; args: unknown; raw?: LlamaTextJSON }
 export type AgentRequest = { history: ChatHistoryItem[]; tools?: ChatModelFunctions; requireSearch?: boolean; diagnostics?: boolean; maxTokens: number }
 export type AgentResponse = { text: string; history: ChatHistoryItem[]; calls: AgentCall[]; read: number; written: number; stopReason?: string; unparsedToolSyntax?: boolean; controlSyntax?: boolean; diagnostics?: { rawResponse: string; rawStream: string; cleanResponse: string; cut: boolean; continuationSuffix?: string; responseSegments?: string[]; stopTrigger?: (string | number)[] | null } }
@@ -125,7 +125,7 @@ export async function runAgent(o: { tools: AskTools; model: AgentModel; question
         o.onToken?.(answer)
         return { answer, sources, steps, rounds, seconds: (clock() - start) / 1000, read, written, timedOut: false }
       }
-      if (!head.items.length) {
+      if (!head.items.length && !head.scoped) {
         answer = t('These meetings do not have summaries yet.'); o.onToken?.(answer)
         return { answer, sources, steps, rounds, seconds: (clock() - start) / 1000, read, written, timedOut: false }
       }
@@ -133,8 +133,12 @@ export async function runAgent(o: { tools: AskTools; model: AgentModel; question
     const knownMeetings = new Map(meetingsOf(head).map(m => [m.meetingId, m]))
     const searchContext = { meetingIds: head.searchIds, people: head.people, ...(head.followed ? { previousQuestion: o.history.at(-1)?.question } : {}) }
     let mustSearch = !head.items.length || !!head.followed || !!head.needsTranscript, searched = false, supplemented = false
-    const summaryOnlyFollow = () => !!head.followed && head.searchIds?.length === 1 && sources.length > 0 && sources.every(s => s.atMs === null)
-    const execute = async (call: AgentCall, allowed: boolean, origin?: 'follow-up') => {
+    const supplementedIds = new Set<string>()
+    const unreadContext = () => {
+      const ids = head.scoped ? head.searchIds : head.followed && head.searchIds?.length === 1 && sources.length > 0 ? head.searchIds : []
+      return ids?.find(id => !supplementedIds.has(id) && !sources.some(s => s.meetingId === id && s.atMs !== null))
+    }
+    const execute = async (call: AgentCall, allowed: boolean, origin?: AgentReadTrace['origin']) => {
       const trace: AgentReadTrace = { name: call.name, args: call.args, status: 'skipped', ...(origin ? { origin } : {}) }
       let packed: string | Awaited<ReturnType<typeof pack>> = 'Tool round limit reached. Answer from existing sources.'
       if (allowed && remaining >= 400 && !signal.aborted && clock() - start < AGENT_MS - 10000) {
@@ -206,7 +210,7 @@ export async function runAgent(o: { tools: AskTools; model: AgentModel; question
         history = [...history, { type: 'user', text: 'Answer now using the sources already read, or ask one short clarifying question. Do not call more tools.\n' + task }, { type: 'model', response: [] }]
       }
       streamed = ''
-      canStream = (searched || final) && !recovering && !summaryOnlyFollow()
+      canStream = (searched || final) && !recovering && !unreadContext()
       let result: AgentResponse
       try { result = await untilStopped(o.model.turn({ history, ...(final ? {} : { tools: askTools, requireSearch: mustSearch && !searched }), maxTokens: 1024 }, text => { if (!signal.aborted && (final || !exploring.aborted)) { streamed += text; if (canStream) o.onToken?.(text) } }, final ? signal : exploring), final ? signal : exploring) } catch (e) {
         if (signal.aborted || !exploration.signal.aborted || final) throw e
@@ -238,18 +242,23 @@ export async function runAgent(o: { tools: AskTools; model: AgentModel; question
           history = [...history, { type: 'user', text: 'Search for the requested information before answering or concluding it is missing. Use the previous question and current meeting IDs for a follow-up. Choose topic keywords or the parsed date range, not an unrelated date.\n' + task }, { type: 'model', response: [] }]
           continue
         }
-        // shortcut: recognize English absence replies alongside the existing English follow-up parsing.
+        // shortcut: recognize English absence replies alongside the existing English question parsing.
         const absent = /\b(?:don't|do not|doesn't|does not) (?:hold|contain|include|provide)\b|\b(?:cannot|can't|couldn't) (?:find|answer)\b/i.test(result.text)
-        if (!final && searched && summaryOnlyFollow() && !supplemented && absent && !cited.size && rounds < AGENT_ROUNDS && remaining - result.written - 100 >= 400 && !exploring.aborted && clock() - start < AGENT_MS - 10000) {
+        const unread = unreadContext()
+        if ((!final || head.scoped) && (searched || head.scoped) && unread && absent && !cited.size && rounds < AGENT_ROUNDS && remaining - result.written - 100 >= 400 && !exploring.aborted && clock() - start < AGENT_MS - 10000) {
           supplemented = true
           rounds++
           remaining -= result.written + 100 + taskTokens
           o.onReset?.()
-          const packed = await execute({ name: 'get_transcript', args: { meeting_id: head.searchIds![0], from_ms: 0, to_ms: 300000 } }, true, 'follow-up')
+          // A summary omitted by packing still comes before its transcript; neither read depends on name spelling.
+          const summary = head.scoped && head.items.some(s => s.meetingId === unread) && !sources.some(s => s.meetingId === unread)
+          const packed = await execute(summary ? { name: 'get_summary', args: { meeting_id: unread } } : { name: 'get_transcript', args: { meeting_id: unread, from_ms: 0, to_ms: 300000 } }, true, head.scoped ? 'scope' : 'follow-up')
+          if (!summary && typeof packed !== 'string') supplementedIds.add(unread)
           // This application-initiated read is evidence, never a fabricated model function call.
-          history = [...history, { type: 'user', text: 'The search only returned summary evidence. The application read one bounded transcript window for this follow-up. Use all initial and retrieved sources to answer now without more tools. This is only a window, not a complete transcript search.\n<additional_sources>\n' + JSON.stringify(packed) + '\n</additional_sources>\n' + task }, { type: 'model', response: [] }]
+          history = [...history, { type: 'user', text: (head.scoped ? 'The search did not read the selected note in full. The application read additional selected-note evidence.' : 'The search only returned summary evidence. The application read one bounded transcript window for this follow-up.') + ' Use all initial and retrieved sources to answer now without more tools. A transcript window is not a complete transcript search.\n<additional_sources>\n' + JSON.stringify(packed) + '\n</additional_sources>\n' + task }, { type: 'model', response: [] }]
           continue
         }
+        if (head.scoped && unread && absent && !cited.size) throw new Error('The selected notes were not checked before the answer budget ended')
         if (!canStream) { if (priorPartial) o.onReset?.(); o.onToken?.(result.text) }
         answer = result.text; break
       }

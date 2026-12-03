@@ -17,7 +17,7 @@ public struct ShareExport: Sendable {
         }
     }
 
-    public static let website = "https://yogurt.so"
+    public static let website = "https://www.euraika-labs.net"
     /// a pause this long starts a new turn, so the time shows again (desktop's NEW_TURN_AFTER_MS)
     static let newTurnAfterMs = 30_000
     /// one voice talking on (an iPhone recording is all one voice) gets a new paragraph and time every minute, so a
@@ -84,7 +84,7 @@ public struct ShareExport: Sendable {
         return lines.joined(separator: "\n")
     }
 
-    private var credit: String { labels.recordedWith("[Yogurt](\(Self.website))") }
+    private var credit: String { labels.recordedWith("[Euraika-Notetaker](\(Self.website))") }
 
     private func speaker(_ s: String?) -> String {
         switch s {
