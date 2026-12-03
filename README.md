@@ -213,7 +213,6 @@ On the first launch after upgrading, an existing `Yogurt` profile is renamed to 
 ## Support
 
 - [Help](docs/README.md)
-- [Discord](https://www.euraika-labs.net/discord)
 - [Report a bug](https://github.com/Euraika-Labs/euraika-notetaker/issues)
 
 ## Development
@@ -223,4 +222,4 @@ On the first launch after upgrading, an existing `Yogurt` profile is renamed to 
 
 ---
 
-Made by [Frigade](https://frigade.com?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker), [MIT license](LICENSE).
+Made by [Euraika Labs](https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker), [MIT license](LICENSE).
