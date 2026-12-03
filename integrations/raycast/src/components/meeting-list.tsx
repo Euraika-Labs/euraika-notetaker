@@ -5,7 +5,7 @@ import { useLoad } from "../lib/use-load";
 import { MeetingActions, MeetingPane } from "./meeting";
 import AskEuraikaNotetaker from "../ask-euraika-notetaker";
 
-export default function MeetingList({ search = false }: { search?: boolean }) {
+export default function MeetingList() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const { value, error, loading, reload } = useLoad(
@@ -23,7 +23,9 @@ export default function MeetingList({ search = false }: { search?: boolean }) {
     <Action.Push
       title="Ask Euraika-Notetaker"
       icon={Icon.Message}
-      target={<AskEuraikaNotetaker initialQuestion={query} />}
+      target={
+        <AskYogurt initialQuestion={query} navigationTitle="Ask Euraika-Notetaker" />
+      }
     />
   );
   return (
@@ -31,7 +33,6 @@ export default function MeetingList({ search = false }: { search?: boolean }) {
       isLoading={loading}
       isShowingDetail={!!value?.length}
       filtering={false}
-      navigationTitle={search ? "Search Meetings" : "Recent Meetings"}
       searchBarPlaceholder="Search meeting titles, notes, and transcripts"
       searchText={query}
       onSearchTextChange={setQuery}
