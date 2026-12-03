@@ -1,20 +1,28 @@
-# Keeps Euraika-Labs/euraika-notetaker's main in step with FrigadeHQ/yogurt's main.
-# Runs every hour (and by hand). Our own additions (android/, these workflows) stay: the
-# merge-upstream API fast-forwards when it can and makes a merge commit when we have commits of our own.
+# Keeps Euraika-Labs/euraika-notetaker's main in step with FrigadeHQ/yogurt's main, and keeps a Euraika release
+# (fork-release.yml) for the version on main.
 #
-# GITHUB_TOKEN may not push commits that change .github/workflows/, and upstream does that now and then.
-# Add a fine-grained token with Contents + Workflows (read/write) on this repo as the SYNC_TOKEN secret
-# so those syncs go through too; without it they fail and this workflow opens an issue.
+# When it runs: every hour, on every push to main (GitHub doesn't always run schedules in a fork, so a push is a
+# second way in), and by hand.
+#
+# What it does: the merge-upstream API fast-forwards when it can and makes a merge commit when we have commits of our
+# own (android/, the Euraika branding). It can't merge when upstream and the branding change the same lines: then
+# the run fails and its summary says how to merge by hand (issues are off in this repo, and Actions may not open pull
+# requests here; GitHub emails a failed scheduled run to whoever last changed this file's schedule).
+#
+# GITHUB_TOKEN may not push commits that change .github/workflows/, and upstream does that now and then. Add a
+# fine-grained token with Contents + Workflows (read/write) on this repo as the SYNC_TOKEN secret so those syncs go
+# through too.
 name: Sync upstream
 
 on:
   schedule:
     - cron: '17 * * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
-  issues: write
   actions: write
 
 concurrency:
@@ -30,73 +38,80 @@ jobs:
         id: merge
         env:
           GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          set -o pipefail
-          before=$(gh api repos/${{ github.repository }}/commits/main --jq .sha)
-          if ! out=$(gh api -X POST repos/${{ github.repository }}/merge-upstream -f branch=main 2>&1); then
+          before=$(gh api repos/$REPO/commits/main --jq .sha)
+          if ! out=$(gh api -X POST repos/$REPO/merge-upstream -f branch=main 2>&1); then
             echo "$out"
-            echo "error<<EOF" >> "$GITHUB_OUTPUT"; echo "$out" >> "$GITHUB_OUTPUT"; echo "EOF" >> "$GITHUB_OUTPUT"
+            { echo "error<<EOF"; echo "$out"; echo "EOF"; } >> "$GITHUB_OUTPUT"
             exit 1
           fi
           echo "$out"
-          after=$(gh api repos/${{ github.repository }}/commits/main --jq .sha)
+          after=$(gh api repos/$REPO/commits/main --jq .sha)
           echo "changed=$([ "$before" != "$after" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
-      # pushes made with GITHUB_TOKEN don't start other workflows, so start the mobile builds here
+      # pushes made with GITHUB_TOKEN don't start other workflows, so start the phone builds here
       - name: Build the phone apps on the new main
         if: steps.merge.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+        run: gh workflow run mobile.yml --repo ${{ github.repository }} --ref main
+
+      # The version on main gets a Euraika release with every platform (fork-release.yml), however it got there.
+      # A release still without its Mac or iPhone build (macOS build machines are scarce on this org's plan) is tried
+      # again; either way at most every 6 hours for the same commit, and never while a release is running.
+      - name: Release the version on main
+        if: always() && steps.merge.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          for wf in mobile.yml; do
-            if gh api repos/${{ github.repository }}/actions/workflows/$wf >/dev/null 2>&1; then
-              gh workflow run $wf --repo ${{ github.repository }} --ref main
+          sha=$(gh api repos/$REPO/commits/main --jq .sha)
+          v=$(gh api "repos/$REPO/contents/app/package.json?ref=$sha" --jq .content | base64 -d | jq -r .version)
+          if assets=$(gh release view "euraika-v$v" --repo "$REPO" --json assets --jq '.assets[].name' 2>/dev/null); then
+            if echo "$assets" | grep -qE '\.dmg$' && echo "$assets" | grep -qx 'Euraika-Notetaker-ios-unsigned.ipa'; then
+              echo "euraika-v$v has every platform"; exit 0
             fi
-          done
-
-      # a new upstream version gets a Euraika release with every platform (fork-release.yml), once
-      - name: Release a new version
-        if: steps.merge.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          v=$(gh api "repos/$REPO/contents/app/package.json?ref=main" --jq .content | base64 -d | jq -r .version)
-          if gh release view "euraika-v$v" --repo "$REPO" >/dev/null 2>&1; then
-            echo "euraika-v$v is released already"; exit 0
+            why="add the Mac and iPhone builds to euraika-v$v"
+          else
+            why="release euraika-v$v"
           fi
-          if gh api repos/$REPO/actions/workflows/fork-release.yml >/dev/null 2>&1; then
-            gh workflow run fork-release.yml --repo "$REPO" --ref main
-            echo "::notice::Started the Euraika release of $v"
+          last=$(gh run list --repo "$REPO" --workflow fork-release.yml --limit 1 --json createdAt,status,headSha \
+            --jq '.[0] // empty | "\(.createdAt) \(.status) \(.headSha)"')
+          if [ -n "$last" ]; then
+            set -- $last
+            case "$2" in queued|in_progress|waiting|pending|requested) echo "a release run is going"; exit 0;; esac
+            since=$(( $(date +%s) - $(date -d "$1" +%s) ))
+            if [ "$3" = "$sha" ] && [ "$since" -lt 21600 ]; then echo "tried this commit $((since / 60)) min ago"; exit 0; fi
           fi
-
-      # macOS build machines are scarce on this org's plan: a release still without its Mac or iPhone build is tried
-      # again, at most every 6 hours, and the build is added to the same release
-      - name: Finish a release that misses a platform
-        if: steps.merge.outputs.changed != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          v=$(gh api "repos/$REPO/contents/app/package.json?ref=main" --jq .content | base64 -d | jq -r .version)
-          assets=$(gh release view "euraika-v$v" --repo "$REPO" --json assets --jq '.assets[].name' 2>/dev/null) || exit 0
-          if echo "$assets" | grep -qE '\.dmg$' && echo "$assets" | grep -qx 'Euraika-Notetaker-ios-unsigned.ipa'; then exit 0; fi
-          last=$(gh run list --repo "$REPO" --workflow fork-release.yml --limit 1 --json createdAt,status --jq '.[0] | "\(.createdAt) \(.status)"')
-          case "$last" in *queued*|*in_progress*|*waiting*) echo "a release run is going"; exit 0;; esac
-          since=$(( $(date +%s) - $(date -d "${last%% *}" +%s) ))
-          if [ "$since" -lt 21600 ]; then echo "tried $((since / 60)) min ago"; exit 0; fi
           gh workflow run fork-release.yml --repo "$REPO" --ref main
-          echo "::notice::Trying the Mac and iPhone builds of $v again"
+          echo "::notice::Started fork-release.yml to $why"
 
-      - name: Open an issue when the sync can't go through
-        if: failure()
+      - name: Say what to do when the sync can't go through
+        if: failure() && steps.merge.outcome == 'failure'
         env:
-          GH_TOKEN: ${{ github.token }}
           ERR: ${{ steps.merge.outputs.error }}
         run: |
-          title="Upstream sync failed"
-          if gh issue list --repo ${{ github.repository }} --state open --search "\"$title\" in:title" --json number --jq '.[0].number' | grep -q .; then
-            exit 0
-          fi
-          body=$(printf 'The hourly merge of FrigadeHQ/yogurt main into main failed.\n\n```\n%s\n```\n\nA 409 means a merge conflict with our own commits: merge `upstream/main` by hand. A refusal about workflows means upstream changed `.github/workflows/`: add a `SYNC_TOKEN` secret (fine-grained token with Contents and Workflows write on this repo).\n\nRun: %s/%s/actions/runs/%s' "$ERR" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
-          gh issue create --repo ${{ github.repository }} --title "$title" --body "$body"
+          case "$ERR" in
+            *409*|*conflict*|*Conflict*)
+              what="Upstream and Euraika's own commits (usually the branding) change the same lines, so GitHub can't merge them by itself."
+              how="Merge by hand: \`git fetch https://github.com/FrigadeHQ/yogurt.git main && git merge FETCH_HEAD\`, keep upstream's code and names with Euraika's names, colours and logos, run the tests, push to main.";;
+            *workflow*)
+              what="Upstream changed files in .github/workflows/, which the default token may not push."
+              how="Add a SYNC_TOKEN secret: a fine-grained token with Contents and Workflows (read/write) on this repository.";;
+            *)
+              what="The merge-upstream call failed."
+              how="Run this workflow again; if it keeps failing, read the error below.";;
+          esac
+          {
+            echo "## Upstream sync failed"
+            echo
+            echo "$what"
+            echo
+            echo "$how"
+            echo
+            echo '```'
+            echo "$ERR"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::$what"
