@@ -5,6 +5,8 @@ import { Library } from '../src/main/library/store'
 import { createAskTools, askTools } from '../src/main/library/agentTools'
 import { runAgent, type AgentModel, type AgentReadTrace } from '../src/main/library/agent'
 import { seed, now, cases, ownershipPass } from './fixtures/askAgent'
+import { questionKind } from '../src/main/library/kind'
+import { parseFilters } from '../src/main/library/filters'
 
 const stores: Store[] = []
 afterEach(() => { stores.splice(0).forEach(s => s.close()); vi.useRealTimers() })
@@ -15,6 +17,91 @@ function rig(scope?: string[]) {
   return { ...deps, ids, tools: createAskTools(deps, { now, scope }) }
 }
 const model = (turn: AgentModel['turn']): AgentModel => ({ contextSize: 32768, count: async texts => texts.map(t => Math.ceil(t.length / 3)), turn })
+
+function selectedNotes() {
+  const t = rig()
+  const add = (title: string, minutes: number, summary: string, text: string) => {
+    const m = t.store.createMeeting({ title, startedAt: now - minutes * 60000, endedAt: now, attendees: [{ name: 'John Vale', email: null }], state: 'done', eventId: null, app: null })
+    t.store.setNotes(m.id, { enhanced: summary })
+    t.store.addSegments([{ meetingId: m.id, track: 'them', speaker: 'John Vale', text, startMs: 60000, endMs: 90000 }])
+    return m.id
+  }
+  const first = add('Planning workshop', 30, 'The team compared onboarding options.', 'Start with one shared project and ask new members where they get stuck.')
+  const second = add('Practice session', 60, 'The team tried the first project.', 'Give every new member a task they can finish before lunch.')
+  const folder = t.store.createFolder('Workshops')
+  t.store.addToFolder(folder.id, first); t.store.addToFolder(folder.id, second)
+  return { ...t, first, second, folder: folder.id }
+}
+
+it('shows that an unmatched spelling can miss a selected transcript without making the note unreadable', async () => {
+  const t = selectedNotes(), tools = createAskTools(t, { now, scope: [t.first] })
+  expect((await tools.call('search_words', { words: 'John', meeting_ids: null })).items[0].text).toContain('one shared project')
+  for (const words of ['Jon', 'Johnny', 'lessons']) expect((await tools.call('search_words', { words, meeting_ids: null })).items).toEqual([])
+  expect((await tools.call('get_summary', { meeting_id: t.first })).items[0].text).toContain('onboarding')
+  expect((await tools.call('get_transcript', { meeting_id: t.first, from_ms: 0, to_ms: 300000 })).items[0].text).toContain('one shared project')
+})
+
+it.each(['note', 'folder', 'no summary', 'undated note'])('reads selected %s evidence before accepting a first-turn missing-answer claim', async selection => {
+  const t = selectedNotes(), trace: AgentReadTrace[] = [], visible: string[] = []
+  if (selection === 'no summary') t.store.setNotes(t.first, { enhanced: '' })
+  const scope = selection === 'folder' ? t.store.folderMeetingIds(t.folder) : [t.first]
+  const tools = createAskTools(t, { now, scope })
+  const question = selection === 'undated note' ? 'What should I share with Ada about lessons from Jon?' : "What should I share with Ada about today's lessons from Jon and takeaways?"
+  if (selection !== 'undated note') expect(questionKind(question, parseFilters(question, { now, names: ['John Vale'] }))).toBe('across')
+  let turns = 0
+  const got = await runAgent({ tools, question, history: [], now, onRead: r => trace.push(r), onToken: text => visible.push(text), onReset: () => { visible.length = 0 }, model: model(async (req, token) => {
+    turns++
+    if (turns === 1) return { text: '', history: req.history, calls: [{ name: 'search_words', args: { words: 'Jon lessons', meeting_ids: null } }], read: 1, written: 1 }
+    const sources = JSON.stringify(req.history)
+    const read = sources.includes('one shared project') && (selection !== 'folder' || sources.includes('finish before lunch'))
+    const evidence = req.history.flatMap(h => h.type === 'user' && h.text.includes('<additional_sources>\n') ? JSON.parse(h.text.split('<additional_sources>\n')[1].split('\n</additional_sources>')[0]).sources : [])
+    const source = evidence.find((s: { text: string }) => s.text.includes('one shared project'))
+    const answer = read ? `Share the lesson to start with one shared project. [${source.n}]` : "Your notes don't hold that answer."
+    token(answer)
+    return { text: answer, history: req.history, calls: [], read: 1, written: 1 }
+  }) })
+  expect(got.answer).toContain('one shared project')
+  expect(visible.join('')).toBe(got.answer)
+  expect(visible.join('')).not.toContain("don't hold")
+  expect(got.sources.every(s => scope.includes(s.meetingId))).toBe(true)
+  expect(got.answer).toContain(`[${got.sources.find(s => s.excerpt?.includes('one shared project'))!.n}]`)
+  expect(trace.filter(r => r.name === 'get_transcript').map(r => r.args)).toEqual(scope.map(meeting_id => ({ meeting_id, from_ms: 0, to_ms: 300000 })))
+  expect(got.rounds).toBe(1 + scope.length)
+})
+
+it('allows a genuine absence after bounded reads of the selected folder', async () => {
+  const t = selectedNotes(), trace: AgentReadTrace[] = []
+  const scope = t.store.folderMeetingIds(t.folder)
+  let turns = 0
+  const got = await runAgent({ tools: createAskTools(t, { now, scope }), question: 'What was the lunch budget?', history: [], now, onRead: r => trace.push(r), model: model(async req => {
+    if (++turns === 1) return { text: '', history: req.history, calls: [{ name: 'search_words', args: { words: 'budget', meeting_ids: null } }], read: 1, written: 1 }
+    return { text: "Your notes don't hold that answer.", history: req.history, calls: [], read: 1, written: 1 }
+  }) })
+  expect(got.answer).toBe("Your notes don't hold that answer.")
+  expect(trace.filter(r => r.origin === 'scope').map(r => r.effectiveMeetingIds)).toEqual(scope.map(id => [id]))
+  expect(got.rounds).toBe(3)
+})
+
+it.each(['failed read', 'time', 'rounds'])('does not turn %s into a missing-answer claim for an unread selection', async reason => {
+  const t = selectedNotes(), tools = createAskTools(t, { now, scope: [t.first] }), trace: AgentReadTrace[] = [], visible: string[] = []
+  const call = tools.call
+  tools.call = async (...args) => {
+    if (reason === 'failed read' && args[0] === 'get_transcript') throw new Error('Read failed')
+    return call(...args)
+  }
+  let turns = 0, clock = 0
+  await expect(runAgent({ tools, question: 'What should I share about lessons from Jon?', history: [], now, clock: () => clock,
+    onRead: r => trace.push(r), onToken: text => visible.push(text), onReset: () => { visible.length = 0 }, model: model(async (req, token) => {
+      if (++turns <= (reason === 'rounds' ? 4 : 1)) return { text: '', history: req.history, calls: [{ name: 'search_words', args: { words: 'Jon', meeting_ids: null } }], read: 1, written: 1 }
+      if (reason === 'time') clock = 50000
+      const text = "Your notes don't hold that answer."
+      token(text)
+      return { text, history: req.history, calls: [], read: 1, written: 1 }
+    }) })).rejects.toThrow('selected notes were not checked')
+  expect(visible).toEqual([])
+  expect(trace.length).toBeLessThanOrEqual(4)
+  expect(trace.filter(r => r.origin).every(r => r.status === 'failed')).toBe(true)
+})
 
 it('rejects empty model selections while preserving inherited and server-empty contexts', async () => {
   const t = rig()

@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { openStore, type Meeting, type Store } from '../src/main/store'
 import { hookCallNames, watchIds, type WatchLine } from '../src/main/callNames'
 import { readCall, type AxNode } from '../src/main/callNames/parse'
+import { attendeeMembership } from '../src/shared/people'
 
 const dirs: string[] = [], stores: Store[] = []
 afterEach(() => { stores.splice(0).forEach((s) => s.close()); dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })) })
@@ -403,6 +404,84 @@ describe('hookCallNames', () => {
     // main.log is pasted into public issues: no one's name reaches it, only counts and shapes
     for (const name of ['Alex Morgan', 'Dana Smith', 'Ann Lee']) expect(s.logs.join('\n')).not.toContain(name)
     expect(s.logs.some((l) => /talking 1 of 3/.test(l))).toBe(true)
+  })
+
+  it('fills an email-only invitee, learns the name, and preserves summary membership and dismissal', async () => {
+    const email = 'jquill@example.test', name = 'Jamie Quill'
+    const s = setup({ attendees: [{ name: email, email }] })
+    const membership = attendeeMembership(s.m.attendees)
+    s.store.setNotes(s.m.id, { enhanced: 'Saved summary' })
+    s.store.setWrittenWith(s.m.id, membership)
+    s.store.setDismissedAttendees(s.m.id, membership)
+    s.start()
+    s.emit(zoomLine(1_000_000, ['Alex Morgan', name], name, 'Alex Morgan'))
+    s.stop(); s.transcribed()
+    await s.hook.finished(s.m.id)
+    const attendees = s.store.meeting(s.m.id)!.attendees
+    expect(attendees).toEqual([{ name, email }])
+    expect(attendeeMembership(attendees)).toBe(membership)
+    expect(s.store.writtenWith(s.m.id)).toBe(membership)
+    expect(s.store.attendeeNoticeDismissed(s.m.id, membership)).toBe(true)
+    const person = s.store.db.prepare('SELECT display_name, seen_names FROM people WHERE email = ?').get(email)!
+    expect(person.display_name).toBeNull()
+    expect(JSON.parse(String(person.seen_names))).toContain(name)
+    expect(s.store.searchPeople()).toEqual([{ name, email }])
+    expect(s.changed).toEqual([s.m.id])
+  })
+
+  it('keeps ambiguous invitees and adds the call name separately', async () => {
+    const s = setup({ attendees: ['jamie', 'jquill'].map(local => ({ name: `${local}@example.test`, email: `${local}@example.test` })) })
+    s.start()
+    s.emit(zoomLine(1_000_000, ['Jamie Quill']))
+    s.stop(); s.transcribed()
+    await s.hook.finished(s.m.id)
+    expect(s.store.meeting(s.m.id)!.attendees).toEqual([...s.m.attendees, { name: 'Jamie Quill', email: null }])
+  })
+
+  it.each([false, true])('preserves a real name at call end (renamed: %s)', async renamed => {
+    const email = 'jquill@example.test'
+    const s = setup({ attendees: [{ name: renamed ? email : 'Jamie Quinn', email }] })
+    // Even an explicit rename that looks exactly like the email fallback is protected.
+    if (renamed) s.store.renameAttendee(s.m.id, 0, 'Jquill')
+    const before = s.store.meeting(s.m.id)!.attendees
+    s.start()
+    s.emit(zoomLine(1_000_000, ['Jamie Quill']))
+    s.stop(); s.transcribed()
+    await s.hook.finished(s.m.id)
+    expect(s.store.meeting(s.m.id)!.attendees).toEqual([...before, { name: 'Jamie Quill', email: null }])
+    expect(s.store.db.prepare('SELECT seen_names FROM people WHERE email = ?').get(email)!.seen_names).not.toContain('Jamie Quill')
+  })
+
+  it('allows only one call name to claim an address', async () => {
+    const email = 'jquill@example.test'
+    const s = setup({ attendees: [{ name: email, email }] })
+    s.start()
+    s.emit(zoomLine(1_000_000, ['Jamie Quill', 'Jordan Quill']))
+    s.stop(); s.transcribed()
+    await s.hook.finished(s.m.id)
+    expect(s.store.meeting(s.m.id)!.attendees).toEqual([{ name: 'Jamie Quill', email }, { name: 'Jordan Quill', email: null }])
+  })
+
+  it('does not resolve an ambiguous name just because an earlier name claimed one candidate', async () => {
+    const s = setup({ attendees: ['jamie', 'jquill'].map(local => ({ name: `${local}@example.test`, email: `${local}@example.test` })) })
+    s.start()
+    s.emit(zoomLine(1_000_000, ['Jamie North', 'Jamie Quill']))
+    s.stop(); s.transcribed()
+    await s.hook.finished(s.m.id)
+    expect(s.store.meeting(s.m.id)!.attendees).toEqual([
+      { name: 'Jamie North', email: 'jamie@example.test' }, s.m.attendees[1], { name: 'Jamie Quill', email: null },
+    ])
+  })
+
+  it('never merges or adds the owner by their Mac name, configured name, or own email', async () => {
+    const email = 'amorgan@example.test'
+    const s = setup({ attendees: [{ name: email, email }], myNames: ['Alex Morgan', 'Alex Parker'] })
+    s.store.updateMeeting(s.m.id, { eventId: 'fixture-event', ownEmail: email })
+    s.start()
+    s.emit(zoomLine(1_000_000, ['Alex Morgan', 'Alex Parker', email.toUpperCase(), 'Avery Morgan']))
+    s.stop(); s.transcribed()
+    await s.hook.finished(s.m.id)
+    expect(s.store.meeting(s.m.id)!.attendees).toEqual([...s.m.attendees, { name: 'Avery Morgan', email: null }])
   })
 
   it('without Accessibility, or with nothing read, every line stays Them and nothing changes', async () => {
