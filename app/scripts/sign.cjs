@@ -4,6 +4,7 @@ const { basename, join } = require('node:path')
 
 const HELPERS = {
   'euraika-notetaker-audio': 'entitlements.audio.plist',
+  'euraika-notetaker-notifications.node': 'entitlements.none.plist',
   'euraika-notetaker-mac': 'entitlements.mac-helper.plist',
   'whisper-server': 'entitlements.none.plist',
   'parakeet-server': 'entitlements.none.plist',

@@ -316,9 +316,7 @@
   "Connections": "Connections",
   "Storage & backup": "Storage & backup",
   "Closing the window keeps Euraika-Notetaker running.": "Closing the window keeps Euraika-Notetaker running.",
-  "Detect meetings automatically": "Detect meetings automatically",
   "Automatic meeting detection is off.": "Automatic meeting detection is off.",
-  "Turn on Detect meetings automatically in Notifications to use this.": "Turn on Detect meetings automatically in Notifications to use this.",
   "Recording & notes": "Recording & notes",
   "Back to app": "Back to app",
   "Search settings": "Search settings",
@@ -447,5 +445,32 @@
   "Test connection": "Test connection",
   "Connected to {url}.": "Connected to {url}.",
   "Couldn't reach {url}.": "Couldn't reach {url}.",
-  "Enter an address that starts with http:// or https://.": "Enter an address that starts with http:// or https://."
+  "Enter an address that starts with http:// or https://.": "Enter an address that starts with http:// or https://.",
+  "Remind, join and record": "Remind, join and record",
+  "Cancel automatic recording": "Cancel automatic recording",
+  "Connect a calendar to get advance reminders.": "Connect a calendar to get advance reminders.",
+  "Join {meeting} now and recording will start automatically when the call begins.": "Join {meeting} now and recording will start automatically when the call begins.",
+  "Meeting reminders": "Meeting reminders",
+  "Meeting starts in {time}": "Meeting starts in {time}",
+  "Recording could not start automatically.": "Recording could not start automatically.",
+  "Recording won’t start automatically.": "Recording won’t start automatically.",
+  "Reminds you 3 minutes before, joins with one click and records automatically when the call starts.": "Reminds you 3 minutes before, joins with one click and records automatically when the call starts.",
+  "Start and finish recordings yourself.": "Start and finish recordings yourself.",
+  "Start now": "Start now",
+  "The calendar event changed, so recording is waiting.": "The calendar event changed, so recording is waiting.",
+  "Turn on Meeting reminders in Notifications to use this.": "Turn on Meeting reminders in Notifications to use this.",
+  "Waiting for your call.": "Waiting for your call.",
+  "When a call starts": "When a call starts",
+  "Join your meeting and record": "Join your meeting and record",
+  "Recording can start early when another participant is detected.": "Recording can start early when another participant is detected.",
+  "Recording waits for a detected call.": "Recording waits for a detected call.",
+  "Join and record": "Join and record",
+  "in {count}m": {
+    "one": "in {count}m",
+    "other": "in {count}m"
+  },
+  "{count}m ago": {
+    "one": "{count}m ago",
+    "other": "{count}m ago"
+  }
 }
