@@ -10,7 +10,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "so.yogurt.android"
+        applicationId = "net.euraika.notetaker"
         minSdk = 29
         targetSdk = 35
         versionCode = (System.getenv("YOGURT_VERSION_CODE") ?: "1").toInt()

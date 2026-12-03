@@ -4,7 +4,7 @@ Euraika-Notetaker on your Android phone works the way the iPhone app does. It re
 
 ## Install it
 
-1. Download `Yogurt-android.apk` from the latest [Euraika release](https://github.com/Euraika-Labs/euraika-notetaker/releases).
+1. Download `Euraika-Notetaker-android.apk` from the latest [Euraika release](https://github.com/Euraika-Labs/euraika-notetaker/releases).
 2. Open it on the phone. Android asks to allow installing apps from your browser or file manager; allow it once.
 3. Open Euraika-Notetaker.
 

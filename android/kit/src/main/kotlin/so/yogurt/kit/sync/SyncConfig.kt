@@ -56,8 +56,8 @@ interface SyncStrings {
 
     object English : SyncStrings {
         override val unrecognised = "This computer doesn't recognise this phone any more. Pair again."
-        override val localNetwork = "Allow Yogurt to use the local network in Settings to reach your computer."
-        override val updateNeeded = "Update Yogurt on your phone or computer so they can sync again."
+        override val localNetwork = "Allow Euraika-Notetaker to use the local network in Settings to reach your computer."
+        override val updateNeeded = "Update Euraika-Notetaker on your phone or computer so they can sync again."
         override fun syncFailed(name: String) = "Couldn't sync with $name just now. Trying again soon."
         override fun uploadFailed(name: String) = "Couldn't send a recording to $name. Trying again soon."
     }

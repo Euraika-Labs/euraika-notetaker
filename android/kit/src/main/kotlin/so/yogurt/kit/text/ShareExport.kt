@@ -68,7 +68,7 @@ class ShareExport(
             return lines.joinToString("\n")
         }
 
-    private val credit: String get() = labels.recordedWith("[Yogurt]($WEBSITE)")
+    private val credit: String get() = labels.recordedWith("[Euraika-Notetaker]($WEBSITE)")
 
     private fun speaker(s: String?): String = when (s) {
         "me" -> labels.you
@@ -101,7 +101,7 @@ class ShareExport(
     }
 
     companion object {
-        const val WEBSITE = "https://yogurt.so"
+        const val WEBSITE = "https://www.euraika-labs.net"
 
         /** a pause this long starts a new turn, so the time shows again (desktop's NEW_TURN_AFTER_MS) */
         const val NEW_TURN_AFTER_MS = 30_000

@@ -34,7 +34,7 @@ data class YogurtColors(
     val rowPressed: Color,
     val live: Color,
     val danger: Color,
-    /** the onboarding pictures' purple, as on desktop's first run */
+    /** Blue Light on light surfaces; Euraika Gold highlights on dark ones (the onboarding pictures) */
     val art: Color,
     val artSoft: Color,
 )
@@ -43,20 +43,20 @@ private fun c(hex: Long) = Color(0xFF000000 or hex)
 
 val LightColors = YogurtColors(
     bg = c(0xFFFFFF), chrome = c(0xF3F3F3), card = c(0xF6F6F6), float = c(0xFFFFFF), ink = c(0x29292C),
-    muted = c(0x606066), heading = c(0x29292C), written = c(0x54545A), line = c(0xE6E6E8), accent = c(0x6F00FF),
-    accentSoft = c(0xF1E6FF), onAccent = c(0xFFFFFF), control = c(0xECECEE), rowPressed = c(0xF0F0F1),
-    live = c(0x416D48), danger = c(0xB63C4D), art = c(0x7142E8), artSoft = c(0xEEE9FC),
+    muted = c(0x606066), heading = c(0x29292C), written = c(0x54545A), line = c(0xE6E6E8), accent = c(0x001C3A),
+    accentSoft = c(0xF1F5FC), onAccent = c(0xFFFFFF), control = c(0xECECEE), rowPressed = c(0xF0F0F1),
+    live = c(0x416D48), danger = c(0xB63C4D), art = c(0x003369), artSoft = c(0xF1F5FC),
 )
 
 val DarkColors = YogurtColors(
     bg = c(0x1B1B1D), chrome = c(0x242425), card = c(0x202021), float = c(0x29292B), ink = c(0xE7E6EB),
-    muted = c(0xA7A4AD), heading = c(0xE7E6EB), written = c(0xC6C3CC), line = c(0x343436), accent = c(0xB780FF),
-    accentSoft = c(0x2C164A), onAccent = c(0x1B1B1D), control = c(0x333335), rowPressed = c(0x262628),
-    live = c(0xAED4B5), danger = c(0xF098A5), art = c(0xA48BF4), artSoft = c(0x2D2445),
+    muted = c(0xA7A4AD), heading = c(0xE7E6EB), written = c(0xC6C3CC), line = c(0x343436), accent = c(0xF4A616),
+    accentSoft = c(0x00295C), onAccent = c(0x001C3A), control = c(0x333335), rowPressed = c(0x262628),
+    live = c(0xAED4B5), danger = c(0xF098A5), art = c(0xF4A616), artSoft = c(0x00295C),
 )
 
-/** The lock screen's purple, the launch screen's. */
-val LockPurple = Color(0xFF6F00FF)
+/** Euraika Blue: the lock screen's and the launch screen's. */
+val LockBlue = Color(0xFF001C3A)
 
 val LocalYogurtColors = staticCompositionLocalOf { LightColors }
 

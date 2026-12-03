@@ -78,8 +78,8 @@ jobs:
       - name: Collect
         run: |
           mkdir out
-          cp android/app/build/outputs/apk/release/app-release.apk out/Yogurt-android.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab out/Yogurt-android.aab
+          cp android/app/build/outputs/apk/release/app-release.apk out/Euraika-Notetaker-android.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab out/Euraika-Notetaker-android.aab
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
@@ -110,7 +110,7 @@ jobs:
         run: |
           mkdir -p out Payload
           cp -R "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/Yogurt.app" Payload/
-          zip -qry out/Yogurt-ios-unsigned.ipa Payload
+          zip -qry out/Euraika-Notetaker-ios-unsigned.ipa Payload
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
