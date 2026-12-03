@@ -31,7 +31,7 @@ export const titleMatch = (question: string, title: string): boolean => {
 type Deps = { store: Pick<Store, 'meeting' | 'notes' | 'segments' | 'segmentHits' | 'search' | 'folders' | 'folderMeetingIds'>; library: Library; indexer: Pick<Indexer, 'ensure' | 'vectors'>; embedder: Pick<Embedder, 'ready' | 'query'> }
 export class ReadArgumentError extends Error {}
 export type ReadSelection = { selection: 'explicit' | 'inherited' | 'scope' | 'library'; effectiveMeetingIds: string[]; effectiveMeetingCount: number; selectionCut: boolean }
-export type ToolResult = { period?: { from: number; to: number; recap: boolean }; target?: AgentMeeting; people?: string[]; clarification?: { title: string; dates: number[] } | { unresolved: true }; unavailable?: boolean; searchIds?: string[]; followed?: boolean; needsTranscript?: boolean; items: Item[]; meetings?: Array<{ id: string; title: string; date: string; people: string[] }>; note?: string; step: AgentStep }
+export type ToolResult = { period?: { from: number; to: number; recap: boolean }; target?: AgentMeeting; people?: string[]; clarification?: { title: string; dates: number[] } | { unresolved: true }; unavailable?: boolean; searchIds?: string[]; scoped?: boolean; followed?: boolean; needsTranscript?: boolean; items: Item[]; meetings?: Array<{ id: string; title: string; date: string; people: string[] }>; note?: string; step: AgentStep }
 
 export function createAskTools(d: Deps, o: { now: number; scope?: string[]; locale?: string }) {
   const available = () => d.library.finished(!!o.scope).filter(m => (!o.scope || o.scope.includes(m.id)) && !d.store.meeting(m.id)?.transcriptionDeferred)
@@ -84,13 +84,13 @@ export function createAskTools(d: Deps, o: { now: number; scope?: string[]; loca
         const relevant = meetings.filter(m => hits.has(m.id))
         if (relevant.length) meetings = relevant
       }
-      const searchIds = titled.length || filters.from !== undefined || filters.people.length || followed ? meetings.map(m => m.id) : undefined
+      const searchIds = o.scope || titled.length || filters.from !== undefined || filters.people.length || followed ? meetings.map(m => m.id) : undefined
       // shortcut: speaker phrases are English, expand alongside parseFilters when localized question parsing is added.
       const needsTranscript = filters.people.length > 0 && /\b(say|said|says|tell|told)\b/i.test(question)
       const total = meetings.length
       if (!period) meetings = meetings.slice(0, 12)
       const note = [filters.from !== undefined ? `The requested date range is ${new Date(filters.from).toLocaleDateString('en-US')} through ${new Date(filters.to!).toLocaleDateString('en-US')}, end exclusive.` : '', total > meetings.length ? 'Meeting list cut to the newest 12 meetings.' : ''].filter(Boolean).join(' ')
-      return { ...(period ? { period } : {}), people: filters.people, searchIds, followed, needsTranscript, items: meetings.flatMap(m => summary(m.id)), meetings: meetings.map(m => ({ id: m.id, title: m.title, date: new Date(m.startedAt).toISOString(), people: names(m) })), step: { kind: 'found', count: total, ...(period ? { period } : {}) }, ...(note ? { note } : {}) }
+      return { ...(period ? { period } : {}), scoped: o.scope !== undefined, people: filters.people, searchIds, followed, needsTranscript, items: meetings.flatMap(m => summary(m.id)), meetings: meetings.map(m => ({ id: m.id, title: m.title, date: new Date(m.startedAt).toISOString(), people: names(m) })), step: { kind: 'found', count: total, ...(period ? { period } : {}) }, ...(note ? { note } : {}) }
     },
     async call(name: string, raw: unknown, context?: { meetingIds?: string[]; previousQuestion?: string; people?: string[]; onSelection?: (selection: ReadSelection) => void }): Promise<ToolResult> {
       if (!Object.hasOwn(askTools, name)) throw new ReadArgumentError('Unknown read tool')
