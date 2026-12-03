@@ -50,6 +50,12 @@ describe('enhancePrompt', () => {
     expect(p).toContain('## ')
     expect(p).toContain('**')
   })
+  it('does not seed the notes with example organizations or topics', () => {
+    const p = enhancePrompt({ ...base, title: 'Supplier check', attendees: [], mine: '', transcript: 'You: Orion launches Friday.', language: 'English' })
+    expect(p).toContain('Orion launches Friday')
+    expect(p).not.toContain('Acme')
+    expect(p).not.toContain('Desktop app launch')
+  })
   it('without a known language, asks for the transcript\'s', () => {
     const p = enhancePrompt({ ...base, language: '' })
     expect(p).toMatch(/language .*transcript/i)

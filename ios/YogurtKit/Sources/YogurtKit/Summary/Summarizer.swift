@@ -210,7 +210,7 @@ enum NotesPrompt {
               "- Write in \(language), headings too.",
               "- Markdown only. Start right away with the first \"## \" topic: no title, no introduction, nothing after the last bullet.",
               "- Notes are about the work: plans, problems, numbers, prices, what was decided. Leave out small talk, greetings, personal chat and talk about the recording itself.",
-              "- One \"## \" section per topic, most important first, named in a few specific words (like \"Pricing for Acme renewal\"), never \"Discussion\" or \"Updates\". Bring together what was said about one topic at different times.",
+              "- One \"## \" section per topic, most important first, named in a few specific words from this meeting itself. Never use an example topic or a generic heading like \"Discussion\" or \"Updates\". Bring together what was said about one topic at different times.",
               "- Under each topic, \"- \" bullets with real substance: what was said, decided or proposed, and why. Keep names, numbers, prices, dates and tools. A bullet is one point of up to about 20 words, starting with the point (never \"The team discussed\"). More detail goes in \"  - \" bullets under it.",
               "- A decision or open question goes in its topic, said plainly (\"Decided: no paid ads for now\").",
               "- **Bold** rarely: a deadline, a big number or a key term, a few times in all.",

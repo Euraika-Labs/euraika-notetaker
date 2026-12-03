@@ -41,6 +41,16 @@ private func longTranscript(_ n: Int) -> [Segment] {
         #expect(prompts[0].contains("Write in English"))
     }
 
+    @Test func promptsDoNotSeedExampleOrganizationsOrTopics() async throws {
+        let model = FakeModel { _, _ in "## Launch\n- Orion launches Friday" }
+        let s = MapReduceSummarizer(model: model, language: "English")
+        _ = try await s.summarize(transcript: [seg(0, "Orion launches Friday.")], myNotes: "")
+        let prompt = await model.prompts[0]
+        #expect(prompt.contains("Orion launches Friday"))
+        #expect(!prompt.contains("Acme"))
+        #expect(!prompt.contains("Desktop app launch"))
+    }
+
     @Test func aLongMeetingIsSummarisedPerChunkThenCombinedOnce() async throws {
         let transcript = longTranscript(120)
         let chunks = Chunker.chunks(transcript, maxChars: 2000)
