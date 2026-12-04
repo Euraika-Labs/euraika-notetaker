@@ -372,6 +372,8 @@ public final class Store {
 
     /// The receipt marker and recording commit together, including across a later meeting deletion.
     public func importWatchRecording(_ rec: LocalRecording, fingerprint: String) throws {
+        var rec = rec
+        rec.source = .watch
         try db.transaction {
             let key = "watchReceipt:" + rec.id
             if let saved = meta(key) {
@@ -408,16 +410,23 @@ public final class Store {
 
     public func localRecording(_ id: String) throws -> LocalRecording? {
         guard let data = try db.query("SELECT data FROM local_recordings WHERE id = ?", [.text(id)]).first?.first?.string else { return nil }
-        return try JSONDecoder().decode(LocalRecording.self, from: Data(data.utf8))
+        return try decodeRecording(data)
     }
 
     public func localRecordings() -> [LocalRecording] { (try? loadRecordings()) ?? [] }
+
+    private func decodeRecording(_ data: String) throws -> LocalRecording {
+        var rec = try JSONDecoder().decode(LocalRecording.self, from: Data(data.utf8))
+        // Older watch imports already have a durable receipt, even without the source field.
+        if meta("watchReceipt:" + rec.id) != nil { rec.source = .watch }
+        return rec
+    }
 
     /// Throws when SQLite does, so a write built on this list never commits from an empty one. A row that no longer
     /// decodes is logged and kept, for a later build to read.
     private func loadRecordings() throws -> [LocalRecording] {
         try db.query("SELECT id, data FROM local_recordings ORDER BY started_at, id").compactMap { r in
-            do { return try JSONDecoder().decode(LocalRecording.self, from: Data((r[1].string ?? "").utf8)) } catch {
+            do { return try decodeRecording(r[1].string ?? "") } catch {
                 log("a local recording does not decode, id \(r[0].string ?? "")")
                 return nil
             }
