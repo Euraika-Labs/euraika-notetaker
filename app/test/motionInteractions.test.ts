@@ -10,7 +10,7 @@ import { Search } from '../src/renderer/src/components/Search'
 import { Ask } from '../src/renderer/src/components/Chat'
 import { AskContext, scopeLabel } from '../src/renderer/src/components/AskContext'
 import { AskConversation } from '../src/renderer/src/components/AskConversation'
-import type { ConversationView, SearchResult } from '../src/shared/types'
+import type { ConversationView, Folder, SearchResult } from '../src/shared/types'
 import { Workspace } from '../src/renderer/src/components/Workspace'
 import { FoldersNav } from '../src/renderer/src/components/FoldersNav'
 import { SettingsToggle } from '../src/renderer/src/components/SettingsToggle'
@@ -87,8 +87,23 @@ it.each([false, true])('springs folder positions within the list and respects re
   expect(row.props.transition).toEqual(reduced ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 42 })
 })
 
-it('names the Folders heading and New folder tooltip', () => {
-  const tree = renderer(() => FoldersNav({ folders: [], route: '', go() {} }))()
+const folder: Folder = { id: 'f', name: 'Planning', icon: 'folder', color: 'default', count: 0, createdAt: 1 }
+
+it('moves New folder to the heading on creation and back to the row after the last deletion', () => {
+  let folders: Folder[] = []
+  const render = renderer(() => FoldersNav({ folders, route: '', go() {} }))
+  const emptyRow = () => {
+    const tree = render()
+    expect(() => find(find(tree, 'workspace-folder-header'), 'folder-create')).toThrow('Missing folder-create')
+    const row = find(find(tree, 'folder-reorder-list'), 'folder-create')
+    expect(row.type).toBe('button')
+    expect(row.props.children[1].props.children).toBe('New folder')
+    return row
+  }
+  emptyRow().props.onClick()
+  find(render(), 'FolderName').props.onDone(folder)
+  folders = [folder]
+  const tree = render()
   const nav = find(tree, 'sidebar-folders')
   const [heading, tooltip] = find(nav, 'workspace-folder-header').props.children
   expect(heading.type).toBe('h2')
@@ -100,6 +115,50 @@ it('names the Folders heading and New folder tooltip', () => {
   expect(plus['aria-label']).toBe('New folder')
   expect(plus.title).toBeUndefined()
   expect(find(tooltip, 'ActionTooltipPopup').props.label).toBe(plus['aria-label'])
+  const list = find(nav, 'folder-reorder-list')
+  expect(() => find(list, 'folder-create')).toThrow('Missing folder-create')
+  list.props.children[0].props.onDelete()
+  find(render(), 'DeleteFolder').props.onDone(true)
+  folders = []
+  emptyRow()
+})
+
+it.each([
+  { input: 'mouse', refreshFirst: true }, { input: 'mouse', refreshFirst: false },
+  { input: 'keyboard', refreshFirst: true }, { input: 'keyboard', refreshFirst: false },
+])('focuses the created folder and the restored empty row after $input activation (list refresh first $refreshFirst)', ({ input, refreshFirst }) => {
+  let folders: Folder[] = [], route = ''
+  const created = { focus: vi.fn() }, empty = { focus: vi.fn() }
+  const render = renderer(() => FoldersNav({ folders, route, go: next => { route = next } }))
+  const commit = () => {
+    const tree = render()
+    const list = find(tree, 'folder-reorder-list')
+    list.props.ref.current = { querySelector: (selector: string) => {
+      if (selector === '[aria-current="page"]' && folders.some(f => route === `/folder/${f.id}`)) return created
+      if (selector === ':scope > .workspace-nav' && !folders.length) return empty
+      return null
+    } }
+    for (const [effect] of vi.mocked(useEffect).mock.calls) effect()
+    return tree
+  }
+  find(commit(), 'folder-create').props.onClick({ detail: input === 'keyboard' ? 0 : 1 })
+  const save = find(commit(), 'FolderName').props.onDone
+  if (refreshFirst) { folders = [folder]; commit() }
+  expect(created.focus).not.toHaveBeenCalled()
+  save(folder)
+  commit()
+  folders = [folder]
+  const list = find(commit(), 'folder-reorder-list')
+  expect(created.focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+  list.props.children[0].props.onDelete()
+  const remove = find(commit(), 'DeleteFolder').props.onDone
+  if (refreshFirst) { folders = []; commit() }
+  expect(empty.focus).not.toHaveBeenCalled()
+  remove(true)
+  commit()
+  folders = []
+  commit()
+  expect(empty.focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
 })
 
 it.each(['ltr', 'rtl'])('tracks only the captured pointer and saves the last width on release or interruption (%s)', dir => {
@@ -330,7 +389,7 @@ it('remembers the folders disclosure and opens a newly created folder even from 
   const stored = new Map<string, string>()
   vi.stubGlobal('window', { localStorage: { getItem: (key: string) => stored.get(key), setItem: (key: string, value: string) => stored.set(key, value) } })
   const go = vi.fn()
-  const mount = () => renderer(() => FoldersNav({ folders: [], route: '', go }))
+  const mount = () => renderer(() => FoldersNav({ folders: [folder], route: '', go }))
   let render = mount()
   const toggle = () => find(render(), 'workspace-folders-toggle').props
   const panel = () => find(render(), toggle()['aria-controls']).props
@@ -338,14 +397,13 @@ it('remembers the folders disclosure and opens a newly created folder even from 
   const openCaret = caret()
   expect(openCaret.type).toBe('svg')
   expect(toggle()['aria-expanded']).toBe(true)
-  expect(find(render(), 'workspace-folder-header').props['data-empty']).toBe(true)
   toggle().onClick()
   expect(caret().type).toBe(openCaret.type)
   expect(caret().props.children.props.d).toBe(openCaret.props.children.props.d)
   render = mount()
   expect(toggle()['aria-expanded']).toBe(false)
   expect(panel().inert).toBe(true)
-  const create = () => find(render(), 'folder-create').props.onClick()
+  const create = () => find(find(render(), 'workspace-folder-header'), 'folder-create').props.onClick()
   create()
   find(render(), 'FolderName').props.onDone()
   expect(toggle()['aria-expanded']).toBe(false)

@@ -76,9 +76,10 @@
 .workspace-folder-toggle:dir(rtl) .workspace-folder-caret { transform:rotate(180deg); }
 .workspace-folder-toggle[aria-expanded=true] .workspace-folder-caret { transform:rotate(90deg); }
 .workspace-folder-header .workspace-folder-new { position:absolute;inset-inline-end:2px;top:2px;display:grid;place-items:center;width:24px;height:24px;opacity:0; }
-.workspace-folder-header:is(:hover,:focus-within,[data-empty=true]) .workspace-folder-new { opacity:1; }
+.workspace-folder-header:is(:hover,:focus-within) .workspace-folder-new { opacity:1; }
 @media (hover:none) { .workspace-folder-header .workspace-folder-new { opacity:1; } }
-.workspace .workspace-folder-header button:focus-visible { outline-offset:-2px; }
+.workspace .workspace-folder-header button:focus-visible,
+.workspace .workspace-folder-list>.workspace-nav:is(:focus-visible,[data-focus-ring]) { outline-offset:-2px; }
 /* Height and row ink follow the same measured disclosure curve. */
 .workspace-folder-panel { --folder-duration:160ms;--folder-ease:cubic-bezier(.2,.65,.32,1);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows var(--folder-duration) var(--folder-ease); }
 .workspace-folder-panel[data-open=true] { --folder-duration:var(--dur-base);grid-template-rows:1fr; }
