@@ -37380,198 +37380,198 @@
         }
       }
     },
-    "Search titles, notes and transcripts." : {
+    "Search people, titles, notes and transcripts." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search titles, notes and transcripts."
+            "value" : "Search people, titles, notes and transcripts."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ابحث في العناوين والملاحظات والنصوص."
+            "value" : "ابحث في الأشخاص والعناوين والملاحظات والنصوص."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "শিরোনাম, নোট ও ট্রান্সক্রিপ্টে খুঁজুন।"
+            "value" : "ব্যক্তি, শিরোনাম, নোট ও ট্রান্সক্রিপ্টে খুঁজুন।"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hledejte v názvech, poznámkách a přepisech."
+            "value" : "Hledejte lidi, názvy, poznámky a přepisy."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Søg i titler, noter og transskriptioner."
+            "value" : "Søg i personer, titler, noter og transskriptioner."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durchsuche Titel, Notizen und Transkripte."
+            "value" : "Durchsuche Personen, Titel, Notizen und Transkripte."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αναζήτηση σε τίτλους, σημειώσεις και απομαγνητοφωνήσεις."
+            "value" : "Αναζήτηση σε άτομα, τίτλους, σημειώσεις και απομαγνητοφωνήσεις."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Busca en títulos, notas y transcripciones."
+            "value" : "Busca personas, títulos, notas y transcripciones."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hae otsikoista, muistiinpanoista ja litteroinneista."
+            "value" : "Hae henkilöistä, otsikoista, muistiinpanoista ja litteroinneista."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maghanap sa mga title, note at transcript."
+            "value" : "Maghanap sa mga tao, title, note at transcript."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherchez dans les titres, les notes et les transcriptions."
+            "value" : "Recherchez parmi les personnes, les titres, les notes et les transcriptions."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חיפוש בכותרות, בהערות ובתמלולים."
+            "value" : "חיפוש באנשים, בכותרות, בהערות ובתמלולים."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "टाइटल, नोट्स और ट्रांसक्रिप्ट में खोजें।"
+            "value" : "लोगों, टाइटल, नोट्स और ट्रांसक्रिप्ट में खोजें।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keresés címekben, jegyzetekben és átiratokban."
+            "value" : "Keresés személyek, címek, jegyzetek és átiratok között."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cari judul, catatan, dan transkrip."
+            "value" : "Cari orang, judul, catatan, dan transkrip."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cerca in titoli, note e trascrizioni."
+            "value" : "Cerca tra persone, titoli, note e trascrizioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "タイトル、ノート、文字起こしを検索できます。"
+            "value" : "参加者、タイトル、ノート、文字起こしを検索できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "제목, 노트, 녹취록을 검색해요."
+            "value" : "사람, 제목, 노트, 녹취록을 검색해요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cari tajuk, nota dan transkrip."
+            "value" : "Cari individu, tajuk, nota dan transkrip."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Søk i titler, notater og transkripsjoner."
+            "value" : "Søk i personer, titler, notater og transkripsjoner."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoek in titels, notities en transcripten."
+            "value" : "Zoek in personen, titels, notities en transcripten."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Szukaj w tytułach, notatkach i transkrypcjach."
+            "value" : "Szukaj osób oraz w tytułach, notatkach i transkrypcjach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pesquise títulos, notas e transcrições."
+            "value" : "Pesquise pessoas, títulos, notas e transcrições."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Căutați în titluri, notițe și transcrieri."
+            "value" : "Căutați persoane, titluri, notițe și transcrieri."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ищите по названиям, заметкам и расшифровкам."
+            "value" : "Ищите по людям, названиям, заметкам и расшифровкам."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sök i titlar, anteckningar och transkriptioner."
+            "value" : "Sök bland personer, titlar, anteckningar och transkriptioner."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ค้นหาชื่อ โน้ต และคำถอดความ"
+            "value" : "ค้นหาบุคคล ชื่อ โน้ต และคำถอดความ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Başlıklarda, notlarda ve transkriptlerde arayın."
+            "value" : "Kişilerde, başlıklarda, notlarda ve transkriptlerde arayın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шукайте в назвах, нотатках і розшифровках."
+            "value" : "Шукайте серед людей, у назвах, нотатках і розшифровках."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tìm trong tiêu đề, ghi chú và bản chép lời."
+            "value" : "Tìm người, tiêu đề, ghi chú và bản chép lời."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜索标题、笔记和文字记录。"
+            "value" : "搜索人员、标题、笔记和文字记录。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜尋標題、筆記和逐字稿。"
+            "value" : "搜尋人員、標題、筆記和逐字稿。"
           }
         }
       }
