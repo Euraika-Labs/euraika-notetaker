@@ -229,6 +229,37 @@ struct AVAudioFile {
         do {
             AudioFixture.reset()
             let root = try folder(); defer { try? FileManager.default.removeItem(at: root) }
+            let recoveredRoot = try folder(); defer { try? FileManager.default.removeItem(at: recoveredRoot) }
+            _ = try seed(recoveredRoot, content: "frames:16000")
+            let recovered = WatchRecorder(outbox: try WatchOutbox(folder: recoveredRoot))
+            let model = WatchRecorder(outbox: try WatchOutbox(folder: root))
+            await start(model)
+            model.action(.stop); await settle { model.screen == .saved }
+            precondition(recovered.screen == .saved)
+            try await Task.sleep(for: .milliseconds(2200))
+            precondition(model.screen == .home && recovered.screen == .home)
+            precondition(model.outbox.pending.count == 1 && recovered.outbox.pending.count == 1)
+
+            await start(model)
+            model.action(.stop); await settle { model.screen == .saved }
+            try await Task.sleep(for: .milliseconds(1100))
+            await start(model)
+            try await Task.sleep(for: .milliseconds(1100))
+            precondition(model.screen == .recording, "Saved confirmation interrupted a new recording")
+            model.action(.stop); await settle { model.screen == .saved }
+            try await Task.sleep(for: .milliseconds(1100))
+            await start(model)
+            model.action(.stop); await settle { model.screen == .saved }
+            try await Task.sleep(for: .milliseconds(1100))
+            precondition(model.screen == .saved, "Earlier confirmation dismissed a newer one")
+            try await Task.sleep(for: .milliseconds(1100))
+            precondition(model.screen == .home)
+        }
+        print("PASS: saved and recovered confirmations return home after two seconds; old timers cannot interrupt recording or dismiss a newer confirmation")
+
+        do {
+            AudioFixture.reset()
+            let root = try folder(); defer { try? FileManager.default.removeItem(at: root) }
             let queue = try WatchOutbox(folder: root), file = try seed(root, content: "header")
             try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: root.path)
             defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: root.path) }

@@ -21,7 +21,17 @@ final class WatchRecorder: NSObject, AVAudioRecorderDelegate {
     }
     private struct Active: Codable { let id: UUID; let startedAt: Date; var endedAt: Date? = nil }
     private enum RecorderError: Int, Error { case prepareFailed = 1, recordFailed = 2, noRecoverableFrames = 3 }
-    private(set) var screen: Screen = .home
+    private(set) var screen: Screen = .home {
+        didSet {
+            savedConfirmation?.cancel()
+            guard screen == .saved else { return }
+            savedConfirmation = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                guard let self, self.screen == .saved else { return }
+                self.screen = .home
+            }
+        }
+    }
     private(set) var starting = false
     private var heldDuration: TimeInterval = 0
     var notice: String?
@@ -30,6 +40,7 @@ final class WatchRecorder: NSObject, AVAudioRecorderDelegate {
     @ObservationIgnored private var active: Active?
     @ObservationIgnored private var observer: NSObjectProtocol?
     @ObservationIgnored private var spaceCheck: Task<Void, Never>?
+    @ObservationIgnored private var savedConfirmation: Task<Void, Never>?
     @ObservationIgnored var changed: () -> Void = {}
     private var journal: URL { outbox.folder.appending(path: "active.json") }
 
