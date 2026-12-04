@@ -53,7 +53,6 @@ export function idInFile(head: string): string | null {
 
 /** the lines of a file's front matter, or undefined when it has none or the one it has never closes */
 function frontMatter(text: string): string | undefined {
-  if (!text.startsWith('---\n') && !text.startsWith('---\r\n')) return undefined
   return /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text)?.[1]
 }
 
