@@ -137,6 +137,32 @@ struct AVAudioFile {
         }
         print("PASS: legacy header and journal cleared; Start records at 16 kHz / 32 kbps and saves")
 
+        let header = Data([
+            0x00, 0x00, 0x00, 0x1c, 0x66, 0x74, 0x79, 0x70,
+            0x4d, 0x34, 0x41, 0x20, 0x00, 0x00, 0x00, 0x00,
+            0x4d, 0x34, 0x41, 0x20, 0x6d, 0x70, 0x34, 0x32,
+            0x69, 0x73, 0x6f, 0x6d
+        ])
+        for content in [header, Data(repeating: 0, count: 4096), nil] {
+            AudioFixture.reset()
+            let root = try folder(); defer { try? FileManager.default.removeItem(at: root) }
+            let queue = try WatchOutbox(folder: root), file = try seed(root, content: "")
+            if let content { try content.write(to: file) }
+            else { try FileManager.default.removeItem(at: file) }
+            let model = WatchRecorder(outbox: queue)
+            precondition(!model.needsRecovery, "Unreadable small file or missing audio still blocks Start")
+            precondition(model.screen == .home && queue.pending.isEmpty)
+            precondition(!FileManager.default.fileExists(atPath: file.path))
+            precondition(!FileManager.default.fileExists(atPath: root.appending(path: "active.json").path))
+            model.recover()
+            model.notice = nil
+            await start(model)
+            precondition(model.screen == .recording && AudioFixture.instances.last!.isRecording)
+            model.action(.stop); await settle { model.screen == .saved }
+            precondition(queue.pending.count == 1 && !model.needsRecovery)
+        }
+        print("PASS: exact 28-byte M4A header, 4096-byte unreadable file, and missing audio clear recovery; Start records and saves")
+
         for failure in [Failure.prepare, .record, .create, .category, .activate] {
             AudioFixture.reset(); AudioFixture.failure = failure
             let root = try folder(); defer { try? FileManager.default.removeItem(at: root) }
@@ -168,7 +194,7 @@ struct AVAudioFile {
         }
         print("PASS: failure at category/activation/init/prepare/record removes only its artifacts; retry works; stale delegates cannot finish a newer recording")
 
-        for content in ["header" + String(repeating: "x", count: 4097 - 6), "header" + String(repeating: "x", count: 65_536), "frames:1", "unreadable fragment", String(repeating: "x", count: 65_536)] {
+        for content in ["header" + String(repeating: "x", count: 4097 - 6), "header" + String(repeating: "x", count: 65_536), "frames:1", String(repeating: "x", count: 4097), String(repeating: "x", count: 65_536)] {
             AudioFixture.reset()
             let root = try folder(); defer { try? FileManager.default.removeItem(at: root) }
             let queue = try WatchOutbox(folder: root), file = try seed(root, content: content)
@@ -185,7 +211,7 @@ struct AVAudioFile {
                 precondition(try! Data(contentsOf: file) == original)
             }
         }
-        print("PASS: one-frame recording is saved; larger zero-frame and all nonempty unreadable files are retained and cannot be overwritten")
+        print("PASS: one-frame recording is saved; zero-frame and unreadable files over 4096 bytes are retained and cannot be overwritten")
 
         do {
             let root = try folder(); defer { try? FileManager.default.removeItem(at: root) }
