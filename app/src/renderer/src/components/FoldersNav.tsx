@@ -75,7 +75,8 @@ export function FoldersNav({ folders, route, go }: { folders?: Folder[]; route: 
       </div>
       <div id="workspace-folder-panel" className="workspace-folder-panel" data-open={expanded} inert={!expanded}>
         <LoadingContent pending={!folders} skeleton={<Loading layout="folders" testId="folders-loading" />}>
-          <Reorder.Group as="div" ref={group} axis="y" values={ids} className="workspace-folder-list" data-testid="folder-reorder-list"
+          {/* Measure reorder positions within the list so resizing either edge never scales or slides the rows. */}
+          <Reorder.Group as="div" ref={group} axis="y" layoutRoot layout="position" values={ids} className="workspace-folder-list" data-testid="folder-reorder-list"
             onReorder={next => { latest.current = next; setOrder(next) }}>
             {ids.map((id, i) => {
               const s = folders!.find(f => f.id === id)!
@@ -140,7 +141,7 @@ function FolderItem({ folder, current, go, onRename, onDelete, onAppearance, con
   }
   const run = (fn: () => void) => { setMenu(undefined); more.current?.focus(); fn() }
   const carries = (e: DragEvent) => e.dataTransfer.types.includes(MEETING_DRAG)
-  return <Reorder.Item as="div" ref={row} value={folder.id} className="workspace-folder-item" data-testid="sidebar-folder" data-folder={folder.id} data-moving={moving}
+  return <Reorder.Item as="div" ref={row} value={folder.id} layout="position" className="workspace-folder-item" data-testid="sidebar-folder" data-folder={folder.id} data-moving={moving}
     dragListener={false} dragControls={controls} dragConstraints={constraints} dragElastic={0} dragMomentum={false}
     transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 42 }}
     onDragStart={() => { dragged.current = true; setMoving(true); setMenu(undefined); onDragStart() }}

@@ -139,8 +139,8 @@ it('keeps the anchored panel curve monotonic with a shorter close', () => {
 it('moves the sidebar and page together with the original timing and child layout', () => {
   const css = readFileSync(new URL('../src/renderer/src/workspace.css', import.meta.url), 'utf8')
   const source = readFileSync(new URL('../src/renderer/src/components/Workspace.tsx', import.meta.url), 'utf8')
-  // the same timing, held still while the edge is dragged so the page keeps up with the pointer
-  expect(source).toContain('duration: sidebarMotion && !resizing ? 0.2 : 0, ease: [0.22, 1, 0.36, 1]')
+  expect(source).toContain('duration: sidebarMotion ? 0.2 : 0, ease: [0.22, 1, 0.36, 1]')
+  expect(css).toContain('.workspace-sidebar-gap:is([data-resizing],:has(.workspace-sidebar-resize:focus)) { transition-property:none!important; }')
   expect(source).toContain('<Sidebar.Gap className="workspace-sidebar-gap" transition={sidebarTransition}')
   expect(css).toContain('.workspace-sidebar[inert] { transform:translateX(-100%)')
   expect(css).toContain('.workspace:dir(rtl) .workspace-sidebar[inert] { transform:translateX(100%)')
@@ -154,6 +154,13 @@ it('moves the sidebar and page together with the original timing and child layou
   expect(css).toMatch(/@media \(prefers-reduced-motion:reduce\)\s*\{\s*\.workspace-folder-caret,\.workspace-folder-panel,\.workspace-folder-panel>\* \{ transition:none;/)
   const styles = readFileSync(new URL('../src/renderer/src/styles.css', import.meta.url), 'utf8')
   for (const animation of ['icon-lift', 'icon-write', 'icon-turn']) expect(css + styles).not.toContain(animation)
+})
+
+it('shows separator focus on the divider and applies its drag feedback immediately', () => {
+  const css = readFileSync(new URL('../src/renderer/src/workspace.css', import.meta.url), 'utf8')
+  expect(css).not.toMatch(/\.workspace-sidebar-resize:is\([^{]+\)\s*\{[^}]*outline:\d+px/)
+  expect(css).toMatch(/\.workspace-sidebar:has\(>\.workspace-sidebar-resize:is\(:focus-visible[^{}]+::after\s*\{[^}]*background-color:/)
+  expect(css).toMatch(/\.workspace-sidebar-gap\[data-resizing\] \.workspace-sidebar::after\s*\{[^}]*transition:none;/)
 })
 
 it('turns the folder caret and fades the rows in step with the disclosure height', () => {

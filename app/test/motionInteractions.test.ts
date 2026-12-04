@@ -72,12 +72,15 @@ it.each([false, true])('returns through a replaced dialog to the original opener
   expect(opener.focus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true, focusVisible: keyboard })
 })
 
-it.each([false, true])('preserves the folder reorder spring and respects reduced motion (%s)', reduced => {
+it.each([false, true])('springs folder positions within the list and respects reduced motion (%s)', reduced => {
   vi.stubGlobal('window', { matchMedia: () => ({ matches: reduced }) })
   const folders = [{ id: 'f1', name: 'Planning', icon: 'calendar' as const, color: 'violet' as const, count: 2, createdAt: 1 }]
   const nav = renderer(() => FoldersNav({ folders, route: '', go() {} }))()
-  const item = find(nav, 'folder-reorder-list').props.children[0]
+  const group = find(nav, 'folder-reorder-list')
+  expect(group.props).toMatchObject({ axis: 'y', layout: 'position', layoutRoot: true })
+  const item = group.props.children[0]
   const row = find(renderer(() => item.type(item.props))(), 'sidebar-folder')
+  expect(row.props.layout).toBe('position')
   expect(row.props.dragControls).toBeDefined()
   expect(row.props.onDragStart).toBeTypeOf('function')
   expect(row.props.transition).toEqual(reduced ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 42 })
@@ -96,6 +99,46 @@ it('names the Folders heading and New folder tooltip', () => {
   expect(plus['aria-label']).toBe('New folder')
   expect(plus.title).toBeUndefined()
   expect(find(tooltip, 'ActionTooltipPopup').props.label).toBe(plus['aria-label'])
+})
+
+it.each(['ltr', 'rtl'])('tracks only the captured pointer and saves the last width on release or interruption (%s)', dir => {
+  const save = vi.fn()
+  const win = Object.assign(new EventTarget(), { localStorage: { getItem: () => '300', setItem: save } })
+  vi.stubGlobal('window', win)
+  const render = renderer(() => Workspace({ route: '', go() {}, search() {}, shortcuts() {}, dismissDialogs() {}, collapsed: false, sidebarMotion: true, toggleSidebar() {}, children: null }))
+  const tree = render()
+  const gap = { dataset: {}, style: { setProperty: vi.fn() } }
+  find(tree, 'workspace-sidebar-gap').props.ref.current = gap
+  const cleanup = vi.mocked(useLayoutEffect).mock.calls.at(-1)![0]() as () => void
+  const edge = Object.assign(new EventTarget(), {
+    ariaValueNow: '300', matches: () => dir === 'rtl', focus: vi.fn(),
+    setPointerCapture: vi.fn(), hasPointerCapture: () => true, releasePointerCapture: vi.fn(),
+  })
+  const down = () => find(render(), 'sidebar-resize').props.onPointerDown({ currentTarget: edge, isPrimary: true, button: 0, pointerId: 1, clientX: 500, preventDefault() {} })
+  const send = (type: string, by: number, pointerId = 1) => edge.dispatchEvent(Object.assign(new Event(type), { pointerId, clientX: 500 + by * (dir === 'rtl' ? -1 : 1) }))
+  down()
+  send('pointermove', 100, 2)
+  send('lostpointercapture', 0, 2)
+  expect(gap.style.setProperty).not.toHaveBeenCalled()
+  send('pointermove', 400)
+  expect(edge.ariaValueNow).toBe('320')
+  send('pointermove', 10)
+  expect(gap.style.setProperty).toHaveBeenLastCalledWith('--sidebar-width', '310px')
+  expect(save).not.toHaveBeenCalled()
+  send('pointerup', 5)
+  expect(save).toHaveBeenCalledExactlyOnceWith('workspace.sidebarWidth', '305')
+  expect(find(render(), 'sidebar-resize').props['aria-valuenow']).toBe(305)
+  expect(gap.dataset).not.toHaveProperty('resizing')
+  for (const stop of [() => send('lostpointercapture', 0), () => win.dispatchEvent(new Event('blur')), cleanup]) {
+    down()
+    send('pointermove', -20)
+    const last = edge.ariaValueNow
+    stop()
+    send('pointermove', -250)
+    expect(edge.ariaValueNow).toBe(last)
+    expect(save).toHaveBeenLastCalledWith('workspace.sidebarWidth', last)
+    expect(gap.dataset).not.toHaveProperty('resizing')
+  }
 })
 
 it.each(['ltr', 'rtl'])('peeks after a 100ms dwell within the leading 16px below the titlebar (%s)', dir => {

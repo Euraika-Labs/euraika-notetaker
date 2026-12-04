@@ -6,8 +6,8 @@ import { Tooltip } from '@base-ui/react/tooltip'
 import { ActionTooltipPopup } from './ActionTooltipPopup'
 import { useSidebarPeek } from '../useSidebarPeek'
 import * as Sidebar from '@animate-ui/react/primitives/sidebar'
-import { useEffect, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
-import { SIDEBAR_WIDTH, clampSidebarWidth, readSidebarWidth, saveSidebarWidth, sidebarWidthForKey } from '../sidebarWidth'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { SIDEBAR_WIDTH, useSidebarWidth } from '../sidebarWidth'
 import { ChevronLeft, ChevronRight, MeetingFile, AskBubble, Search, SidebarToggle } from './Icons'
 import type { MeetingView, Folder, WidgetView } from '../../../shared/types'
 import { t } from '../../../shared/i18n'
@@ -40,32 +40,8 @@ export function Workspace({ route, meeting, folders, go, back, forward, search, 
   const sidebarVisible = !collapsed || peek.open
   const sidebarLabel = collapsed ? t('Show sidebar') : t('Hide sidebar')
   const navigate = (next: string) => { if (peek.open) peek.dismiss(); go(next) }
-  const [sidebarWidth, setSidebarWidth] = useState(readSidebarWidth)
-  const [resizing, setResizing] = useState(false)
-  const resizeTo = (width: number) => { setSidebarWidth(width); saveSidebarWidth(width) }
-  // Dragging the sidebar's edge: the pointer stays with the splitter until it lets go, and the width is kept then.
-  const startResize = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return
-    e.preventDefault()
-    const handle = e.currentTarget, startX = e.clientX, startWidth = sidebarWidth
-    const direction = getComputedStyle(handle).direction === 'rtl' ? -1 : 1
-    let width = startWidth
-    const move = (m: PointerEvent) => { width = clampSidebarWidth(startWidth + (m.clientX - startX) * direction); setSidebarWidth(width) }
-    const end = () => {
-      handle.removeEventListener('pointermove', move)
-      handle.removeEventListener('lostpointercapture', end)
-      setResizing(false)
-      saveSidebarWidth(width)
-    }
-    handle.setPointerCapture(e.pointerId)
-    handle.addEventListener('pointermove', move)
-    handle.addEventListener('lostpointercapture', end)
-    setResizing(true)
-  }
-  // Set only on the parts that follow the width, not the whole workspace: a change there would restyle a long transcript.
-  const width = { '--sidebar-width': `${sidebarWidth}px` } as CSSProperties
-  // The page follows the edge straight away while it is dragged, without the collapse animation.
-  const sidebarTransition = { duration: sidebarMotion && !resizing ? 0.2 : 0, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }
+  const sidebar = useSidebarWidth(collapsed)
+  const sidebarTransition = { duration: sidebarMotion ? 0.2 : 0, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }
   const note = route.startsWith('/note/')
   // a saved chat (/chat/<id>) is still under Chat
   const section = route.startsWith('/settings/') ? '/settings' : route.startsWith('/chat/') ? '/chat' : route
@@ -113,48 +89,44 @@ export function Workspace({ route, meeting, folders, go, back, forward, search, 
     <link.Icon size={16} aria-hidden="true" /><span>{link.label}</span>
   </button>
 
-  return <div className={`workspace ${collapsed ? 'sidebar-collapsed' : ''}`} data-testid="workspace" {...peek.buttonPathHandlers} data-sidebar-motion={sidebarMotion} data-peeking={peek.open} data-peek-motion={peek.pointerMotion}
-    data-resizing={resizing}>
-    <div className="workspace-window-bar" style={width} onPointerEnter={peek.cancel} onPointerLeave={peek.leave}>
-      <div className="workspace-drag-region drag" data-testid="titlebar" aria-hidden="true" />
-      {!settingsSidebar && <Tooltip.Root>
-        <Tooltip.Trigger ref={peek.toggle} {...peek.buttonHandlers} className="ghost-btn workspace-icon workspace-sidebar-toggle no-drag" data-testid={collapsed ? 'sidebar-expand' : 'sidebar-collapse'}
-          onClick={e => { peek.cancel(); toggleSidebar(e.detail > 0) }}
-          onKeyDown={e => { if (collapsed && e.key === 'ArrowDown') { e.preventDefault(); peek.keyboard() } }}
-          aria-expanded={sidebarVisible} aria-controls="workspace-sidebar" aria-keyshortcuts={onMac() ? 'Control+Meta+S' : 'Control+Shift+S'}
-          aria-label={sidebarLabel} delay={1000}>
-          <SidebarToggle className="flex-none sidebar-toggle-glyph rtl:-scale-x-100" size={16} aria-hidden="true" />
-        </Tooltip.Trigger>
-        <ActionTooltipPopup label={`${sidebarLabel} (${keys('⌃⌘S')})`} />
-      </Tooltip.Root>}
-    </div>
-    <Sidebar.Gap className="workspace-sidebar-gap" transition={sidebarTransition} style={width} />
-    <div ref={peek.panel} id="workspace-sidebar" className="workspace-sidebar" style={width} role="complementary" aria-label={settingsSidebar ? t('Settings') : t('Main navigation')}
-      inert={!sidebarVisible} aria-hidden={!sidebarVisible} onPointerEnter={peek.cancel} onPointerLeave={peek.leave}>
-      <div className="workspace-sidebar-inner">
-        {settingsSidebar || (
-          <div className="workspace-sidebar-body">
-            <button className="workspace-search no-drag" data-testid="search-open" aria-label={t('Search')} title={`${t('Search')} (${keys('⌘K')})`} onClick={search}><Search className="flex-none" size={16} aria-hidden="true" /><span>{t('Search')}</span><kbd>{keys('⌘K')}</kbd></button>
-            <nav aria-label={t('Workspace')}>{links.map(nav)}</nav>
-            <FoldersNav folders={folders} route={route} go={navigate} />
-          </div>
-        )}
-        <div className="workspace-sidebar-footer">
-          {!settingsSidebar && <Announcements covered={setupOpen || recording?.kind === 'recording'} />}
-          {!settingsSidebar && <FinishSetup onOpenChange={setSetupOpen} />}
-          <CornerMenu visible={sidebarVisible} section={section} recording={recording?.kind === 'recording'} go={navigate} shortcuts={shortcuts} />
-        </div>
+  return <div className={`workspace ${collapsed ? 'sidebar-collapsed' : ''}`} data-testid="workspace" {...peek.buttonPathHandlers} data-sidebar-motion={sidebarMotion} data-peeking={peek.open} data-peek-motion={peek.pointerMotion}>
+    <Sidebar.Gap className="workspace-sidebar-gap" transition={sidebarTransition} ref={sidebar.gap} style={{ '--sidebar-width': `${sidebar.width}px` } as CSSProperties}>
+      <div className="workspace-window-bar" onPointerEnter={peek.cancel} onPointerLeave={peek.leave}>
+        <div className="workspace-drag-region drag" data-testid="titlebar" aria-hidden="true" />
+        {!settingsSidebar && <Tooltip.Root>
+          <Tooltip.Trigger ref={peek.toggle} {...peek.buttonHandlers} className="ghost-btn workspace-icon workspace-sidebar-toggle no-drag" data-testid={collapsed ? 'sidebar-expand' : 'sidebar-collapse'}
+            onClick={e => { peek.cancel(); toggleSidebar(e.detail > 0) }}
+            onKeyDown={e => { if (collapsed && e.key === 'ArrowDown') { e.preventDefault(); peek.keyboard() } }}
+            aria-expanded={sidebarVisible} aria-controls="workspace-sidebar" aria-keyshortcuts={onMac() ? 'Control+Meta+S' : 'Control+Shift+S'}
+            aria-label={sidebarLabel} delay={1000}>
+            <SidebarToggle className="flex-none sidebar-toggle-glyph rtl:-scale-x-100" size={16} aria-hidden="true" />
+          </Tooltip.Trigger>
+          <ActionTooltipPopup label={`${sidebarLabel} (${keys('⌃⌘S')})`} />
+        </Tooltip.Root>}
       </div>
-      {!collapsed && <div className="workspace-sidebar-resize no-drag" data-testid="sidebar-resize" role="separator" aria-orientation="vertical" tabIndex={0}
-        aria-label={t('Resize sidebar')} aria-controls="workspace-sidebar" aria-valuemin={SIDEBAR_WIDTH.min} aria-valuemax={SIDEBAR_WIDTH.max} aria-valuenow={sidebarWidth}
-        onPointerDown={startResize} onDoubleClick={() => resizeTo(SIDEBAR_WIDTH.initial)}
-        onKeyDown={e => {
-          const next = sidebarWidthForKey(sidebarWidth, e.key, getComputedStyle(e.currentTarget).direction === 'rtl')
-          if (next !== undefined) { e.preventDefault(); resizeTo(next) }
-        }} />}
-    </div>
+      <div ref={peek.panel} id="workspace-sidebar" className="workspace-sidebar" role="complementary" aria-label={settingsSidebar ? t('Settings') : t('Main navigation')}
+        inert={!sidebarVisible} aria-hidden={!sidebarVisible} onPointerEnter={peek.cancel} onPointerLeave={peek.leave}>
+        <div className="workspace-sidebar-inner">
+          {settingsSidebar || (
+            <div className="workspace-sidebar-body">
+              <button className="workspace-search no-drag" data-testid="search-open" aria-label={t('Search')} title={`${t('Search')} (${keys('⌘K')})`} onClick={search}><Search className="flex-none" size={16} aria-hidden="true" /><span>{t('Search')}</span><kbd>{keys('⌘K')}</kbd></button>
+              <nav aria-label={t('Workspace')}>{links.map(nav)}</nav>
+              <FoldersNav folders={folders} route={route} go={navigate} />
+            </div>
+          )}
+          <div className="workspace-sidebar-footer">
+            {!settingsSidebar && <Announcements covered={setupOpen || recording?.kind === 'recording'} />}
+            {!settingsSidebar && <FinishSetup onOpenChange={setSetupOpen} />}
+            <CornerMenu visible={sidebarVisible} section={section} recording={recording?.kind === 'recording'} go={navigate} shortcuts={shortcuts} />
+          </div>
+        </div>
+        {!collapsed && <div className="workspace-sidebar-resize no-drag" data-testid="sidebar-resize" role="separator" aria-orientation="vertical" tabIndex={0}
+          aria-label={t('Resize sidebar')} aria-controls="workspace-sidebar" aria-valuemin={SIDEBAR_WIDTH.min} aria-valuemax={sidebar.max} aria-valuenow={sidebar.width}
+          {...sidebar.separator} />}
+      </div>
+    </Sidebar.Gap>
     <div className="workspace-content" {...peek.edgeHandlers}>
-      <header className="workspace-toolbar" style={width} data-note={note} data-recording-return={returnToRecording}>
+      <header className="workspace-toolbar" data-note={note} data-recording-return={returnToRecording}>
         <div className="workspace-breadcrumb drag">
           <span className="workspace-history">
             <button data-testid="nav-back" className="ghost-btn workspace-icon no-drag" disabled={!back && !note} onClick={back ?? (() => go(''))} aria-label={t('Back')} title={`${t('Back')} (${keys('⌘[')})`}><ChevronLeft size={14} className="rtl:-scale-x-100" aria-hidden="true" /></button>

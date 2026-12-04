@@ -6,8 +6,8 @@ import { SIDEBAR_WIDTH, clampSidebarWidth, readSidebarWidth, saveSidebarWidth, s
 
 afterEach(() => vi.unstubAllGlobals())
 
-const storage = (stored = new Map<string, string>()) => {
-  vi.stubGlobal('window', { matchMedia: () => ({ matches: false }), innerWidth: 1200, addEventListener() {}, removeEventListener() {},
+const storage = (stored = new Map<string, string>(), innerWidth = 1200) => {
+  vi.stubGlobal('window', { matchMedia: () => ({ matches: false }), innerWidth, addEventListener() {}, removeEventListener() {},
     localStorage: { getItem: (k: string) => stored.get(k) ?? null, setItem: (k: string, v: string) => stored.set(k, v) } })
   return stored
 }
@@ -26,8 +26,10 @@ it('remembers the width for the next visit, and starts at the usual width with n
   expect(readSidebarWidth()).toBe(300)
   stored.set('workspace.sidebarWidth', '9000')
   expect(readSidebarWidth()).toBe(SIDEBAR_WIDTH.max)
-  stored.set('workspace.sidebarWidth', 'wide')
-  expect(readSidebarWidth()).toBe(SIDEBAR_WIDTH.initial)
+  for (const invalid of ['', 'wide', 'Infinity', '-Infinity', '0', '-1']) {
+    stored.set('workspace.sidebarWidth', invalid)
+    expect(readSidebarWidth()).toBe(SIDEBAR_WIDTH.initial)
+  }
   vi.stubGlobal('window', {})
   expect(readSidebarWidth()).toBe(SIDEBAR_WIDTH.initial)
   expect(() => saveSidebarWidth(300)).not.toThrow()
@@ -48,6 +50,19 @@ it('draws the sidebar at its saved width with a splitter at its edge, and no spl
   const open = render(false)
   expect(open).toMatch(/role="separator"[^>]*aria-label="Resize sidebar"/)
   expect(open).toContain('aria-valuenow="320"')
-  expect(open.match(/--sidebar-width:320px/g)).toHaveLength(4)
+  expect(open).toMatch(/class="workspace-sidebar-gap"[^>]*--sidebar-width:320px/)
+  expect(open).not.toMatch(/class="workspace(?:-content| )"[^>]*--sidebar-width/)
   expect(render(true)).not.toContain('role="separator"')
+})
+
+it('exposes the available width in a narrow window and keeps the wider preference for later', () => {
+  const stored = new Map([['workspace.sidebarWidth', '420']])
+  for (const [viewport, width] of [[720, 240], [650, 180], [1100, 320]]) {
+    storage(stored, viewport)
+    const open = render(false)
+    expect(open).toContain(`aria-valuemax="${width}"`)
+    expect(open).toContain(`aria-valuenow="${width}"`)
+    expect(open).toContain(`--sidebar-width:${width}px`)
+    expect(stored.get('workspace.sidebarWidth')).toBe('420')
+  }
 })
