@@ -652,7 +652,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetakerはこのノートの削除を完了できませんでした。",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetakerはこのフォルダを保存できませんでした。",
   "Your edits to the summary will be replaced.": "要約に加えた編集は置き換えられます。",
-  "Show floating recording pill": "フローティング録音バーを表示",
   "Appears while you record with Euraika-Notetaker in the background.": "Euraika-Notetakerがバックグラウンドで録音している間に表示されます。",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "録音バーを隠すには、メニューバーにEuraika-Notetakerを表示してください。",
   "Show Euraika-Notetaker in": "Euraika-Notetakerの表示場所",
@@ -968,5 +967,12 @@
   "Previous page": "前のページ",
   "Next page": "次のページ",
   "Clear {filter}": "{filter}をクリア",
-  "{label}: {value}": "{label}：{value}"
+  "{label}: {value}": "{label}：{value}",
+  "Background recording indicator": "バックグラウンド録音の表示",
+  "Pill": "フローティングピル",
+  "Notch": "ノッチ",
+  "Show Yogurt in the menu bar to turn this off.": "この表示をオフにするには、メニューバーに Yogurt を表示してください。",
+  "The Notch option uses your MacBook’s built-in screen.": "「ノッチ」を選ぶと、MacBookの内蔵ディスプレイにインジケータが表示されます。",
+  "Mute": "ミュート",
+  "Unmute": "ミュート解除"
 }

@@ -750,7 +750,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "تعذّر على Euraika-Notetaker إكمال حذف هذه الملاحظة.",
   "Euraika-Notetaker couldn't save this folder.": "تعذّر على Euraika-Notetaker حفظ هذا المجلد.",
   "Your edits to the summary will be replaced.": "سيتم استبدال تعديلاتك على الملخص.",
-  "Show floating recording pill": "إظهار شريط التسجيل العائم",
   "Appears while you record with Euraika-Notetaker in the background.": "يظهر أثناء التسجيل عندما يعمل Euraika-Notetaker في الخلفية.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "أظهر Euraika-Notetaker في شريط القوائم لإخفاء شريط التسجيل.",
   "Show Euraika-Notetaker in": "إظهار Euraika-Notetaker في",
@@ -1080,5 +1079,12 @@
   "Previous page": "الصفحة السابقة",
   "Next page": "الصفحة التالية",
   "Clear {filter}": "مسح {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "مؤشر التسجيل في الخلفية",
+  "Pill": "شريط عائم",
+  "Notch": "نتوء الكاميرا",
+  "Show Yogurt in the menu bar to turn this off.": "أظهر Yogurt في شريط القوائم لإيقاف هذا المؤشر.",
+  "The Notch option uses your MacBook’s built-in screen.": "يستخدم خيار «نتوء الكاميرا» شاشة MacBook المدمجة.",
+  "Mute": "كتم الصوت",
+  "Unmute": "إلغاء كتم الصوت"
 }

@@ -694,7 +694,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Hindi natapos ng Euraika-Notetaker ang pag-delete sa note na ito.",
   "Euraika-Notetaker couldn't save this folder.": "Hindi ma-save ng Euraika-Notetaker ang folder na ito.",
   "Your edits to the summary will be replaced.": "Papalitan ang mga edit mo sa buod.",
-  "Show floating recording pill": "Ipakita ang lumulutang na recording bar",
   "Appears while you record with Euraika-Notetaker in the background.": "Lumalabas habang nagre-record ka at nasa background ang Euraika-Notetaker.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Ipakita ang Euraika-Notetaker sa menu bar para itago ang recording bar.",
   "Show Euraika-Notetaker in": "Ipakita ang Euraika-Notetaker sa",
@@ -1016,5 +1015,12 @@
   "Previous page": "Nakaraang pahina",
   "Next page": "Susunod na pahina",
   "Clear {filter}": "I-clear ang {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Palatandaan ng pagre-record sa background",
+  "Pill": "Lumulutang na kapsula",
+  "Notch": "Uka ng camera",
+  "Show Yogurt in the menu bar to turn this off.": "Ipakita ang Yogurt sa menu bar para i-off ang palatandaang ito.",
+  "The Notch option uses your MacBook’s built-in screen.": "Ginagamit ng opsyong “Uka ng camera” ang built-in na screen ng iyong MacBook.",
+  "Mute": "I-mute",
+  "Unmute": "I-unmute"
 }

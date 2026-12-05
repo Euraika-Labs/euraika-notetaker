@@ -725,7 +725,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker nemohl dokončit mazání této poznámky.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker nemohl uložit tuto složku.",
   "Your edits to the summary will be replaced.": "Vaše úpravy souhrnu budou nahrazeny.",
-  "Show floating recording pill": "Zobrazit plovoucí panel nahrávání",
   "Appears while you record with Euraika-Notetaker in the background.": "Zobrazí se při nahrávání, když je Euraika-Notetaker na pozadí.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Chcete-li skrýt panel nahrávání, zobrazte Euraika-Notetaker v řádku nabídek.",
   "Show Euraika-Notetaker in": "Zobrazovat Euraika-Notetaker v",
@@ -1066,5 +1065,12 @@
   "Previous page": "Předchozí stránka",
   "Next page": "Další stránka",
   "Clear {filter}": "Vymazat {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Ukazatel nahrávání na pozadí",
+  "Pill": "Plovoucí ovál",
+  "Notch": "Výřez displeje",
+  "Show Yogurt in the menu bar to turn this off.": "Chcete-li ukazatel vypnout, zobrazte Yogurt v řádku nabídek.",
+  "The Notch option uses your MacBook’s built-in screen.": "Volba „Výřez displeje“ používá vestavěný displej MacBooku.",
+  "Mute": "Ztlumit",
+  "Unmute": "Zapnout mikrofon"
 }

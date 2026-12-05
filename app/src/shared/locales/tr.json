@@ -682,7 +682,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker bu notu silmeyi bitiremedi.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker bu klasörü kaydedemedi.",
   "Your edits to the summary will be replaced.": "Özette yaptığınız düzenlemeler değiştirilecek.",
-  "Show floating recording pill": "Kayan kayıt çubuğunu göster",
   "Appears while you record with Euraika-Notetaker in the background.": "Euraika-Notetaker arka plandayken kayıt yaptığınızda görünür.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Kayıt çubuğunu gizlemek için Euraika-Notetaker’u menü çubuğunda gösterin.",
   "Show Euraika-Notetaker in": "Euraika-Notetaker’u göster",
@@ -1001,5 +1000,12 @@
   "Previous page": "Önceki sayfa",
   "Next page": "Sonraki sayfa",
   "Clear {filter}": "{filter} temizle",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Arka planda kayıt göstergesi",
+  "Pill": "Yüzen kapsül",
+  "Notch": "Kamera çentiği",
+  "Show Yogurt in the menu bar to turn this off.": "Bu göstergeyi kapatmak için Yogurt’u menü çubuğunda gösterin.",
+  "The Notch option uses your MacBook’s built-in screen.": "“Kamera çentiği” seçeneği MacBook’unuzun yerleşik ekranını kullanır.",
+  "Mute": "Mikrofonu sessize al",
+  "Unmute": "Mikrofonun sesini aç"
 }

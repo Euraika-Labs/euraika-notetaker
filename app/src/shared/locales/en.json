@@ -235,7 +235,6 @@
   "Your next recording will use both the microphone and call audio.": "Your next recording will use both the microphone and call audio.",
   "Your question is waiting for Euraika-Notetaker's AI to download.": "Your question is waiting for Euraika-Notetaker's AI to download.",
   "Your summary is waiting for Euraika-Notetaker's AI to download.": "Your summary is waiting for Euraika-Notetaker's AI to download.",
-  "Show floating recording pill": "Show floating recording pill",
   "Appears while you record with Euraika-Notetaker in the background.": "Appears while you record with Euraika-Notetaker in the background.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Show Euraika-Notetaker in the menu bar to hide the pill.",
   "Show Euraika-Notetaker in": "Show Euraika-Notetaker in",
@@ -486,5 +485,12 @@
   "Previous page": "Previous page",
   "Next page": "Next page",
   "Clear {filter}": "Clear {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Background recording indicator",
+  "Pill": "Pill",
+  "Notch": "Notch",
+  "Show Yogurt in the menu bar to turn this off.": "Show Yogurt in the menu bar to turn this off.",
+  "The Notch option uses your MacBook’s built-in screen.": "The Notch option uses your MacBook’s built-in screen.",
+  "Mute": "Mute",
+  "Unmute": "Unmute"
 }

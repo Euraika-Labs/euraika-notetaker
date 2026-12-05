@@ -697,7 +697,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Το Euraika-Notetaker δεν μπόρεσε να ολοκληρώσει τη διαγραφή αυτής της σημείωσης.",
   "Euraika-Notetaker couldn't save this folder.": "Το Euraika-Notetaker δεν μπόρεσε να αποθηκεύσει αυτόν τον φάκελο.",
   "Your edits to the summary will be replaced.": "Οι αλλαγές σας στη σύνοψη θα αντικατασταθούν.",
-  "Show floating recording pill": "Εμφάνιση αιωρούμενης μπάρας εγγραφής",
   "Appears while you record with Euraika-Notetaker in the background.": "Εμφανίζεται κατά την εγγραφή όταν το Euraika-Notetaker εκτελείται στο παρασκήνιο.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Για να κρύψετε την μπάρα εγγραφής, εμφανίστε το Euraika-Notetaker στη γραμμή μενού.",
   "Show Euraika-Notetaker in": "Εμφάνιση Euraika-Notetaker σε",
@@ -1028,5 +1027,12 @@
   "Previous page": "Προηγούμενη σελίδα",
   "Next page": "Επόμενη σελίδα",
   "Clear {filter}": "Εκκαθάριση {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Ένδειξη εγγραφής στο παρασκήνιο",
+  "Pill": "Αιωρούμενη κάψουλα",
+  "Notch": "Εγκοπή κάμερας",
+  "Show Yogurt in the menu bar to turn this off.": "Εμφανίστε το Yogurt στη γραμμή μενού για να απενεργοποιήσετε την ένδειξη.",
+  "The Notch option uses your MacBook’s built-in screen.": "Η επιλογή «Εγκοπή κάμερας» χρησιμοποιεί την ενσωματωμένη οθόνη του MacBook σου.",
+  "Mute": "Σίγαση",
+  "Unmute": "Κατάργηση σίγασης"
 }

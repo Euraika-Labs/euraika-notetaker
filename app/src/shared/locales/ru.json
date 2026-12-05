@@ -722,7 +722,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker не смог до конца удалить эту заметку.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker не смог сохранить эту папку.",
   "Your edits to the summary will be replaced.": "Ваши правки в сводке будут заменены.",
-  "Show floating recording pill": "Показывать плавающую панель записи",
   "Appears while you record with Euraika-Notetaker in the background.": "Появляется во время записи, когда Euraika-Notetaker работает в фоновом режиме.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Чтобы скрыть панель записи, включите отображение Euraika-Notetaker в строке меню.",
   "Show Euraika-Notetaker in": "Показывать Euraika-Notetaker в",
@@ -1063,5 +1062,12 @@
   "Previous page": "Предыдущая страница",
   "Next page": "Следующая страница",
   "Clear {filter}": "Очистить {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Индикатор фоновой записи",
+  "Pill": "Плавающая плашка",
+  "Notch": "Вырез экрана",
+  "Show Yogurt in the menu bar to turn this off.": "Чтобы отключить индикатор, включите отображение Yogurt в строке меню.",
+  "The Notch option uses your MacBook’s built-in screen.": "Параметр «Вырез экрана» использует встроенный дисплей MacBook.",
+  "Mute": "Выключить микрофон",
+  "Unmute": "Включить микрофон"
 }

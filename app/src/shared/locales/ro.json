@@ -711,7 +711,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker nu a putut termina ștergerea acestei notițe.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker nu a putut salva acest dosar.",
   "Your edits to the summary will be replaced.": "Modificările dvs. din rezumat vor fi înlocuite.",
-  "Show floating recording pill": "Afișează bara flotantă de înregistrare",
   "Appears while you record with Euraika-Notetaker in the background.": "Apare în timpul înregistrării când Euraika-Notetaker rulează în fundal.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Afișează Euraika-Notetaker în bara de meniu pentru a ascunde bara de înregistrare.",
   "Show Euraika-Notetaker in": "Afișează Euraika-Notetaker în",
@@ -1044,5 +1043,12 @@
   "Previous page": "Pagina anterioară",
   "Next page": "Pagina următoare",
   "Clear {filter}": "Șterge {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Indicator de înregistrare în fundal",
+  "Pill": "Capsulă flotantă",
+  "Notch": "Decupajul camerei",
+  "Show Yogurt in the menu bar to turn this off.": "Afișează Yogurt în bara de meniu pentru a dezactiva indicatorul.",
+  "The Notch option uses your MacBook’s built-in screen.": "Opțiunea „Decupajul camerei” folosește ecranul integrat al MacBook-ului.",
+  "Mute": "Dezactivează microfonul",
+  "Unmute": "Activează microfonul"
 }

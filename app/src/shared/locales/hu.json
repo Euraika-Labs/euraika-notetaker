@@ -682,7 +682,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "A Euraika-Notetaker nem tudta befejezni a jegyzet törlését.",
   "Euraika-Notetaker couldn't save this folder.": "A Euraika-Notetaker nem tudta menteni ezt a mappát.",
   "Your edits to the summary will be replaced.": "Az összefoglalón végzett módosításaid lecserélődnek.",
-  "Show floating recording pill": "Lebegő felvételi sáv megjelenítése",
   "Appears while you record with Euraika-Notetaker in the background.": "Felvétel közben jelenik meg, amikor a Euraika-Notetaker a háttérben fut.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "A felvételi sáv elrejtéséhez jelenítse meg a Euraika-Notetakerot a menüsoron.",
   "Show Euraika-Notetaker in": "Euraika-Notetaker megjelenítése",
@@ -1001,5 +1000,12 @@
   "Previous page": "Előző oldal",
   "Next page": "Következő oldal",
   "Clear {filter}": "{filter} törlése",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Háttérben futó felvétel jelzése",
+  "Pill": "Lebegő kapszula",
+  "Notch": "Kamerakivágás",
+  "Show Yogurt in the menu bar to turn this off.": "A jelzés kikapcsolásához jelenítse meg a Yogurtot a menüsoron.",
+  "The Notch option uses your MacBook’s built-in screen.": "A „Kamerakivágás” beállítás a MacBook beépített kijelzőjét használja.",
+  "Mute": "Némítás",
+  "Unmute": "Némítás feloldása"
 }

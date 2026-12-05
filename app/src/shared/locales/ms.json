@@ -652,7 +652,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker tidak dapat selesai memadam nota ini.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker tidak dapat menyimpan folder ini.",
   "Your edits to the summary will be replaced.": "Suntingan anda pada ringkasan akan diganti.",
-  "Show floating recording pill": "Tunjukkan bar rakaman terapung",
   "Appears while you record with Euraika-Notetaker in the background.": "Muncul semasa anda merakam apabila Euraika-Notetaker berjalan di latar belakang.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Tunjukkan Euraika-Notetaker dalam bar menu untuk menyembunyikan bar rakaman.",
   "Show Euraika-Notetaker in": "Paparkan Euraika-Notetaker di",
@@ -968,5 +967,12 @@
   "Previous page": "Halaman sebelumnya",
   "Next page": "Halaman seterusnya",
   "Clear {filter}": "Kosongkan {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Penunjuk rakaman latar belakang",
+  "Pill": "Kapsul terapung",
+  "Notch": "Takuk kamera",
+  "Show Yogurt in the menu bar to turn this off.": "Paparkan Yogurt dalam bar menu untuk mematikan penunjuk ini.",
+  "The Notch option uses your MacBook’s built-in screen.": "Pilihan “Takuk kamera” menggunakan skrin terbina dalam MacBook anda.",
+  "Mute": "Redam",
+  "Unmute": "Nyahredam"
 }

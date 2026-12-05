@@ -478,24 +478,27 @@ function watchRetryToast() {
 }
 
 it.each([
-  ['darwin', true, 'Appears while you record with Euraika-Notetaker in the background.', false],
-  ['darwin', false, 'Show Euraika-Notetaker in the menu bar to hide the pill.', true],
-  ['win32', true, 'Appears while you record with Euraika-Notetaker in the background.', undefined],
-  ['win32', false, 'Appears while you record with Euraika-Notetaker in the background.', undefined],
-  ['linux', true, 'Appears while you record with Euraika-Notetaker in the background.', undefined],
-  ['linux', false, 'Appears while you record with Euraika-Notetaker in the background.', undefined],
-])('describes the pill switch on %s with menu bar visibility %s', async (os, showInMenuBar, description, disabled) => {
+  ['darwin', true, true, 'pill'], ['darwin', false, true, 'notch'], ['darwin', true, false, 'notch'],
+  ['darwin', true, false, 'pill'], ['darwin', false, false, 'pill'],
+  ['win32', true, false, 'pill'], ['win32', false, false, 'off'],
+  ['linux', true, false, 'off'], ['linux', false, false, 'pill'],
+] as const)('offers the supported recording indicators on %s (menu bar %s, notch %s, setting %s)', async (os, showInMenuBar, notchAvailable, recordingIndicator) => {
   const { Settings } = await import('../src/renderer/src/screens/Settings')
-  const settings = { get: async () => ({ showInMenuBar, showRecordingPill: true }) }
+  const settings = { get: async () => ({ showInMenuBar, notchAvailable, recordingIndicator }) }
   vi.stubGlobal('window', { notetaker: { os, settings, capabilities: {} } })
   const draw = renderer(() => Settings({ revision: 17 }))
   draw()
   vi.mocked(useEffect).mock.calls.find(([, deps]) => deps?.includes(17))![0]()
   await Promise.resolve()
-  const tree = draw()
-  const toggle = find(tree, 'recording-pill-toggle')
-  expect(find(tree, toggle.props['aria-describedby']).props.children).toBe(description)
-  expect(toggle.props['aria-disabled']).toBe(disabled)
+  const tree = draw(), select = find(tree, 'recording-indicator')
+  const options = select.props.children.filter(Boolean)
+  expect(options.map((o: any) => o.props.value)).toEqual(notchAvailable ? ['pill', 'notch', 'off'] : ['pill', 'off'])
+  expect(select.props.value).toBe(recordingIndicator === 'notch' && !notchAvailable ? 'pill' : recordingIndicator)
+  expect(options.at(-1).props.disabled).toBe(os === 'darwin' && !showInMenuBar)
+  const hint = renderToStaticMarkup(find(tree, select.props['aria-describedby']))
+  expect(hint).toContain(os === 'darwin' && !showInMenuBar
+    ? 'Show Yogurt in the menu bar to turn this off.' : 'Appears while you record with Yogurt in the background.')
+  expect(hint.includes('The Notch option uses your MacBook’s built-in screen.')).toBe(os === 'darwin' && (notchAvailable || recordingIndicator === 'notch'))
 })
 
 it('gives a library read failure a quiet message and keeps its working retry', async () => {

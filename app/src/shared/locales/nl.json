@@ -694,7 +694,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker kon het verwijderen van deze notitie niet afronden.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker kon deze map niet bewaren.",
   "Your edits to the summary will be replaced.": "Je wijzigingen in de samenvatting worden vervangen.",
-  "Show floating recording pill": "Zwevende opnamebalk tonen",
   "Appears while you record with Euraika-Notetaker in the background.": "Verschijnt tijdens het opnemen als Euraika-Notetaker op de achtergrond draait.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Toon Euraika-Notetaker in de menubalk om de opnamebalk te verbergen.",
   "Show Euraika-Notetaker in": "Euraika-Notetaker weergeven in",
@@ -1025,5 +1024,12 @@
   "Previous page": "Vorige pagina",
   "Next page": "Volgende pagina",
   "Clear {filter}": "{filter} wissen",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Opname-indicator op de achtergrond",
+  "Pill": "Zwevende capsule",
+  "Notch": "Camera-uitsparing",
+  "Show Yogurt in the menu bar to turn this off.": "Toon Yogurt in de menubalk om de indicator uit te schakelen.",
+  "The Notch option uses your MacBook’s built-in screen.": "De optie ‘Camera-uitsparing’ gebruikt het ingebouwde scherm van je MacBook.",
+  "Mute": "Dempen",
+  "Unmute": "Dempen opheffen"
 }

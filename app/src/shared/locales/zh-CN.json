@@ -652,7 +652,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker 未能删除完这条笔记。",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker 无法保存这个文件夹。",
   "Your edits to the summary will be replaced.": "你对摘要的修改将被替换。",
-  "Show floating recording pill": "显示悬浮录音条",
   "Appears while you record with Euraika-Notetaker in the background.": "Euraika-Notetaker 在后台录音时显示。",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "要隐藏录音条，请在菜单栏中显示 Euraika-Notetaker。",
   "Show Euraika-Notetaker in": "Euraika-Notetaker 显示位置",
@@ -968,5 +967,12 @@
   "Previous page": "上一页",
   "Next page": "下一页",
   "Clear {filter}": "清除{filter}",
-  "{label}: {value}": "{label}：{value}"
+  "{label}: {value}": "{label}：{value}",
+  "Background recording indicator": "后台录制指示器",
+  "Pill": "悬浮胶囊",
+  "Notch": "刘海",
+  "Show Yogurt in the menu bar to turn this off.": "要关闭此指示器，请在菜单栏中显示 Yogurt。",
+  "The Notch option uses your MacBook’s built-in screen.": "选择“刘海”后，指示器会显示在 MacBook 的内建屏幕上。",
+  "Mute": "静音",
+  "Unmute": "取消静音"
 }

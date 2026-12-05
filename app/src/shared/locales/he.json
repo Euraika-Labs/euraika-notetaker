@@ -704,7 +704,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker לא הצליח לסיים למחוק את ההערה הזו.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker לא הצליח לשמור את התיקייה הזו.",
   "Your edits to the summary will be replaced.": "העריכות שלך בסיכום יוחלפו.",
-  "Show floating recording pill": "הצגת סרגל ההקלטה הצף",
   "Appears while you record with Euraika-Notetaker in the background.": "מופיע בזמן ההקלטה כש־Euraika-Notetaker פועל ברקע.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "כדי להסתיר את סרגל ההקלטה, יש להציג את Euraika-Notetaker בשורת התפריטים.",
   "Show Euraika-Notetaker in": "הצגת Euraika-Notetaker ב",
@@ -1037,5 +1036,12 @@
   "Previous page": "העמוד הקודם",
   "Next page": "העמוד הבא",
   "Clear {filter}": "ניקוי {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "מחוון הקלטה ברקע",
+  "Pill": "גלולה צפה",
+  "Notch": "מגרעת המצלמה",
+  "Show Yogurt in the menu bar to turn this off.": "כדי לכבות את המחוון, יש להציג את Yogurt בשורת התפריטים.",
+  "The Notch option uses your MacBook’s built-in screen.": "האפשרות ״מגרעת המצלמה״ משתמשת במסך המובנה של ה-MacBook שלך.",
+  "Mute": "השתקת המיקרופון",
+  "Unmute": "ביטול השתקת המיקרופון"
 }

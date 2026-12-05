@@ -652,7 +652,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker ลบโน้ตนี้ไม่เสร็จ",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker บันทึกโฟลเดอร์นี้ไม่ได้",
   "Your edits to the summary will be replaced.": "การแก้ไขในสรุปจะถูกแทนที่",
-  "Show floating recording pill": "แสดงแถบบันทึกเสียงแบบลอย",
   "Appears while you record with Euraika-Notetaker in the background.": "แสดงขณะบันทึกเสียงเมื่อ Euraika-Notetaker ทำงานอยู่เบื้องหลัง",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "แสดง Euraika-Notetaker ในแถบเมนูเพื่อซ่อนแถบบันทึกเสียง",
   "Show Euraika-Notetaker in": "แสดง Euraika-Notetaker ใน",
@@ -968,5 +967,12 @@
   "Previous page": "หน้าก่อนหน้า",
   "Next page": "หน้าถัดไป",
   "Clear {filter}": "ล้าง{filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "ตัวบ่งชี้การบันทึกในเบื้องหลัง",
+  "Pill": "แคปซูลลอย",
+  "Notch": "รอยบากกล้อง",
+  "Show Yogurt in the menu bar to turn this off.": "แสดง Yogurt ในแถบเมนูเพื่อปิดตัวบ่งชี้นี้",
+  "The Notch option uses your MacBook’s built-in screen.": "ตัวเลือก “รอยบากกล้อง” ใช้หน้าจอในตัวของ MacBook ของคุณ",
+  "Mute": "ปิดเสียงไมโครโฟน",
+  "Unmute": "เปิดเสียงไมโครโฟน"
 }

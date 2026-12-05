@@ -700,7 +700,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker ei voinut viimeistellä tämän muistiinpanon poistamista.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker ei voinut tallentaa tätä kansiota.",
   "Your edits to the summary will be replaced.": "Yhteenvetoon tekemäsi muutokset korvataan.",
-  "Show floating recording pill": "Näytä kelluva tallennuspalkki",
   "Appears while you record with Euraika-Notetaker in the background.": "Näkyy tallennuksen aikana, kun Euraika-Notetaker on taustalla.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Voit piilottaa tallennuspalkin näyttämällä Euraika-Notetakerin valikkorivillä.",
   "Show Euraika-Notetaker in": "Euraika-Notetakerin sijainti",
@@ -1031,5 +1030,12 @@
   "Previous page": "Edellinen sivu",
   "Next page": "Seuraava sivu",
   "Clear {filter}": "Tyhjennä {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Taustatallennuksen ilmaisin",
+  "Pill": "Kelluva palkki",
+  "Notch": "Kameralovi",
+  "Show Yogurt in the menu bar to turn this off.": "Voit poistaa ilmaisimen käytöstä näyttämällä Yogurtin valikkorivillä.",
+  "The Notch option uses your MacBook’s built-in screen.": "Kameralovi-valinta käyttää MacBookin sisäistä näyttöä.",
+  "Mute": "Mykistä",
+  "Unmute": "Poista mykistys"
 }

@@ -682,7 +682,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker यह नोट पूरी तरह डिलीट नहीं कर सका।",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker यह फ़ोल्डर सेव नहीं कर सका।",
   "Your edits to the summary will be replaced.": "सारांश में आपके बदलाव बदल दिए जाएँगे।",
-  "Show floating recording pill": "फ़्लोटिंग रिकॉर्डिंग बार दिखाएँ",
   "Appears while you record with Euraika-Notetaker in the background.": "रिकॉर्डिंग के दौरान तब दिखाई देता है जब Euraika-Notetaker बैकग्राउंड में चल रहा हो।",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "रिकॉर्डिंग बार छिपाने के लिए मेनू बार में Euraika-Notetaker दिखाएँ।",
   "Show Euraika-Notetaker in": "Euraika-Notetaker दिखाएँ",
@@ -1010,5 +1009,12 @@
   "Previous page": "पिछला पृष्ठ",
   "Next page": "अगला पृष्ठ",
   "Clear {filter}": "{filter} साफ़ करें",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "बैकग्राउंड रिकॉर्डिंग संकेतक",
+  "Pill": "फ़्लोटिंग पिल",
+  "Notch": "कैमरा नॉच",
+  "Show Yogurt in the menu bar to turn this off.": "इसे बंद करने के लिए मेनू बार में Yogurt दिखाएँ।",
+  "The Notch option uses your MacBook’s built-in screen.": "“कैमरा नॉच” चुनने पर संकेतक आपके MacBook की बिल्ट-इन स्क्रीन पर दिखता है।",
+  "Mute": "म्यूट करें",
+  "Unmute": "अनम्यूट करें"
 }

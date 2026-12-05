@@ -730,7 +730,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker nie mógł dokończyć usuwania tej notatki.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker nie mógł zapisać tego folderu.",
   "Your edits to the summary will be replaced.": "Twoje zmiany w podsumowaniu zostaną zastąpione.",
-  "Show floating recording pill": "Pokazuj pływający pasek nagrywania",
   "Appears while you record with Euraika-Notetaker in the background.": "Pojawia się podczas nagrywania, gdy Euraika-Notetaker działa w tle.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Pokaż Euraika-Notetaker na pasku menu, aby ukryć pasek nagrywania.",
   "Show Euraika-Notetaker in": "Pokaż Euraika-Notetaker w",
@@ -1071,5 +1070,12 @@
   "Previous page": "Poprzednia strona",
   "Next page": "Następna strona",
   "Clear {filter}": "Wyczyść {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Wskaźnik nagrywania w tle",
+  "Pill": "Pływająca kapsuła",
+  "Notch": "Wycięcie ekranu",
+  "Show Yogurt in the menu bar to turn this off.": "Aby wyłączyć wskaźnik, włącz wyświetlanie Yogurt na pasku menu.",
+  "The Notch option uses your MacBook’s built-in screen.": "Opcja „Wycięcie ekranu” korzysta z wbudowanego ekranu MacBooka.",
+  "Mute": "Wycisz",
+  "Unmute": "Włącz mikrofon"
 }

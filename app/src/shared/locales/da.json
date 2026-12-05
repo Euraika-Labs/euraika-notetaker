@@ -694,7 +694,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker kunne ikke slette denne note færdig.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker kunne ikke gemme denne mappe.",
   "Your edits to the summary will be replaced.": "Dine ændringer i resuméet bliver erstattet.",
-  "Show floating recording pill": "Vis flydende optagelinje",
   "Appears while you record with Euraika-Notetaker in the background.": "Vises, når du optager med Euraika-Notetaker i baggrunden.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Vis Euraika-Notetaker på menulinjen for at skjule optagelinjen.",
   "Show Euraika-Notetaker in": "Vis Euraika-Notetaker i",
@@ -1025,5 +1024,12 @@
   "Previous page": "Forrige side",
   "Next page": "Næste side",
   "Clear {filter}": "Ryd {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Indikator for optagelse i baggrunden",
+  "Pill": "Flydende kapsel",
+  "Notch": "Kameraudskæring",
+  "Show Yogurt in the menu bar to turn this off.": "Vis Yogurt på menulinjen for at slå indikatoren fra.",
+  "The Notch option uses your MacBook’s built-in screen.": "Indstillingen Kameraudskæring bruger den indbyggede skærm på din MacBook.",
+  "Mute": "Slå mikrofonen fra",
+  "Unmute": "Slå mikrofonen til"
 }

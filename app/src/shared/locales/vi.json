@@ -652,7 +652,6 @@
   "Euraika-Notetaker couldn't finish deleting this note.": "Euraika-Notetaker không xóa xong ghi chú này.",
   "Euraika-Notetaker couldn't save this folder.": "Euraika-Notetaker không lưu được thư mục này.",
   "Your edits to the summary will be replaced.": "Những chỉnh sửa của bạn trong tóm tắt sẽ bị thay thế.",
-  "Show floating recording pill": "Hiện thanh ghi âm nổi",
   "Appears while you record with Euraika-Notetaker in the background.": "Xuất hiện khi bạn ghi âm và Euraika-Notetaker chạy dưới nền.",
   "Show Euraika-Notetaker in the menu bar to hide the pill.": "Hiện Euraika-Notetaker trên thanh menu để ẩn thanh ghi âm.",
   "Show Euraika-Notetaker in": "Hiển thị Euraika-Notetaker trong",
@@ -968,5 +967,12 @@
   "Previous page": "Trang trước",
   "Next page": "Trang sau",
   "Clear {filter}": "Xóa {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Background recording indicator": "Chỉ báo ghi âm trong nền",
+  "Pill": "Viên nổi",
+  "Notch": "Phần khuyết camera",
+  "Show Yogurt in the menu bar to turn this off.": "Hiển thị Yogurt trên thanh menu để tắt chỉ báo này.",
+  "The Notch option uses your MacBook’s built-in screen.": "Tùy chọn “Phần khuyết camera” dùng màn hình tích hợp của MacBook.",
+  "Mute": "Tắt micrô",
+  "Unmute": "Bật micrô"
 }
