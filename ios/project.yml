@@ -24,9 +24,13 @@ targets:
     platform: iOS
     sources:
       - path: EuraikaNotetaker
+      - path: RecordingShared
+      - path: RecordingAssets.xcassets
     dependencies:
       - package: EuraikaNotetakerKit
       - package: WatchTransfer
+      - target: EuraikaNotetakerRecording
+        embed: true
       - target: EuraikaNotetakerWatch
         embed: true
         link: false
@@ -40,11 +44,17 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: EuraikaNotetaker/Info.plist
         ENABLE_PREVIEWS: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) RECORDING_APP"
+        SWIFT_STRICT_CONCURRENCY: complete
     info:
       path: EuraikaNotetaker/Info.plist
       properties:
         CFBundleName: Euraika-Notetaker
         CFBundleDisplayName: Euraika-Notetaker
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes:
+          - CFBundleURLName: net.euraika.notetaker.recording
+            CFBundleURLSchemes: [euraika-notetaker]
         # the languages Localizable.xcstrings has, the same as desktop Euraika-Notetaker's: iOS shows its per-app Language picker
         CFBundleLocalizations:
           - en
@@ -94,6 +104,30 @@ targets:
         NSFaceIDUsageDescription: Euraika-Notetaker can ask for Face ID before showing your meetings.
         UIBackgroundModes:
           - audio
+
+  EuraikaNotetakerRecording:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: RecordingShared
+        excludes:
+          - RecordingActivityLifecycle.swift
+      - path: RecordingWidgets
+        excludes:
+          - Info.plist
+      - path: RecordingAssets.xcassets
+      - path: EuraikaNotetaker/Localizable.xcstrings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.euraika.notetaker.recording
+        PRODUCT_NAME: EuraikaNotetakerRecording
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: RecordingWidgets/Info.plist
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+
 
   EuraikaNotetakerWatch:
     type: application
