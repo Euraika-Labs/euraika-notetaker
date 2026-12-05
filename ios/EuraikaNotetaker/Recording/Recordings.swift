@@ -139,6 +139,7 @@ final class RecordingController {
     func pause() {
         guard state.pause(.byYou, at: Date()) else { return }
         recorder.pause()
+        relay.pause()
         saveProgress()
     }
 
@@ -163,6 +164,7 @@ final class RecordingController {
         if began {
             guard state.pause(.interrupted, at: Date()) else { return }
             recorder.pause()
+            relay.pause()
             saveProgress()
             if UIApplication.shared.applicationState != .active { postPausedNotification() }
         } else if state.interruptionEnded(at: Date()) {
