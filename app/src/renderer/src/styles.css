@@ -1121,12 +1121,20 @@ html:not(.widget) button:focus-visible, html:not(.widget) input:focus-visible { 
 
 .ui-checkbox { position:relative;display:inline-grid;place-items:center;flex:none;width:16px;height:16px; }
 .ui-checkbox input { appearance:none;width:100%;height:100%;margin:0;border:1px solid var(--muted);border-radius:4px;background:transparent;cursor:inherit; }
-.ui-checkbox input:checked { background:var(--primary);border-color:var(--primary); }
-.ui-checkbox svg { position:absolute;pointer-events:none;visibility:hidden;color:#fff; }
+.ui-checkbox input:checked { --checkbox-fill:var(--primary);background:var(--checkbox-fill);border-color:var(--checkbox-fill); }
+.ui-checkbox svg { position:absolute;pointer-events:none;visibility:hidden;color:var(--primary-ink);transform:translateY(-.25px); }
 .ui-checkbox input:checked + svg { visibility:visible; }
-.ui-checkbox input:disabled { cursor:default; }
-.ui-checkbox input:checked:disabled { background:var(--selected);border-color:var(--muted); }
-.ui-checkbox input:checked:disabled + svg { color:var(--written); }
+@media (hover:hover) {
+  :where(label:hover) .ui-checkbox input:enabled:not(:checked), .ui-checkbox input:enabled:not(:checked):hover { background:var(--control-hover); }
+  :where(label:hover) .ui-checkbox input:enabled:checked, .ui-checkbox input:enabled:checked:hover { --checkbox-fill:var(--primary-hover); }
+}
+:where(label:active) .ui-checkbox input:enabled:not(:checked), .ui-checkbox input:enabled:not(:checked):active { background:var(--control-pressed); }
+:where(label:active) .ui-checkbox input:enabled:checked, .ui-checkbox input:enabled:checked:active { --checkbox-fill:color-mix(in srgb,var(--primary) 84%,black); }
+@media (prefers-color-scheme:dark) {
+  .ui-checkbox input:checked { border-color:var(--accent); }
+}
+.ui-checkbox input:disabled { cursor:default;background:transparent;border:1px dashed var(--muted); }
+.ui-checkbox input:disabled + svg { color:var(--muted); }
 .ui-checkbox input:is([data-focus-ring],:focus-visible) { outline:2px solid var(--focus);outline-offset:2px; }
 @media (forced-colors:active) {
   .ui-checkbox input { appearance:auto; }
