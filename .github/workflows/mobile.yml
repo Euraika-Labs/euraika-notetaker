@@ -117,13 +117,21 @@ jobs:
         run: swift test
       - name: Build (unsigned)
         working-directory: ios
+        # a destination, not -sdk iphoneos: Xcode 27 puts -sdk on every target, so the Watch app looked for WatchKit in
+        # the iPhone SDK. pipefail: a failed build fails the step, which '| tail' had hidden since 0.3.108
         run: |
-          xcodebuild -project EuraikaNotetaker.xcodeproj -scheme EuraikaNotetaker -configuration Release -sdk iphoneos \
+          set -o pipefail
+          xcodebuild -project EuraikaNotetaker.xcodeproj -scheme EuraikaNotetaker -configuration Release -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -20
       - name: Package
         run: |
+          app="$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/EuraikaNotetaker.app"
+          # never an empty .ipa: the app, its Watch app and the Live Activity extension are all there
+          for f in "$app/EuraikaNotetaker" "$app/Watch/EuraikaNotetakerWatch.app" "$app/PlugIns/EuraikaNotetakerRecording.appex"; do
+            [ -e "$f" ] || { echo "::error::missing from the build: $f"; exit 1; }
+          done
           mkdir -p out Payload
-          cp -R "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/EuraikaNotetaker.app" Payload/
+          cp -R "$app" Payload/
           zip -qry out/Euraika-Notetaker-ios-unsigned.ipa Payload
           ls -la out
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
