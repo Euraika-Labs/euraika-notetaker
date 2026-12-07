@@ -971,5 +971,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "要关闭此指示器，请在菜单栏中显示 Euraika-Notetaker。",
   "The Notch option uses your MacBook’s built-in screen.": "选择“刘海”后，指示器会显示在 MacBook 的内建屏幕上。",
   "Mute": "静音",
-  "Unmute": "取消静音"
+  "Unmute": "取消静音",
+  "Add a calendar account": "添加日历账户",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "登录 CalDAV 日历，例如 Infomaniak、iCloud、Nextcloud 或 Fastmail。",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak：服务器为 sync.infomaniak.com，用户名（如 AB12345）可在 config.infomaniak.com 查看。",
+  "Username": "用户名",
+  "Password": "密码",
+  "Use an app password if your account has two-step sign-in.": "如果你的账户开启了两步验证，请使用应用专用密码。",
+  "Sign in": "登录",
+  "Enter the server address, starting with https://.": "请输入以 https:// 开头的服务器地址。",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Euraika-Notetaker 无法连接该服务器。请检查网络连接和地址。",
+  "The username or password is wrong.": "用户名或密码错误。",
+  "That server doesn't offer CalDAV calendars.": "该服务器不提供 CalDAV 日历。",
+  "No calendars found on that account.": "该账户中没有找到日历。",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "这台电脑没有可安全保存密码的钥匙串，因此无法保存密码。"
 }

@@ -235,6 +235,9 @@ const api: EuraikaNotetakerApi = {
     links: () => ipcRenderer.invoke('calendar:links'),
     addLink: (url) => ipcRenderer.invoke('calendar:add-link', url),
     removeLink: (id) => ipcRenderer.invoke('calendar:remove-link', id),
+    accounts: () => ipcRenderer.invoke('calendar:accounts'),
+    addAccount: (o) => ipcRenderer.invoke('calendar:add-account', o),
+    removeAccount: (id) => ipcRenderer.invoke('calendar:remove-account', id),
   },
   permissions: {
     status: () => ipcRenderer.invoke('permissions:status'),

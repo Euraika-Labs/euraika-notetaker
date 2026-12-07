@@ -59,7 +59,7 @@ import { createRereads } from './asr/reread'
 import { openStore, type Store } from './store'
 import { calendars, eventIds, matchesEvent, setCalendarSelection, setCalendarOwnEmail, calendarStatus, createHelperRunner, helperPath, killAllHelpers, refreshCalendarStatus, requestCalendarAccess, runHelper, setCalendarLinkSource, systemCalendarStatus, setCalendarSupported, setHelper, upcoming, type CalEvent } from './calendar'
 import { createCalendarLinks } from './calendarLink'
-import { getCalendar } from './calendarLink/get'
+import { davFetch, getCalendar } from './calendarLink/get'
 import { createSignals } from './detectSignals'
 import { createMicWatch, spawnMicWatch } from './micWatch'
 import { Watcher } from './watch'
@@ -749,8 +749,14 @@ app.whenReady().then(() => {
   const sealSecret = (plain: string) => (safeStorage.isEncryptionAvailable() ? `k:${safeStorage.encryptString(plain).toString('base64')}` : `b:${Buffer.from(plain).toString('base64')}`)
   const openSecret = (sealed: string) => (sealed.startsWith('k:') ? safeStorage.decryptString(Buffer.from(sealed.slice(2), 'base64'))
     : sealed.startsWith('b:') ? Buffer.from(sealed.slice(2), 'base64').toString() : sealed.replace(/^p:/, ''))
+  // a calendar account's password: the system keychain only, as Granola's key; nowhere to keep it safely means not kept
+  const sealStrict = (plain: string) => {
+    if (!safeStorage.isEncryptionAvailable() || (process.platform === 'linux' && safeStorage.getSelectedStorageBackend() === 'basic_text')) throw new Error('no keychain')
+    return `k:${safeStorage.encryptString(plain).toString('base64')}`
+  }
   const calendarLinks = caps.calendar ? createCalendarLinks({
-    file: join(userDataDir(), 'settings.json'), get: getCalendar, seal: sealSecret, open: openSecret,
+    file: join(userDataDir(), 'settings.json'), get: getCalendar, seal: sealSecret, open: openSecret, sealStrict,
+    davFetch,
   }) : null
   if (calendarLinks) setCalendarLinkSource(calendarLinks, { alongside: !caps.calendarLink })
   const usedGranola = isFake() ? process.env.EURAIKA_NOTETAKER_FAKE_GRANOLA === '1' : granolaUsed()
@@ -1548,8 +1554,9 @@ app.whenReady().then(() => {
   const calendarList = async () => {
     const list = await calendars(), settings = loadSettings(settingsFile), hidden = settings.hiddenCalendarIds ?? []
     const linkIds = new Set(calendarLinks?.list().map((l) => l.id) ?? [])
+    const accountIds = new Set(calendarLinks?.accountCalendarIds() ?? [])
     return { status: calendarStatus(), systemStatus: systemCalendarStatus(), hideEventsWithoutCallLink: settings.hideEventsWithoutCallLink === true,
-      calendars: list.map((c) => ({ ...c, enabled: !hidden.includes(c.id), ...(linkIds.has(c.id) ? { link: true } : {}) })) }
+      calendars: list.map((c) => ({ ...c, enabled: !hidden.includes(c.id), ...(linkIds.has(c.id) ? { link: true } : {}), ...(accountIds.has(c.id) ? { account: true } : {}) })) }
   }
   ipcMain.handle('calendar:list', calendarList)
   ipcMain.handle('calendar:set-enabled', async (_e, id: unknown, enabled: unknown) => {
@@ -1596,6 +1603,21 @@ app.whenReady().then(() => {
   ipcMain.handle('calendar:remove-link', async (_e, id: unknown) => {
     if (!calendarLinks || typeof id !== 'string') return false
     calendarLinks.remove(id)
+    await refreshCalendarStatus(); refreshCalendarConsumers(); win?.webContents.send('calendar:changed')
+    return true
+  })
+  ipcMain.handle('calendar:accounts', () => calendarLinks?.accounts() ?? [])
+  ipcMain.handle('calendar:add-account', async (_e, o: unknown) => {
+    const v = o as { server?: unknown; user?: unknown; password?: unknown; name?: unknown } | null
+    const ok = (x: unknown, max: number) => typeof x === 'string' && x.length <= max
+    if (!calendarLinks || !v || !ok(v.server, 2048) || !ok(v.user, 512) || !ok(v.password, 4096) || (v.name !== undefined && !ok(v.name, 200))) return { ok: false, error: 'bad-url' }
+    const got = await calendarLinks.addAccount({ server: v.server as string, user: v.user as string, password: v.password as string, name: v.name as string | undefined })
+    if (got.ok) { await refreshCalendarStatus(); refreshCalendarConsumers(); win?.webContents.send('calendar:changed') }
+    return got
+  })
+  ipcMain.handle('calendar:remove-account', async (_e, id: unknown) => {
+    if (!calendarLinks || typeof id !== 'string') return false
+    calendarLinks.removeAccount(id)
     await refreshCalendarStatus(); refreshCalendarConsumers(); win?.webContents.send('calendar:changed')
     return true
   })

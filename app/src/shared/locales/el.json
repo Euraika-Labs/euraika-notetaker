@@ -1031,5 +1031,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Εμφανίστε το Euraika-Notetaker στη γραμμή μενού για να απενεργοποιήσετε την ένδειξη.",
   "The Notch option uses your MacBook’s built-in screen.": "Η επιλογή «Εγκοπή κάμερας» χρησιμοποιεί την ενσωματωμένη οθόνη του MacBook σου.",
   "Mute": "Σίγαση",
-  "Unmute": "Κατάργηση σίγασης"
+  "Unmute": "Κατάργηση σίγασης",
+  "Add a calendar account": "Προσθήκη λογαριασμού ημερολογίου",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "Συνδεθείτε σε ημερολόγιο CalDAV, όπως Infomaniak, iCloud, Nextcloud ή Fastmail.",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak: διακομιστής sync.infomaniak.com και το όνομα χρήστη (π.χ. AB12345) που εμφανίζει το config.infomaniak.com.",
+  "Username": "Όνομα χρήστη",
+  "Password": "Κωδικός πρόσβασης",
+  "Use an app password if your account has two-step sign-in.": "Χρησιμοποιήστε κωδικό εφαρμογής αν ο λογαριασμός σας έχει σύνδεση δύο βημάτων.",
+  "Sign in": "Σύνδεση",
+  "Enter the server address, starting with https://.": "Εισαγάγετε τη διεύθυνση του διακομιστή, ξεκινώντας με https://.",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Το Euraika-Notetaker δεν μπόρεσε να συνδεθεί με αυτόν τον διακομιστή. Ελέγξτε τη σύνδεση και τη διεύθυνση.",
+  "The username or password is wrong.": "Το όνομα χρήστη ή ο κωδικός είναι λάθος.",
+  "That server doesn't offer CalDAV calendars.": "Αυτός ο διακομιστής δεν προσφέρει ημερολόγια CalDAV.",
+  "No calendars found on that account.": "Δεν βρέθηκαν ημερολόγια σε αυτόν τον λογαριασμό.",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Αυτός ο υπολογιστής δεν έχει κλειδοθήκη για την ασφαλή φύλαξη του κωδικού, οπότε δεν μπορεί να αποθηκευτεί."
 }

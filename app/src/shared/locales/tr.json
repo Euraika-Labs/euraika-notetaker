@@ -1004,5 +1004,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Bu göstergeyi kapatmak için Euraika-Notetaker’u menü çubuğunda gösterin.",
   "The Notch option uses your MacBook’s built-in screen.": "“Kamera çentiği” seçeneği MacBook’unuzun yerleşik ekranını kullanır.",
   "Mute": "Mikrofonu sessize al",
-  "Unmute": "Mikrofonun sesini aç"
+  "Unmute": "Mikrofonun sesini aç",
+  "Add a calendar account": "Takvim hesabı ekle",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "Infomaniak, iCloud, Nextcloud veya Fastmail gibi bir CalDAV takvimine giriş yapın.",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak: sunucu sync.infomaniak.com ve config.infomaniak.com'da gösterilen kullanıcı adı (AB12345 gibi).",
+  "Username": "Kullanıcı adı",
+  "Password": "Parola",
+  "Use an app password if your account has two-step sign-in.": "Hesabınızda iki adımlı giriş varsa bir uygulama parolası kullanın.",
+  "Sign in": "Giriş yap",
+  "Enter the server address, starting with https://.": "https:// ile başlayan sunucu adresini girin.",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Euraika-Notetaker bu sunucuya ulaşamadı. Bağlantınızı ve adresi kontrol edin.",
+  "The username or password is wrong.": "Kullanıcı adı veya parola yanlış.",
+  "That server doesn't offer CalDAV calendars.": "Bu sunucu CalDAV takvimleri sunmuyor.",
+  "No calendars found on that account.": "Bu hesapta takvim bulunamadı.",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Bu bilgisayarda parolayı güvenle saklayacak bir anahtar zinciri yok, bu yüzden kaydedilemiyor."
 }
