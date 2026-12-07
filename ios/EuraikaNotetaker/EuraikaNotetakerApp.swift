@@ -294,7 +294,7 @@ struct RootView: View {
 }
 
 // The storyboard, opaque window backing and drip share the Record button's appearance colors.
-private let lockPurple = Color("LaunchPurple")
+private let lockBlue = Color("LaunchPurple")  // Euraika navy, gold in dark mode (the asset keeps its upstream name)
 
 /// The Face ID lock, above sheets. Background snapshots get a cover; temporary system alerts leave the UI alone.
 @MainActor @Observable
@@ -510,7 +510,7 @@ struct LockLogo: View {
 
 struct LockBackground: View {
     var body: some View {
-        lockPurple.ignoresSafeArea()
+        lockBlue.ignoresSafeArea()
     }
 }
 
