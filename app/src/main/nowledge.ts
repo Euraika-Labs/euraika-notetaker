@@ -54,8 +54,8 @@ export function notesPayload(m: Meeting, notes: Notes, withThread: boolean) {
 }
 
 type Fetch = (url: string, init: { method: string; headers: Record<string, string>; body?: string }) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>
-/** hashes of what was sent, and where: the folder's name ('' for none) and the Space it was sent to */
-type Entry = { thread?: string; notes?: string; folder?: string; space?: string }
+/** hashes of what was sent, and where: the folder's name ('' for none) and the Space it was sent to; titled: the title made the thread's own */
+type Entry = { thread?: string; notes?: string; folder?: string; space?: string; titled?: string }
 type Index = { cursor: number; meetings: Record<string, Entry> }
 export type NowledgeStatus = { failed: boolean }
 
@@ -87,7 +87,7 @@ export function createNowledgeSync(d: {
   const debounce = new Debounce(d.quietMs ?? 4000, d.maxWaitMs ?? 60_000)
   const waiting = new Set<string>()
   const retry = new Set<string>()
-  let failed = false, failedAt = 0
+  let failed = false, failedAt = 0, titlesChecked = false
   let running: Promise<unknown> = Promise.resolve()
 
   const load = (): Index => {
@@ -129,6 +129,30 @@ export function createNowledgeSync(d: {
     return id
   }
 
+  /** Nowledge retitles threads in its automatic review unless the title is a manual one (nmem_manual_title), set through
+   *  POST /threads/{id}/title. That route is off unless the server sets NMEM_THREAD_TITLE_UPDATE_ENABLED=1: then threads
+   *  keep the title they were imported with only until the review. false: refused here, not tried again this run */
+  let titlesAllowed = true
+  async function ownTitle(threadId: string, space: string, title: string): Promise<boolean> {
+    if (!titlesAllowed) return false
+    const path = `/threads/${encodeURIComponent(threadId)}`
+    try {
+      const d = await call('GET', `${path}?space_id=${encodeURIComponent(space)}`) as { thread?: { id?: string; title?: string; metadata?: { nmem_manual_title?: boolean } } }
+      const t = d.thread
+      if (!t?.id) return false
+      if (t.title === title && t.metadata?.nmem_manual_title === true) return true
+      const put = (value: string) => call('POST', `${path}/title`, { space_id: space, expected_storage_id: t.id, title: value })
+      // a write of the title it already has changes nothing and doesn't make it manual: step aside first
+      if (t.title === title) await put(`${title} `)
+      await put(title)
+      return true
+    } catch (e) {
+      // only the title route itself being refused (off, or an older server) stops the tries; a missing thread doesn't
+      if (/^POST .*\/title: 40[34]$/.test(String((e as Error).message))) titlesAllowed = false
+      return false
+    }
+  }
+
   async function call(method: string, path: string, body?: unknown, missingOk = false) {
     const t = d.target()
     // the key never goes in a log: only in this header
@@ -162,6 +186,10 @@ export function createNowledgeSync(d: {
       }
     }
     entry.folder = folder; entry.space = space
+    // the meeting's own title, kept through Nowledge's automatic review (best effort: a refusal never stops the sync)
+    if (entry.thread && entry.titled !== m.title.trim() && m.title.trim()) {
+      if (await ownTitle(threadId(m.id), space, m.title.trim())) entry.titled = m.title.trim()
+    }
     const notes = notesPayload(m, d.store.notes(id), !!entry.thread)
     const memo = notes && { ...notes, space_id: space }
     if (memo) {
@@ -207,6 +235,14 @@ export function createNowledgeSync(d: {
     },
     tick: () => serial(async () => {
       if (!d.on()) return
+      // once a run: threads sent before titles were kept, or whose meeting was renamed, get their title
+      if (!titlesChecked) {
+        titlesChecked = true
+        for (const [id, e] of Object.entries(index.meetings)) {
+          const title = d.store.meeting(id)?.title.trim()
+          if (e.thread && title && e.titled !== title) debounce.touch(id, now())
+        }
+      }
       const top = head()
       if (top < index.cursor) { index.cursor = top; save() }
       if (top > index.cursor) {

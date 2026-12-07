@@ -26,12 +26,27 @@ describe('nowledgeTarget', () => {
 describe('createNowledgeSync', () => {
   let store: Store, root: string, now: number, on: boolean, busy: Set<string>, down: boolean, home: string
   let calls: Array<{ method: string; url: string; body?: any; auth?: string }>
+  /** the title traffic (a GET of the thread, POST …/title), kept apart from the sync's own calls */
+  let titleCalls: Array<{ method: string; url: string; body?: any; auth?: string }>
   /** the server's Spaces: made by POST /spaces, their id the name in lower case */
   let spaces: Array<{ id: string; name: string }>
+  /** the server's threads: title and whether it is a manual one */
+  let threads: Record<string, { title: string; manual: boolean }>
+  /** NMEM_THREAD_TITLE_UPDATE_ENABLED is off: POST …/title answers 403 */
+  let titleRouteOff: boolean
   const fetch = vi.fn(async (url: string, init: { method: string; headers: Record<string, string>; body?: string }) => {
     const body = init.body && JSON.parse(init.body)
-    calls.push({ method: init.method, url, body, auth: init.headers.authorization })
+    const titleCall = init.method !== 'DELETE' && /\/threads\/[^/?]+(\/title)?(\?|$)/.test(url) && !url.endsWith('/import')
+    ;(titleCall ? titleCalls : calls).push({ method: init.method, url, body, auth: init.headers.authorization })
     if (down) throw new Error('ECONNREFUSED')
+    const thread = /\/threads\/([^/?]+)(\/title)?/.exec(url)
+    if (body?.thread_id && url.endsWith('/threads/import')) threads[body.thread_id] ??= { title: body.title, manual: false }
+    if (thread && !url.endsWith('/import') && init.method !== 'DELETE') {
+      const id = decodeURIComponent(thread[1])
+      if (thread[2] && titleRouteOff) return { ok: false, status: 403, json: async () => ({ error_code: 'feature_disabled' }) }
+      if (thread[2]) { if (threads[id].title !== body.title) threads[id] = { title: body.title, manual: true }; return { ok: true, status: 200, json: async () => ({ updated: true }) } }
+      return { ok: true, status: 200, json: async () => ({ thread: { id: 'storage-' + id, title: threads[id]?.title, metadata: { nmem_manual_title: threads[id]?.manual } } }) }
+    }
     if (url.endsWith('/spaces')) {
       if (init.method === 'POST') spaces.push({ id: body.name.toLowerCase().replace(/\W+/g, '-'), name: body.name })
       return { ok: true, status: 200, json: async () => ({ enabled: true, spaces }) }
@@ -49,7 +64,7 @@ describe('createNowledgeSync', () => {
   beforeEach(() => {
     store = openStore(':memory:')
     root = mkdtempSync(join(tmpdir(), 'euraika-notetaker-nowledge-'))
-    now = 0; on = true; busy = new Set(); down = false; calls = []; spaces = [{ id: 'default', name: 'Default' }]; home = ''
+    now = 0; on = true; busy = new Set(); down = false; calls = []; titleCalls = []; spaces = [{ id: 'default', name: 'Default' }]; home = ''; threads = {}; titleRouteOff = false
     vi.spyOn(console, 'error').mockImplementation(() => {})
   })
   afterEach(() => { vi.restoreAllMocks(); rmSync(root, { recursive: true, force: true }) })
@@ -172,6 +187,32 @@ describe('createNowledgeSync', () => {
     expect(paths()).toEqual(['POST /threads/import'])
     down = true
     expect(await x.check()).toBe(false)
+  })
+
+  it("makes the meeting's title the thread's own, so Nowledge's review keeps it, and a refused title route never stops the sync", async () => {
+    const x = make(); x.start()
+    const m = add('Weekly sync'); say(m.id, 'me', 0, 'hi')
+    await settle(x)
+    // imported with the title already: a same-title write isn't a manual one, so it steps aside and back
+    expect(titleCalls.filter((c) => c.url.endsWith('/title')).map((c) => c.body)).toEqual([
+      { space_id: 'default', expected_storage_id: `storage-${threadId(m.id)}`, title: 'Weekly sync ' },
+      { space_id: 'default', expected_storage_id: `storage-${threadId(m.id)}`, title: 'Weekly sync' }])
+    expect(threads[threadId(m.id)]).toEqual({ title: 'Weekly sync', manual: true })
+    titleCalls = []
+    store.setNotes(m.id, { mine: 'later' }); await settle(x)
+    expect(titleCalls).toEqual([])
+    // the title route is off on another server: the meeting still goes, once, without a retry storm
+    titleRouteOff = true; calls = []; titleCalls = []
+    const n = add('Retro'); say(n.id, 'me', 0, 'x')
+    await settle(x)
+    expect(paths()).toEqual(['POST /threads/import'])
+    expect(titleCalls.filter((c) => c.url.endsWith('/title'))).toHaveLength(1)
+    expect(threads[threadId(n.id)].manual).toBe(false)
+    expect(x.status().failed).toBe(false)
+    // and later meetings don't ask again this run
+    titleCalls = []
+    const o = add('Planning'); say(o.id, 'me', 0, 'y'); await settle(x)
+    expect(titleCalls).toEqual([])
   })
 
   it('when the server is down, tries again a minute later with everything that waited', async () => {
