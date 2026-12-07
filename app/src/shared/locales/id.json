@@ -971,5 +971,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Tampilkan Euraika-Notetaker di bar menu untuk menonaktifkan indikator ini.",
   "The Notch option uses your MacBook’s built-in screen.": "Opsi “Takik kamera” menggunakan layar bawaan MacBook Anda.",
   "Mute": "Bisukan",
-  "Unmute": "Aktifkan mikrofon"
+  "Unmute": "Aktifkan mikrofon",
+  "Add a calendar account": "Tambahkan akun kalender",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "Masuk ke kalender CalDAV, seperti Infomaniak, iCloud, Nextcloud, atau Fastmail.",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak: server sync.infomaniak.com, dan nama pengguna (seperti AB12345) yang ditampilkan di config.infomaniak.com.",
+  "Username": "Nama pengguna",
+  "Password": "Kata sandi",
+  "Use an app password if your account has two-step sign-in.": "Gunakan kata sandi aplikasi jika akun Anda memakai verifikasi dua langkah.",
+  "Sign in": "Masuk",
+  "Enter the server address, starting with https://.": "Masukkan alamat server, diawali https://.",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Euraika-Notetaker tidak dapat menjangkau server itu. Periksa koneksi dan alamatnya.",
+  "The username or password is wrong.": "Nama pengguna atau kata sandi salah.",
+  "That server doesn't offer CalDAV calendars.": "Server itu tidak menyediakan kalender CalDAV.",
+  "No calendars found on that account.": "Tidak ada kalender di akun itu.",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Komputer ini tidak punya keychain untuk menyimpan kata sandi dengan aman, jadi kata sandi tidak dapat disimpan."
 }

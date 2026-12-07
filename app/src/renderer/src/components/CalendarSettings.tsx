@@ -7,6 +7,8 @@ import { ChevronDown } from './Icons'
 import { Loading } from './Loading'
 import { LoadingContent } from './LoadingContent'
 import { CalendarLinkForm } from './CalendarLinkForm'
+import { CalendarAccountForm } from './CalendarAccountForm'
+import type { CalendarAccountInfo } from '../../../shared/types'
 import { moreItems, t } from '../../../shared/i18n'
 
 function CalendarDisclosure({ id, open, children }: { id: string; open: boolean; children: ReactNode }) {
@@ -36,6 +38,8 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
   const [error, setError] = useState(false)
   const [open, setOpen] = useState(expanded || link)
   const [form, setForm] = useState<'closed' | 'automatic' | 'requested'>('closed')
+  const [accountForm, setAccountForm] = useState(false)
+  const [accounts, setAccounts] = useState<CalendarAccountInfo[]>([])
   const adding = form !== 'closed'
   const addButton = useRef<HTMLButtonElement>(null), restoreFocus = useRef(false)
   const closeForm = () => { restoreFocus.current = true; setForm('closed') }
@@ -44,13 +48,16 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
   }, [adding, busy])
   useEffect(() => {
     // Offer the empty-state form without taking focus from navigation or a Settings deep link.
-    if (link && view && view.status !== 'error' && !view.calendars.length) setForm(current => current === 'closed' ? 'automatic' : current)
-  }, [link, view?.status, view?.calendars.length])
+    if (link && view && view.status !== 'error' && !view.calendars.length && !accountForm) setForm(current => current === 'closed' ? 'automatic' : current)
+    // an account signed in: the link form offered for an empty list steps aside
+    if (view?.calendars.length) setForm(current => current === 'automatic' ? 'closed' : current)
+  }, [link, view?.status, view?.calendars.length, accountForm])
   useEffect(() => {
     if (connect) { setOpen(true); setForm('requested') }
   }, [connect])
   const reload = useCallback(() => {
     void window.notetaker.calendar.list().then(setView, () => setView({ status: 'error', calendars: [], hideEventsWithoutCallLink: false }))
+    void window.notetaker.calendar.accounts().then(setAccounts, () => {})
   }, [])
   useEffect(() => { reload(); window.addEventListener('focus', reload); return () => window.removeEventListener('focus', reload) }, [reload])
   const choose = async (id: string, enabled: boolean) => {
@@ -84,6 +91,10 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     setBusy(true); setError(false)
     try { if (!await window.notetaker.calendar.removeLink(id)) throw new Error('Calendar unavailable') } catch { setError(true) } finally { setBusy(false); reload() }
   }
+  const removeAccount = async (id: string) => {
+    setBusy(true); setError(false)
+    try { if (!await window.notetaker.calendar.removeAccount(id)) throw new Error('Calendar unavailable') } catch { setError(true) } finally { setBusy(false); reload() }
+  }
   const summary = !view ? t('Loading calendars…')
     : view.status === 'error' ? t("Euraika-Notetaker couldn't read your calendars.")
     : view.status !== 'granted' ? (link ? t('Connect a calendar to see your meetings.') : t('Allow calendar access to choose your calendars.'))
@@ -110,7 +121,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
             <p className="settings-description settings-row-copy">{t("Euraika-Notetaker couldn't read your calendars.")}</p>
             <button className="workspace-button" onClick={reload}>{t('Try again')}</button>
           </div>}
-          {!link && sys === 'granted' && !view.calendars.some((c) => !c.link) && <p className="settings-row settings-description">{t('No calendars found on this Mac.')}</p>}
+          {!link && sys === 'granted' && !view.calendars.some((c) => !c.link && !c.account) && <p className="settings-row settings-description">{t('No calendars found on this Mac.')}</p>}
           {view.calendars.map((c) => <label key={c.id} data-testid="calendar-choice" className="settings-row settings-calendar-choice">
             <span className="settings-calendar-dot" style={{ backgroundColor: c.color }} aria-hidden="true" />
             <span className="settings-row-copy"><span className="settings-label">{c.name}</span><span className="settings-description block">{c.source}</span></span>
@@ -120,11 +131,27 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
         {view && view.status !== 'error' && <>
           <button ref={addButton} type="button" data-testid="calendar-link-add" className="settings-row settings-disclosure"
             aria-expanded={adding} aria-controls="settings-calendar-add" disabled={busy}
-            onClick={() => { if (adding) closeForm(); else setForm('requested') }}>
+            onClick={() => { if (adding) closeForm(); else { setAccountForm(false); setForm('requested') } }}>
             <span className="settings-row-copy"><span className="settings-label">{t('Add a calendar by link')}</span>
               {!link && <span className="settings-description block">{t("Calendars from the Mac's Calendar app appear above automatically.")}</span>}
             </span><span className="settings-row-arrow"><ChevronDown size={16} aria-hidden="true" /></span>
           </button>
+          {accounts.map((a) => <div key={a.id} data-testid="calendar-account" className="settings-row">
+            <span className="settings-row-copy"><span className="settings-label">{a.name}</span><span className="settings-description block">{a.user} · {a.host}</span></span>
+            <button type="button" data-testid="calendar-account-remove" className="workspace-button shrink-0" disabled={busy} onClick={() => void removeAccount(a.id)}>{t('Remove')}</button>
+          </div>)}
+          <button type="button" data-testid="calendar-account-add" className="settings-row settings-disclosure"
+            aria-expanded={accountForm} aria-controls="settings-calendar-account" disabled={busy} onClick={() => { if (!accountForm) setForm('closed'); setAccountForm(!accountForm) }}>
+            <span className="settings-row-copy"><span className="settings-label">{t('Add a calendar account')}</span>
+              <span className="settings-description block">{t('Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.')}</span>
+            </span><span className="settings-row-arrow"><ChevronDown size={16} aria-hidden="true" /></span>
+          </button>
+          <CalendarDisclosure id="settings-calendar-account" open={accountForm}>
+            <div className="settings-calendar-link">
+              <CalendarAccountForm autoFocus={accountForm} onCancel={() => setAccountForm(false)} onBusyChange={setBusy}
+                onConnected={() => { setAccountForm(false); reload() }} />
+            </div>
+          </CalendarDisclosure>
           <CalendarDisclosure id="settings-calendar-add" open={adding}>
             <div className="settings-calendar-link">
               <CalendarLinkForm only={link ? undefined : 'other'} autoFocus={form === 'requested'} onCancel={closeForm} onBusyChange={setBusy}

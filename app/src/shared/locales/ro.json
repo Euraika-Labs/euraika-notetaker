@@ -1047,5 +1047,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Afișează Euraika-Notetaker în bara de meniu pentru a dezactiva indicatorul.",
   "The Notch option uses your MacBook’s built-in screen.": "Opțiunea „Decupajul camerei” folosește ecranul integrat al MacBook-ului.",
   "Mute": "Dezactivează microfonul",
-  "Unmute": "Activează microfonul"
+  "Unmute": "Activează microfonul",
+  "Add a calendar account": "Adaugă un cont de calendar",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "Conectează-te la un calendar CalDAV, cum ar fi Infomaniak, iCloud, Nextcloud sau Fastmail.",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak: serverul sync.infomaniak.com și numele de utilizator (de ex. AB12345) afișat pe config.infomaniak.com.",
+  "Username": "Nume de utilizator",
+  "Password": "Parolă",
+  "Use an app password if your account has two-step sign-in.": "Folosește o parolă de aplicație dacă contul tău are verificare în doi pași.",
+  "Sign in": "Conectează-te",
+  "Enter the server address, starting with https://.": "Introdu adresa serverului, începând cu https://.",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Euraika-Notetaker nu a putut accesa acel server. Verifică conexiunea și adresa.",
+  "The username or password is wrong.": "Numele de utilizator sau parola sunt greșite.",
+  "That server doesn't offer CalDAV calendars.": "Acel server nu oferă calendare CalDAV.",
+  "No calendars found on that account.": "Nu s-au găsit calendare în acel cont.",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Acest computer nu are un portchei pentru a păstra parola în siguranță, așa că nu poate fi salvată."
 }

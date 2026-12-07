@@ -1034,5 +1034,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Voit poistaa ilmaisimen käytöstä näyttämällä Euraika-Notetakerin valikkorivillä.",
   "The Notch option uses your MacBook’s built-in screen.": "Kameralovi-valinta käyttää MacBookin sisäistä näyttöä.",
   "Mute": "Mykistä",
-  "Unmute": "Poista mykistys"
+  "Unmute": "Poista mykistys",
+  "Add a calendar account": "Lisää kalenteritili",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "Kirjaudu CalDAV-kalenteriin, kuten Infomaniak, iCloud, Nextcloud tai Fastmail.",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak: palvelin sync.infomaniak.com ja käyttäjänimi (kuten AB12345), jonka config.infomaniak.com näyttää.",
+  "Username": "Käyttäjänimi",
+  "Password": "Salasana",
+  "Use an app password if your account has two-step sign-in.": "Käytä sovellussalasanaa, jos tililläsi on kaksivaiheinen kirjautuminen.",
+  "Sign in": "Kirjaudu",
+  "Enter the server address, starting with https://.": "Anna palvelimen osoite, joka alkaa https://.",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Euraika-Notetaker ei tavoittanut palvelinta. Tarkista yhteys ja osoite.",
+  "The username or password is wrong.": "Käyttäjänimi tai salasana on väärin.",
+  "That server doesn't offer CalDAV calendars.": "Palvelin ei tarjoa CalDAV-kalentereita.",
+  "No calendars found on that account.": "Tililtä ei löytynyt kalentereita.",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tällä tietokoneella ei ole avainnippua salasanan turvalliseen säilyttämiseen, joten sitä ei voi tallentaa."
 }

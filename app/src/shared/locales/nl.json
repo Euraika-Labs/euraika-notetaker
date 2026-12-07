@@ -1028,5 +1028,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Toon Euraika-Notetaker in de menubalk om de indicator uit te schakelen.",
   "The Notch option uses your MacBook’s built-in screen.": "De optie ‘Camera-uitsparing’ gebruikt het ingebouwde scherm van je MacBook.",
   "Mute": "Dempen",
-  "Unmute": "Dempen opheffen"
+  "Unmute": "Dempen opheffen",
+  "Add a calendar account": "Agenda-account toevoegen",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "Meld je aan bij een CalDAV-agenda, zoals Infomaniak, iCloud, Nextcloud of Fastmail.",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak: server sync.infomaniak.com, en de gebruikersnaam (zoals AB12345) die config.infomaniak.com toont.",
+  "Username": "Gebruikersnaam",
+  "Password": "Wachtwoord",
+  "Use an app password if your account has two-step sign-in.": "Gebruik een app-wachtwoord als je account tweestapsaanmelding heeft.",
+  "Sign in": "Aanmelden",
+  "Enter the server address, starting with https://.": "Vul het serveradres in, beginnend met https://.",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Euraika-Notetaker kon die server niet bereiken. Controleer je verbinding en het adres.",
+  "The username or password is wrong.": "De gebruikersnaam of het wachtwoord klopt niet.",
+  "That server doesn't offer CalDAV calendars.": "Die server biedt geen CalDAV-agenda's aan.",
+  "No calendars found on that account.": "Geen agenda's gevonden in dat account.",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Deze computer heeft geen sleutelhanger om het wachtwoord veilig te bewaren, dus het kan niet worden opgeslagen."
 }

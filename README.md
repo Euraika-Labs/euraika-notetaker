@@ -60,7 +60,7 @@ On the first launch after upgrading, an existing `Yogurt` profile is renamed to 
 
 <br>
 
-> A Mac with Apple silicon and macOS 14.4 or newer, a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer. Each needs at least 8 GB of memory. On a computer too slow to transcribe live, Euraika-Notetaker transcribes each meeting right after it ends. On Windows and Linux, you connect your calendar with a private calendar link.
+> A Mac with Apple silicon and macOS 14.4 or newer, a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer. Each needs at least 8 GB of memory. On a computer too slow to transcribe live, Euraika-Notetaker transcribes each meeting right after it ends. On Windows and Linux, you connect your calendar with a private calendar link or by signing into a CalDAV account (Infomaniak, iCloud, Nextcloud, Fastmail…).
 
 </details>
 
@@ -100,7 +100,7 @@ On the first launch after upgrading, an existing `Yogurt` profile is renamed to 
 
 <br>
 
-> No. Your recordings, transcripts and notes stay on your computer, and Euraika-Notetaker has no server that receives them, so nobody at Euraika-Notetaker can read them. The AI models run on your computer and don't learn from your meetings. Euraika-Notetaker only goes online to download its models, check for updates and, if you add one, read your calendar link.
+> No. Your recordings, transcripts and notes stay on your computer, and Euraika-Notetaker has no server that receives them, so nobody at Euraika-Notetaker can read them. The AI models run on your computer and don't learn from your meetings. Euraika-Notetaker only goes online to download its models, check for updates and, if you add one, read your calendar link or CalDAV account.
 
 </details>
 
@@ -206,7 +206,7 @@ On the first launch after upgrading, an existing `Yogurt` profile is renamed to 
 
 <br>
 
-> On Mac, allow Calendar access in Settings. Euraika-Notetaker reads the calendars already on your computer and lets you choose which ones to show. You do not sign into a calendar account in Euraika-Notetaker.
+> On Mac, allow Calendar access in Settings. Euraika-Notetaker reads the calendars already on your computer and lets you choose which ones to show. You can also sign into CalDAV accounts (such as Infomaniak) in Settings → Calendars, on every platform, and use several at once; their passwords are kept in the system keychain.
 
 </details>
 

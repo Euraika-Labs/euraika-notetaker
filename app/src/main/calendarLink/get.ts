@@ -1,3 +1,4 @@
+import type { DavFetch } from './caldav'
 /**
  * The one request a calendar link makes: the person's own calendar address, straight from this computer to their
  * calendar provider (Google, Outlook, …). No Euraika-Notetaker server sits in between. A work calendar with years of history is
@@ -40,3 +41,6 @@ export async function getCalendar(url: string, { maxBytes = MAX_BYTES, timeoutMs
   }
   return Buffer.concat(chunks, size).toString('utf8')
 }
+
+/** A CalDAV account's PROPFIND and REPORT (caldav.ts follows redirects itself), at most TIMEOUT_MS each */
+export const davFetch: DavFetch = (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) })

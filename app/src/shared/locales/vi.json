@@ -971,5 +971,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Hiển thị Euraika-Notetaker trên thanh menu để tắt chỉ báo này.",
   "The Notch option uses your MacBook’s built-in screen.": "Tùy chọn “Phần khuyết camera” dùng màn hình tích hợp của MacBook.",
   "Mute": "Tắt micrô",
-  "Unmute": "Bật micrô"
+  "Unmute": "Bật micrô",
+  "Add a calendar account": "Thêm tài khoản lịch",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "Đăng nhập vào lịch CalDAV, như Infomaniak, iCloud, Nextcloud hoặc Fastmail.",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak: máy chủ sync.infomaniak.com và tên người dùng (như AB12345) hiển thị tại config.infomaniak.com.",
+  "Username": "Tên người dùng",
+  "Password": "Mật khẩu",
+  "Use an app password if your account has two-step sign-in.": "Hãy dùng mật khẩu ứng dụng nếu tài khoản của bạn bật đăng nhập hai bước.",
+  "Sign in": "Đăng nhập",
+  "Enter the server address, starting with https://.": "Nhập địa chỉ máy chủ, bắt đầu bằng https://.",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Euraika-Notetaker không kết nối được máy chủ đó. Hãy kiểm tra kết nối và địa chỉ.",
+  "The username or password is wrong.": "Tên người dùng hoặc mật khẩu không đúng.",
+  "That server doesn't offer CalDAV calendars.": "Máy chủ đó không cung cấp lịch CalDAV.",
+  "No calendars found on that account.": "Không tìm thấy lịch nào trong tài khoản đó.",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Máy tính này không có chuỗi khóa để giữ mật khẩu an toàn, nên không thể lưu mật khẩu."
 }

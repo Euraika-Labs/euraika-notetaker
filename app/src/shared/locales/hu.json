@@ -1004,5 +1004,18 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "A jelzés kikapcsolásához jelenítse meg a Euraika-Notetakerot a menüsoron.",
   "The Notch option uses your MacBook’s built-in screen.": "A „Kamerakivágás” beállítás a MacBook beépített kijelzőjét használja.",
   "Mute": "Némítás",
-  "Unmute": "Némítás feloldása"
+  "Unmute": "Némítás feloldása",
+  "Add a calendar account": "Naptárfiók hozzáadása",
+  "Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.": "Jelentkezz be egy CalDAV-naptárba, például Infomaniak, iCloud, Nextcloud vagy Fastmail.",
+  "Infomaniak: server sync.infomaniak.com, and the username (like AB12345) shown at config.infomaniak.com.": "Infomaniak: a sync.infomaniak.com szerver és a config.infomaniak.com oldalon látható felhasználónév (pl. AB12345).",
+  "Username": "Felhasználónév",
+  "Password": "Jelszó",
+  "Use an app password if your account has two-step sign-in.": "Használj alkalmazásjelszót, ha a fiókodban kétlépcsős bejelentkezés van.",
+  "Sign in": "Bejelentkezés",
+  "Enter the server address, starting with https://.": "Add meg a szerver címét https:// kezdettel.",
+  "Euraika-Notetaker couldn't reach that server. Check your connection and the address.": "Az Euraika-Notetaker nem érte el a szervert. Ellenőrizd a kapcsolatot és a címet.",
+  "The username or password is wrong.": "A felhasználónév vagy a jelszó hibás.",
+  "That server doesn't offer CalDAV calendars.": "Ez a szerver nem kínál CalDAV-naptárakat.",
+  "No calendars found on that account.": "Ebben a fiókban nincs naptár.",
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ezen a számítógépen nincs kulcskarika a jelszó biztonságos tárolásához, ezért nem menthető."
 }
