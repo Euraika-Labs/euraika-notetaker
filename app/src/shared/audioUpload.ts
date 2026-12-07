@@ -45,6 +45,9 @@ export function uploadClock(value:string,at:number,locale:string):number|undefin
   const periods=[0,12].map(hour=>new Intl.DateTimeFormat(locale,{hour:'numeric',hour12:true}).formatToParts(new Date(2026,0,1,hour)).find(p=>p.type==='dayPeriod')?.value.toLocaleLowerCase(locale))
   let half:number|undefined
   for(const [i,period] of periods.entries())if(period&&text.includes(period)){half=i; text=text.replace(period,'').trim();break}
+  // words the locale itself puts before or after a time, like Thai's "น." on newer ICU
+  const parts=new Intl.DateTimeFormat(locale,{hour:'numeric',minute:'2-digit'}).formatToParts(new Date(2026,0,1,14,45))
+  for(const p of [parts[0],parts[parts.length-1]]){const word=p?.type==='literal'?p.value.trim().toLocaleLowerCase(locale):''; if(word&&text.startsWith(word))text=text.slice(word.length).trim(); if(word&&text.endsWith(word))text=text.slice(0,-word.length).trim()}
   const match=/^(\d{1,2})\s*[:.：]\s*(\d{2})$/.exec(text)
   if(!match)return
   let hour=Number(match[1]);const minute=Number(match[2])

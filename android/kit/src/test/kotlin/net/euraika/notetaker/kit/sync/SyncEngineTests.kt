@@ -370,6 +370,7 @@ class SyncStatusTests {
     }
 
     @Test fun anEarlierBuildsLastSyncStillCounts() = engineTest {
+        network.shown = emptyList()
         val last = 1_800_000_000_000L
         prefs.set(SyncEngine.LEGACY_LAST_SYNC_KEY, last.toString())
         engine.setForeground(true)

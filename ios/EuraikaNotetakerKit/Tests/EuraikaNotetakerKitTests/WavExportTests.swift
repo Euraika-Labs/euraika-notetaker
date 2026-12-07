@@ -138,7 +138,11 @@ private func fragmentedM4A(seconds: Double, rate: Double = 48000) async throws -
     }
 
     @Test func aFailedUploadKeepsItsWavForTheNextTryAndWaitsBeforeIt() async throws {
-        let rig = try Rig()
+        // a wait no slow CI machine outlasts before the "not again at once" check, and short enough to see the next try
+        var config = testConfig()
+        config.uploadRetryFrom = .seconds(2)
+        config.uploadRetryUpTo = .seconds(2)
+        let rig = try Rig(config: config)
         let m4a = try toneM4A(seconds: 1)
         defer { try? FileManager.default.removeItem(at: m4a) }
         rig.desktop.uploadAudioReply = { body in ["received": body["index"] as? Int ?? 0, "done": true] }
@@ -156,7 +160,7 @@ private func fragmentedM4A(seconds: Double, rate: Double = 48000) async throws -
         let marker = PhoneAudio.header(dataBytes: 4) + Data([1, 2, 3, 4])
         try marker.write(to: cached)
         rig.desktop.uploadAudioReply = nil
-        #expect(await eventually { rig.store.localRecordings().first?.uploadedAt != nil })
+        #expect(await eventually(within: .seconds(10)) { rig.store.localRecordings().first?.uploadedAt != nil })
         #expect(rig.desktop.importedAudio["w2"] == marker)
         #expect(!FileManager.default.fileExists(atPath: cached.path))
         #expect(await eventually { rig.connected })
