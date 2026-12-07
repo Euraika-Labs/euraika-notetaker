@@ -26,7 +26,7 @@
 !macroend
 
 ; After the install folder, a page asks where to keep the AI models (5 to 12 GB), so a small C: drive
-; isn't filled. The answer goes to the Euraika-Notetaker profile, or to an existing Euraika-Notetaker profile until the app renames it.
+; isn't filled. The answer goes to the Euraika-Notetaker profile, or to an existing Yogurt profile until the app renames it.
 ; Not asked on updates (silent), or when models are already somewhere: nothing is ever moved.
 !include nsDialogs.nsh
 
