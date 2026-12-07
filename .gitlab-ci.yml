@@ -20,15 +20,14 @@ variables:
   EURAIKA_NOTETAKER_BACKGROUND: '0'
   GIT_DEPTH: '20'
 
-# docs, licence text and the iPhone app (tested with swift test) don't need the app's checks
+# on main every time; elsewhere only when the app, its packages or this file changed (GitLab's changes: has no ! exclusions)
 .code-changed:
   rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_PIPELINE_SOURCE == "web"
     - changes:
-        paths: ['**/*', '!docs/**/*', '!**/*.md', '!LICENSE', '!ios/**/*']
+        paths: ['app/**/*', 'packages/**/*', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/**/*', '.gitlab-ci.yml']
         compare_to: refs/heads/main
-      when: on_success
-    - when: never
 
 .linux:
   image: node:24-bookworm
