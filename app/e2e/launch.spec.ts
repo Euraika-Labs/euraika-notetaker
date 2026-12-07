@@ -25,7 +25,8 @@ test('@everywhere shows the Euraika-Notetaker mark at launch and on the sidebar 
   try {
     const page = await app.firstWindow()
     const launch = page.getByRole('status', { name: 'Euraika-Notetaker', exact: true })
-    const launchMark = launch.locator('img, image').first()
+    // the drawn mark, not the copy inside the shimmer's <mask>, which is never painted
+    const launchMark = launch.locator('img, svg > image').first()
     await expect(launchMark).toBeVisible()
     expect(await launchMark.evaluate(el => el.getAttribute('src') ?? el.getAttribute('href'))).toContain('euraika-mark')
     for (const colorScheme of ['light', 'dark'] as const) {
