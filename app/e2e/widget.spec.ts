@@ -156,9 +156,7 @@ test('each visible recorder frame fits its contents across hover, mute and unmut
         if (mark.right > wave.left + 0.5) errors.add('mark overlaps bars')
         for (const [name, box] of [['mark', mark], ['wave', wave]] as const) {
           const over = Math.max(bounds.left - box.left, box.right - bounds.right, bounds.top - box.top, box.bottom - bounds.bottom)
-          // mid-morph the surface and its contents animate on separate layers: a slow CI machine can paint one a pixel
-          // ahead of the other for a frame. Settled, nothing may stick out at all
-          if (over > (moving ? 1.5 : .5)) errors.add(`header clipped: ${name} by ${over.toFixed(2)}px, ${label}${moving ? ', moving' : ''}`)
+          if (over > .5) errors.add(`header clipped: ${name} by ${over.toFixed(2)}px, ${label}${moving ? ', moving' : ''}`)
         }
         if (!moving && timer && ((getComputedStyle(timer).opacity !== '0') !== open)) errors.add('timer visibility')
         if (divider && timer) {
