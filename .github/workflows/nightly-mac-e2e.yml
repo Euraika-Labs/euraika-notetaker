@@ -1,8 +1,8 @@
 # Every night on the team's own Mac (the self-hosted runner labelled euraika-mac): typecheck, unit tests and every
 # end-to-end spec, as ci.yml's Mac shards did. GitHub's hosted macOS arm64 runners were often not available to this org.
 # Only main's code, on a schedule or by hand: never a pull request's, as anyone can open one on this public repo.
-# The app runs hidden and one at a time, so the Mac stays usable; a run that starts during the day (the Mac was asleep
-# at 03:00) is skipped rather than taking over someone's working hours.
+# The app runs one at a time with its windows shown, as on GitHub's Macs; a run that starts during the day (the Mac was
+# asleep at 03:00) is skipped rather than taking over someone's working hours.
 name: Nightly Mac e2e
 
 on:
@@ -63,8 +63,9 @@ jobs:
       - name: End-to-end tests
         if: steps.window.outputs.go == 'true'
         env:
-          # hidden and one app at a time: someone's own Mac
-          EURAIKA_NOTETAKER_BACKGROUND: '1'
+          # windows shown, as GitHub's Macs ran them: hidden windows pause animation frames, and some specs check what is
+          # visible. Fine at night; a run by hand during the day shows them too. One app at a time.
+          EURAIKA_NOTETAKER_BACKGROUND: '0'
           EURAIKA_NOTETAKER_NO_WHISPER: '1'
         run: pnpm -C app e2e --workers=1
       - name: Keep the test report

@@ -4,6 +4,9 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+/** what a theme colour (var(--primary), var(--accent)) resolves to now: the brand sets it, the tests follow */
+const themeColor = (page: import('@playwright/test').Page, value: string) => page.evaluate((v) => { const p = document.body.appendChild(document.createElement('i')); p.style.color = v; const c = getComputedStyle(p).color; p.remove(); return c }, value)
+
 const main = join(import.meta.dirname, '../out/main/index.js')
 const zoom = { bundleId: 'us.zoom.xos', name: 'zoom.us' }
 type Snap = { visible: boolean; view: { kind: string; note: { text: string } | null; crashed: boolean } | null; notice: { title: string; body: string; meetingId: string } | null; bounds: { x: number; y: number; width: number; height: number } | null; workArea: { x: number; y: number; width: number; height: number } }
@@ -72,11 +75,13 @@ test('the widget is a compact horizontal recorder with one live wave and no exte
     await expect(w.getByTestId('widget-stop')).toHaveCount(0)
     await expect(w.getByTestId('widget-resume')).toHaveCount(0)
     await expect(w.getByTestId('logo')).toBeVisible()
-    await expect(w.getByTestId('logo').locator('path')).toHaveCSS('fill', 'rgb(255, 255, 255)')
+    // the brand mark is an image now, not a white path
+    await expect(w.getByTestId('logo')).toHaveJSProperty('complete', true)
     for (const colorScheme of ['light', 'dark'] as const) {
       await w.emulateMedia({ colorScheme })
       // The charcoal recorder keeps the light brand purple in both appearances.
-      const accent = 'rgb(183, 128, 255)'
+      // the pill is dark in either theme: its own accent
+      const accent = await themeColor(w, 'var(--pill-accent)')
       await expect(w.getByTestId('widget-wave')).toHaveCSS('color', accent)
     }
     await pill.hover()
@@ -252,22 +257,21 @@ test('the header and expanded card share confirmed mute, across collapse, reload
           : name === 'off-collapsed' ? ['logo', 'widget-wave', 'widget-mic-off'] : ['logo', 'widget-wave']
         if (expanded) {
           await expect(pill).toHaveCSS('width', '340px')
-          await expect(pill.getByTestId('logo').locator('path')).toHaveCSS('fill', 'rgb(255, 255, 255)')
+          await expect(pill.getByTestId('logo')).toHaveJSProperty('complete', true)  // the brand mark is an image')
         } else {
           await expect(pill.getByTestId('widget-time')).toHaveCSS('width', '0px')
           await expect(pill).toHaveCSS('width', name === 'off-collapsed' ? '128px' : '79px')
         }
-        await expect(pill.getByTestId('widget-wave')).toHaveCSS('color', 'rgb(183, 128, 255)')
+        await expect(pill.getByTestId('widget-wave')).toHaveCSS('color', await themeColor(w, 'var(--pill-accent)'))
         await expect.poll(() => pill.evaluate((el, ids) => {
           const boxes = ids.map(id => el.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect())
           if (!boxes.every((box, i) => box && (i === 0 || box.left > boxes[i - 1]!.right))) return { check: 'header order', boxes }
           if (el.getAttribute('data-open') === 'true') return null
           const pill = el.getBoundingClientRect()
           const [mark, wave, mic] = boxes
-          // Check the painted mark, not the 1px blank inset in its 20px SVG canvas.
-          const ink = el.querySelector('[data-testid="logo"] path')!.getBoundingClientRect()
-          const compact = { markWidth: mark!.width, leftInset: ink.left - pill.left, gap: wave!.left - mark!.right }
-          if (Math.abs(compact.markWidth - 20) > .5 || Math.abs(compact.leftInset - 14) > .5 || Math.abs(compact.gap - 16.5) > .5) return { check: 'compact mark', ...compact }
+          // The brand mark is a 24px image: mark and gap together keep the 36.5px the old 20px SVG and its gap had
+          const compact = { markWidth: mark!.width, leftInset: mark!.left - pill.left, gap: wave!.left - mark!.right }
+          if (Math.abs(compact.markWidth - 24) > .5 || Math.abs(compact.leftInset - 13) > .5 || Math.abs(compact.gap - 12.5) > .5) return { check: 'compact mark', ...compact }
           if (!mic) return Math.abs(pill.right - wave!.right - 14) <= 0.5 ? null : { check: 'right inset', inset: pill.right - wave!.right }
           const divider = el.querySelector('.widget-mic-status')?.getBoundingClientRect()
           if (!divider) return { check: 'missing mic divider' }
@@ -666,6 +670,10 @@ test('keyboard Enter and Space open the meeting from the widget', async () => {
 test('hover stays stationary and pointer-down movement drags immediately without opening the note', async () => {
   const { app, page } = await launch()
   try {
+    // The drag follows the pointer's screenX/screenY. Playwright's synthetic pointer gives those from one display's
+    // frame, so on a Mac with several displays (the self-hosted runner's laptop with its external screen) the window
+    // can't be dragged by it. A person's real pointer can. Runs on any single-display machine, as GitHub's.
+    test.skip(await app.evaluate(({ screen }) => screen.getAllDisplays().length) > 1, 'synthetic drags need a single display')
     const w = await record(app, page)
     const widget = w.getByTestId('widget')
     // Compact SVG inset: 12px + 1px border = 13px (painted mark: 14px).

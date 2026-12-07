@@ -55,21 +55,19 @@ for (const theme of ['light', 'dark'] as const) test(`sidebar icon scope and mot
     }
     for (const id of ['nav-home', 'nav-chat']) await hover(id)
     const corner = page.getByTestId('corner-menu-button')
-    const mark = corner.locator('svg path')
-    const muted = theme === 'dark' ? 'rgb(167, 164, 173)' : 'rgb(96, 96, 102)'
-    const ink = theme === 'dark' ? 'rgb(231, 230, 235)' : 'rgb(41, 41, 44)'
-    await expect(mark).toHaveCSS('fill', muted)
+    // the corner mark is the brand image (its own colours), so hover changes the button, not the mark
+    const mark = corner.getByTestId('logo')
+    await expect(mark).toBeVisible()
     await expect(corner.getByTestId('corner-notice-dot')).toHaveCSS('background-color', await themeColor(page, 'var(--accent)'))
     await corner.hover()
-    await expect(mark).toHaveCSS('fill', ink)
+    await expect(mark).toBeVisible()
     await expect(page.getByRole('tooltip')).toHaveText('Help and settings')
     await corner.click()
     await expect(page.getByRole('tooltip')).toBeHidden()
     await hover('settings-open')
     await hover('nav-trash')
-    await expect(mark).toHaveCSS('fill', ink)
     await page.keyboard.press('Escape')
-    await expect(mark).toHaveCSS('fill', muted)
+    await expect(mark).toBeVisible()
     await hover('search-open')
     await page.evaluate(() => window.notetaker.folders.create('Project'))
     await hover('sidebar-folder-open')
