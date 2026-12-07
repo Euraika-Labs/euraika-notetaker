@@ -20,7 +20,7 @@ function lastSeen(at: number, now: number) {
 
 /** Settings → iPhone */
 export function PhoneSettings() {
-  return globalThis.window?.yogurt?.phone ? createElement(PhoneSection) : null
+  return globalThis.window?.notetaker?.phone ? createElement(PhoneSection) : null
 }
 
 /** pair the iPhone app with a code, see the paired phone, unpair it */
@@ -33,8 +33,8 @@ function PhoneSection() {
   useEffect(() => {
     // a push that lands before the first answer is newer than it
     let live = true, pushed = false
-    void window.yogurt.companion.status().then((s) => { if (live && !pushed) setStatus(s) }, () => { if (live && !pushed) setStatus(null) })
-    const off = window.yogurt.companion.onStatus((s) => { pushed = true; setStatus(s) })
+    void window.notetaker.companion.status().then((s) => { if (live && !pushed) setStatus(s) }, () => { if (live && !pushed) setStatus(null) })
+    const off = window.notetaker.companion.onStatus((s) => { pushed = true; setStatus(s) })
     return () => { live = false; off() }
   }, [])
   // the countdown moves every second, "last seen" by the minute
@@ -54,12 +54,12 @@ function PhoneSection() {
   }
   const start = () => act(async () => {
     setFailed(false); setConfirming(false)
-    const r = await window.yogurt.companion.startPairing().catch(() => ({ ok: false, status: null }))
+    const r = await window.notetaker.companion.startPairing().catch(() => ({ ok: false, status: null }))
     if (!r.ok) setFailed(true)
     return r.status
   })
-  const cancel = () => act(() => window.yogurt.companion.cancelPairing())
-  const unpair = () => act(async () => { setConfirming(false); return window.yogurt.companion.unpair() })
+  const cancel = () => act(() => window.notetaker.companion.cancelPairing())
+  const unpair = () => act(async () => { setConfirming(false); return window.notetaker.companion.unpair() })
 
   const pairing = status?.pairing
   const paired = status?.paired
@@ -68,10 +68,10 @@ function PhoneSection() {
     : <div role="alert" data-testid="phone-network" className="phone-network">
       <TriangleAlert size={18} aria-hidden="true" />
       <div className="phone-network-copy">
-        {globalThis.window?.yogurt?.platform === 'darwin' ? <>
+        {globalThis.window?.notetaker?.platform === 'darwin' ? <>
           <p className="phone-network-title">{t('Euraika-Notetaker needs Local Network access')}</p>
           <p className="phone-network-body">{t('Allow Euraika-Notetaker in Local Network settings. If it isn’t listed, restart Euraika-Notetaker.')}</p>
-          <button type="button" data-settings-item data-testid="phone-network-settings" className="workspace-button" onClick={() => void window.yogurt.companion.openNetworkSettings().catch(() => {})}>{t('Open Privacy & Security settings')}</button>
+          <button type="button" data-settings-item data-testid="phone-network-settings" className="workspace-button" onClick={() => void window.notetaker.companion.openNetworkSettings().catch(() => {})}>{t('Open Privacy & Security settings')}</button>
         </> : <p>{t("Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.")}</p>}
       </div>
     </div>

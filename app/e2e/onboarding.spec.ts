@@ -6,9 +6,9 @@ import { join } from 'node:path'
 const main = join(import.meta.dirname, '../out/main/index.js')
 
 test('first run: progress while the models arrive, then the home screen', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   // slow enough to see the bar (only the speech model is waited for)
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, YOGURT_FAKE_STEP_MS: '500' } })
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, EURAIKA_NOTETAKER_FAKE_STEP_MS: '500' } })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('onboarding')).toBeVisible()
@@ -27,8 +27,8 @@ test('first run: progress while the models arrive, then the home screen', async 
 })
 
 test('with fake downloads setup finishes by itself, and the second launch goes straight to home', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
-  const env = { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData }
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
+  const env = { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData }
   for (let i = 0; i < 2; i++) {
     const app = await electron.launch({ args: [main], env })
     try {
@@ -39,17 +39,17 @@ test('with fake downloads setup finishes by itself, and the second launch goes s
 })
 
 test('first run records as soon as speech and speakers are in; notes say they are getting ready, then write themselves once the notes model lands', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   // the notes model takes its time: everything else is quick; it lands well after the meeting and the question, however slow the machine
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, YOGURT_FAKE_NOTES_MODEL_MS: '40000' } })
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, EURAIKA_NOTETAKER_FAKE_NOTES_MODEL_MS: '40000' } })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('home')).toBeVisible({ timeout: 10_000 })
     expect(readdirSync(join(userData, 'models')).includes('llm') && readdirSync(join(userData, 'models', 'llm')).some((f) => f.endsWith('.gguf'))).toBe(false)
     await page.getByTestId('new-note').or(page.getByTestId('past-empty').getByRole('button')).first().click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-    const id = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
-    await expect.poll(async () => (await page.evaluate((id) => window.yogurt.transcript.get(id), id)).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(2)
+    const id = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
+    await expect.poll(async () => (await page.evaluate((id) => window.notetaker.transcript.get(id), id)).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(2)
     await page.getByTestId('note-stop').click()
     await page.getByRole('tab', { name: 'Summary', exact: true }).click()
     await expect(page.getByTestId('note-enhanced-model-download')).toContainText("Your summary is waiting for Euraika-Notetaker's AI to download.")
@@ -68,16 +68,16 @@ test('first run records as soon as speech and speakers are in; notes say they ar
 // ---- the launch screen, the intro, each permission step, Finish setup and the recording's own message ----
 
 const launchWith = (userData: string, env: Record<string, string> = {}) =>
-  electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, ...env } })
+  electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, ...env } })
 const fake = (app: ElectronApplication, fn: string, arg?: unknown) =>
   app.evaluate((_e, [fn, arg]) => (globalThis as any).__fake__[fn as string](arg), [fn, arg] as const)
 const settingsOf = (dir: string) => JSON.parse(readFileSync(join(dir, 'settings.json'), 'utf8'))
-const firstRun = { YOGURT_FAKE_PERMISSIONS: 'unknown', YOGURT_FAKE_CALENDAR: 'notDetermined' }
+const firstRun = { EURAIKA_NOTETAKER_FAKE_PERMISSIONS: 'unknown', EURAIKA_NOTETAKER_FAKE_CALENDAR: 'notDetermined' }
 const focus = (page: Page) => page.evaluate(() => window.dispatchEvent(new Event('focus')))
 
 test('a slow start shows the launch screen until Euraika-Notetaker is ready, then goes', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
-  const app = await launchWith(userData, { YOGURT_FAKE_BOOT_MS: '2000' })
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
+  const app = await launchWith(userData, { EURAIKA_NOTETAKER_FAKE_BOOT_MS: '2000' })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('boot-screen')).toBeVisible()
@@ -88,7 +88,7 @@ test('a slow start shows the launch screen until Euraika-Notetaker is ready, the
 })
 
 test('a quick start goes straight to home, with the launch screen gone', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   const app = await launchWith(userData)
   try {
     const page = await app.firstWindow()
@@ -98,7 +98,7 @@ test('a quick start goes straight to home, with the launch screen gone', async (
 })
 
 test('the welcome says what Euraika-Notetaker is on one screen, and Get started goes on to the permissions', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   const app = await launchWith(dir, firstRun)
   try {
     const page = await app.firstWindow()
@@ -123,7 +123,7 @@ test('the welcome says what Euraika-Notetaker is on one screen, and Get started 
 })
 
 test('every screen keeps Allow and the quiet Not now action centered in the same place', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   const app = await launchWith(dir, firstRun)
   try {
     const page = await app.firstWindow()
@@ -167,7 +167,7 @@ test('every screen keeps Allow and the quiet Not now action centered in the same
 })
 
 test('every permission step leads with what it gives, Allow asks the Mac, and Accessibility goes through System Settings and back', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   const app = await launchWith(dir, firstRun)
   try {
     const page = await app.firstWindow()
@@ -198,7 +198,7 @@ test('every permission step leads with what it gives, Allow asks the Mac, and Ac
     expect(await fake(app, 'permissions')).toMatchObject({ mic: 'granted', systemAudio: 'unknown' })
     for (const kind of ['systemAudio', 'calendar', 'notifications']) {
       await expect(step).toHaveAttribute('data-kind', kind)
-      await expect(page.getByTestId('step-title')).not.toHaveText(/^Can Yogurt/)
+      await expect(page.getByTestId('step-title')).not.toHaveText(/^Can Euraika-Notetaker/)
       await expect(page.getByTestId('step-later')).toHaveText('Not now')
       await expect(page.getByTestId('step-allow')).toHaveText('Allow')
       await page.getByTestId('step-allow').click()
@@ -233,8 +233,8 @@ test('every permission step leads with what it gives, Allow asks the Mac, and Ac
 })
 
 test('turned off before: the step says so, opens System Settings with the guide, notices it on return, and can reopen Euraika-Notetaker', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
-  const app = await launchWith(dir, { YOGURT_FAKE_PERMISSIONS: 'denied', YOGURT_FAKE_CALENDAR: 'granted' })
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
+  const app = await launchWith(dir, { EURAIKA_NOTETAKER_FAKE_PERMISSIONS: 'denied', EURAIKA_NOTETAKER_FAKE_CALENDAR: 'granted' })
   try {
     const page = await app.firstWindow()
     await page.getByTestId('intro-next').click()
@@ -266,7 +266,7 @@ test('turned off before: the step says so, opens System Settings with the guide,
 })
 
 test('"Not now" everywhere: home lists what is missing, essentials first, and can be put away until something new goes missing', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   const app = await launchWith(dir, firstRun)
   try {
     const page = await app.firstWindow()
@@ -347,9 +347,9 @@ test('"Not now" everywhere: home lists what is missing, essentials first, and ca
 })
 
 test('starting a recording without the mic says so under the note, with a button that turns it on; one never asked is asked then', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   // the mic was turned off; call audio was put off in the first run
-  const app = await launchWith(dir, { YOGURT_FAKE_PERMISSIONS: 'granted', YOGURT_FAKE_MIC: 'denied' })
+  const app = await launchWith(dir, { EURAIKA_NOTETAKER_FAKE_PERMISSIONS: 'granted', EURAIKA_NOTETAKER_FAKE_MIC: 'denied' })
   try {
     const page = await app.firstWindow()
     await page.getByTestId('intro-next').click()
@@ -373,8 +373,8 @@ test('starting a recording without the mic says so under the note, with a button
 })
 
 test('a "no" at the Mac\'s prompt when recording starts says so too', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
-  const app = await launchWith(dir, { YOGURT_FAKE_PERMISSIONS: 'granted', YOGURT_FAKE_ANSWER: 'deny' })
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
+  const app = await launchWith(dir, { EURAIKA_NOTETAKER_FAKE_PERMISSIONS: 'granted', EURAIKA_NOTETAKER_FAKE_ANSWER: 'deny' })
   try {
     const page = await app.firstWindow()
     // nothing to ask: the intro, then home

@@ -12,7 +12,7 @@ import { helperFile } from '../src/shared/platform'
 import bundled from '../../catalog/catalog.json'
 import licenses from '../../catalog/licenses.json'
 
-const dir = () => mkdtempSync(join(tmpdir(), 'yogurt-pk-'))
+const dir = () => mkdtempSync(join(tmpdir(), 'euraika-notetaker-pk-'))
 
 /** a stand-in for the parakeet-server program: writes down its arguments and answers GET / */
 function fakeBinary() {
@@ -106,7 +106,7 @@ describe('timing Parakeet for the speed check', () => {
   it.skipIf(process.platform === 'win32')('runs the way meetings will: on the processor where asked (Windows and Linux), with the graphics on a Mac; its pid is kept while it runs, so one left behind by a quit is cleaned up', async () => {
     const f = fakeBinary()
     const pidFile = join(dir(), 'speech-timing.pid')
-    // one left by a Yogurt that quit while timing (the pid is nobody's now): cleared when the next one starts
+    // one left by a Euraika-Notetaker that quit while timing (the pid is nobody's now): cleared when the next one starts
     writeFileSync(pidFile, '999999')
     // the stand-in answers no readings: the try fails, after the program was started as asked
     await expect(measureParakeet('/m/pk.bin', { binary: f.bin, clip: clip(1), cpu: true, pidFile })).rejects.toThrow()

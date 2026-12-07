@@ -12,8 +12,8 @@ from pywinauto import Desktop
 INSTALLER = Path(sys.argv[1]).resolve()
 SHOTS = Path(sys.argv[2]).resolve()
 SHOTS.mkdir(parents=True, exist_ok=True)
-APP_DIR = Path(r'C:\YogurtTest\app')
-MODELS = Path(r'C:\YogurtModels')
+APP_DIR = Path(r'C:\EuraikaNotetakerTest\app')
+MODELS = Path(r'C:\EuraikaNotetakerModels')
 PROFILE = Path(os.environ['APPDATA']) / 'Euraika-Notetaker'
 DEFAULT_APP_DIR = Path(os.environ['LOCALAPPDATA']) / 'Programs' / 'Euraika-Notetaker'
 UNINSTALL = r'Software\Microsoft\Windows\CurrentVersion\Uninstall'
@@ -45,7 +45,7 @@ def screenshot(name: str, win=None) -> None:
 
 
 def setup_windows() -> list:
-    return [w for w in Desktop(backend='win32').windows(class_name='#32770', visible_only=True) if 'Yogurt' in w.window_text()]
+    return [w for w in Desktop(backend='win32').windows(class_name='#32770', visible_only=True) if 'Euraika-Notetaker' in w.window_text()]
 
 
 def page_text(win) -> str:
@@ -96,7 +96,7 @@ def uninstall_entries(root) -> list[dict]:
                 name = winreg.QueryValueEx(sub, 'DisplayName')[0]
             except OSError:
                 continue
-            if str(name).startswith('Yogurt'):
+            if str(name).startswith('Euraika-Notetaker'):
                 # electron-builder leaves InstallLocation out: the uninstaller's path says where it is
                 try: un = winreg.QueryValueEx(sub, 'UninstallString')[0]
                 except OSError: un = ''
@@ -125,7 +125,7 @@ def run_app_and_read_models_dir() -> str | None:
     log = PROFILE / 'logs' / 'main.log'
     before = log.read_text(encoding='utf-8', errors='replace') if log.exists() else ''
     exe = next(p for p in (APP_DIR / 'Euraika-Notetaker.exe', DEFAULT_APP_DIR / 'Euraika-Notetaker.exe') if p.exists())
-    env = {**os.environ, 'YOGURT_FAKE': '1'}
+    env = {**os.environ, 'EURAIKA_NOTETAKER_FAKE': '1'}
     proc = subprocess.Popen([str(exe)], env=env)
     try:
         def found():
@@ -172,7 +172,7 @@ def click_through(label: str, app_dir: Path | None, models_dir: Path | None, exp
         click_next(win)
     else:
         check(f'{label}: no models page when models are already downloaded', 'AI models' not in text, text[:200])
-    # installing, then the last page: Yogurt is not started from it here (the checks start it themselves)
+    # installing, then the last page: Euraika-Notetaker is not started from it here (the checks start it themselves)
     wait('the installer to finish', lambda: 'Finish' in page_text(win) or 'Completing' in page_text(win), 600)
     screenshot(f'{label}-finish', win)
     for c in win.descendants(class_name='Button'):

@@ -79,7 +79,7 @@ jobs:
           pnpm -C app exec electron scripts/engine-smoke.cjs dist/mac-arm64/Euraika-Notetaker.app/Contents/Resources/app.asar
       - uses: actions/upload-artifact@v4
         with:
-          name: yogurt-mac
+          name: euraika-notetaker-mac
           path: |
             app/dist/*.dmg
             app/dist/*.zip

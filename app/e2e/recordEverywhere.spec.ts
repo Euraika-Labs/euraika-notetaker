@@ -8,7 +8,7 @@ import { join } from 'node:path'
 const main = join(import.meta.dirname, '../out/main/index.js')
 const platforms = process.platform === 'darwin' ? ['win32', 'linux'] : [process.platform]
 const launch = async (platform: string, env: Record<string, string> = {}) => {
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_FAKE_PLATFORM: platform, YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-e2e-')), ...env } })
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_FAKE_PLATFORM: platform, EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-')), ...env } })
   const page = await app.firstWindow()
   await expect(page.getByTestId('home')).toBeVisible({ timeout: 15_000 })
   return { app, page }
@@ -18,7 +18,7 @@ const fake = <T>(app: ElectronApplication, fn: string, arg?: unknown): Promise<T
 const record = async (page: Page) => {
   await page.getByTestId('new-note').click()
   await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-  return (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
+  return (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
 }
 
 for (const platform of platforms) {
@@ -28,19 +28,19 @@ for (const platform of platforms) {
       const id = await record(page)
       await page.getByTestId('note-transcript-toggle').click()
       await expect(page.getByTestId('transcript-line').first()).toBeVisible({ timeout: 20_000 })
-      await expect.poll(async () => (await page.evaluate((id) => window.yogurt.transcript.get(id), id)).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(2)
+      await expect.poll(async () => (await page.evaluate((id) => window.notetaker.transcript.get(id), id)).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(2)
       await page.getByTestId('note-stop').click()
       await expect(page.getByTestId('note-summary-tab')).toHaveAttribute('aria-selected', 'true')
       await expect(page.getByTestId('note-enhanced')).toHaveAttribute('data-status', 'done', { timeout: 30_000 })
       await expect(page.getByTestId('note-enhanced-editor')).not.toBeEmpty()
-      await expect.poll(() => page.evaluate((id) => window.yogurt.audio.tracks(id), id), { timeout: 30_000 }).toEqual(['me', 'them'])
+      await expect.poll(() => page.evaluate((id) => window.notetaker.audio.tracks(id), id), { timeout: 30_000 }).toEqual(['me', 'them'])
     } finally { await app.close() }
   })
 
   test(`@everywhere on ${platform}: transcribe after Stop and then open the summary`, async () => {
     const { app, page } = await launch(platform)
     try {
-      await page.evaluate(() => window.yogurt.settings.setTranscriptionTiming('after-call'))
+      await page.evaluate(() => window.notetaker.settings.setTranscriptionTiming('after-call'))
       const id = await record(page)
       await expect(page.getByTestId('transcript-empty')).toContainText('after you stop recording')
       await page.getByTestId('chat-open').click()
@@ -48,11 +48,11 @@ for (const platform of platforms) {
       await expect(page.getByTestId('chat-send')).toBeDisabled()
       await expect(page.getByTestId('chat-suggestion')).toHaveCount(0)
       await page.getByTestId('chat-close').click()
-      await page.evaluate(() => window.yogurt.settings.setTranscriptionTiming('live'))
-      await expect.poll(() => page.evaluate(async () => (await window.yogurt.widget.state())?.elapsedMs ?? 0), { timeout: 15_000 }).toBeGreaterThan(5000)
-      expect(await page.evaluate(id => window.yogurt.transcript.get(id), id)).toHaveLength(0)
+      await page.evaluate(() => window.notetaker.settings.setTranscriptionTiming('live'))
+      await expect.poll(() => page.evaluate(async () => (await window.notetaker.widget.state())?.elapsedMs ?? 0), { timeout: 15_000 }).toBeGreaterThan(5000)
+      expect(await page.evaluate(id => window.notetaker.transcript.get(id), id)).toHaveLength(0)
       await page.getByTestId('note-stop').click()
-      await expect.poll(() => page.evaluate(id => window.yogurt.transcript.get(id), id), { timeout: 30_000 }).not.toHaveLength(0)
+      await expect.poll(() => page.evaluate(id => window.notetaker.transcript.get(id), id), { timeout: 30_000 }).not.toHaveLength(0)
       await expect(page.getByTestId('note-summary-tab')).toHaveAttribute('aria-selected', 'true')
       await expect(page.getByTestId('note-enhanced')).toHaveAttribute('data-status', 'done', { timeout: 30_000 })
       await page.getByTestId('chat-open').click()
@@ -61,10 +61,10 @@ for (const platform of platforms) {
   })
 
   test(`@everywhere on ${platform}: a meeting finished before the notes model is in says how far its download is, then gets notes`, async () => {
-    const { app, page } = await launch(platform, { YOGURT_FAKE_NOTES_MODEL_MS: '16000' })
+    const { app, page } = await launch(platform, { EURAIKA_NOTETAKER_FAKE_NOTES_MODEL_MS: '16000' })
     try {
       const id = await record(page)
-      await expect.poll(async () => (await page.evaluate((id) => window.yogurt.transcript.get(id), id)).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(1)
+      await expect.poll(async () => (await page.evaluate((id) => window.notetaker.transcript.get(id), id)).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(1)
       await page.getByTestId('note-stop').click()
       const wait = page.getByTestId('note-enhanced-model-download')
       await expect(wait).toContainText("Your summary is waiting for Euraika-Notetaker's AI to download.")
@@ -96,14 +96,14 @@ for (const platform of platforms) {
 }
 
 test('a Mac waiting for the notes model says it is still downloading, and how far', async () => {
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-e2e-')), YOGURT_FAKE_NOTES_MODEL_MS: '16000' } })
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-')), EURAIKA_NOTETAKER_FAKE_NOTES_MODEL_MS: '16000' } })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('home')).toBeVisible({ timeout: 15_000 })
     await record(page)
     await page.getByTestId('note-stop').click()
     const wait = page.getByTestId('note-enhanced-model-download')
-    await expect(wait).toHaveText(/^Your summary is waiting for Yogurt's AI to download\. \d+%$/)
+    await expect(wait).toHaveText(/^Your summary is waiting for Euraika-Notetaker's AI to download\. \d+%$/)
     await expect(page.getByText('Generating notes')).toHaveCount(0)
   } finally { await app.close() }
 })
@@ -117,9 +117,9 @@ for (const platform of platforms) for (const theme of ['light', 'dark'] as const
     const { app, page } = await launch(platform)
     try {
       await page.evaluate(async ({ theme, timing }) => {
-        await window.yogurt.settings.setTheme(theme)
-        await window.yogurt.settings.setTranscriptionTiming(timing.transcriptionTiming)
-        await window.yogurt.settings.setSummaryTiming(timing.summaryTiming)
+        await window.notetaker.settings.setTheme(theme)
+        await window.notetaker.settings.setTranscriptionTiming(timing.transcriptionTiming)
+        await window.notetaker.settings.setSummaryTiming(timing.summaryTiming)
       }, { theme, timing })
       await page.emulateMedia({ colorScheme: null })
       const id = await record(page)
@@ -134,22 +134,22 @@ for (const platform of platforms) for (const theme of ['light', 'dark'] as const
         await page.getByTestId('note-transcript-toggle').click()
         await expect(page.getByTestId('transcript-line').first()).toBeVisible({ timeout: 20_000 })
       }
-      await expect.poll(() => page.evaluate(async () => (await window.yogurt.widget.state())?.elapsedMs ?? 0), { timeout: 15_000 }).toBeGreaterThan(5000)
+      await expect.poll(() => page.evaluate(async () => (await window.notetaker.widget.state())?.elapsedMs ?? 0), { timeout: 15_000 }).toBeGreaterThan(5000)
       await page.getByTestId('note-stop').click()
       if (timing.transcriptionTiming === 'manual') {
         const transcribe = page.getByRole('button', { name: 'Transcribe', exact: true })
         await expect(transcribe).toBeEnabled()
-        expect(await page.evaluate(id => window.yogurt.transcript.get(id), id)).toHaveLength(0)
-        expect((await page.evaluate(id => window.yogurt.notes.get(id), id)).status).toBe('idle')
+        expect(await page.evaluate(id => window.notetaker.transcript.get(id), id)).toHaveLength(0)
+        expect((await page.evaluate(id => window.notetaker.notes.get(id), id)).status).toBe('idle')
         await page.screenshot({ path: test.info().outputPath(`timing-transcribe-after-stop-${theme}.png`), animations: 'disabled' })
         await transcribe.click()
       }
-      await expect.poll(() => page.evaluate(id => window.yogurt.transcript.get(id), id), { timeout: 30_000 }).not.toHaveLength(0)
+      await expect.poll(() => page.evaluate(id => window.notetaker.transcript.get(id), id), { timeout: 30_000 }).not.toHaveLength(0)
       if (timing.summaryTiming === 'manual') {
         await page.getByTestId('note-summary-tab').click()
         const generate = page.getByTestId('summary-manual').getByRole('button', { name: 'Generate summary', exact: true })
         await expect(generate).toBeEnabled()
-        expect((await page.evaluate(id => window.yogurt.notes.get(id), id)).enhanced).toBeNull()
+        expect((await page.evaluate(id => window.notetaker.notes.get(id), id)).enhanced).toBeNull()
         await page.screenshot({ path: test.info().outputPath(`timing-summary-ready-${theme}.png`), animations: 'disabled' })
         await generate.click()
       }

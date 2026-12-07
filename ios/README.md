@@ -16,15 +16,15 @@ There's no public App Store release yet. Internal TestFlight builds are used for
 1. **Sign in to Xcode.** Open Xcode, then Xcode → Settings → Accounts, click **+** and add your Apple Account.
 2. **Plug in your iPhone** and unlock it. Tap **Trust** if it asks.
 3. **Turn on Developer Mode** on the iPhone: Settings → Privacy & Security → Developer Mode → on. The iPhone restarts; confirm when it asks. (The option shows up after the iPhone has been plugged into Xcode once.)
-4. **Open the project:** double-click `ios/Yogurt.xcodeproj` in this repository.
-5. **Pick your team:** click **Yogurt** at the top of the file list, then the **Yogurt** target, then **Signing & Capabilities**. The project is configured for team `6PN95G2SDA` and bundle identifier `net.euraika.notetaker`. To publish under another team, choose that team and register a unique bundle identifier of your own.
+4. **Open the project:** double-click `ios/EuraikaNotetaker.xcodeproj` in this repository.
+5. **Pick your team:** click **EuraikaNotetaker** at the top of the file list, then the **EuraikaNotetaker** target, then **Signing & Capabilities**. The project is configured for team `6PN95G2SDA` and bundle identifier `net.euraika.notetaker`. To publish under another team, choose that team and register a unique bundle identifier of your own.
 6. **Pick your iPhone** in the device menu at the top of the window.
 7. Click **Run** (the play button, or Cmd-R). The first build takes a few minutes.
 8. The first time, the iPhone won't open the app until you trust yourself as a developer: Settings → General → VPN & Device Management → your Apple Account → **Trust**. Then tap Euraika-Notetaker.
 
 ## Connect it to Euraika-Notetaker on your computer (optional)
 
-On Mac, pairing is available in Settings. For development on Windows or Linux, start Euraika-Notetaker with `YOGURT_PHONE=1`.
+On Mac, pairing is available in Settings. For development on Windows or Linux, start Euraika-Notetaker with `EURAIKA_NOTETAKER_PHONE=1`.
 
 1. Open Euraika-Notetaker on your computer.
 2. In Euraika-Notetaker on the computer, open **Settings → iPhone** and click **Pair a phone**. A 6-digit code shows.
@@ -40,18 +40,18 @@ If the iPhone stays on "Looking for computers…":
 
 ## For developers
 
-### YogurtKit tests
+### EuraikaNotetakerKit tests
 
-YogurtKit is the app's logic as a Swift package (storage, search, sync and its encryption, Ask, notes). Its tests run on the Mac, no iPhone needed:
+EuraikaNotetakerKit is the app's logic as a Swift package (storage, search, sync and its encryption, Ask, notes). Its tests run on the Mac, no iPhone needed:
 
 ```sh
-cd ios/YogurtKit && swift test
+cd ios/EuraikaNotetakerKit && swift test
 ```
 
 ### Building without signing
 
 ```sh
-cd ios && xcodebuild -project Yogurt.xcodeproj -scheme Yogurt -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+cd ios && xcodebuild -project EuraikaNotetaker.xcodeproj -scheme EuraikaNotetaker -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
 ```
 
 After adding or removing files, regenerate the project: `xcodegen --spec ios/project.yml`.
@@ -61,10 +61,10 @@ After adding or removing files, regenerate the project: `xcodegen --spec ios/pro
 A headless simulator plus the app's DEBUG launch arguments shows any screen without clicking:
 
 ```sh
-xcodebuild -project ios/Yogurt.xcodeproj -scheme Yogurt -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO -derivedDataPath /tmp/yogurt-sim build
-UDID=$(xcrun simctl create yogurt-shots com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-4)
+xcodebuild -project ios/EuraikaNotetaker.xcodeproj -scheme EuraikaNotetaker -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO -derivedDataPath /tmp/euraika-notetaker-sim build
+UDID=$(xcrun simctl create euraika-notetaker-shots com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-4)
 xcrun simctl boot $UDID && xcrun simctl bootstatus $UDID -b
-xcrun simctl install $UDID /tmp/yogurt-sim/Build/Products/Debug-iphonesimulator/Yogurt.app
+xcrun simctl install $UDID /tmp/euraika-notetaker-sim/Build/Products/Debug-iphonesimulator/EuraikaNotetaker.app
 xcrun simctl ui $UDID appearance dark        # or light
 xcrun simctl launch $UDID net.euraika.notetaker -onboarded YES -sample YES -openAsk "What did we decide about pricing?"
 sleep 5 && xcrun simctl io $UDID screenshot ask.png

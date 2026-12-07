@@ -991,5 +991,16 @@
   "These meetings do not have summaries yet.": "Ces réunions n’ont pas encore de résumé.",
   "There are too many meetings in this period. Try a shorter period.": "Il y a trop de réunions sur cette période. Essayez une période plus courte.",
   "Improved Ask": "Ask amélioré",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Nous développons un meilleur Ask qui utilise des appels d’outils pour rechercher dans vos réunions et montre chaque étape pendant qu’il répond, le tout sur cet ordinateur. Il est encore en bêta et sera bientôt disponible pour tout le monde. Activez-le pour en profiter en avant-première."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Nous développons un meilleur Ask qui utilise des appels d’outils pour rechercher dans vos réunions et montre chaque étape pendant qu’il répond, le tout sur cet ordinateur. Il est encore en bêta et sera bientôt disponible pour tout le monde. Activez-le pour en profiter en avant-première.",
+  "Keep meetings in Nowledge Mem": "Conserver les réunions dans Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Chaque transcription et ses notes sont aussi envoyées au serveur Nowledge Mem utilisé par votre app Nowledge Mem.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Impossible de joindre Nowledge Mem. Nouvel essai dans une minute.",
+  "Each folder gets a Space of its own.": "Chaque dossier a son propre Space.",
+  "Pick one or type a new name; it's made when needed.": "Choisissez-en un ou saisissez un nouveau nom ; il sera créé au besoin.",
+  "Space for meetings in no folder": "Space pour les réunions sans dossier",
+  "Send earlier meetings": "Envoyer les réunions précédentes",
+  "Send": "Envoyer",
+  "Sending {done} of {total}…": "Envoi de {done} sur {total}…",
+  "Sending…": "Envoi…",
+  "Earlier meetings sent.": "Réunions précédentes envoyées."
 }

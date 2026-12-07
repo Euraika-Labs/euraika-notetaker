@@ -11,14 +11,14 @@ export function useRecordingControls(id: string, recording: boolean, paused: boo
     pending.current = true
     setPausing(true); setPauseFailed(null)
     try {
-      if (!await changeMeetingPause(id, !paused, () => window.yogurt.meetings.setPaused(id, !paused))) setPauseFailed(paused ? 'resume' : 'pause')
-      else return await window.yogurt.meetings.get(id)
+      if (!await changeMeetingPause(id, !paused, () => window.notetaker.meetings.setPaused(id, !paused))) setPauseFailed(paused ? 'resume' : 'pause')
+      else return await window.notetaker.meetings.get(id)
     } catch { setPauseFailed(paused ? 'resume' : 'pause') }
     finally { pending.current = false; setPausing(false) }
   }
   const stop = () => {
     if (!recording) return false
-    window.yogurt.meetings.stop(id)
+    window.notetaker.meetings.stop(id)
     return true
   }
   return { pausing, pauseFailed, togglePause, stop }

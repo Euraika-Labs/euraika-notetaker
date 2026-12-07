@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { speedKey, validateCatalog, type Catalog, type Hardware } from '@yogurt/picker'
+import { speedKey, validateCatalog, type Catalog, type Hardware } from '@euraika-notetaker/picker'
 import bundled from '../../catalog/catalog.json'
 import licenses from '../../catalog/licenses.json'
 import { SetupController, type ParakeetDeps, type SetupDeps, type SpeedDeps, type SpeedResult } from '../src/main/setup'
@@ -36,14 +36,14 @@ const parakeet = (over: Partial<ParakeetDeps> = {}): ParakeetDeps => ({ off: () 
 
 /** a profile that already transcribes with these whisper models, as every install before Parakeet does */
 function profileWith(...names: string[]) {
-  const root = mkdtempSync(join(tmpdir(), 'yogurt-setup-pk-'))
+  const root = mkdtempSync(join(tmpdir(), 'euraika-notetaker-setup-pk-'))
   mkdirSync(join(root, 'asr'), { recursive: true })
   for (const n of names) { writeFileSync(join(root, 'asr', n), 'fake'); writeFileSync(join(root, 'asr', n + '.ok'), 'FAKE') }
   return root
 }
 
 function setup(over: Partial<SetupDeps> = {}, rec = recorder()) {
-  const root = over.modelsDir ?? mkdtempSync(join(tmpdir(), 'yogurt-setup-pk-'))
+  const root = over.modelsDir ?? mkdtempSync(join(tmpdir(), 'euraika-notetaker-setup-pk-'))
   const c = new SetupController({ getHardware: async () => mac, getCatalog: async () => catalog, modelsDir: root, download: rec.deps, sha256Override: 'FAKE', retryDelaysMs: [0, 0], parakeet: parakeet(), ...over })
   return { c, root, rec }
 }
@@ -131,20 +131,20 @@ describe('a new install', () => {
 
 describe('the kill switch', () => {
   it('with Parakeet off nothing of it is downloaded: turbo as before', async () => {
-    const { c, rec } = setup({ parakeet: parakeet({ off: () => 'YOGURT_ASR=whisper' }) })
+    const { c, rec } = setup({ parakeet: parakeet({ off: () => 'EURAIKA_NOTETAKER_ASR=whisper' }) })
     const log = vi.spyOn(console, 'info').mockImplementation(() => {})
     try {
       await c.start(); await c.idle()
       expect(rec.asked[0]).toBe(TURBO)
       expect(rec.asked).not.toContain(PARAKEET)
       expect(c.installed()!.parakeet).toBeUndefined()
-      expect(log.mock.calls.map((a) => a.join(' ')).join('\n')).toMatch(/ASR Parakeet is not used.*YOGURT_ASR=whisper/)
+      expect(log.mock.calls.map((a) => a.join(' ')).join('\n')).toMatch(/ASR Parakeet is not used.*EURAIKA_NOTETAKER_ASR=whisper/)
     } finally { log.mockRestore() }
   })
   it('switched off on an install that has Parakeet: its files stay, and whisper reads everything', async () => {
     const first = setup()
     await first.c.start(); await first.c.idle()
-    const off = setup({ modelsDir: first.root, parakeet: parakeet({ off: () => 'YOGURT_ASR=whisper' }) })
+    const off = setup({ modelsDir: first.root, parakeet: parakeet({ off: () => 'EURAIKA_NOTETAKER_ASR=whisper' }) })
     await off.c.start(); await off.c.idle()
     expect(off.c.installed()!.parakeet).toBeUndefined()
     expect(off.c.installed()!.asr).toContain(TURBO)

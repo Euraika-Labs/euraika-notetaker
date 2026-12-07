@@ -16,7 +16,7 @@ it.each([
   vi.stubGlobal('document', doc)
   let receive!: (p: MeterPacket) => void
   const media = Object.assign(new EventTarget(), { matches: false })
-  vi.stubGlobal('window', { matchMedia: () => media, yogurt: { widget: { onLevel: (cb: typeof receive) => { receive = cb; return vi.fn() } } } })
+  vi.stubGlobal('window', { matchMedia: () => media, notetaker: { widget: { onLevel: (cb: typeof receive) => { receive = cb; return vi.fn() } } } })
   const bars = Array.from({ length: 5 }, () => ({
     style: { transform: '', opacity: '' },
     animate: vi.fn((_frames: Keyframe[], _timing: KeyframeAnimationOptions) => ({ startTime: 0, cancel: vi.fn() })),
@@ -71,7 +71,7 @@ function meterTimeline({ height = 16, restOpacity = .45, reduced = false, stillB
   vi.stubGlobal('document', Object.assign(new EventTarget(), { visibilityState: 'visible' }))
   let receive!: (packet: MeterPacket) => void
   const media = Object.assign(new EventTarget(), { matches: reduced })
-  vi.stubGlobal('window', { matchMedia: () => media, yogurt: { widget: { onLevel: (cb: typeof receive) => { receive = cb; return () => {} } } } })
+  vi.stubGlobal('window', { matchMedia: () => media, notetaker: { widget: { onLevel: (cb: typeof receive) => { receive = cb; return () => {} } } } })
   type Frame = { transform: string; opacity: number }
   const bars = Array.from({ length: 5 }, () => {
     const effects: { frames: Frame[]; timing: KeyframeAnimationOptions; startTime: number; cancelled: boolean }[] = []

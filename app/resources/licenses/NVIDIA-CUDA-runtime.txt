@@ -1,6 +1,6 @@
 NVIDIA CUDA Runtime
 
-Yogurt's Windows and Linux builds include node-llama-cpp's prebuilt CUDA backends
+Euraika-Notetaker's Windows and Linux builds include node-llama-cpp's prebuilt CUDA backends
 (@node-llama-cpp/win-x64-cuda, @node-llama-cpp/win-x64-cuda-ext, @node-llama-cpp/linux-x64-cuda,
 @node-llama-cpp/linux-x64-cuda-ext). Those libraries (ggml-cuda.dll, libggml-cuda.so) contain
 the statically linked NVIDIA CUDA Runtime (cudart).
@@ -11,6 +11,6 @@ Attachment A of the NVIDIA CUDA Toolkit End User License Agreement:
 
   https://docs.nvidia.com/cuda/eula/index.html
 
-The CUDA Runtime is not covered by Yogurt's MIT licence. It is used under, and subject to, the
-terms of that agreement. Yogurt does not include NVIDIA's cuBLAS or driver libraries; those are
+The CUDA Runtime is not covered by Euraika-Notetaker's MIT licence. It is used under, and subject to, the
+terms of that agreement. Euraika-Notetaker does not include NVIDIA's cuBLAS or driver libraries; those are
 loaded from the user's own NVIDIA driver or CUDA installation.

@@ -115,7 +115,7 @@ type SessionStore = Pick<Store, 'updateMeeting'> & Partial<Pick<Store, 'segments
 type Slot = 'whisper' | 'parakeet' | 'lid'
 /**
  * parakeet-server never answered in a meeting (it won't start here): the next meetings start on whisper instead of
- * finding that out again. Only until Yogurt is started again, when it gets another try.
+ * finding that out again. Only until Euraika-Notetaker is started again, when it gets another try.
  */
 let parakeetTrouble: string | null = null
 /** for tests */
@@ -226,7 +226,7 @@ export function hookTranscription(p: {
    * the small whisper that hears which language a track is in. Nothing: whisper reads everything, as before.
    */
   parakeet?: () => { model: string; lid: string } | undefined
-  /** why Parakeet is switched off (YOGURT_ASR=whisper), for the log; null: it is not */
+  /** why Parakeet is switched off (EURAIKA_NOTETAKER_ASR=whisper), for the log; null: it is not */
   parakeetOff?: () => string | null
   /** a track was heard in a language Parakeet doesn't cover: a bigger whisper may be fetched for the next meetings */
   uncovered?: (language: string) => void

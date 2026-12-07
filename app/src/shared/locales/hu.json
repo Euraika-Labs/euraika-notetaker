@@ -949,5 +949,16 @@
   "These meetings do not have summaries yet.": "Ezekhez a megbeszélésekhez még nincs összefoglaló.",
   "There are too many meetings in this period. Try a shorter period.": "Túl sok megbeszélés van ebben az időszakban. Próbáljon rövidebb időszakot.",
   "Improved Ask": "Továbbfejlesztett Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Egy jobb Ask funkción dolgozunk, amely eszközhívásokkal keres a megbeszélései között, és válaszadás közben minden lépést megmutat, mindezt ezen a számítógépen. Még bétaverzióban van, és hamarosan mindenki számára elérhető lesz. Kapcsolja be a korai hozzáféréshez."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Egy jobb Ask funkción dolgozunk, amely eszközhívásokkal keres a megbeszélései között, és válaszadás közben minden lépést megmutat, mindezt ezen a számítógépen. Még bétaverzióban van, és hamarosan mindenki számára elérhető lesz. Kapcsolja be a korai hozzáféréshez.",
+  "Keep meetings in Nowledge Mem": "Megbeszélések megőrzése a Nowledge Memben",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Minden átirat és a hozzá tartozó jegyzetek a Nowledge Mem-alkalmazásod által használt Nowledge Mem-szerverre is eljutnak.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "A Nowledge Mem nem érhető el. Egy perc múlva újra próbálkozunk.",
+  "Each folder gets a Space of its own.": "Minden mappa saját Space-t kap.",
+  "Pick one or type a new name; it's made when needed.": "Válassz egyet, vagy írj be egy új nevet; szükség esetén létrejön.",
+  "Space for meetings in no folder": "Space a mappa nélküli megbeszélésekhez",
+  "Send earlier meetings": "Korábbi megbeszélések küldése",
+  "Send": "Küldés",
+  "Sending {done} of {total}…": "{done}/{total} küldése…",
+  "Sending…": "Küldés…",
+  "Earlier meetings sent.": "Korábbi megbeszélések elküldve."
 }

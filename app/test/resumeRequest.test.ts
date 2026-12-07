@@ -65,7 +65,7 @@ beforeEach(() => {
     meeting = { ...meeting, paused: paused || undefined }; meetingChanged(); return true
   })
   stopSummary.mockResolvedValue(undefined)
-  vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), matchMedia: () => ({ matches: true }), yogurt: {
+  vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), matchMedia: () => ({ matches: true }), notetaker: {
     meetings: { get: async () => meeting, onChange: (cb: typeof meetingChanged) => { meetingListeners.add(cb); return ()=>meetingListeners.delete(cb) }, resume, setPaused, stop: vi.fn() },
     notes: { stop: stopSummary, setMine: async (_id: string, _text: string, revision: number) => ({ revision, status: 'saved' }), get: async () => notes, onChange: (cb: typeof notesChanged) => { notesChanged = cb; return vi.fn() } },
     transcript: { get: transcriptGet, onSegment: (cb: typeof segmentChanged) => { segmentChanged = cb; return vi.fn() }, onSpeakers: (cb: typeof transcriptChanged) => { transcriptChanged = cb; return vi.fn() } },
@@ -299,7 +299,7 @@ it('offers manual generation in Summary and uses the same write path as the menu
   meeting = { ...meeting, summaryManual: true }
   notes = { ...notes, status: 'idle', mine: 'Keep this decision.' }
   const writeAgain = vi.fn()
-  window.yogurt.notes.writeAgain = writeAgain
+  window.notetaker.notes.writeAgain = writeAgain
   await render(); await render()
   expect(find(tree, 'note-summary-tab')).toBeDefined()
   ;(find(tree, 'note-summary-tab')!.props.onClick as (e: { detail: number }) => void)({ detail: 0 })
@@ -346,7 +346,7 @@ it.each([false, true])('the note overflow shares header controls and finish hand
   expect(find(tree, 'note-pause')!.props.label).toBe(paused ? 'Pause recording' : 'Resume recording')
   expect(resume).not.toHaveBeenCalled()
   actions.stop(false); await render()
-  expect(window.yogurt.meetings.stop).toHaveBeenCalledExactlyOnceWith(meeting.id)
+  expect(window.notetaker.meetings.stop).toHaveBeenCalledExactlyOnceWith(meeting.id)
   expect(find(tree, 'note-finishing')).toBeDefined()
   expect(find(tree, NoteMenu)!.props.recordingActions).toBeUndefined()
 })

@@ -9,7 +9,7 @@ import { setup, json } from './mcpRig'
 afterEach(() => vi.restoreAllMocks())
 
 it('requires a recent matching data file and accepts the exact 90-day boundary', () => {
-  const home = mkdtempSync(join(tmpdir(), 'yogurt-used-test-'))
+  const home = mkdtempSync(join(tmpdir(), 'euraika-notetaker-used-test-'))
   const dir = join(home, 'Library', 'Application Support', 'Granola')
   const now = Date.UTC(2026, 10, 10)
   const used = () => granolaUsed('darwin', home, {}, now)

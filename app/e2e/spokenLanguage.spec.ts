@@ -6,8 +6,8 @@ import { join } from 'node:path'
 
 const main = join(import.meta.dirname, '../out/main/index.js')
 
-async function launch(userData = mkdtempSync(join(tmpdir(), 'yogurt-spoken-')), system?: string) {
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, ...(system ? { YOGURT_SYSTEM_LANGUAGES: system } : {}) } })
+async function launch(userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-spoken-')), system?: string) {
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, ...(system ? { EURAIKA_NOTETAKER_SYSTEM_LANGUAGES: system } : {}) } })
   const page = await app.firstWindow()
   await expect(page.getByTestId('home')).toBeVisible()
   return { app, page, userData }
@@ -57,7 +57,7 @@ test('the spoken language picker: English only by default, another language or A
     await expect(page.getByTestId('spoken-language').first()).toHaveText('Afrikaans')
     expect(await page.getByTestId('spoken-languages').evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true)
     expect(await menu.evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight })).toBe(true)
-    expect(await page.evaluate(() => window.yogurt.settings.get().then((p) => p.spoken))).toBe('en')
+    expect(await page.evaluate(() => window.notetaker.settings.get().then((p) => p.spoken))).toBe('en')
     // back to the two choices: the row at the top, or Escape, which closes only from there
     await page.getByTestId('spoken-back').click()
     await expect(page.getByTestId('spoken-en')).toHaveAttribute('aria-checked', 'true')
@@ -150,7 +150,7 @@ test('a language pinned: the interface\'s own comes first after Auto, and whispe
     // the list lands beneath the pointer: a second click without moving it picks nothing
     await page.getByTestId('spoken-multi').dblclick()
     await expect(page.getByTestId('spoken-auto')).toBeVisible()
-    expect(await page.evaluate(() => window.yogurt.settings.get().then((p) => p.spoken))).toBe('en')
+    expect(await page.evaluate(() => window.notetaker.settings.get().then((p) => p.spoken))).toBe('en')
     const own = page.getByTestId('spoken-language').first()
     await expect(own).toHaveText('Español')
     await expect(own).toHaveAttribute('aria-selected', 'false')

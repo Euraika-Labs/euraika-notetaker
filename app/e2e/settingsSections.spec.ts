@@ -8,10 +8,10 @@ import { openFromCorner } from './cornerNavigation'
 
 for (const theme of ['light', 'dark'] as const) {
   test(`Settings sections in ${theme}`, async ({}, testInfo) => {
-    const profile = mkdtempSync(join(tmpdir(), 'yogurt-settings-'))
+    const profile = mkdtempSync(join(tmpdir(), 'euraika-notetaker-settings-'))
     writeFileSync(join(profile, 'settings.json'), JSON.stringify({ welcomed: true, theme }))
     const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-      ...process.env, YOGURT_USER_DATA: profile, YOGURT_FAKE: '1',
+      ...process.env, EURAIKA_NOTETAKER_USER_DATA: profile, EURAIKA_NOTETAKER_FAKE: '1',
     } })
     try {
       const page = await app.firstWindow()
@@ -58,7 +58,7 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(transcribe).toBeFocused()
       await expect(transcribe).toHaveValue('live')
       await transcribe.selectOption('after-call')
-      expect(await page.evaluate(async () => (await window.yogurt.settings.get()).liveTranscript)).toBe(false)
+      expect(await page.evaluate(async () => (await window.notetaker.settings.get()).liveTranscript)).toBe(false)
       await filter.fill('')
       for (const [name, control] of [['transcribe', transcribe], ['summary', page.getByRole('combobox', { name: 'Summary', exact: true })]] as const) {
         await control.click()

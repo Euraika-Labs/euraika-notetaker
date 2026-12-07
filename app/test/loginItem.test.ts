@@ -11,8 +11,8 @@ it('Windows starts Euraika-Notetaker at login with --hidden: in the tray, no win
 })
 
 it('Linux: an XDG autostart entry that starts the AppImage hidden, quoted for any path', () => {
-  expect(autostartFile({ XDG_CONFIG_HOME: '/cfg' }, '/home/sam')).toBe('/cfg/autostart/yogurt.desktop')
-  expect(autostartFile({}, '/home/sam')).toBe('/home/sam/.config/autostart/yogurt.desktop')
+  expect(autostartFile({ XDG_CONFIG_HOME: '/cfg' }, '/home/sam')).toBe('/cfg/autostart/euraika-notetaker.desktop')
+  expect(autostartFile({}, '/home/sam')).toBe('/home/sam/.config/autostart/euraika-notetaker.desktop')
   const entry = autostartEntry('/home/sam/My Apps/Euraika-Notetaker 100%.AppImage')
   expect(entry).toContain('[Desktop Entry]\nType=Application\nName=Euraika-Notetaker\n')
   expect(entry).toContain('Exec="/home/sam/My Apps/Euraika-Notetaker 100%%.AppImage" --hidden\n')

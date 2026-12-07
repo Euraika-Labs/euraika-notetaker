@@ -96,21 +96,21 @@ export function Announcements({ covered = false }: { covered?: boolean }) {
     let sequence = 0
     const refresh = () => {
       const token = ++sequence
-      void window.yogurt.granola.offer().then(show => { if (token === sequence && !cleared.current) setVisible(show) }, () => { if (token === sequence) setVisible(false) })
+      void window.notetaker.granola.offer().then(show => { if (token === sequence && !cleared.current) setVisible(show) }, () => { if (token === sequence) setVisible(false) })
     }
-    const off = window.yogurt.granola.onChange(refresh), meetings = window.yogurt.meetings.onChange(refresh)
+    const off = window.notetaker.granola.onChange(refresh), meetings = window.notetaker.meetings.onChange(refresh)
     refresh()
     return () => { sequence++; off(); meetings() }
   }, [covered])
   const clear = async () => {
-    await window.yogurt.granola.dismiss()
+    await window.notetaker.granola.dismiss()
     cleared.current = true
     setVisible(false)
   }
   if (visible === null) return null
   const cards: Announcement[] = visible ? [{ id: 'granola', title: t('Use Granola?'), body: t('Connect Granola to bring your meetings into Euraika-Notetaker.'), action: t('Import now'), art: <ImportAnnouncementArt />,
     open: async () => {
-      try { await clear(); window.yogurt.nav.go('/settings/import') }
+      try { await clear(); window.notetaker.nav.go('/settings/import') }
       catch { toasts.add({ title: t("Couldn't save your changes") }) }
     }, dismiss: clear,
   }] : []

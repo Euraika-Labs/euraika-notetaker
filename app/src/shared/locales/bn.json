@@ -949,5 +949,16 @@
   "These meetings do not have summaries yet.": "এই মিটিংগুলোর সারাংশ এখনও নেই।",
   "There are too many meetings in this period. Try a shorter period.": "এই সময়ে অনেক বেশি মিটিং আছে। ছোট সময়সীমা বেছে নিন।",
   "Improved Ask": "উন্নত Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "আমরা আরও উন্নত Ask তৈরি করছি, যা টুল কল ব্যবহার করে আপনার মিটিং খুঁজবে এবং উত্তর দেওয়ার সময় প্রতিটি ধাপ দেখাবে, সবই এই কম্পিউটারে। এটি এখনও বিটা পর্যায়ে আছে এবং শীঘ্রই সবার জন্য আসছে। আগেভাগে ব্যবহার করতে এটি চালু করুন।"
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "আমরা আরও উন্নত Ask তৈরি করছি, যা টুল কল ব্যবহার করে আপনার মিটিং খুঁজবে এবং উত্তর দেওয়ার সময় প্রতিটি ধাপ দেখাবে, সবই এই কম্পিউটারে। এটি এখনও বিটা পর্যায়ে আছে এবং শীঘ্রই সবার জন্য আসছে। আগেভাগে ব্যবহার করতে এটি চালু করুন।",
+  "Keep meetings in Nowledge Mem": "মিটিং Nowledge Mem-এ রাখুন",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "প্রতিটি ট্রান্সক্রিপ্ট ও তার নোট সেই Nowledge Mem সার্ভারেও যায়, যেটি আপনার Nowledge Mem অ্যাপ ব্যবহার করে।",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem-এ পৌঁছানো যায়নি। এক মিনিট পরে আবার চেষ্টা করা হবে।",
+  "Each folder gets a Space of its own.": "প্রতিটি ফোল্ডার নিজস্ব Space পায়।",
+  "Pick one or type a new name; it's made when needed.": "একটি বেছে নিন বা নতুন নাম লিখুন; প্রয়োজনে সেটি তৈরি হবে।",
+  "Space for meetings in no folder": "ফোল্ডারহীন মিটিংয়ের জন্য Space",
+  "Send earlier meetings": "আগের মিটিং পাঠান",
+  "Send": "পাঠান",
+  "Sending {done} of {total}…": "{total}টির মধ্যে {done}টি পাঠানো হচ্ছে…",
+  "Sending…": "পাঠানো হচ্ছে…",
+  "Earlier meetings sent.": "আগের মিটিং পাঠানো হয়েছে।"
 }

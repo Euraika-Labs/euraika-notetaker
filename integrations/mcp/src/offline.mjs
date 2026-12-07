@@ -7,8 +7,8 @@ const read = (file) =>
 export const DOWNLOAD = "https://www.euraika-labs.net";
 export const NOT_INSTALLED = `Euraika-Notetaker isn't installed on this computer, or hasn't been opened yet, so there are no meetings to read. Euraika-Notetaker is a free app that records meetings and writes the notes on the person's own computer. They can download it at ${DOWNLOAD}, open it, and turn on Settings, AI apps. Then restart this app.`;
 
-// What Yogurt itself says and lists (tools.json is written from the app's own definitions), for a computer
-// without Yogurt: an AI app or a directory still sees a working server, and every tool says what is missing.
+// What Euraika-Notetaker itself says and lists (tools.json is written from the app's own definitions), for a computer
+// without Euraika-Notetaker: an AI app or a directory still sees a working server, and every tool says what is missing.
 export function answers(said = NOT_INSTALLED) {
   const copy = read("../tools.json");
   const { version } = read("../package.json");
@@ -31,7 +31,7 @@ export function answers(said = NOT_INSTALLED) {
             ? asked
             : copy.protocolVersions[0],
           capabilities: { tools: {} },
-          serverInfo: { name: "yogurt", title: "Euraika-Notetaker", version },
+          serverInfo: { name: "euraika-notetaker", title: "Euraika-Notetaker", version },
           instructions: copy.instructions,
         });
       }

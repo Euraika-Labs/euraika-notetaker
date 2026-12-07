@@ -1,13 +1,13 @@
 import { createInterface } from "node:readline";
 import { appendFileSync } from "node:fs";
 
-// This process only serves invented data and never imports or contacts Yogurt.
+// This process only serves invented data and never imports or contacts Euraika-Notetaker.
 const scenario = process.env.STUB_SCENARIO ?? "ok";
 const log = (entry) => {
   if (process.env.STUB_LOG)
     appendFileSync(process.env.STUB_LOG, JSON.stringify(entry) + "\n");
 };
-log({ pid: process.pid, noLaunch: process.env.YOGURT_MCP_NO_LAUNCH });
+log({ pid: process.pid, noLaunch: process.env.EURAIKA_NOTETAKER_MCP_NO_LAUNCH });
 const meetings = [
   {
     id: "fictional-garden",
@@ -54,7 +54,7 @@ input.on("line", (line) => {
     send(message.id, {
       protocolVersion: "2025-06-18",
       capabilities: { tools: {} },
-      serverInfo: { name: "fictional-yogurt", version: "1.0.0" },
+      serverInfo: { name: "fictional-euraika-notetaker", version: "1.0.0" },
     });
     return;
   }

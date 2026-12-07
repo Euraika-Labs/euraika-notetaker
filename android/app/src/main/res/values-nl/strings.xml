@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Generated from ios/Yogurt/Localizable.xcstrings: the English text is the key, "iPhone" said as "phone". -->
+<!-- Generated from ios/EuraikaNotetaker/Localizable.xcstrings: the English text is the key, "iPhone" said as "phone". -->
 <resources>
     <string name="get_started">Aan de slag</string>
     <string name="welcome_title">Genoteerd.</string>

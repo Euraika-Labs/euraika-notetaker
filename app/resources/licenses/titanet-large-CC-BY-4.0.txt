@@ -1,10 +1,10 @@
 TitaNet Large
 
-Yogurt tells speakers apart by voice with TitaNet Large by NVIDIA
+Euraika-Notetaker tells speakers apart by voice with TitaNet Large by NVIDIA
 (https://huggingface.co/nvidia/speakerverification_en_titanet_large), licensed under the Creative Commons
 Attribution 4.0 International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
 
-The model is not shipped with Yogurt: it is downloaded after setup. Yogurt downloads converted
+The model is not shipped with Euraika-Notetaker: it is downloaded after setup. Euraika-Notetaker downloads converted
 weights, not NVIDIA's original files: the ONNX file nemo_en_titanet_large.onnx from the sherpa-onnx
 project's speaker models (https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models),
 converted from the original for ONNX Runtime. No other changes were made.

@@ -9,7 +9,7 @@ This extension brings your Euraika-Notetaker meetings and recording controls int
 - See today's and tomorrow's calendar meetings and start recording for one.
 - Start, stop, pause and resume recording from the keyboard.
 - Ask Euraika-Notetaker a question and see the meetings its answer came from.
-- Mention @yogurt in Raycast AI to ask about your meetings in chat.
+- Mention @euraika-notetaker in Raycast AI to ask about your meetings in chat.
 
 ## Setup
 
@@ -20,4 +20,4 @@ This extension brings your Euraika-Notetaker meetings and recording controls int
 
 ## Privacy
 
-The commands talk only to Euraika-Notetaker on this Mac, and Ask Euraika-Notetaker answers with Euraika-Notetaker's local model. The extension stores no meeting content. When you use @yogurt in Raycast AI, the results go into that chat, where Raycast's AI settings apply, and recording changes ask you to confirm first.
+The commands talk only to Euraika-Notetaker on this Mac, and Ask Euraika-Notetaker answers with Euraika-Notetaker's local model. The extension stores no meeting content. When you use @euraika-notetaker in Raycast AI, the results go into that chat, where Raycast's AI settings apply, and recording changes ask you to confirm first.

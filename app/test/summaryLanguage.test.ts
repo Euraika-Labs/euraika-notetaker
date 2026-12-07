@@ -13,7 +13,7 @@ const dirs: string[] = []
 afterEach(() => { dirs.splice(0).forEach((dir) => rmSync(dir, { recursive: true, force: true })); handlers.clear() })
 
 it('defaults to the meeting, validates IPC, persists every offered language and resets without changing other preferences', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-summary-language-')); dirs.push(dir)
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-summary-language-')); dirs.push(dir)
   const file = join(dir, 'settings.json')
   const deps = { setShowNextMeeting: vi.fn(), file, permissions: {} as Parameters<typeof hookPreferences>[0]['permissions'], ask: false, setLogin() {}, loginOn: () => false, macName: () => '', relaunch: () => false, setTrayVisible() {}, setDockVisible() {} }
   hookPreferences(deps)

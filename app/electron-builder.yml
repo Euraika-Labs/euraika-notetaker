@@ -11,7 +11,7 @@ publish:
   repo: euraika-notetaker
   releaseType: release
 extraMetadata:
-  name: yogurt
+  name: euraika-notetaker
 directories:
   # dist/ only: with another output folder electron-builder packs the whole project
   output: dist
@@ -41,7 +41,7 @@ extraResources:
     to: Credits.html
 # Electron's switches a shipped app doesn't need, off so nobody can run it as plain Node or attach a debugger to it;
 # the app loads only from its own app.asar, checked against the hash in Info.plist.
-# Local debugging can enable the inspector with YOGURT_FUSES=0 in scripts/release-mac.sh.
+# Local debugging can enable the inspector with EURAIKA_NOTETAKER_FUSES=0 in scripts/release-mac.sh.
 electronFuses:
   runAsNode: false
   enableNodeOptionsEnvironmentVariable: false
@@ -72,7 +72,7 @@ mac:
   target:
     - target: dmg
       arch: [arm64]
-    # what an installed Yogurt downloads to update itself (src/main/updates.ts)
+    # what an installed Euraika-Notetaker downloads to update itself (src/main/updates.ts)
     - target: zip
       arch: [arm64]
   icon: build/icon.icns
@@ -95,7 +95,7 @@ mac:
     # macOS 15 and later ask before an app can be found on the local network (Bonjour), which the iPhone app needs
     NSLocalNetworkUsageDescription: Euraika-Notetaker lets your iPhone find this computer on your Wi-Fi so your notes can sync. Nothing goes through the internet.
     NSBonjourServices:
-      - _yogurt._tcp
+      - _notetaker._tcp
     # Electron's own defaults ("This app needs access to..."): Euraika-Notetaker never asks for these, so plain words instead
     NSCameraUsageDescription: Euraika-Notetaker doesn't use the camera.
     NSBluetoothAlwaysUsageDescription: Euraika-Notetaker doesn't use Bluetooth.
@@ -125,7 +125,7 @@ win:
       arch: [x64]
   icon: build/icon.png
 nsis:
-  # an installer with pages (not one click): where Yogurt goes, then where its AI models go (build/installer.nsh), for a
+  # an installer with pages (not one click): where Euraika-Notetaker goes, then where its AI models go (build/installer.nsh), for a
   # small C: drive. Still per user, no admin prompt; updates install silently as before. The include also carries on
   # when an update's old uninstaller fails (#126)
   oneClick: false
@@ -144,7 +144,7 @@ linux:
     - "!**/node_modules/node-llama-cpp/bins/{mac,win,linux-arm,linux-riscv}*/**"
     - "!**/node_modules/sherpa-onnx-{darwin,win,linux-arm64}*/**"
   # the default comes from the package name, which isn't a good file name
-  executableName: yogurt
+  executableName: euraika-notetaker
   # added to the extra resources above (unlike files, these merge): the word list for lowercase respelling (scripts/native.mjs; a Mac has its own)
   extraResources:
     - { from: resources/dict, to: dict }
@@ -155,7 +155,7 @@ linux:
     - target: AppImage
       arch: [x64]
   # Electron's app_id/WM_CLASS is desktopName minus .desktop: the installed file must use the same name, and
-  # StartupWMClass follows it. Without this the .desktop says StartupWMClass=Yogurt but the window is "yogurt".
+  # StartupWMClass follows it. Without this the .desktop says StartupWMClass=Euraika-Notetaker but the window is "euraika-notetaker".
   syncDesktopName: true
   # one PNG per hicolor size: KDE's icon lookup ignores 1024x1024, which hicolor's index.theme doesn't declare
   icon: build/icons

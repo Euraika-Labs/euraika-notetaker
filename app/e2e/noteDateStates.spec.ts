@@ -6,8 +6,8 @@ import { join } from 'node:path'
 for (const theme of ['light', 'dark'] as const) for (const status of ['notDetermined', 'denied', 'error', 'granted'] as const) {
   test(`date popover recovers from ${status} (${theme})`, async () => {
     const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-      ...process.env, YOGURT_FAKE: '1', YOGURT_FAKE_CALENDAR: status,
-      YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-date-states-')),
+      ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_FAKE_CALENDAR: status,
+      EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-date-states-')),
     } })
     try {
       const page = await app.firstWindow()
@@ -16,7 +16,7 @@ for (const theme of ['light', 'dark'] as const) for (const status of ['notDeterm
         const fake = (globalThis as any).__fake__
         fake.manyMeetings({ n: 1, clean: true }); fake.calendarEvents([])
       })
-      await page.evaluate(theme => window.yogurt.settings.setTheme(theme), theme)
+      await page.evaluate(theme => window.notetaker.settings.setTheme(theme), theme)
       await page.reload()
       await page.getByTestId('past-note').click()
       await page.getByTestId('note-date').click()

@@ -151,7 +151,7 @@ describe('start cards', () => {
     reading = { micApps: [zoom], events: [] }
     active = meeting()
     await w.tick(); await w.tick()
-    // Finish in Yogurt; Zoom keeps the mic a few seconds longer
+    // Finish in Euraika-Notetaker; Zoom keeps the mic a few seconds longer
     active = null; w.cleared()
     await w.tick(); clock += 5000; await w.tick()
     expect(log.filter((l) => l.startsWith('offer'))).toEqual([])

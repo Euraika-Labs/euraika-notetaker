@@ -76,5 +76,5 @@ it('defaults old and malformed settings off and exposes one translated Settings 
   expect(BETA_FEATURES.filter(f => f.key === 'askAgent')).toHaveLength(1)
   const source = readFileSync(new URL('../src/main/index.ts', import.meta.url), 'utf8')
   expect(source.match(/betaOn\(loadSettings\(settingsFile\), 'askAgent'\)/g)).toHaveLength(1)
-  expect(source).not.toContain('YOGURT_ASK_AGENT')
+  expect(source).not.toContain('EURAIKA_NOTETAKER_ASK_AGENT')
 })

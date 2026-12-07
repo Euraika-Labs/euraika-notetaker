@@ -1,5 +1,5 @@
-// YogurtKit for Android: the app's logic as plain Kotlin (storage, search, sync and its encryption, recording state).
-// Mirrors ios/YogurtKit. Crypto goes through so.yogurt.kit.crypto.Sodium so the same code runs on the JVM
+// EuraikaNotetakerKit for Android: the app's logic as plain Kotlin (storage, search, sync and its encryption, recording state).
+// Mirrors ios/EuraikaNotetakerKit. Crypto goes through net.euraika.notetaker.kit.crypto.Sodium so the same code runs on the JVM
 // (tests, lazysodium-java) and on the phone (lazysodium-android).
 plugins {
     id("org.jetbrains.kotlin.jvm")
@@ -21,5 +21,5 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
     // the iOS fixtures (test vectors) are shared, not copied
-    systemProperty("yogurt.fixtures", rootProject.file("../ios/Fixtures").absolutePath)
+    systemProperty("euraika-notetaker.fixtures", rootProject.file("../ios/Fixtures").absolutePath)
 }

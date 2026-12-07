@@ -5,4 +5,4 @@
 - Search Meetings, Recent Meetings and Upcoming Meetings.
 - Start, stop, pause and resume recording.
 - Ask Euraika-Notetaker across your meetings.
-- @yogurt in Raycast AI.
+- @euraika-notetaker in Raycast AI.

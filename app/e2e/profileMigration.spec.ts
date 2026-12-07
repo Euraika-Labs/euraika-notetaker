@@ -6,8 +6,8 @@ import { join } from 'node:path'
 const main = join(import.meta.dirname, '../out/main/index.js')
 
 async function launch(appData: string) {
-  const env = { ...process.env, YOGURT_APP_DATA: appData, YOGURT_FAKE: '1', YOGURT_BACKGROUND: '1' } as Record<string, string>
-  delete env.YOGURT_USER_DATA
+  const env = { ...process.env, EURAIKA_NOTETAKER_APP_DATA: appData, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_BACKGROUND: '1' } as Record<string, string>
+  delete env.EURAIKA_NOTETAKER_USER_DATA
   return electron.launch({ args: [main], env })
 }
 
@@ -27,7 +27,7 @@ test('@everywhere a new installation uses the Euraika-Notetaker profile', async 
   }
 })
 
-test('@everywhere the first upgrade launch renames an existing Yogurt profile without losing files', async () => {
+test('@everywhere the first upgrade launch renames an existing Euraika-Notetaker profile without losing files', async () => {
   const appData = mkdtempSync(join(tmpdir(), 'euraika-upgrade-profile-'))
   const legacy = join(appData, 'Yogurt'), current = join(appData, 'Euraika-Notetaker')
   mkdirSync(legacy)

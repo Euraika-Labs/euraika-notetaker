@@ -1,13 +1,13 @@
 import type { StartReason } from './startReason'
 
-/** how long a Yogurt an AI app started stays once no AI app is connected */
+/** how long a Euraika-Notetaker an AI app started stays once no AI app is connected */
 export const QUIT_AFTER_MS = 2 * 60_000
 
 /**
- * A Yogurt an AI app started (yogurt-mcp, while Yogurt was closed) only serves that app: no window, no call watching,
+ * A Euraika-Notetaker an AI app started (euraika-notetaker-mcp, while Euraika-Notetaker was closed) only serves that app: no window, no call watching,
  * so no "Take notes?" for a call the person never asked about (#147: Discord, always on the mic, popped up minutes
- * after every quit). The person opening Yogurt (window, tray, Dock) makes it a normal Yogurt from then on.
- * Until then it quits by itself once no AI app has been connected for QUIT_AFTER_MS, so a quit Yogurt doesn't stay
+ * after every quit). The person opening Euraika-Notetaker (window, tray, Dock) makes it a normal Euraika-Notetaker from then on.
+ * Until then it quits by itself once no AI app has been connected for QUIT_AFTER_MS, so a quit Euraika-Notetaker doesn't stay
  * behind in the tray after the AI app is gone. Work in progress (a download, notes being written) is waited for.
  */
 export function createQuietStart(o: { reason: StartReason; quit(): void; busy(): boolean }) {
@@ -35,9 +35,9 @@ export function createQuietStart(o: { reason: StartReason; quit(): void; busy():
     window: () => o.reason === 'user' || o.reason === 'update',
     /** one round of call watching, skipped while quiet */
     detect: async (tick: () => Promise<unknown>) => { if (!quiet) await tick() },
-    /** the person opened Yogurt */
+    /** the person opened Euraika-Notetaker */
     opened: normal,
-    /** Yogurt was started again while running (second-instance): a login start makes it normal too */
+    /** Euraika-Notetaker was started again while running (second-instance): a login start makes it normal too */
     startedAgain: (reason: StartReason) => { if (reason === 'login') normal() },
     /** how many AI apps are connected now */
     clients: (n: number) => { connected = n; arm() },

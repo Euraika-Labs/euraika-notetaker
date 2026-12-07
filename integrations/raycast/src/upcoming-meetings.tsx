@@ -28,7 +28,7 @@ export default function UpcomingMeetings() {
         icon="icon.png"
         title={
           loading
-            ? "Yogurt is reading your calendar."
+            ? "Euraika-Notetaker is reading your calendar."
             : error
               ? "Your calendar is unavailable."
               : "No meetings are coming up today or tomorrow."

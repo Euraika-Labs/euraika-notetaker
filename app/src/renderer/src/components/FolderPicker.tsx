@@ -69,10 +69,10 @@ export function FolderChip({ meetingId, onNew, suggestion: manualSuggestion, row
     let seq = 0
     const load = () => {
       const current = ++seq
-      void window.yogurt.folders.suggestion(meetingId).then(folder => { if (current === seq) setAutomatic(folder) }, () => {})
+      void window.notetaker.folders.suggestion(meetingId).then(folder => { if (current === seq) setAutomatic(folder) }, () => {})
     }
     load()
-    const off = window.yogurt.folders.onChange(load), offMeetings = window.yogurt.meetings.onChange(load)
+    const off = window.notetaker.folders.onChange(load), offMeetings = window.notetaker.meetings.onChange(load)
     return () => { seq++; off(); offMeetings() }
   }, [meetingId])
   const suggestion = manualSuggestion ?? (automatic ? { folder: automatic, dismiss: () => setAutomatic(null) } : undefined)
@@ -125,7 +125,7 @@ export function FolderChip({ meetingId, onNew, suggestion: manualSuggestion, row
     if (!proposed || adding || held) return
     const focus = focusAfterSuggestion()
     setAdding(true); setTransition({ folder: proposed, phase: 'saving' })
-    try { await window.yogurt.folders.dismissSuggestion(meetingId); setTransition({ folder: proposed, phase: 'dismissed' }); clearSuggestion(focus) }
+    try { await window.notetaker.folders.dismissSuggestion(meetingId); setTransition({ folder: proposed, phase: 'dismissed' }); clearSuggestion(focus) }
     catch { setTransition(null); toasts.add({ title: t("Euraika-Notetaker couldn't make that change. Try again.") }) }
     finally { setAdding(false) }
   }
@@ -136,9 +136,9 @@ export function FolderChip({ meetingId, onNew, suggestion: manualSuggestion, row
     setTransition({ folder: proposed, phase: 'saving' })
     setAdding(true); toasts.close(`folder-suggestion-${meetingId}`)
     try {
-      await window.yogurt.folders.add(folderId, meetingId)
+      await window.notetaker.folders.add(folderId, meetingId)
       // The folder may have disappeared since the proposal; never show a silent no-op as accepted.
-      if (!(await window.yogurt.folders.of(meetingId)).some((folder) => folder.id === folderId)) throw new Error('Folder not added')
+      if (!(await window.notetaker.folders.of(meetingId)).some((folder) => folder.id === folderId)) throw new Error('Folder not added')
       setTransition({ folder: proposed, phase: 'accepted' }); clearSuggestion(focus)
     } catch {
       setTransition(null)

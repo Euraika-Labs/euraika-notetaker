@@ -16,7 +16,7 @@ export function MicToggle({ id, state, paused, pill }: { id: string; state?: Mic
     'aria-busy': pending,
     disabled: paused || pending || state === 'unconfirmed',
     onClick: (event: MouseEvent<HTMLButtonElement>) => {
-      if (!pending && event.detail <= 1) void window.yogurt.meetings.setMicMuted(id, !off)
+      if (!pending && event.detail <= 1) void window.notetaker.meetings.setMicMuted(id, !off)
     },
     onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => {
       if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault()

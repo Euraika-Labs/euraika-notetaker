@@ -44,7 +44,7 @@ beforeEach(async () => {
   card = { id: 'meeting', title: 'Planning', state: 'recording', startedAt: 0, attendees: [] } as unknown as MeetingCard
   cards.mockImplementation(async () => [{ ...card }])
   setPaused.mockImplementation(async (_id, paused) => { card = { ...card, paused: paused || undefined }; changed(); return true })
-  vi.stubGlobal('window', { yogurt: { meetings: { cards, setPaused, get: async () => card, onChange: (fn: () => void) => { changed = fn; return vi.fn() } }, folders: { onChange: () => vi.fn() } } })
+  vi.stubGlobal('window', { notetaker: { meetings: { cards, setPaused, get: async () => card, onChange: (fn: () => void) => { changed = fn; return vi.fn() } }, folders: { onChange: () => vi.fn() } } })
   render(); await settle(); render()
 })
 afterEach(() => { hooks.effects.forEach(e => e.cleanup?.()); vi.useRealTimers(); vi.unstubAllGlobals(); setLanguage('en') })

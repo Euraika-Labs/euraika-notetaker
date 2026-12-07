@@ -35,10 +35,10 @@ export function useGranolaImport() {
     let sequence = 0
     const refresh = () => {
       const token = ++sequence
-      void window.yogurt.granola.status().then(s => { if (token === sequence) setStatus(s) }, () => { if (token === sequence) setError(t("Couldn't load this content.")) })
+      void window.notetaker.granola.status().then(s => { if (token === sequence) setStatus(s) }, () => { if (token === sequence) setError(t("Couldn't load this content.")) })
     }
     refresh()
-    const off = window.yogurt.granola.onChange(refresh)
+    const off = window.notetaker.granola.onChange(refresh)
     return () => { sequence++; off() }
   }, [attempt])
   const busy = pending || !status || status.phase !== 'idle'
@@ -52,13 +52,13 @@ export function useGranolaImport() {
     if (!files?.length || busy) return
     const chosen = files[0]
     if (files.length !== 1 || !/\.csv$/i.test(chosen.name) || chosen.size > GRANOLA_CSV_BYTES) { setError(t('Choose a CSV file under 128 MB.')); return }
-    void act(async () => { await window.yogurt.granola.importCsv(await chosen.text()) })
+    void act(async () => { await window.notetaker.granola.importCsv(await chosen.text()) })
   }
   const input = <input ref={file} type="file" accept=".csv,text/csv" hidden onChange={e => { pick(e.target.files); e.target.value = '' }} />
   const find = () => act(async () => {
     const value = key.trim()
     setKey('')
-    await window.yogurt.granola.list(value || undefined)
+    await window.notetaker.granola.list(value || undefined)
   })
   return { status, error, retryStatus: () => { setError(''); setAttempt(n => n + 1) }, clearError: () => setError(''), busy, act, pick, input, choose: () => file.current?.click(), key, setKey, find }
 }
@@ -127,8 +127,8 @@ function GranolaMethods() {
   const submit = () => {
     if (!status) retryStatus()
     else if (method === 'csv') choose()
-    else if (method === 'key') { if (found) void act(() => window.yogurt.granola.importApi()); else void find() }
-    else void act(() => status.connected ? window.yogurt.granola.importConnected() : window.yogurt.granola.connect(true))
+    else if (method === 'key') { if (found) void act(() => window.notetaker.granola.importApi()); else void find() }
+    else void act(() => status.connected ? window.notetaker.granola.importConnected() : window.notetaker.granola.connect(true))
   }
   return <div className="granola-methods granola-drop" data-drag={drag}
     onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = busy || method !== 'csv' ? 'none' : 'copy'; setDrag(!busy && method === 'csv') }}
@@ -145,10 +145,10 @@ function GranolaMethods() {
         <input type="password" className="settings-name-field" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" spellCheck={false} disabled={busy} />
       </label>}
       <div className="settings-backup-actions">
-        {active ? <button type="button" className="workspace-button" onClick={() => void (status.phase === 'connecting' ? window.yogurt.granola.cancelConnect() : window.yogurt.granola.cancel())}>{t('Cancel')}</button>
+        {active ? <button type="button" className="workspace-button" onClick={() => void (status.phase === 'connecting' ? window.notetaker.granola.cancelConnect() : window.notetaker.granola.cancel())}>{t('Cancel')}</button>
           : <button className="workspace-button" disabled={status ? busy || (method === 'key' && !status.hasKey && !key.trim()) : !error}>{label}</button>}
-        {!active && method === 'connect' && status?.connected && <button type="button" className="ghost-btn" disabled={busy} onClick={() => void act(() => window.yogurt.granola.disconnect())}>{t('Disconnect')}</button>}
-        {!active && method === 'key' && status?.hasKey && <button type="button" className="ghost-btn" disabled={busy} aria-label={t('Remove {name}', { name: t('API key') })} onClick={() => void act(() => window.yogurt.granola.remove())}>{t('Remove')}</button>}
+        {!active && method === 'connect' && status?.connected && <button type="button" className="ghost-btn" disabled={busy} onClick={() => void act(() => window.notetaker.granola.disconnect())}>{t('Disconnect')}</button>}
+        {!active && method === 'key' && status?.hasKey && <button type="button" className="ghost-btn" disabled={busy} aria-label={t('Remove {name}', { name: t('API key') })} onClick={() => void act(() => window.notetaker.granola.remove())}>{t('Remove')}</button>}
       </div>
     </form>
   </div>

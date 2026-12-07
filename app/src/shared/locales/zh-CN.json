@@ -916,5 +916,16 @@
   "These meetings do not have summaries yet.": "这些会议还没有摘要。",
   "There are too many meetings in this period. Try a shorter period.": "这段时间的会议太多。请尝试更短的时间范围。",
   "Improved Ask": "改进版 Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "我们正在打造更好的 Ask，通过工具调用搜索你的会议，并在回答时显示每一步，所有操作都在这台电脑上完成。目前仍处于测试阶段，很快将向所有人开放。开启即可抢先体验。"
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "我们正在打造更好的 Ask，通过工具调用搜索你的会议，并在回答时显示每一步，所有操作都在这台电脑上完成。目前仍处于测试阶段，很快将向所有人开放。开启即可抢先体验。",
+  "Keep meetings in Nowledge Mem": "在 Nowledge Mem 中保留会议",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "每份转录及其笔记也会发送到你的 Nowledge Mem 应用所用的 Nowledge Mem 服务器。",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "无法连接 Nowledge Mem。将在一分钟后重试。",
+  "Each folder gets a Space of its own.": "每个文件夹都有自己的 Space。",
+  "Pick one or type a new name; it's made when needed.": "选择一个，或输入新名称；需要时会自动创建。",
+  "Space for meetings in no folder": "不在文件夹中的会议所用的 Space",
+  "Send earlier meetings": "发送以前的会议",
+  "Send": "发送",
+  "Sending {done} of {total}…": "正在发送第 {done} 个，共 {total} 个…",
+  "Sending…": "正在发送…",
+  "Earlier meetings sent.": "以前的会议已发送。"
 }

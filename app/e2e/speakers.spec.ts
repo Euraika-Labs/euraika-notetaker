@@ -5,14 +5,14 @@ import { join } from 'node:path'
 
 /**
  * Who said what, after the meeting: voices told apart before the summary (voices/, here the fake stand-in
- * YOGURT_FAKE_VOICES).
+ * EURAIKA_NOTETAKER_FAKE_VOICES).
  */
 const main = join(import.meta.dirname, '../out/main/index.js')
 const zoom = { bundleId: 'us.zoom.xos', name: 'zoom.us' }
 
 async function launch(env: Record<string, string> = {}) {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, ...env } })
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, ...env } })
   const page = await app.firstWindow()
   await expect(page.getByTestId('home')).toBeVisible()
   return { app, page }
@@ -39,7 +39,7 @@ async function finished(app: ElectronApplication, page: Page) {
 }
 
 test('once the meeting is over its voices are told apart, and the turns get Speaker 1 and 2', async () => {
-  const { app, page } = await launch({ YOGURT_FAKE_AX: 'denied', YOGURT_FAKE_VOICES: '1' })
+  const { app, page } = await launch({ EURAIKA_NOTETAKER_FAKE_AX: 'denied', EURAIKA_NOTETAKER_FAKE_VOICES: '1' })
   try {
     await finished(app, page)
     await page.getByTestId('note-transcript-toggle').click()
@@ -49,7 +49,7 @@ test('once the meeting is over its voices are told apart, and the turns get Spea
 })
 
 test('without the voices, a meeting whose call app named no one stays Them', async () => {
-  const { app, page } = await launch({ YOGURT_FAKE_AX: 'denied' })
+  const { app, page } = await launch({ EURAIKA_NOTETAKER_FAKE_AX: 'denied' })
   try {
     await finished(app, page)
     await page.getByTestId('note-transcript-toggle').click()
@@ -59,7 +59,7 @@ test('without the voices, a meeting whose call app named no one stays Them', asy
 })
 
 test('the mic\'s own turns are always You, and no name can be clicked to change it', async () => {
-  const { app, page } = await launch({ YOGURT_FAKE_AX: 'denied' })
+  const { app, page } = await launch({ EURAIKA_NOTETAKER_FAKE_AX: 'denied' })
   try {
     await finished(app, page)
     await page.getByTestId('note-transcript-toggle').click()

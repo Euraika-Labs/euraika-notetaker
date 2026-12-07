@@ -12,7 +12,7 @@ let dir: string
 afterEach(() => { rmSync(dir, { recursive: true, force: true }); handlers.clear() })
 
 it('defaults to detection on, persists off across launches and only signals successful changes', () => {
-  dir = mkdtempSync(join(tmpdir(), 'yogurt-prefs-'))
+  dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-prefs-'))
   const file = join(dir, 'settings.json')
   const deps = { file, permissions: {} as Parameters<typeof hookPreferences>[0]['permissions'], ask: false,
     setLogin: vi.fn(), setTrayVisible: vi.fn(), setShowNextMeeting: vi.fn(), setDockVisible: vi.fn(),
@@ -35,7 +35,7 @@ it('defaults to detection on, persists off across launches and only signals succ
 })
 
 it('migrates the boolean, validates timing values and keeps the old settings API working', () => {
-  dir = mkdtempSync(join(tmpdir(), 'yogurt-prefs-'))
+  dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-prefs-'))
   const file = join(dir, 'settings.json')
   const deps = { file, permissions: {} as Parameters<typeof hookPreferences>[0]['permissions'], ask: false,
     setLogin: vi.fn(), setTrayVisible: vi.fn(), setShowNextMeeting: vi.fn(), setDockVisible: vi.fn(),

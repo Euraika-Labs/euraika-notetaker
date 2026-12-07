@@ -24,7 +24,7 @@ const attendees = [{ name: 'Attendee One', email: 'one@zeta.example' }, { name: 
 const meeting = { id: 'note', attendees, startedAt: 1, ownEmail: 'self@zeta.example' } as Meeting
 function setup(m: Meeting = meeting) {
   const renameAttendee = vi.fn().mockResolvedValue(true), changeAttendee = vi.fn().mockResolvedValue(true)
-  vi.stubGlobal('window', { yogurt: { meetings: { renameAttendee, changeAttendee } } })
+  vi.stubGlobal('window', { notetaker: { meetings: { renameAttendee, changeAttendee } } })
   hooks.values = [false, 'Self']; hooks.index = 0
   const root = People({ m }) as any
   const element = root.props.children[1]

@@ -31,7 +31,7 @@ describe('stepText: what an answer that has not started says it is doing', () =>
 })
 
 
-it('shuffles every yogurt word once, without repeats at a bag boundary', () => {
+it('shuffles every euraika-notetaker word once, without repeats at a bag boundary', () => {
   expect(THINKING_WORDS).toHaveLength(16)
   const next = thinkingWords(() => .3)
   const words = Array.from({ length: 48 }, () => next())

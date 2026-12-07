@@ -992,5 +992,16 @@
   "These meetings do not have summaries yet.": "Aceste întâlniri nu au încă rezumate.",
   "There are too many meetings in this period. Try a shorter period.": "Sunt prea multe întâlniri în această perioadă. Încercați o perioadă mai scurtă.",
   "Improved Ask": "Ask îmbunătățit",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Construim un Ask mai bun, care folosește apeluri de instrumente pentru a căuta în întâlnirile tale și arată fiecare pas în timp ce răspunde, totul pe acest computer. Este încă în versiune beta și va fi disponibil în curând pentru toată lumea. Activează-l pentru acces anticipat."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Construim un Ask mai bun, care folosește apeluri de instrumente pentru a căuta în întâlnirile tale și arată fiecare pas în timp ce răspunde, totul pe acest computer. Este încă în versiune beta și va fi disponibil în curând pentru toată lumea. Activează-l pentru acces anticipat.",
+  "Keep meetings in Nowledge Mem": "Păstrează ședințele în Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Fiecare transcriere și notițele ei ajung și pe serverul Nowledge Mem folosit de aplicația ta Nowledge Mem.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem nu poate fi accesat. Se reîncearcă peste un minut.",
+  "Each folder gets a Space of its own.": "Fiecare dosar primește propriul Space.",
+  "Pick one or type a new name; it's made when needed.": "Alege unul sau scrie un nume nou; va fi creat când e nevoie.",
+  "Space for meetings in no folder": "Space pentru ședințele fără dosar",
+  "Send earlier meetings": "Trimite ședințele anterioare",
+  "Send": "Trimite",
+  "Sending {done} of {total}…": "Se trimit {done} din {total}…",
+  "Sending…": "Se trimite…",
+  "Earlier meetings sent.": "Ședințele anterioare au fost trimise."
 }

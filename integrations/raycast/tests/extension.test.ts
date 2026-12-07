@@ -4,7 +4,7 @@ import { readFile, rm, stat } from "node:fs/promises";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
-import { createCaller, callYogurt } from "../src/lib/mcp";
+import { createCaller, callEuraikaNotetaker } from "../src/lib/mcp";
 import {
   api,
   meetingsApi,
@@ -28,7 +28,7 @@ import stopTool, {
 
 process.env.NODE_ENV = "test";
 const stub = resolve("tests/stub-mcp.mjs");
-const directory = mkdtempSync(join(tmpdir(), "yogurt-raycast-tests-"));
+const directory = mkdtempSync(join(tmpdir(), "euraika-notetaker-raycast-tests-"));
 let sequence = 0;
 const logs: string[] = [];
 function fixture(
@@ -77,7 +77,7 @@ after(async () => {
 });
 
 test("tests cannot accidentally spawn the real helper", async () => {
-  await assert.rejects(callYogurt("list_meetings"), /must provide a stub/);
+  await assert.rejects(callEuraikaNotetaker("list_meetings"), /must provide a stub/);
 });
 
 test("Search Meetings maps meeting_id and fetches the selected detail", async () => {

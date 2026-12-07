@@ -916,5 +916,16 @@
   "These meetings do not have summaries yet.": "이 회의들은 아직 요약이 없어요.",
   "There are too many meetings in this period. Try a shorter period.": "이 기간에 회의가 너무 많아요. 더 짧은 기간을 선택해 주세요.",
   "Improved Ask": "개선된 Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "도구 호출로 회의를 검색하고 답변하는 각 단계를 보여 주는 더 나은 Ask를 만들고 있어요. 모든 작업은 이 컴퓨터에서 이루어져요. 아직 베타 버전이며 곧 모두에게 제공될 예정이에요. 미리 사용하려면 켜 주세요."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "도구 호출로 회의를 검색하고 답변하는 각 단계를 보여 주는 더 나은 Ask를 만들고 있어요. 모든 작업은 이 컴퓨터에서 이루어져요. 아직 베타 버전이며 곧 모두에게 제공될 예정이에요. 미리 사용하려면 켜 주세요.",
+  "Keep meetings in Nowledge Mem": "회의를 Nowledge Mem에 보관",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "각 전사본과 메모는 Nowledge Mem 앱이 사용하는 Nowledge Mem 서버로도 전송됩니다.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem에 연결할 수 없습니다. 1분 후에 다시 시도합니다.",
+  "Each folder gets a Space of its own.": "폴더마다 별도의 Space가 만들어집니다.",
+  "Pick one or type a new name; it's made when needed.": "하나를 고르거나 새 이름을 입력하세요. 필요할 때 만들어집니다.",
+  "Space for meetings in no folder": "폴더에 없는 회의의 Space",
+  "Send earlier meetings": "이전 회의 보내기",
+  "Send": "보내기",
+  "Sending {done} of {total}…": "{total}개 중 {done}개 보내는 중…",
+  "Sending…": "보내는 중…",
+  "Earlier meetings sent.": "이전 회의를 보냈습니다."
 }

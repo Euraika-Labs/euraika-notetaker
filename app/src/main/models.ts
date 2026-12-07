@@ -1,4 +1,4 @@
-import type { Catalog } from '@yogurt/picker'
+import type { Catalog } from '@euraika-notetaker/picker'
 import { lstatSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import type { LocalModel, ModelInventory, RemoveModelResult } from '../shared/models'

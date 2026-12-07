@@ -1,11 +1,11 @@
-import type { Hardware } from '@yogurt/picker'
+import type { Hardware } from '@euraika-notetaker/picker'
 import { t } from '../shared/i18n'
 
 /**
  * Everything runs on this computer: there is no cloud to fall back on. When no notes model runs well enough here,
  * setup stops with these words instead of downloading anything. A Mac keeps its words and its rule (the picker's).
  * Windows and Linux without graphics the engines can use run whisper on the processor: two voices, live, need at least
- * 4 cores (whisper's 4 threads; with fewer cores than threads it slowed 5 to 200 times). Fewer, and Yogurt says so
+ * 4 cores (whisper's 4 threads; with fewer cores than threads it slowed 5 to 200 times). Fewer, and Euraika-Notetaker says so
  * before downloading anything. That is only a quick first look: the speed check (setup.ts) then times the speech models.
  */
 export const MIN_CPU_CORES = 4

@@ -49,7 +49,7 @@ it('renders a focusable but unavailable menu item with a separate accessible des
       expect(item).toContain('aria-description=')
       expect(item).not.toMatch(/\sdisabled=/)
       expect(item).not.toContain('tabindex="-1"')
-      if (locale.id !== 'en') expect(generation.reason).not.toMatch(/^(Available after recording|Writing the summary|Waiting for Yogurt AI to download)$/)
+      if (locale.id !== 'en') expect(generation.reason).not.toMatch(/^(Available after recording|Writing the summary|Waiting for Euraika-Notetaker AI to download)$/)
     }
   }
 })

@@ -1011,5 +1011,16 @@
   "These meetings do not have summaries yet.": "Ці зустрічі ще не мають підсумків.",
   "There are too many meetings in this period. Try a shorter period.": "У цьому періоді забагато зустрічей. Спробуйте коротший період.",
   "Improved Ask": "Покращений Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Ми створюємо кращий Ask, який використовує виклики інструментів для пошуку у ваших зустрічах і показує кожен крок під час відповіді, усе на цьому комп’ютері. Він ще у бета-версії та незабаром стане доступним усім. Увімкніть його для раннього доступу."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Ми створюємо кращий Ask, який використовує виклики інструментів для пошуку у ваших зустрічах і показує кожен крок під час відповіді, усе на цьому комп’ютері. Він ще у бета-версії та незабаром стане доступним усім. Увімкніть його для раннього доступу.",
+  "Keep meetings in Nowledge Mem": "Зберігати зустрічі в Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Кожна розшифровка та її нотатки також надсилаються на сервер Nowledge Mem, який використовує ваш застосунок Nowledge Mem.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Не вдалося підключитися до Nowledge Mem. Повторна спроба за хвилину.",
+  "Each folder gets a Space of its own.": "Кожна папка отримує власний Space.",
+  "Pick one or type a new name; it's made when needed.": "Виберіть наявний або введіть нову назву — його буде створено за потреби.",
+  "Space for meetings in no folder": "Space для зустрічей без папки",
+  "Send earlier meetings": "Надіслати попередні зустрічі",
+  "Send": "Надіслати",
+  "Sending {done} of {total}…": "Надсилання: {done} з {total}…",
+  "Sending…": "Надсилання…",
+  "Earlier meetings sent.": "Попередні зустрічі надіслано."
 }

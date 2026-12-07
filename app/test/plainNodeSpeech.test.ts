@@ -12,7 +12,7 @@ import { expect, it } from 'vitest'
 const LOADED_BY_SMOKE = ['src/main/asr/server.ts', 'src/main/asr/speedCheck.ts', 'src/main/asr/transcribe.ts', 'src/main/asr/parakeet.ts', '../packages/picker/src/asr.ts']
 
 it.each(LOADED_BY_SMOKE)('%s loads in plain Node, as the release smoke tests load it', (file) => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-plain-node-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-plain-node-'))
   try {
     const script = join(dir, 'load.mjs')
     writeFileSync(script, `import { registerHooks } from 'node:module'

@@ -5,14 +5,14 @@ import type { WidgetLayout } from '../shared/widgetMorph'
 import { contextBridge, ipcRenderer } from 'electron'
 import { capabilities, platformOf } from '../shared/platform'
 import { phoneCompanionOn, type CompanionStatus } from '../shared/companion'
-import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, SetupState, UpdateStatus, WidgetView, YogurtApi } from '../shared/types'
+import type { AutoExportState, NowledgeState,ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, SetupState, UpdateStatus, WidgetView, EuraikaNotetakerApi } from '../shared/types'
 
-const api: YogurtApi = {
+const api: EuraikaNotetakerApi = {
   reportRendererError: report => ipcRenderer.send('renderer:error', report),
   platform: process.platform,
   os: platformOf(process.platform, process.env),
   capabilities: capabilities(platformOf(process.platform, process.env)),
-  fake: process.env.YOGURT_FAKE === '1',
+  fake: process.env.EURAIKA_NOTETAKER_FAKE === '1',
   phone: phoneCompanionOn(process.env),
   models: {
     list: () => ipcRenderer.invoke('models:list'),
@@ -276,6 +276,15 @@ const api: YogurtApi = {
     onState: (fn) => { const f = (_e: unknown, s: AutoExportState) => fn(s); ipcRenderer.on('auto-export:state', f); return () => { ipcRenderer.off('auto-export:state', f) } },
     onProgress: (fn) => { const f = (_e: unknown, p: { done: number; total: number }) => fn(p); ipcRenderer.on('auto-export:progress', f); return () => { ipcRenderer.off('auto-export:progress', f) } },
   },
+  nowledge: {
+    get: () => ipcRenderer.invoke('nowledge:get'),
+    set: (on) => ipcRenderer.invoke('nowledge:set', on),
+    space: (name) => ipcRenderer.invoke('nowledge:space', name),
+    spaces: () => ipcRenderer.invoke('nowledge:spaces'),
+    earlier: (send) => ipcRenderer.invoke('nowledge:earlier', send),
+    onState: (fn) => { const f = (_e: unknown, s: NowledgeState) => fn(s); ipcRenderer.on('nowledge:state', f); return () => { ipcRenderer.off('nowledge:state', f) } },
+    onProgress: (fn) => { const f = (_e: unknown, p: { done: number; total: number }) => fn(p); ipcRenderer.on('nowledge:progress', f); return () => { ipcRenderer.off('nowledge:progress', f) } },
+  },
   granola: {
     connect: importAfterSignIn => ipcRenderer.invoke('granola:connect', importAfterSignIn),
     disconnect: () => ipcRenderer.invoke('granola:disconnect'),
@@ -362,4 +371,4 @@ const api: YogurtApi = {
     },
   },
 }
-contextBridge.exposeInMainWorld('yogurt', api)
+contextBridge.exposeInMainWorld('notetaker', api)

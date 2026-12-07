@@ -29,7 +29,7 @@ vi.mock('electron', () => ({
 vi.mock('../src/main/float', async (real) => ({ ...(await real<typeof import('../src/main/float')>()), floatOverFullScreen: vi.fn() }))
 let prompts: ReturnType<typeof import('../src/main/prompts').createPrompts>
 beforeEach(async () => {
-  vi.stubEnv('YOGURT_BACKGROUND', '0'); vi.resetModules()
+  vi.stubEnv('EURAIKA_NOTETAKER_BACKGROUND', '0'); vi.resetModules()
   state.windows.length = 0; state.notices.length = 0; state.handlers.clear(); state.theme.clear(); state.dark = false
   const { createPrompts } = await import('../src/main/prompts')
   prompts = createPrompts({ windowVisible:()=>true,takeNotes:vi.fn(),stop:vi.fn(),dismissed:vi.fn(),keepGoing:vi.fn(),dismissStop:vi.fn(),open:vi.fn()})

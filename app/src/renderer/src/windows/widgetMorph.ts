@@ -26,15 +26,15 @@ export function useWidgetMorph(card: React.RefObject<HTMLDivElement | null>, war
     if (!el) return
     const { x, y, width, height } = el.getBoundingClientRect()
     surface.current = { x, y, width, height, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) }
-    window.yogurt.widget.surface(surface.current)
+    window.notetaker.widget.surface(surface.current)
   }
 
   useEffect(() => {
     let initial = true
-    const off = window.yogurt.widget.onLayout(next => { initial = false; setLayout(next) })
-    void window.yogurt.widget.layout().then(next => { if (initial) setLayout(next) })
-    const offPointer = window.yogurt.widget.onPointer(p => { pointer.current = p; wake.current() })
-    const offReset = window.yogurt.widget.onReset(() => {
+    const off = window.notetaker.widget.onLayout(next => { initial = false; setLayout(next) })
+    void window.notetaker.widget.layout().then(next => { if (initial) setLayout(next) })
+    const offPointer = window.notetaker.widget.onPointer(p => { pointer.current = p; wake.current() })
+    const offReset = window.notetaker.widget.onReset(() => {
       keyboardFocus.current = false
       intent.open = false; intent.over = false; intent.pressed = false; intent.due = null
       setOpen(false); wake.current()
@@ -65,7 +65,7 @@ export function useWidgetMorph(card: React.RefObject<HTMLDivElement | null>, war
       if (!open) {
         row.fitted(measured)
         collapsedWidth.current = box.width
-        if (!intent.pressed && box.width !== layout.pill.width) window.yogurt.widget.size(box.width, 42)
+        if (!intent.pressed && box.width !== layout.pill.width) window.notetaker.widget.size(box.width, 42)
       }
       publishSurface()
       // Flush the first fitted box before enabling transitions.
@@ -113,12 +113,12 @@ export function useWidgetMorph(card: React.RefObject<HTMLDivElement | null>, war
       wake.current()
       if (surface.current) publishSurface()
     },
-    press: () => { intent.press(); window.yogurt.widget.pressed(true); wake.current() },
+    press: () => { intent.press(); window.notetaker.widget.pressed(true); wake.current() },
     release: (dragged: boolean) => {
       if (!intent.pressed) return
       intent.release(performance.now(), dragged)
-      window.yogurt.widget.pressed(false)
-      if (!intent.open && collapsedWidth.current) window.yogurt.widget.size(collapsedWidth.current, 42)
+      window.notetaker.widget.pressed(false)
+      if (!intent.open && collapsedWidth.current) window.notetaker.widget.size(collapsedWidth.current, 42)
       wake.current()
     },
   }

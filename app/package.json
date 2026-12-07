@@ -1,6 +1,6 @@
 {
-  "name": "@yogurt/app",
-  "version": "0.3.107",
+  "name": "@euraika-notetaker/app",
+  "version": "0.3.108",
   "private": true,
   "type": "module",
   "main": "out/main/index.js",
@@ -43,7 +43,7 @@
     "@types/yauzl": "3.4.0",
     "@types/yazl": "3.3.1",
     "@vitejs/plugin-react": "6.1.2",
-    "@yogurt/picker": "workspace:^",
+    "@euraika-notetaker/picker": "workspace:^",
     "electron": "44.9.1",
     "electron-builder": "26.17.0",
     "electron-vite": "6.0.0",

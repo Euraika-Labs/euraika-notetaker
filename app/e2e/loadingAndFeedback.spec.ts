@@ -7,7 +7,7 @@ import { join } from 'node:path'
 
 async function launch() {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-feedback-')),
+    ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-feedback-')),
   } })
   const page = await app.firstWindow()
   await expect(page.getByTestId('home')).toBeVisible()
@@ -45,7 +45,7 @@ test('first reads have skeletons; a loaded transcript stays mounted across tabs'
     await expect(page.getByTestId('chat-loading')).toBeVisible()
     await expect(page.getByTestId('chat-loading')).toHaveCount(0)
     await expect(page.getByTestId('chat-recent-list')).toHaveCount(0)
-    await page.evaluate(id => window.yogurt.nav.go(`/note/${id}`), id)
+    await page.evaluate(id => window.notetaker.nav.go(`/note/${id}`), id)
     await expect(page.getByTestId('note-loading')).toBeVisible()
     // Like the real note, the header pads under the toolbar, so its title row must sit below it.
     expect((await page.locator('.loading-note .note-title-type').boundingBox())!.y).toBeGreaterThan((await page.locator('.workspace-toolbar').boundingBox())!.height)
@@ -70,15 +70,15 @@ test('the same Undo toast clears docked controls across pages and stays reachabl
   try {
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find(w => !w.isDestroyed())!.setSize(1280, 900))
     const ids = await app.evaluate(() => [(globalThis as any).__fake__.bigMeeting(4), (globalThis as any).__fake__.bigMeeting(6)])
-    const thread = await page.evaluate(() => window.yogurt.conversations.ask(null, 'What was discussed?'))
-    const openThread = () => page.evaluate(id => window.yogurt.nav.go(`/chat/${id}`), thread)
+    const thread = await page.evaluate(() => window.notetaker.conversations.ask(null, 'What was discussed?'))
+    const openThread = () => page.evaluate(id => window.notetaker.nav.go(`/chat/${id}`), thread)
     await openThread()
     await expect(page.getByTestId('chat-page-turn').first()).toBeVisible()
     const threadComposer = '.ask-full-thread .ask-composer'
     const beforeToast = await page.locator(threadComposer).boundingBox()
     // Use the same public UI action so the real Undo toast and timer are exercised.
     await page.getByTestId('nav-home').click()
-    await page.evaluate(id => window.yogurt.meetings.rename(id, 'Toast test removal'), ids[1])
+    await page.evaluate(id => window.notetaker.meetings.rename(id, 'Toast test removal'), ids[1])
     const removal = page.locator('.native-meeting-row').filter({ hasText: 'Toast test removal' })
     await removal.hover()
     await removal.getByTestId('past-note-more').click()
@@ -102,7 +102,7 @@ test('the same Undo toast clears docked controls across pages and stays reachabl
     await expect(page.getByTestId('chat-page-turn').first()).toBeVisible()
     await expectPosition(threadComposer)
     expect(await page.locator(threadComposer).boundingBox()).toEqual(beforeToast)
-    await page.evaluate(() => window.yogurt.nav.go('/settings'))
+    await page.evaluate(() => window.notetaker.nav.go('/settings'))
     await expect(page.locator('.settings-screen')).toBeVisible()
     await expectPosition()
     await page.getByTestId('settings-back').click()
@@ -111,10 +111,10 @@ test('the same Undo toast clears docked controls across pages and stays reachabl
     await expect(page.getByTestId('sidebar-expand')).toBeVisible()
     await expectPosition(threadComposer)
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.evaluate(() => window.yogurt.nav.go('/trash'))
+    await page.evaluate(() => window.notetaker.nav.go('/trash'))
     await expect(page.getByTestId('trash-page')).toBeVisible()
     await expectPosition()
-    await page.evaluate(id => window.yogurt.nav.go(`/note/${id}`), ids[0])
+    await page.evaluate(id => window.notetaker.nav.go(`/note/${id}`), ids[0])
     await expect(page.getByTestId('chat-open')).toBeVisible()
     await expectPosition('.note-footer')
     await toast.hover()

@@ -1,13 +1,13 @@
-# yogurt-mcp
+# euraika-notetaker-mcp
 
 One command that starts the MCP server of [Euraika-Notetaker](https://www.euraika-labs.net), the free meeting notes app that runs on your own computer. With it, an AI app such as Claude, Cursor or Hermes can search and read your meetings, notes and transcripts.
 
 ```json
 {
   "mcpServers": {
-    "yogurt": {
+    "euraika-notetaker": {
       "command": "npx",
-      "args": ["-y", "yogurt-mcp"]
+      "args": ["-y", "euraika-notetaker-mcp"]
     }
   }
 }
@@ -21,7 +21,7 @@ One command that starts the MCP server of [Euraika-Notetaker](https://www.euraik
 
 ## What it does
 
-The MCP server is inside Euraika-Notetaker. The app ships a small helper, `yogurt-mcp`, that passes messages between an AI app and Euraika-Notetaker, and opens it in the background when it's closed. This package finds that helper and starts it, with input and output handed straight through. It is the same as pasting the helper's path from the app's Settings into your AI app, without the path.
+The MCP server is inside Euraika-Notetaker. The app ships a small helper, `euraika-notetaker-mcp`, that passes messages between an AI app and Euraika-Notetaker, and opens it in the background when it's closed. This package finds that helper and starts it, with input and output handed straight through. It is the same as pasting the helper's path from the app's Settings into your AI app, without the path.
 
 It looks here:
 
@@ -29,9 +29,9 @@ It looks here:
 | --- | --- |
 | Mac | `/Applications/Euraika-Notetaker.app`, then `~/Applications/Euraika-Notetaker.app`, with legacy Yogurt locations as fallback |
 | Windows | where Euraika-Notetaker was installed (it notes this in `%APPDATA%\Euraika-Notetaker`, or `%APPDATA%\Yogurt` until migration), then `%LOCALAPPDATA%\Programs\Euraika-Notetaker`, with legacy Yogurt locations as fallback |
-| Linux | `~/.config/Euraika-Notetaker/bin/yogurt-mcp`, with `~/.config/Yogurt/bin/yogurt-mcp` used until the app renames an existing profile |
+| Linux | `~/.config/Euraika-Notetaker/bin/euraika-notetaker-mcp`, with `~/.config/Yogurt/bin/` (either helper name) used until the app renames an existing profile |
 
-Set `YOGURT_MCP_HELPER` to the helper's full path to use another copy.
+Set `EURAIKA_NOTETAKER_MCP_HELPER` to the helper's full path to use another copy.
 
 ## Without Euraika-Notetaker
 

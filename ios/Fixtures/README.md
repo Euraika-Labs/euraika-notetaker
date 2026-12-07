@@ -1,7 +1,7 @@
 # Crypto test vectors
 
 Shared by the desktop tests (`app/test/companionCpace.test.ts`, `app/test/companionNoise.test.ts`) and the
-YogurtKit Swift tests, so both sides are checked against the same published values.
+EuraikaNotetakerKit Swift tests, so both sides are checked against the same published values.
 
 ## noise-kk-vectors.json
 

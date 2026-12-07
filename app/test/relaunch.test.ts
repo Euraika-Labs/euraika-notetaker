@@ -10,8 +10,8 @@ it('leaves development and non-Mac relaunches to Electron', () => {
 })
 
 it('Linux starts the AppImage itself again: its mount goes away when Euraika-Notetaker quits', () => {
-  expect(relaunchOptions('linux', true, '/tmp/.mount_abc/yogurt', '/home/sam/Euraika-Notetaker.AppImage')).toEqual({ execPath: '/home/sam/Euraika-Notetaker.AppImage' })
-  expect(relaunchOptions('linux', true, '/usr/bin/yogurt')).toBeUndefined()
+  expect(relaunchOptions('linux', true, '/tmp/.mount_abc/euraika-notetaker', '/home/sam/Euraika-Notetaker.AppImage')).toEqual({ execPath: '/home/sam/Euraika-Notetaker.AppImage' })
+  expect(relaunchOptions('linux', true, '/usr/bin/euraika-notetaker')).toBeUndefined()
 })
 
 it('a relaunch forgets the library path that points into the AppImage mount it takes with it', () => {

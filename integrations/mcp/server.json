@@ -13,7 +13,7 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "yogurt-mcp",
+      "identifier": "euraika-notetaker-mcp",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"

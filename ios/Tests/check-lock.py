@@ -9,14 +9,14 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 ios = Path(__file__).resolve().parents[1]
-source = (ios/'Yogurt/YogurtApp.swift').read_text()
+source = (ios/'Euraika-Notetaker/EuraikaNotetakerApp.swift').read_text()
 start = source.index('@MainActor @Observable\nfinal class LockController')
 end = source.index('/// What the lock window shows:', start)
 controller = source[start:end]
-reveal = (ios/'Yogurt/Views/UnlockReveal.swift').read_text()
+reveal = (ios/'Euraika-Notetaker/Views/UnlockReveal.swift').read_text()
 motion = reveal[reveal.index('enum UnlockMotion {'):]
 state = reveal[reveal.index('@MainActor @Observable'):reveal.index('/// The real lock cover')]
-home = (ios/'Yogurt/Views/HomeView.swift').read_text()
+home = (ios/'Euraika-Notetaker/Views/HomeView.swift').read_text()
 target = home[home.index('final class RecordRevealTarget: UIView'):]
 view = source[source.index('struct LockView: View'):]
 assert 'if phase.showsControls {' in view and 'var phase: LockPhase = .waiting' in view
@@ -31,22 +31,22 @@ assert home.index('RecordRevealAnchor(available:') < home.index('.padding(.horiz
 assert 'private let lockPurple = Color("LaunchPurple")' in source
 assert 'lockPurple.ignoresSafeArea()' in source
 assert '.preferredColorScheme(.dark)' not in source
-palette = json.loads((ios/'Yogurt/Assets.xcassets/LaunchPurple.colorset/Contents.json').read_text())
-accent = json.loads((ios/'Yogurt/Assets.xcassets/AccentColor.colorset/Contents.json').read_text())
+palette = json.loads((ios/'Euraika-Notetaker/Assets.xcassets/LaunchPurple.colorset/Contents.json').read_text())
+accent = json.loads((ios/'Euraika-Notetaker/Assets.xcassets/AccentColor.colorset/Contents.json').read_text())
 assert palette == accent, 'Launch and Record must match in both appearances and color spaces'
 assert len(palette['colors']) == 2
 assert palette['colors'][1]['appearances'] == [{'appearance': 'luminosity', 'value': 'dark'}]
 assert all(item['color']['color-space'] == 'srgb' for item in palette['colors'])
-theme = (ios/'Yogurt/Theme.swift').read_text()
+theme = (ios/'Euraika-Notetaker/Theme.swift').read_text()
 colors = re.search(r'static let accent = dynamic\((0x[0-9A-F]+), (0x[0-9A-F]+)\)', theme).groups()
 for item, expected in zip(palette['colors'], colors):
     rgb = item['color']['components']
     assert [int(rgb[c], 16) for c in ['red','green','blue']] == [(int(expected,16) >> shift) & 255 for shift in [16,8,0]]
 assert '.accessibilityHidden(lock.showing || lock.revealing)' in source
-info = plistlib.loads((ios/'Yogurt/Info.plist').read_bytes())
+info = plistlib.loads((ios/'Euraika-Notetaker/Info.plist').read_bytes())
 assert info['UILaunchStoryboardName'] == 'LaunchGradient' and 'UILaunchScreen' not in info
 assert 'UILaunchStoryboardName: LaunchGradient' in (ios/'project.yml').read_text()
-story = ET.parse(ios/'Yogurt/LaunchGradient.storyboard').getroot()
+story = ET.parse(ios/'Euraika-Notetaker/LaunchGradient.storyboard').getroot()
 assert story.get('launchScreen') == 'YES'
 mark = story.find('.//imageView[@id="launch-symbol"]')
 assert mark.get('image') == 'LaunchMark'
@@ -58,7 +58,7 @@ assert story.find('.//imageView[@id="launch-background"]') is None, 'An opaque f
 for ident in ('symbol-center-x','symbol-center-y'):
     assert story.find(f'.//constraint[@id="{ident}"]').get('secondItem') == 'launch-view'
 for name in ('LaunchMark','LaunchGradient'):
-    folder = ios/f'Yogurt/Assets.xcassets/{name}.imageset'
+    folder = ios/f'Euraika-Notetaker/Assets.xcassets/{name}.imageset'
     asset = json.loads((folder/'Contents.json').read_text())
     if name == 'LaunchGradient':
         assert asset['properties']['preserves-vector-representation']
@@ -68,7 +68,7 @@ for name in ('LaunchMark','LaunchGradient'):
 print('PASS: product launch configuration, retained vector resources, 48pt square Euraika mark and full-root geometry and matching light/dark palette',flush=True)
 fixture = (Path(__file__).parent/'LockControllerChecks.swift').read_text()
 assert fixture.count('// PRODUCTION CONTROLLER') == 1
-with tempfile.TemporaryDirectory(prefix='yogurt-lock-check-') as temporary:
+with tempfile.TemporaryDirectory(prefix='euraika-notetaker-lock-check-') as temporary:
     root = Path(temporary)
     swift = root/'Check.swift'
     swift.write_text(fixture.replace('// PRODUCTION CONTROLLER',target+state+controller+motion))

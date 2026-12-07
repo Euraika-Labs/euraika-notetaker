@@ -36,7 +36,7 @@ export function Ask({ id, recording, anchor, onSource }: { id: string; recording
     if (!open || conversationId) return
     let active = true
     setError(false)
-    void window.yogurt.conversations.current([{ kind: 'meeting', id }]).then(cid => { if (active) setConversationId(cid) }).catch(() => { if (active) setError(true) })
+    void window.notetaker.conversations.current([{ kind: 'meeting', id }]).then(cid => { if (active) setConversationId(cid) }).catch(() => { if (active) setError(true) })
     return () => { active = false }
   }, [open, id, conversationId, attempt])
   // Ask grows out of its button and folds back into it. The surface clips its own full-size conversation as its border moves.
@@ -132,8 +132,8 @@ export function Ask({ id, recording, anchor, onSource }: { id: string; recording
             <button className="workspace-button" onClick={() => setAttempt(n => n + 1)}>{t('Try again')}</button>
           </InlineError>}
           <AskConversation key={`${id}/${conversationVersion}`} id={conversationId ?? ''} pendingDraftKey={`meeting/${id}`} loadError={error} panel recording={recording} onSelect={next => { setConversationId(next); setConversationVersion(version => version + 1) }} onClose={() => close()}
-            onExpand={conversationId ? () => { rememberScrollPositions(); close(false); window.yogurt.nav.go(`/chat/${conversationId}`) } : undefined}
-            onDeleted={() => { close(false); setConversationId(undefined); window.yogurt.nav.go('/chat') }}
+            onExpand={conversationId ? () => { rememberScrollPositions(); close(false); window.notetaker.nav.go(`/chat/${conversationId}`) } : undefined}
+            onDeleted={() => { close(false); setConversationId(undefined); window.notetaker.nav.go('/chat') }}
             onSource={(source, match) => { close(false); onSource(source, match) }} />
         </div>
       </div>

@@ -5,12 +5,15 @@ import {
   StdioClientTransport,
   type StdioServerParameters,
 } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { refusal, states, YogurtError } from "./errors";
+import { refusal, states, EuraikaNotetakerError } from "./errors";
 
 export const helperPath =
-  "/Applications/Euraika-Notetaker.app/Contents/Resources/bin/yogurt-mcp";
-const legacyHelperPath =
-  "/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp";
+  "/Applications/Euraika-Notetaker.app/Contents/Resources/bin/euraika-notetaker-mcp";
+// an installation from before the rename, with either helper name
+const legacyHelperPaths = [
+  "/Applications/Yogurt.app/Contents/Resources/bin/euraika-notetaker-mcp",
+  "/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp",
+];
 export type Call = (
   name: string,
   args?: Record<string, unknown>,
@@ -29,26 +32,31 @@ export function createCaller(options?: Options): Call {
       try {
         await access(command, constants.X_OK);
       } catch {
-        try {
-          await access(legacyHelperPath, constants.X_OK);
-          command = legacyHelperPath;
-        } catch {
-          throw new YogurtError(states.missing);
+        for (const legacy of legacyHelperPaths) {
+          try {
+            await access(legacy, constants.X_OK);
+            command = legacy;
+            break;
+          } catch {
+            // not this one
+          }
         }
+        if (command === helperPath)
+          throw new EuraikaNotetakerError(states.missing);
       }
     }
     signal?.throwIfAborted();
     const server = options?.server ?? { command };
     const transport = new StdioClientTransport({
       ...server,
-      env: { ...server.env, YOGURT_MCP_NO_LAUNCH: "1" },
+      env: { ...server.env, EURAIKA_NOTETAKER_MCP_NO_LAUNCH: "1" },
       stderr: "pipe",
     });
     let stderr = "";
     transport.stderr?.on("data", (chunk: Buffer) => {
       stderr = (stderr + chunk.toString()).slice(-4096);
     });
-    const client = new Client({ name: "yogurt-raycast", version: "1.0.0" });
+    const client = new Client({ name: "euraika-notetaker-raycast", version: "1.0.0" });
     try {
       await client.connect(transport, {
         timeout: options?.timeout ?? 10000,
@@ -68,18 +76,18 @@ export function createCaller(options?: Options): Call {
           (part) => part.type !== "text" || typeof part.text !== "string",
         )
       ) {
-        throw new YogurtError(states.invalid);
+        throw new EuraikaNotetakerError(states.invalid);
       }
       const text = result.content.map((part) => part.text).join("\n");
       if (result.isError) throw refusal(text);
       return text;
     } catch (error) {
-      if (error instanceof YogurtError || signal?.aborted) throw error;
+      if (error instanceof EuraikaNotetakerError || signal?.aborted) throw error;
       if (/isn't running|is closed/i.test(stderr))
-        throw new YogurtError(states.closed);
+        throw new EuraikaNotetakerError(states.closed);
       if (error instanceof Error && /timed out|timeout/i.test(error.message))
-        throw new YogurtError(states.timeout);
-      throw new YogurtError(states.connection);
+        throw new EuraikaNotetakerError(states.timeout);
+      throw new EuraikaNotetakerError(states.connection);
     } finally {
       await client.close().catch(() => undefined);
       await transport.close().catch(() => undefined);
@@ -87,4 +95,4 @@ export function createCaller(options?: Options): Call {
   };
 }
 
-export const callYogurt = createCaller();
+export const callEuraikaNotetaker = createCaller();

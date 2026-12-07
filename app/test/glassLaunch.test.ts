@@ -9,7 +9,7 @@ import { BOOT } from '../src/shared/onboarding'
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 function startup(platform: string, elapsed: number) {
-  vi.stubGlobal('window', { innerWidth: 1100, yogurt: { platform } })
+  vi.stubGlobal('window', { innerWidth: 1100, notetaker: { platform } })
   vi.spyOn(performance, 'now').mockReturnValue(elapsed)
   return renderToStaticMarkup(createElement(App))
 }

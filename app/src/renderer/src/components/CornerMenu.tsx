@@ -10,9 +10,9 @@ import { dirOf, language, t } from '../../../shared/i18n'
 import { keys } from '../keys'
 import { cornerLinks, cornerRows, knownRelease, newerRelease, restartState } from './cornerMenuModel'
 
-const seenKey = 'yogurt.corner-menu.opened-release'
+const seenKey = 'euraika-notetaker.corner-menu.opened-release'
 // Older builds saved the ready version here when the menu was opened.
-const downloadedKey = 'yogurt.corner-menu.noticed-update'
+const downloadedKey = 'euraika-notetaker.corner-menu.noticed-update'
 function readVersion(key: string) {
   try { return localStorage.getItem(key) } catch { return null }
 }
@@ -52,8 +52,8 @@ export function CornerMenu({ visible, section, recording, go, shortcuts }: { vis
       setUpdate({ status: next, downloaded: waiting })
       if (next.state !== 'ready') setFailed(false)
     }
-    const off = window.yogurt.updates.onStatus(update)
-    void window.yogurt.updates.status().then(next => { if (!updated) update(next) }).catch(() => {})
+    const off = window.notetaker.updates.onStatus(update)
+    void window.notetaker.updates.status().then(next => { if (!updated) update(next) }).catch(() => {})
     const sync = (event: StorageEvent) => {
       if (event.key === seenKey || event.key === null) setSeen(readVersion(seenKey))
     }
@@ -64,7 +64,7 @@ export function CornerMenu({ visible, section, recording, go, shortcuts }: { vis
   const release = knownRelease(status)
   const unread = newerRelease(release, seen)
   const rememberRelease = async () => {
-    const opened = release ?? knownRelease(await window.yogurt.updates.status().catch(() => undefined))
+    const opened = release ?? knownRelease(await window.notetaker.updates.status().catch(() => undefined))
     if (!opened || !newerRelease(opened, seen) || !newerRelease(opened, readVersion(seenKey))) return
     setSeen(opened)
     saveVersion(seenKey, opened)
@@ -76,7 +76,7 @@ export function CornerMenu({ visible, section, recording, go, shortcuts }: { vis
     if (restart !== 'ready' || restarting.current) return
     restarting.current = true; setPending(true); setFailed(false)
     try {
-      if (await window.yogurt.updates.restart()) setOpen(false)
+      if (await window.notetaker.updates.restart()) setOpen(false)
       else setFailed(true)
     } catch { setFailed(true) }
     finally { restarting.current = false; setPending(false) }

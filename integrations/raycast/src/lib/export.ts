@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { homedir } from "node:os";
-import { YogurtError } from "./errors";
+import { EuraikaNotetakerError } from "./errors";
 
 export async function saveMarkdown(
   title: string,
@@ -18,7 +18,7 @@ export async function saveMarkdown(
   try {
     await writeFile(path, markdown, { flag: "wx", mode: 0o600 });
   } catch {
-    throw new YogurtError(
+    throw new EuraikaNotetakerError(
       "The Markdown file could not be saved. You can check access to your Downloads folder.",
     );
   }

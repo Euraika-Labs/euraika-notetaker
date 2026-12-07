@@ -7,16 +7,16 @@ import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 
 async function launch(env: Record<string, string> = {}) {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-autosave-'))
-  const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, ...env } })
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-autosave-'))
+  const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, ...env } })
   const page = await app.firstWindow()
   await expect(page.getByTestId('home')).toBeVisible()
   await app.evaluate(() => (globalThis as unknown as { __fake__: { manyMeetings(o: { n: number; clean: boolean }): void } }).__fake__.manyMeetings({ n: 1, clean: true }))
   await page.reload()
   await page.getByTestId('past-note').click()
   await expect(page.getByTestId('note-enhanced')).toBeVisible()
-  const id = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
-  const db = new DatabaseSync(join(userData, 'yogurt.db'), { timeout: 5000 })
+  const id = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
+  const db = new DatabaseSync(join(userData, 'euraika-notetaker.db'), { timeout: 5000 })
   return { app, page, db, id }
 }
 const failWrites = (db: DatabaseSync) => db.exec("CREATE TRIGGER test_note_write_failure BEFORE INSERT ON notes BEGIN SELECT RAISE(FAIL, 'test note write failure'); END")
@@ -160,13 +160,13 @@ test('closing retains the renderer and last keystroke; failed quit returns to no
 })
 
 test('backup refuses unsaved text without replacing the previous archive; retry exports the exact latest note', async () => {
-  const out = join(mkdtempSync(join(tmpdir(), 'yogurt-autosave-backup-')), 'backup.zip')
-  const { app, page, db, id } = await launch({ YOGURT_BACKUP_PATH: out })
+  const out = join(mkdtempSync(join(tmpdir(), 'euraika-notetaker-autosave-backup-')), 'backup.zip')
+  const { app, page, db, id } = await launch({ EURAIKA_NOTETAKER_BACKUP_PATH: out })
   try {
     await selectNoteVersion(page, 'mine')
     await page.getByTestId('note-mine').fill('Saved before the failed edit')
     await expect(page.getByTestId('note-save-status')).toHaveAttribute('data-state', 'saved')
-    expect((await page.evaluate(() => window.yogurt.backup.export())).ok).toBe(true)
+    expect((await page.evaluate(() => window.notetaker.backup.export())).ok).toBe(true)
     const original = readFileSync(out)
     failWrites(db)
     const latest = 'Exact latest text included only after successful save.'
@@ -185,9 +185,9 @@ test('backup refuses unsaved text without replacing the previous archive; retry 
     await page.getByTestId('settings-nav-storage').click()
     await page.getByTestId('backup-export').click()
     await expect(page.getByTestId('backup-said')).toContainText('Exported 1 meeting')
-    const unpacked = mkdtempSync(join(tmpdir(), 'yogurt-autosave-unpacked-'))
+    const unpacked = mkdtempSync(join(tmpdir(), 'euraika-notetaker-autosave-unpacked-'))
     execFileSync('/usr/bin/ditto', ['-x', '-k', out, unpacked])
-    const snapshot = new DatabaseSync(join(unpacked, 'yogurt.db'), { readOnly: true })
+    const snapshot = new DatabaseSync(join(unpacked, 'euraika-notetaker.db'), { readOnly: true })
     try { expect(snapshot.prepare('SELECT mine FROM notes WHERE meeting_id = ?').get(id)).toMatchObject({ mine: latest }) }
     finally { snapshot.close() }
   } finally { recoverWrites(db); db.close(); await app.close() }
@@ -198,9 +198,9 @@ test('a final unload handoff veto restores interactivity and the next quit prote
   let closed = false
   app.on('close', () => { closed = true })
   try {
-    await page.evaluate(() => window.yogurt.meetings.start(null))
+    await page.evaluate(() => window.notetaker.meetings.start(null))
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-    const recordingId = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
+    const recordingId = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
     await app.evaluate(({ ipcMain, dialog }) => {
       const state = globalThis as unknown as { __quitChoice: number; __quitDialogs: number; __vetoes: number }
       state.__quitChoice = 0; state.__quitDialogs = 0; state.__vetoes = 0
@@ -211,7 +211,7 @@ test('a final unload handoff veto restores interactivity and the next quit prote
     })
     await page.evaluate((id) => {
       window.addEventListener('beforeunload', (e) => {
-        const result = window.yogurt.notes.flushSync(id, 'mine', 'Final handoff transport probe', 99)
+        const result = window.notetaker.notes.flushSync(id, 'mine', 'Final handoff transport probe', 99)
         if (result.status !== 'saved' && !result.retained) { e.preventDefault(); e.returnValue = '' }
       })
     }, id)
@@ -223,11 +223,11 @@ test('a final unload handoff veto restores interactivity and the next quit prote
     expect(['stopped', 'done']).toContain(stopped.state)
     expect(stopped.ended_at).toEqual(expect.any(Number))
     // A resumed app can start a fresh recording: the active meeting was cleared along with capture.
-    await page.evaluate(() => window.yogurt.meetings.start(null))
-    const nextId = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
+    await page.evaluate(() => window.notetaker.meetings.start(null))
+    const nextId = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
     expect(nextId).not.toBe(recordingId)
-    await page.evaluate((id) => window.yogurt.meetings.stop(id), nextId)
-    await page.evaluate((id) => window.yogurt.nav.go(`/note/${id}`), id)
+    await page.evaluate((id) => window.notetaker.meetings.stop(id), nextId)
+    await page.evaluate((id) => window.notetaker.nav.go(`/note/${id}`), id)
     await selectNoteVersion(page, 'mine')
     failWrites(db)
     await page.getByTestId('note-mine').fill('The next quit must still protect this edit')
@@ -256,7 +256,7 @@ test('an older save view arriving during new typing cannot replace the visible e
     await selectNoteVersion(page, 'mine')
     await page.getByTestId('note-mine').fill('Saved older text')
     await expect(page.getByTestId('note-save-status')).toHaveAttribute('data-state', 'saved')
-    const older = await page.evaluate((id) => window.yogurt.notes.get(id), id)
+    const older = await page.evaluate((id) => window.notetaker.notes.get(id), id)
     await page.getByTestId('note-mine').fill('Newer visible text')
     await app.evaluate(({ BrowserWindow }, view) => {
       BrowserWindow.getAllWindows().find((w) => !w.webContents.getURL().includes('#'))!.webContents.send('notes:changed', view)
@@ -268,10 +268,10 @@ test('an older save view arriving during new typing cannot replace the visible e
 })
 
 test('backup flushes a renderer-only draft after transport failure before invoking the export handler', async () => {
-  const out = join(mkdtempSync(join(tmpdir(), 'yogurt-transport-backup-')), 'backup.zip')
-  const { app, page, db, id } = await launch({ YOGURT_BACKUP_PATH: out })
+  const out = join(mkdtempSync(join(tmpdir(), 'euraika-notetaker-transport-backup-')), 'backup.zip')
+  const { app, page, db, id } = await launch({ EURAIKA_NOTETAKER_BACKUP_PATH: out })
   try {
-    expect((await page.evaluate(() => window.yogurt.backup.export())).ok).toBe(true)
+    expect((await page.evaluate(() => window.notetaker.backup.export())).ok).toBe(true)
     const original = readFileSync(out), stored = db.prepare('SELECT mine FROM notes WHERE meeting_id = ?').get(id)
     await app.evaluate(({ ipcMain }) => {
       // Test-only wrappers around the actual pinned Electron handlers preserve the real recovery path.
@@ -300,7 +300,7 @@ test('backup flushes a renderer-only draft after transport failure before invoki
     await page.keyboard.press('Meta+,')
     await page.getByTestId('settings-nav-storage').click()
     expect(db.prepare('SELECT mine FROM notes WHERE meeting_id = ?').get(id)).toEqual(stored)
-    expect((await page.evaluate((id) => window.yogurt.notes.get(id), id))!.saves?.mine).toBeUndefined()
+    expect((await page.evaluate((id) => window.notetaker.notes.get(id), id))!.saves?.mine).toBeUndefined()
     await page.getByTestId('backup-export').click()
     await expect(page.getByTestId('backup-said')).toHaveText("Couldn't save your latest changes. Return to your note and try again.")
     expect(await app.evaluate(() => (globalThis as unknown as { __backupCalls: number }).__backupCalls)).toBe(0)
@@ -309,9 +309,9 @@ test('backup flushes a renderer-only draft after transport failure before invoki
     await page.getByTestId('backup-export').click()
     await expect(page.getByTestId('backup-said')).toContainText('Exported 1 meeting')
     expect(await app.evaluate(() => (globalThis as unknown as { __backupCalls: number }).__backupCalls)).toBe(1)
-    const unpacked = mkdtempSync(join(tmpdir(), 'yogurt-transport-unpacked-'))
+    const unpacked = mkdtempSync(join(tmpdir(), 'euraika-notetaker-transport-unpacked-'))
     execFileSync('/usr/bin/ditto', ['-x', '-k', out, unpacked])
-    const snapshot = new DatabaseSync(join(unpacked, 'yogurt.db'), { readOnly: true })
+    const snapshot = new DatabaseSync(join(unpacked, 'euraika-notetaker.db'), { readOnly: true })
     try { expect(snapshot.prepare('SELECT mine FROM notes WHERE meeting_id = ?').get(id)).toMatchObject({ mine: latest }) }
     finally { snapshot.close() }
   } finally {

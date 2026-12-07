@@ -60,7 +60,7 @@ it.each(['thin arm64', 'fat', 'fat64'])('rewrites only LC_UUID bytes in a %s fix
   expect(original).toEqual(before)
   expect(rewriteUuids(original, id)).toEqual(rewritten)
   expect(rewriteUuids(rewritten, id)).toEqual(rewritten)
-  expect(rewriteUuids(original, 'so.yogurt.test')).not.toEqual(rewritten)
+  expect(rewriteUuids(original, 'net.euraika.notetaker.test')).not.toEqual(rewritten)
   for (const { offset } of commands) {
     expect(rewritten[offset + 6] >>> 4).toBe(5)
     expect(rewritten[offset + 8] & 0xc0).toBe(0x80)
@@ -81,7 +81,7 @@ it('rejects stock, framework, wrong-app and duplicated architecture UUIDs', () =
   const own = rewriteUuids(thin(), id)
   const uuid = own.subarray(56, 72).toString('hex')
   expect(() => checkUuids(own, id, new Set([uuid]))).toThrow(/stock/)
-  expect(() => checkUuids(own, 'so.yogurt.test', new Set())).toThrow(/does not match/)
+  expect(() => checkUuids(own, 'net.euraika.notetaker.test', new Set())).toThrow(/does not match/)
   const repeated = fat()
   repeated.writeUInt32BE(arm64, 8)
   repeated.writeUInt32LE(arm64, 256 + 4)
@@ -110,7 +110,7 @@ it.each([
 })
 
 const dirs: string[] = []
-function temp() { const dir = mkdtempSync(join(tmpdir(), 'yogurt-uuid-')); dirs.push(dir); return dir }
+function temp() { const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-uuid-')); dirs.push(dir); return dir }
 afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true }) })
 
 it.skipIf(process.platform !== 'darwin')('checks and rewrites a bundle without the optional Electron download', () => {
@@ -160,11 +160,11 @@ it.skipIf(process.platform !== 'darwin')('keeps the same UUID across app version
 })
 
 it('keeps the Linux launcher hook, and on Windows adds the notes engine\'s runtime', async () => {
-  const dir = temp(), packager = { executableName: 'yogurt', addElectronFuses: undefined }
-  writeFileSync(join(dir, 'yogurt'), 'original binary')
+  const dir = temp(), packager = { executableName: 'euraika-notetaker', addElectronFuses: undefined }
+  writeFileSync(join(dir, 'euraika-notetaker'), 'original binary')
   await afterPack({ electronPlatformName: 'linux', appOutDir: dir, packager })
-  expect(readFileSync(join(dir, 'yogurt-bin'), 'utf8')).toBe('original binary')
-  expect(readFileSync(join(dir, 'yogurt'), 'utf8')).toContain('--ozone-platform=x11')
+  expect(readFileSync(join(dir, 'euraika-notetaker-bin'), 'utf8')).toBe('original binary')
+  expect(readFileSync(join(dir, 'euraika-notetaker'), 'utf8')).toContain('--ozone-platform=x11')
   expect(typeof packager.addElectronFuses).toBe('function')
   // an app without the engine in it is not shipped quietly (windowsRuntime.test.ts has the rest)
   await expect(afterPack({ electronPlatformName: 'win32', appOutDir: temp() })).rejects.toThrow(/notes engine/)
