@@ -1,6 +1,6 @@
 # GitLab CI on git.euraika.net: the same checks as .github/workflows/ci.yml, on Euraika's own runners.
 # Linux (Docker, untagged): typecheck, unit tests, Rust helpers, @everywhere end-to-end specs under Xvfb.
-# Windows (shell runner): typecheck, unit tests, helpers, @everywhere specs, and the installer is packaged.
+# Windows (shell runner, no Build Tools): typecheck and unit tests; helpers and the installer build on GitHub.
 # macOS (the M5 Pro shell runner, tag macos, someone's own laptop): by hand only; typecheck, unit tests and every end-to-end spec, one at a time.
 # The project pull-mirrors GitHub, so pipelines start on each mirror update as well as on direct pushes.
 
@@ -84,12 +84,11 @@ test:windows:
   needs: []
   interruptible: true
   tags: [windows, shell]
-  variables:
-    CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+  # this runner has no Visual Studio Build Tools, so no Rust helpers or installer here: those build on GitHub
   cache:
     - key: windows-tools-node24
       paths: [.tools]
-  # the runner has no Node or Rust of its own: portable copies, kept in the cache
+  # the runner has no Node of its own: a portable copy, kept in the cache
   before_script:
     - $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
     - $tools = Join-Path $env:CI_PROJECT_DIR '.tools'; New-Item -ItemType Directory -Force $tools | Out-Null
@@ -99,22 +98,11 @@ test:windows:
         # PowerShell 7 hands the JSON list over as one object: from a variable it goes item by item
         $all = Invoke-RestMethod https://nodejs.org/dist/index.json
         $v = @($all | Where-Object { $_.version -like 'v24.*' })[0].version
-        Write-Output "Node $v"
         Invoke-WebRequest "https://nodejs.org/dist/$v/node-$v-win-x64.zip" -OutFile "$tools\node.zip"
         Expand-Archive "$tools\node.zip" $tools -Force; Remove-Item "$tools\node.zip"
         $node = Get-Item "$tools\node-$v-win-x64"
       }
       $env:PATH = "$($node.FullName);$env:PATH"
-    - |
-      $env:CARGO_HOME = "$tools\cargo"; $env:RUSTUP_HOME = "$tools\rustup"
-      if (-not (Test-Path "$env:CARGO_HOME\bin\cargo.exe")) {
-        Invoke-WebRequest https://win.rustup.rs/x86_64 -OutFile "$tools\rustup-init.exe"
-        & "$tools\rustup-init.exe" -y --profile minimal --default-toolchain none --no-modify-path
-      }
-      $env:PATH = "$env:CARGO_HOME\bin;$env:PATH"
-    - |
-      $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
-      Write-Output "Visual Studio: $vs"
     - node --version
     - corepack enable; corepack prepare pnpm@10.7.0 --activate
     - pnpm install --frozen-lockfile
@@ -122,15 +110,6 @@ test:windows:
   script:
     - pnpm -r typecheck
     - pnpm -r test
-    - pnpm -C app build
-    - node app/scripts/helpers-smoke.mjs --resources app/resources --no-whisper
-    - cd app; pnpm exec playwright test --grep "@everywhere"
-    - New-Item -ItemType Directory -Force resources/vad | Out-Null
-    - pnpm exec electron-builder --win --publish never "-c.extraMetadata.euraikaNotetakerPreview=true"
-  artifacts:
-    when: always
-    paths: [app/test-results, app/dist/*.exe]
-    expire_in: 7 days
 
 test:macos:
   stage: test
