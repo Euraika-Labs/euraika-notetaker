@@ -135,12 +135,15 @@ it('continues from browser sign-in through discovery, an hourly limit and the sa
   vi.mocked(safeStorage.decryptString).mockReturnValueOnce(JSON.stringify(connection))
   let signalWaiting!: () => void
   const waiting = new Promise<void>(resolve => { signalWaiting = resolve })
+  // the status as the wait starts: a slow machine can be past a 50 ms wait by the time the test looks
+  let whileWaiting: unknown
   vi.mocked(granolaMcpItems).mockImplementationOnce(async options => {
     expect(status().phase).toBe('finding')
     options.notesOnly(true)
     return ['First','Second'].map((title, i) => ({ title, read: async () => {
       if (i) {
         const pause = options.rateLimited!(Date.now() + 50)
+        whileWaiting = structuredClone(status())
         signalWaiting()
         await pause
       }
@@ -149,7 +152,7 @@ it('continues from browser sign-in through discovery, an hourly limit and the sa
   })
   const done = call('connect', true)
   await waiting
-  expect(status()).toMatchObject({phase:'waiting', retryAt:expect.any(Number), result:{added:1,total:2},recent:[{title:'First'}]})
+  expect(whileWaiting).toMatchObject({phase:'waiting', retryAt:expect.any(Number), result:{added:1,total:2},recent:[{title:'First'}]})
   call('dismiss')
   await done
   expect(status()).toMatchObject({phase:'idle',retryAt:null,notice:expect.stringContaining('30 days'),result:{added:2},recent:[{title:'Second'},{title:'First'}]})
