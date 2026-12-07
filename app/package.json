@@ -1,6 +1,6 @@
 {
   "name": "@euraika-notetaker/app",
-  "version": "0.3.108",
+  "version": "0.3.109",
   "private": true,
   "type": "module",
   "main": "out/main/index.js",

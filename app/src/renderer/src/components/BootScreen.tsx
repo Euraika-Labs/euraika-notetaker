@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { BOOT } from '../../../shared/onboarding'
 import mark from '../assets/euraika-mark.png'
+import markOnLight from '../assets/euraika-mark-light.png'
 
 /**
  * While Euraika-Notetaker starts: the official mark with a soft light passing over it. It fades in only after
@@ -22,7 +23,8 @@ export function BootScreen() {
             <stop offset="1" stopColor="#fff" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <image href={mark} x="0" y="0" width="100" height="100" />
+        <image className="mark-on-light" href={markOnLight} x="0" y="0" width="100" height="100" />
+        <image className="mark-on-dark" href={mark} x="0" y="0" width="100" height="100" />
         <rect className="boot-band" x="-70" y="-10" width="60" height="120" fill={`url(#${id}-band)`} mask={`url(#${id}-mark)`} />
       </svg>
     </div>
@@ -39,6 +41,6 @@ export function MacLaunch({ active }: { active: boolean }) {
   }, [active, showMark])
   return <div className="mac-launch" data-active={active || undefined} aria-hidden={!active || undefined}
     data-testid={active ? 'boot-screen' : undefined} role="status" aria-label="Euraika-Notetaker">
-    {showMark && <img src={mark} width={52} height={52} aria-hidden="true" className="mac-launch-mark" />}
+    {showMark && <picture className="contents"><source media="(prefers-color-scheme: dark)" srcSet={mark} /><img src={markOnLight} width={52} height={52} aria-hidden="true" className="mac-launch-mark" /></picture>}
   </div>
 }
