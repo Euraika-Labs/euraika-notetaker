@@ -6,6 +6,9 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+/** what a theme colour (var(--primary), var(--accent)) resolves to now: the brand sets it, the tests follow */
+const themeColor = (page: import('@playwright/test').Page, value: string) => page.evaluate((v) => { const p = document.body.appendChild(document.createElement('i')); p.style.color = v; const c = getComputedStyle(p).color; p.remove(); return c }, value)
+
 const main = join(import.meta.dirname, '../out/main/index.js')
 
 async function launch(env: Record<string, string> = {}) {
@@ -211,7 +214,7 @@ for (const theme of ['light', 'dark'] as const) test(`add existing meetings from
     await page.keyboard.press('Tab')
     const confirm = dialog.getByRole('button', { name: 'Add 2 meetings to folder' })
     await expect(confirm).toBeFocused()
-    await expect(confirm).toHaveCSS('background-color', 'rgb(111, 0, 255)')
+    await expect(confirm).toHaveCSS('background-color', await themeColor(page, 'var(--primary)'))
     await confirm.press('Enter')
     await expect(dialog).toHaveCount(0)
     await expect(header).toBeFocused()

@@ -4,6 +4,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { selectUpcomingAgendaDay } from './agendaDate'
 
+/** what a theme colour (var(--primary), var(--accent)) resolves to now: the brand sets it, the tests follow */
+const themeColor = (page: import('@playwright/test').Page, value: string) => page.evaluate((v) => { const p = document.body.appendChild(document.createElement('i')); p.style.color = v; const c = getComputedStyle(p).color; p.remove(); return c }, value)
+
 // Calendar cache/layout tests need a day that cannot roll over mid-test. The default
 // +5 minute standup can be tomorrow when CI starts just before midnight.
 async function seedAgendaAtNoon(app: ElectronApplication, page: Page) {
@@ -139,7 +142,7 @@ test('the compact calendar keeps its original type and geometry with distinct se
     const week = page.locator('.agenda-week')
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
-      const fill = 'rgb(111, 0, 255)', white = 'rgb(255, 255, 255)'
+      const fill = await themeColor(page, 'var(--primary)'), white = 'rgb(255, 255, 255)'
       for (const id of ['new-note', 'recording-choices']) {
         const control = page.getByTestId(id)
         await expect(control).toHaveCSS('background-color', fill)
