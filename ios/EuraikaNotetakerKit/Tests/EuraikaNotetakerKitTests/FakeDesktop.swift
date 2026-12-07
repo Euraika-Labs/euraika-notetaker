@@ -176,7 +176,8 @@ import Network
     func open() { isOpen = true; for w in waiters { w.resume() }; waiters = [] }
 }
 
-@MainActor func eventually(within: Duration = .seconds(3), _ condition: () -> Bool) async -> Bool {
+/// Stops as soon as the condition holds, so the limit only slows a test that fails: a busy CI Mac can need more than 3 s.
+@MainActor func eventually(within: Duration = .seconds(10), _ condition: () -> Bool) async -> Bool {
     let end = ContinuousClock.now + within
     while ContinuousClock.now < end {
         if condition() { return true }
