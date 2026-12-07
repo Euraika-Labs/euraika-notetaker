@@ -1,0 +1,125 @@
+# GitLab CI on git.euraika.net: the same checks as .github/workflows/ci.yml, on Euraika's own runners.
+# Linux (Docker, untagged): typecheck, unit tests, Rust helpers, @everywhere end-to-end specs under Xvfb.
+# Windows (shell runner): typecheck, unit tests, helpers, @everywhere specs, and the installer is packaged.
+# macOS (the M5 Pro shell runner, tag macos): typecheck, unit tests and every end-to-end spec, as on GitHub.
+# The project pull-mirrors GitHub, so pipelines start on each mirror update as well as on direct pushes.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+stages: [check, test]
+
+variables:
+  EURAIKA_NOTETAKER_NO_WHISPER: '1'
+  # windows are shown on CI (nobody is watching); hidden ones pause animation frames
+  EURAIKA_NOTETAKER_BACKGROUND: '0'
+  GIT_DEPTH: '20'
+
+# docs, licence text and the iPhone app (tested with swift test) don't need the app's checks
+.code-changed:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - changes:
+        paths: ['**/*', '!docs/**/*', '!**/*.md', '!LICENSE', '!ios/**/*']
+        compare_to: refs/heads/main
+      when: on_success
+    - when: never
+
+.linux:
+  image: node:24-bookworm
+  interruptible: true
+  variables:
+    PNPM_STORE: $CI_PROJECT_DIR/.pnpm-store
+    CARGO_HOME: $CI_PROJECT_DIR/.cargo
+    RUSTUP_HOME: $CI_PROJECT_DIR/.rustup
+  cache:
+    - key: { files: [pnpm-lock.yaml], prefix: pnpm-linux }
+      paths: [.pnpm-store]
+    - key: { files: ['app/native/*/Cargo.lock'], prefix: cargo-linux }
+      paths: [.cargo/registry, .cargo/git, .rustup, app/native/*/target]
+  before_script:
+    - corepack enable && corepack prepare pnpm@10.7.0 --activate
+    - pnpm config set store-dir "$PNPM_STORE"
+    - node --version && pnpm --version
+    - pnpm install --frozen-lockfile
+
+check:linux:
+  extends: [.linux, .code-changed]
+  stage: check
+  script:
+    - pnpm -r typecheck
+    - pnpm -r test
+
+test:linux:
+  extends: [.linux, .code-changed]
+  stage: test
+  needs: [check:linux]
+  variables:
+    # the job runs as root in its container, where Chromium's sandbox can't start
+    ELECTRON_DISABLE_SANDBOX: '1'
+  script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends libpulse-dev pkg-config pulseaudio xvfb xauth >/dev/null
+    - command -v rustup || curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+    - export PATH="$CARGO_HOME/bin:$PATH"
+    - pnpm -C app build
+    - pulseaudio --start --exit-idle-time=-1 --system=false || pulseaudio -D --exit-idle-time=-1
+    - node app/scripts/helpers-smoke.mjs --resources app/resources --no-whisper
+    - pnpm -C app exec playwright install-deps >/dev/null
+    - cd app && xvfb-run -a pnpm exec playwright test --grep @everywhere
+  artifacts:
+    when: on_failure
+    paths: [app/test-results]
+    expire_in: 7 days
+
+test:windows:
+  extends: .code-changed
+  stage: test
+  needs: []
+  interruptible: true
+  tags: [windows, shell]
+  variables:
+    CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+  before_script:
+    - node --version; corepack --version; cargo --version; python --version
+    - corepack enable; corepack prepare pnpm@10.7.0 --activate
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm -r typecheck
+    - pnpm -r test
+    - pnpm -C app build
+    - node app/scripts/helpers-smoke.mjs --resources app/resources --no-whisper
+    - cd app; pnpm exec playwright test --grep "@everywhere"
+    - New-Item -ItemType Directory -Force resources/vad | Out-Null
+    - pnpm exec electron-builder --win --publish never "-c.extraMetadata.euraikaNotetakerPreview=true"
+  artifacts:
+    when: always
+    paths: [app/test-results, app/dist/*.exe]
+    expire_in: 7 days
+
+test:macos:
+  extends: .code-changed
+  stage: test
+  needs: []
+  interruptible: true
+  tags: [macos]
+  # one Mac runs every spec in turn (GitHub splits them over 4 machines)
+  timeout: 2h
+  before_script:
+    - export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
+    - xcodebuild -version | head -1
+    - corepack enable && corepack prepare pnpm@10.7.0 --activate
+    - node --version && pnpm --version
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm -r typecheck
+    - pnpm -r test
+    - pnpm -C app e2e
+  artifacts:
+    when: on_failure
+    paths: [app/test-results]
+    expire_in: 7 days

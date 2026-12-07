@@ -75,9 +75,11 @@ class AppContainer(val context: Context) {
          * the rename: an existing pair is renamed once, the database with its write-ahead files.
          */
         private fun meetingsFolder(context: Context): File {
-            val folder = context.filesDir.resolve("Euraika-Notetaker"), legacy = context.filesDir.resolve("Yogurt")
+            val folder = context.filesDir.resolve("Euraika-Notetaker")
+            val legacy = context.filesDir.resolve("Yogurt")
             if (!folder.exists() && legacy.exists()) legacy.renameTo(folder)
-            val db = context.getDatabasePath(DB_NAME), old = context.getDatabasePath(LEGACY_DB_NAME)
+            val db = context.getDatabasePath(DB_NAME)
+            val old = context.getDatabasePath(LEGACY_DB_NAME)
             if (!db.exists() && old.exists()) for (suffix in listOf("", "-wal", "-shm")) {
                 val from = File(old.path + suffix)
                 if (from.exists()) from.renameTo(File(db.path + suffix))
