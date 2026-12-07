@@ -187,7 +187,7 @@ test('backup refuses unsaved text without replacing the previous archive; retry 
     await expect(page.getByTestId('backup-said')).toContainText('Exported 1 meeting')
     const unpacked = mkdtempSync(join(tmpdir(), 'euraika-notetaker-autosave-unpacked-'))
     execFileSync('/usr/bin/ditto', ['-x', '-k', out, unpacked])
-    const snapshot = new DatabaseSync(join(unpacked, 'euraika-notetaker.db'), { readOnly: true })
+    const snapshot = new DatabaseSync(join(unpacked, 'yogurt.db'), { readOnly: true })
     try { expect(snapshot.prepare('SELECT mine FROM notes WHERE meeting_id = ?').get(id)).toMatchObject({ mine: latest }) }
     finally { snapshot.close() }
   } finally { recoverWrites(db); db.close(); await app.close() }
@@ -311,7 +311,7 @@ test('backup flushes a renderer-only draft after transport failure before invoki
     expect(await app.evaluate(() => (globalThis as unknown as { __backupCalls: number }).__backupCalls)).toBe(1)
     const unpacked = mkdtempSync(join(tmpdir(), 'euraika-notetaker-transport-unpacked-'))
     execFileSync('/usr/bin/ditto', ['-x', '-k', out, unpacked])
-    const snapshot = new DatabaseSync(join(unpacked, 'euraika-notetaker.db'), { readOnly: true })
+    const snapshot = new DatabaseSync(join(unpacked, 'yogurt.db'), { readOnly: true })
     try { expect(snapshot.prepare('SELECT mine FROM notes WHERE meeting_id = ?').get(id)).toMatchObject({ mine: latest }) }
     finally { snapshot.close() }
   } finally {

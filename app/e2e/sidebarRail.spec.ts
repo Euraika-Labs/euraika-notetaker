@@ -18,9 +18,10 @@ test('the hidden sidebar peeks over a full-width page and keeps folder actions a
     const corner = page.getByTestId('corner-menu-button')
     const footer = page.locator('.workspace-corner')
     await expect(footer).toHaveCSS('border-top-width', '0px')
-    const markInset = () => corner.locator('svg path').evaluate(mark =>
+    const markInset = () => corner.getByTestId('logo').evaluate(mark =>
       Math.round(mark.getBoundingClientRect().left - mark.closest('.workspace-corner')!.getBoundingClientRect().left))
-    await expect.poll(markInset).toBe(21)
+    // the brand image's left edge (the old path's glyph started a pixel further in)
+    await expect.poll(markInset).toBe(20)
     const panel = page.getByRole('complementary', { name: 'Main navigation' })
     const content = page.locator('.workspace-content')
     await page.getByTestId('sidebar-collapse').click()
@@ -90,7 +91,7 @@ test('the hidden sidebar peeks over a full-width page and keeps folder actions a
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
     await toggle.press('ArrowDown')
     const box = (await corner.boundingBox())!
-    const mark = (await corner.locator('svg path').boundingBox())!
+    const mark = (await corner.getByTestId('logo').boundingBox())!
     expect(mark.x).toBeGreaterThanOrEqual(box.x)
     expect(mark.x + mark.width).toBeLessThanOrEqual(box.x + box.width)
     await corner.click()
