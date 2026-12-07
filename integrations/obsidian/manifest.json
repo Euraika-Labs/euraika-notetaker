@@ -1,0 +1,10 @@
+{
+  "id": "notetaker",
+  "name": "Euraika-Notetaker",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.7",
+  "description": "Bring your meetings from Euraika-Notetaker, the free local meeting notes app, into your vault: a note per meeting, kept up to date.",
+  "author": "Frigade",
+  "authorUrl": "https://github.com/Euraika-Labs/euraika-notetaker",
+  "isDesktopOnly": true
+}

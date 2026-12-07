@@ -46,23 +46,23 @@ afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks() })
 it('clicking one setting leaves sibling toggles enabled and preserves their saved state', async () => {
   const saved = deferred(), write = vi.fn(() => saved.promise)
   vi.stubGlobal('window', { notetaker: { os: 'darwin', capabilities: {}, settings: { setOpenAtLogin: write } } })
-  const settings = host(() => Settings({}), [{}, { openAtLogin: false, showInMenuBar: true, showRecordingPill: true }])
+  const settings = host(() => Settings({}), [{}, 'notDetermined', { openAtLogin: false, showInMenuBar: true, recordingIndicator: 'pill' }])
   const find = (id: string) => elements(settings()).find(e => e.props['data-testid'] === id)!
   const login = host(() => SettingsToggle(find('login-toggle').props as any))
-  const pill = host(() => SettingsToggle(find('recording-pill-toggle').props as any))
+  const indicator = () => find('recording-indicator')
   const pending = login().props.onClick()
   expect(login().props['aria-checked']).toBe(true)
   expect(login().props.disabled).toBe(true)
   expect(login().props['aria-busy']).toBe(true)
-  expect(pill().props.disabled).toBe(false)
-  expect(pill().props['aria-checked']).toBe(true)
+  expect(indicator().props.disabled).toBe(false)
+  expect(indicator().props.value).toBe('pill')
   await login().props.onClick()
   expect(write).toHaveBeenCalledTimes(1)
   saved.reject(new Error('save failed'))
   await pending
   expect(login().props['aria-checked']).toBe(false)
   expect(login().props.disabled).toBe(false)
-  expect(pill().props['aria-checked']).toBe(true)
+  expect(indicator().props.value).toBe('pill')
   expect(retryToast).toHaveBeenCalledTimes(1)
 })
 
@@ -73,7 +73,7 @@ it.each([false, true])('AI app toggles save independently without overwriting si
     set: vi.fn(async () => { await read.promise; return { ...initial, enabled: false } }),
     setChanges: vi.fn(async () => { await changes.promise; return { ...initial, changes: true } }),
   } } })
-  const settings = host(() => Settings({ focus: 'connections' }), [{}, {}])
+  const settings = host(() => Settings({ focus: 'connections' }), [{}, 'notDetermined', {}])
   const component = elements(settings()).find(e => typeof e.type === 'function' && e.type.name === 'AiApps')!
   const appState = [initial]
   const apps = host(() => (component.type as Function)(component.props), appState)

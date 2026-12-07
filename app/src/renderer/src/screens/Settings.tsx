@@ -1,3 +1,4 @@
+import { MeetingReminderSetting } from '../components/MeetingReminderSetting'
 import { ModelsSettings } from '../components/ModelsSettings'
 import type { SettingsSection } from '../../../shared/routes'
 import { TRASH_DAYS } from '../../../shared/trash'
@@ -9,7 +10,7 @@ import { retryToast, toasts } from '../components/TrashToast'
 import { LoadingContent } from '../components/LoadingContent'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronRight, Check, ChevronDown, Copy, Download, FileText, Folder, Lock, Upload } from '../components/Icons'
-import type { AppVisibility, AutoExportState, NowledgeState, McpStatus, PermissionKind, PermissionStatus, SetupState, Theme, UpdateStatus } from '../../../shared/types'
+import type { AppVisibility, AutoExportState, NowledgeState, McpStatus, PermissionKind, PermissionStatus, SetupState, Theme, UpdateStatus, CalendarStatus, RecordingIndicator } from '../../../shared/types'
 import { notesDownloadText, notesUpgradeSize } from '../notesSetup'
 import { PermissionRow } from '../components/PermissionRow'
 import { LOCALES, t } from '../../../shared/i18n'
@@ -88,6 +89,7 @@ function useSettingSave(actionId: string, refresh: () => void) {
 export function Settings({ revision = 0, indexing = false, focus, shortcuts }: { revision?: number; indexing?: boolean; focus?: string; shortcuts?(): void }) {
   const section = sectionFor(focus)
   const [perms, setPerms] = useState<PermissionStatus>()
+  const [calendar, setCalendar] = useState<CalendarStatus>()
   const [prefs, setPrefs] = useState<Awaited<ReturnType<typeof window.notetaker.settings.get>>>()
   // The deep link takes focus after the loading mask lifts and scroll restoration finishes.
   const [storageReady, setStorageReady] = useState(false)
@@ -96,7 +98,11 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
   const scroll = useScrollMemory<HTMLDivElement>(scrollKey, !!prefs && !!perms)
   useLayoutEffect(() => { if (scroll.current && rememberedScroll(scrollKey) === undefined) scroll.current.scrollTop = 0 }, [scrollKey])
   useEffect(() => { void window.notetaker.settings.get().then(setPrefs) }, [revision])
-  const reload = useCallback(() => { void window.notetaker.permissions.status().then(setPerms) }, [])
+  const reload = useCallback(() => {
+    void window.notetaker.permissions.status().then(setPerms)
+    void window.notetaker.calendar.list().then(result => setCalendar(result.status === 'granted' && !result.calendars.some(c => c.enabled) ? 'notDetermined' : result.status), () => setCalendar('error'))
+  }, [])
+  useEffect(() => window.notetaker.calendar.onChange(reload), [reload])
   useEffect(() => {
     reload()
     void window.notetaker.settings.get().then((p) => { setPrefs(p); setName(p.myName) })
@@ -104,6 +110,9 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
     window.addEventListener('focus', reload)
     return () => window.removeEventListener('focus', reload)
   }, [reload])
+  useEffect(() => window.notetaker.settings.onNotchAvailable(available => {
+    setPrefs(p => p && { ...p, notchAvailable: available })
+  }), [])
   const refreshGeneral = useCallback(() => {
     void window.notetaker.settings.get().then(p => { setPrefs(p); setName(p.myName) })
   }, [])
@@ -140,15 +149,6 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
       await window.notetaker.settings.setShowInMenuBar(on)
       setPrefs(p => p && { ...p, showInMenuBar: on })
     }, 'settings-menu-bar-retry')
-  }
-  const recordingPill = () => {
-    if (!prefs?.showInMenuBar || general.busy('recording-pill-retry')) return
-    const on = !prefs.showRecordingPill
-    return general.save(async () => {
-      await window.notetaker.settings.setShowRecordingPill(on)
-      const saved = await window.notetaker.settings.get()
-      setPrefs(p => p && { ...p, showRecordingPill: saved.showRecordingPill })
-    }, 'recording-pill-retry')
   }
   const visibility = async (choice: AppVisibility) => {
     await window.notetaker.settings.setAppVisibility(choice)
@@ -237,17 +237,31 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               await window.notetaker.settings.setShowNextMeeting(on)
               setPrefs(p => p && { ...p, showNextMeeting: on })
             }, 'settings-next-meeting-retry')} />
-            {onMac() && <div className="settings-row">
+            <div className="settings-row">
               <div className="settings-row-copy">
-                <label htmlFor="recording-pill-toggle" className="settings-label">{t('Show floating recording pill')}</label>
-                <p id="recording-pill-description" className="settings-description">{prefs?.showInMenuBar === false
-                  ? t('Show Euraika-Notetaker in the menu bar to hide the pill.')
-                  : t('Appears while you record with Euraika-Notetaker in the background.')}</p>
+                <label htmlFor="recording-indicator" className="settings-label">{t('Background recording indicator')}</label>
+                <p id="recording-indicator-description" className="settings-description">
+                  {onMac() && prefs?.showInMenuBar === false ? t('Show Euraika-Notetaker in the menu bar to turn this off.') : t('Appears while you record with Euraika-Notetaker in the background.')}
+                  {onMac() && (prefs?.notchAvailable || prefs?.recordingIndicator === 'notch') && ` ${t('The Notch option uses your MacBook’s built-in screen.')}`}
+                </p>
               </div>
-              <SettingsToggle id="recording-pill-toggle" data-testid="recording-pill-toggle" role="switch" aria-checked={prefs?.showRecordingPill ?? true}
-                aria-disabled={!prefs?.showInMenuBar} aria-describedby="recording-pill-description"
-                className="settings-toggle" onClick={recordingPill}><span className="settings-toggle-knob" /></SettingsToggle>
-            </div>}
+              <span className="settings-select-wrap">
+                <select id="recording-indicator" data-testid="recording-indicator" className="settings-select" aria-describedby="recording-indicator-description"
+                  value={prefs?.recordingIndicator === 'notch' && !prefs.notchAvailable ? 'pill' : prefs?.recordingIndicator ?? 'pill'}
+                  disabled={!prefs || general.busy('recording-indicator-retry')} onChange={e => {
+                    const value = e.target.value as RecordingIndicator
+                    void general.save(async () => {
+                      await window.notetaker.settings.setRecordingIndicator(value)
+                      setPrefs(await window.notetaker.settings.get())
+                    }, 'recording-indicator-retry')
+                  }}>
+                  <option value="pill">{t('Pill')}</option>
+                  {onMac() && prefs?.notchAvailable && <option value="notch">{t('Notch')}</option>}
+                  <option value="off" disabled={onMac() && !prefs?.showInMenuBar}>{t('Off')}</option>
+                </select>
+                <ChevronDown size={14} aria-hidden="true" />
+              </span>
+            </div>
           </LoadingContent></div>
           <button data-testid="settings-shortcuts" className="settings-row settings-group" onClick={shortcuts}>
             <span className="settings-label settings-row-copy">{t('Keyboard shortcuts')}</span>
@@ -298,7 +312,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             <div className="settings-row">
               <div className="settings-row-copy">
                 <p className="settings-label" data-settings-keywords={detectionOffText}>{t('Stop recording when the call ends')}</p>
-                <p id="auto-stop-description" className="settings-description">{detectionOff ? t('Turn on Detect meetings automatically in Notifications to use this.') : t('Automatically end the recording a few seconds after you hang up.')}</p>
+                <p id="auto-stop-description" className="settings-description">{detectionOff ? t('Turn on Meeting reminders in Notifications to use this.') : t('Automatically end the recording a few seconds after you hang up.')}</p>
               </div>
               <SettingsToggle data-testid="autostop-toggle" aria-describedby="auto-stop-description" disabled={!prefs || detectionOff} role="switch" aria-checked={!!prefs?.stopWhenCallEnds} aria-label={t('Stop recording when the call ends')} onClick={autoStop}
                 className="settings-toggle">
@@ -344,18 +358,12 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
         </>)}
         {page('notifications', () => <>
           <div className="settings-group"><LoadingContent pending={!prefs} testId="settings-loading">
-            <div className="settings-row">
-              <div className="settings-row-copy">
-                <label htmlFor="detect-meetings" className="settings-label">{t('Detect meetings automatically')}</label>
-                <p id="detect-meetings-description" className="settings-description">{detectionOff ? t('Start and finish recordings yourself. Euraika-Notetaker won’t open when a call starts.') : t('Asks you to record when a call starts.')}</p>
-              </div>
-              <SettingsToggle id="detect-meetings" data-testid="detect-meetings" role="switch" className="settings-toggle"
-                aria-checked={!detectionOff} aria-describedby="detect-meetings-description" disabled={!prefs}
-                onClick={() => general.save(async () => {
-                  await window.notetaker.settings.setDetectMeetingsAutomatically(detectionOff)
-                  setPrefs(p => p && { ...p, detectMeetingsAutomatically: detectionOff })
-                }, 'detect-meetings-retry')}><span className="settings-toggle-knob" /></SettingsToggle>
-            </div>
+            <MeetingReminderSetting value={prefs?.meetingReminders ?? (detectionOff ? 'off' : 'on-call')} disabled={!prefs || general.busy('detect-meetings-retry')}
+              calendar={calendar} onConnect={() => { window.location.hash = '/settings/calendar' }} onChange={value => { void general.save(async () => {
+                await window.notetaker.settings.setMeetingReminders(value)
+                reload()
+                setPrefs(p => p && { ...p, meetingReminders: value, detectMeetingsAutomatically: value !== 'off' })
+              }, 'detect-meetings-retry') }} />
             <div className="settings-row">
               <div className="settings-row-copy">
                 <p className="settings-label">{t('Remind me to tell others I’m recording')}</p>

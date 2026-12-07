@@ -139,6 +139,7 @@ final class RecordingController {
     func pause() {
         guard state.pause(.byYou, at: Date()) else { return }
         recorder.pause()
+        relay.pause()
         saveProgress()
     }
 
@@ -163,6 +164,7 @@ final class RecordingController {
         if began {
             guard state.pause(.interrupted, at: Date()) else { return }
             recorder.pause()
+            relay.pause()
             saveProgress()
             if UIApplication.shared.applicationState != .active { postPausedNotification() }
         } else if state.interruptionEnded(at: Date()) {
@@ -417,9 +419,10 @@ final class PhoneDrafts {
     /// The line under a phone recording's title on Home, until the computer's notes replace the draft.
     func homeDetail(for meeting: Meeting, recordings: [String: LocalRecording], model: AppModel) -> String? {
         guard let rec = recordings[meeting.id], model.store.notes(meeting.id)?.summarySource == .phoneDraft else { return nil }
-        if writing.contains(meeting.id) { return "\(S.recordedHere) · \(S.writingNotes)" }
-        if model.engine.status != .notPaired && rec.uploadedAt == nil && !model.store.audioDeleted(meeting.id) { return "\(S.recordedHere) · \(S.waitingForComputer)" }
-        return S.recordedHere
+        let source = rec.source == .watch ? S.recordedOnWatch : S.recordedHere
+        if writing.contains(meeting.id) { return "\(source) · \(S.writingNotes)" }
+        if model.engine.status != .notPaired && rec.uploadedAt == nil && !model.store.audioDeleted(meeting.id) { return "\(source) · \(S.waitingForComputer)" }
+        return source
     }
 }
 

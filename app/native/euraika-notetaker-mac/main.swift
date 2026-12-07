@@ -1,6 +1,7 @@
 // Euraika-Notetaker's Mac helper: the calendars this Mac already has (iCloud, Google, Exchange… added in System Settings →
 // Internet Accounts) through EventKit, and which apps are using the microphone (Core Audio, macOS 14+).
 // Prints JSON; errors go to stderr with exit 1.
+//   euraika-notetaker-mac display-notch         → active built-in camera housing in screen-local points, or {}
 //   euraika-notetaker-mac computer-name         → {"name":string}: the name in System Settings, or empty if unavailable
 //   euraika-notetaker-mac calendar-status       → {"status":"granted"|"denied"|"notDetermined"}
 //   euraika-notetaker-mac calendar-auth         → asks once (the system's own prompt), then the status
@@ -30,6 +31,7 @@ import AppKit
 import CoreAudio
 import EventKit
 import Foundation
+import IOKit.pwr_mgt
 import SystemConfiguration
 
 let store = EKEventStore()
@@ -274,8 +276,14 @@ func axText(_ v: AnyObject?) -> String? {
 }
 
 /** one element and what is under it, depth and element count bounded (Zoom's toolbar lists itself as its own child) */
+/// When the reading under way stops walking the tree. Each question to an app can take its messaging timeout, and a
+/// slow Zoom made a reading of 1,500 elements take minutes, so the reader went quiet for 18 minutes of a call (12-03).
+/// Past it, what was read so far goes out: a partial reading beats none.
+var readDeadline = Date.distantFuture
+
 func axCopy(_ e: AXUIElement, depth: Int, maxDepth: Int, budget: inout Int, zoom: Bool) -> [String: Any] {
   budget -= 1
+  if Date() > readDeadline { budget = 0 }
   var raw: CFArray?
   AXUIElementCopyMultipleAttributeValues(e, axKeys as CFArray, AXCopyMultipleAttributeOptions(rawValue: 0), &raw)
   let vals = (raw as? [AnyObject]) ?? []
@@ -497,6 +505,7 @@ func watchCalls(every: Int, ids: [String], pids: [pid_t] = []) {
   var misses = 0
   while true {
     let started = Date()
+    readDeadline = started.addingTimeInterval(2)
     let t = Int(started.timeIntervalSince1970 * 1000)
     if !AXIsProcessTrusted() {
       line(["t": t, "error": "not-trusted"])
@@ -620,8 +629,28 @@ func watchMic() {
   dispatchMain()
 }
 
+func displayNotch() -> [String: Any] {
+  let power = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
+  if power != IO_OBJECT_NULL {
+    defer { IOObjectRelease(power) }
+    let closed = IORegistryEntryCreateCFProperty(power, kAppleClamshellStateKey as CFString, kCFAllocatorDefault, 0)
+    if closed?.takeRetainedValue() as? Bool == true { return [:] }
+  }
+  for screen in NSScreen.screens {
+    guard let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? UInt32,
+          CGDisplayIsBuiltin(id) != 0, CGDisplayIsActive(id) != 0, CGDisplayIsAsleep(id) == 0,
+          let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea,
+          screen.safeAreaInsets.top > 0, right.minX > left.maxX else { continue }
+    return ["displayId": id, "left": left.maxX - screen.frame.minX,
+            "right": right.minX - screen.frame.minX, "height": screen.safeAreaInsets.top]
+  }
+  return [:]
+}
+
 let args = Array(CommandLine.arguments.dropFirst())
 switch args.first {
+case "display-notch":
+  out(displayNotch())
 case "computer-name":
   let name = SCDynamicStoreCopyComputerName(nil, nil) as String?
   out(["name": name ?? ""])
@@ -651,8 +680,7 @@ case "events":
   needAccess()
   guard args.count >= 3 else { fail("events FROM TO") }
   let from = date(args[1]), to = date(args[2])
-  // ask the Mac to fetch new changes from Google, iCloud and Exchange now rather than on its own schedule (often
-  // 15 minutes); it syncs in the background, so an event added elsewhere shows on the next read, a minute later at most
+  // EventKit may start a remote sync if it considers one necessary; the following read is not a sync barrier.
   store.refreshSourcesIfNecessary()
   let found = store.events(matching: store.predicateForEvents(withStart: from, end: to, calendars: nil))
     .filter { !$0.isAllDay && $0.status != .canceled }
@@ -719,5 +747,5 @@ case "call-watch":
 case "mic-devices":
   out(["devices": inputDevices()])
 default:
-  fail("usage: euraika-notetaker-mac computer-name | calendar-status | calendar-auth | events FROM TO | mic-apps | mic-watch | running-apps ID... | browser-title ID | permissions | media-auth | mic-auth | audio-auth | media-pause | media-resume ID... | mic-devices | ax-auth | call-watch MS [--pid N]... ID...")
+  fail("usage: euraika-notetaker-mac display-notch | computer-name | calendar-status | calendar-auth | events FROM TO | mic-apps | mic-watch | running-apps ID... | browser-title ID | permissions | media-auth | mic-auth | audio-auth | media-pause | media-resume ID... | mic-devices | ax-auth | call-watch MS [--pid N]... ID...")
 }

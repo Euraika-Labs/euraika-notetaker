@@ -34,7 +34,7 @@ jobs:
           if [ "$h" -ge 1 ] && [ "$h" -lt 7 ]; then go=true; fi
           [ "$go" = true ] || echo "::notice::It is $h:00 in Brussels: skipped, the next night runs it"
           echo "go=$go" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         if: steps.window.outputs.go == 'true'
       - name: Xcode
         if: steps.window.outputs.go == 'true'
@@ -45,9 +45,9 @@ jobs:
           v=$(DEVELOPER_DIR="$x/Contents/Developer" xcodebuild -version | awk 'NR==1{print int($2)}')
           [ "${v:-0}" -ge 26 ] || { echo "::error::No Xcode 26 or newer on this runner ($x)"; exit 1; }
           echo "DEVELOPER_DIR=$x/Contents/Developer" >> "$GITHUB_ENV"
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
         if: steps.window.outputs.go == 'true'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         if: steps.window.outputs.go == 'true'
         with:
           node-version-file: .nvmrc
@@ -69,7 +69,7 @@ jobs:
         run: pnpm -C app e2e --workers=1
       - name: Keep the test report
         if: failure() && steps.window.outputs.go == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: nightly-mac-e2e-report
           path: app/test-results

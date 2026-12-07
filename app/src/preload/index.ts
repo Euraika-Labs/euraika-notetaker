@@ -1,3 +1,4 @@
+import type { PreCallState } from '../shared/preCall'
 import type { MeterPacket } from '../shared/speechWave'
 import type { VoiceModelState } from '../shared/beta'
 import { audioUpload } from './audioUpload'
@@ -5,7 +6,7 @@ import type { WidgetLayout } from '../shared/widgetMorph'
 import { contextBridge, ipcRenderer } from 'electron'
 import { capabilities, platformOf } from '../shared/platform'
 import { phoneCompanionOn, type CompanionStatus } from '../shared/companion'
-import type { AutoExportState, NowledgeState,ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, SetupState, UpdateStatus, WidgetView, EuraikaNotetakerApi } from '../shared/types'
+import type { AutoExportState, NowledgeState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, SetupState, UpdateStatus, WidgetView, EuraikaNotetakerApi, PromptView } from '../shared/types'
 
 const api: EuraikaNotetakerApi = {
   reportRendererError: report => ipcRenderer.send('renderer:error', report),
@@ -41,6 +42,11 @@ const api: EuraikaNotetakerApi = {
   },
   prompt: {
     state: () => ipcRenderer.invoke('prompt:state'),
+    onState: cb => {
+      const on = (_e: unknown, view: PromptView) => cb(view)
+      ipcRenderer.on('prompt:state', on)
+      return () => { ipcRenderer.removeListener('prompt:state', on) }
+    },
     act: (a: PromptAction) => { void ipcRenderer.invoke('prompt:act', a) },
   },
   widget: {
@@ -308,12 +314,27 @@ const api: EuraikaNotetakerApi = {
     import: () => ipcRenderer.invoke('backup:import'),
     show: () => { ipcRenderer.send('backup:show') },
   },
+  preCall: {
+    state: () => ipcRenderer.invoke('pre-call:state'),
+    cancel: id => ipcRenderer.invoke('pre-call:cancel', id),
+    onChange: cb => {
+      const on = (_e: unknown, state: PreCallState | null) => cb(state)
+      ipcRenderer.on('pre-call:changed', on)
+      return () => { ipcRenderer.removeListener('pre-call:changed', on) }
+    },
+  },
   settings: {
+    setMeetingReminders: value => ipcRenderer.invoke('settings:meeting-reminders', value),
     get: () => ipcRenderer.invoke('settings:get'),
     setTheme: (v) => ipcRenderer.invoke('settings:theme', v),
     setShowInMenuBar: (on) => ipcRenderer.invoke('settings:menu-bar', on),
     setShowNextMeeting: (on) => ipcRenderer.invoke('settings:next-meeting', on),
-    setShowRecordingPill: (on) => ipcRenderer.invoke('settings:recording-pill', on),
+    setRecordingIndicator: (value) => ipcRenderer.invoke('settings:recording-indicator', value),
+    onNotchAvailable: (cb) => {
+      const on = (_e: unknown, available: boolean) => cb(available)
+      ipcRenderer.on('settings:notch-available', on)
+      return () => { ipcRenderer.off('settings:notch-available', on) }
+    },
     setAppVisibility: (choice) => ipcRenderer.invoke('settings:visibility', choice),
     setOpenAtLogin: (on) => ipcRenderer.invoke('settings:login', on),
     setName: (name) => ipcRenderer.invoke('settings:name', name),
@@ -332,7 +353,13 @@ const api: EuraikaNotetakerApi = {
     onLanguage: (cb) => { const f = (_e: unknown, locale: string) => cb(locale); ipcRenderer.on('settings:language', f); return () => { ipcRenderer.off('settings:language', f) } },
     setSpoken: (v) => ipcRenderer.invoke('settings:spoken', v),
   },
-  search: { query: (q, folder, people) => ipcRenderer.invoke('search:query', q, folder, people), people: () => ipcRenderer.invoke('search:people') },
+  search: {
+    query: (q, folder, people) => ipcRenderer.invoke('search:query', q, folder, people),
+    page: request => ipcRenderer.invoke('search:page', request),
+    people: () => ipcRenderer.invoke('search:people'),
+    peopleWithCounts: () => ipcRenderer.invoke('search:people-with-counts'),
+    companies: () => ipcRenderer.invoke('search:companies'),
+  },
   folders: {
     suggestion: (id) => ipcRenderer.invoke('folders:suggestion', id),
     dismissSuggestion: (id) => ipcRenderer.invoke('folders:dismiss-suggestion', id),

@@ -3,6 +3,9 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+/** what a theme colour (var(--primary), var(--accent)) resolves to now: the brand sets it, the tests follow */
+const themeColor = (page: import('@playwright/test').Page, value: string) => page.evaluate((v) => { const p = document.body.appendChild(document.createElement('i')); p.style.color = v; const c = getComputedStyle(p).color; p.remove(); return c }, value)
+
 test('a failed notes-model download explains waiting notes and answers, and retry leaves recording usable', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
     ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-model-recovery-')),
@@ -39,7 +42,7 @@ test('a failed notes-model download explains waiting notes and answers, and retr
     const cancel = page.getByTestId('chat-stop')
     await expect(cancel).toHaveAccessibleName('Cancel question')
     await expect(cancel).toHaveAttribute('title', 'Cancel question')
-    await expect(cancel).not.toHaveCSS('background-color', 'rgb(111, 0, 255)')
+    await expect(cancel).not.toHaveCSS('background-color', await themeColor(page, 'var(--primary)'))
     await cancel.click()
     await expect(page.getByTestId('chat-turn')).toHaveAttribute('data-status', 'stopped')
     await expect(page.getByTestId('chat-question')).toHaveText('What was decided?')
