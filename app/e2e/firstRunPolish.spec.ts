@@ -21,7 +21,8 @@ test('download progress keeps its geometry as percentages and phases change', as
       await page.emulateMedia({ colorScheme })
       if (!before) {
         const accent = colorScheme === 'dark' ? 'rgb(244, 166, 22)' : 'rgb(0, 28, 58)'
-        await expect(page.getByTestId('wordmark').locator('image')).toBeVisible()
+        // one mark for light backgrounds, one for dark: the one that shows
+        await expect(page.getByTestId('wordmark').locator('image:visible')).toHaveCount(1)
         await expect(page.getByTestId('wordmark').locator('text')).toHaveCSS('fill', colorScheme === 'dark' ? 'rgb(242, 242, 243)' : 'rgb(28, 28, 30)')
         expect(await page.locator('.crisp-mark image').getAttribute('href')).toContain('euraika-mark')
         await expect(page.getByTestId('download-blob').locator('.icon-art stop[offset=".45"]').first()).toHaveCSS('stop-color', accent)
@@ -191,7 +192,9 @@ test('permission help starts collapsed and uses the same secondary action in onb
       await expect(help).not.toHaveAttribute('open', '')
       for (const colorScheme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme })
-        await expect(page.locator('.ob-switch-on')).toHaveCSS('background-color', 'rgb(111, 0, 255)')
+        // the theme's own primary colour, whatever the brand sets it to
+        const primary = await page.evaluate(() => { const p = document.body.appendChild(document.createElement('i')); p.style.background = 'var(--primary)'; const c = getComputedStyle(p).backgroundColor; p.remove(); return c })
+        await expect(page.locator('.ob-switch-on')).toHaveCSS('background-color', primary)
         await expect(page.getByTestId('settings-guide-relaunch')).not.toBeVisible()
         if (surface === 'settings') expect(await help.evaluate(el => {
           const r = el.getBoundingClientRect()

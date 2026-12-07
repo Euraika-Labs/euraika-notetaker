@@ -111,6 +111,8 @@
 }
 
 /* The launch screen: the mark, and a soft light passing over it. Fades in late (delay set inline) so a quick start never shows it. */
+.mark-on-dark { display:none; }
+@media (prefers-color-scheme: dark) { .mark-on-light { display:none; } .mark-on-dark { display:inline; } }
 .boot-screen { position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);opacity:0;animation:boot-in 320ms ease forwards; }
 .boot-mark { color:var(--accent); }
 .boot-band { animation:boot-sweep 1.7s cubic-bezier(.45,0,.25,1) infinite; }
