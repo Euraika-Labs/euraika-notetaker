@@ -47,6 +47,8 @@ variables:
     - pnpm config set store-dir "$PNPM_STORE"
     - node --version && pnpm --version
     - pnpm install --frozen-lockfile
+    # Electron downloads itself on first use; once here, not by several test workers at the same time
+    - node node_modules/electron/install.js
 
 check:linux:
   extends: [.linux, .code-changed]
@@ -63,7 +65,7 @@ test:linux:
     # the job runs as root in its container, where Chromium's sandbox can't start
     ELECTRON_DISABLE_SANDBOX: '1'
   script:
-    - apt-get update -qq && apt-get install -y -qq --no-install-recommends libpulse-dev pkg-config pulseaudio xvfb xauth >/dev/null
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake libpulse-dev pkg-config pulseaudio xvfb xauth >/dev/null
     - command -v rustup || curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
     - export PATH="$CARGO_HOME/bin:$PATH"
     - pnpm -C app build
@@ -84,10 +86,36 @@ test:windows:
   tags: [windows, shell]
   variables:
     CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+  cache:
+    - key: windows-tools-node24
+      paths: [.tools]
+  # the runner has no Node or Rust of its own: portable copies, kept in the cache
   before_script:
-    - node --version; corepack --version; cargo --version; python --version
+    - $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+    - $tools = Join-Path $env:CI_PROJECT_DIR '.tools'; New-Item -ItemType Directory -Force $tools | Out-Null
+    - |
+      $node = Get-ChildItem $tools -Directory -Filter 'node-v24.*-win-x64' | Select-Object -First 1
+      if (-not $node) {
+        $v = (Invoke-RestMethod https://nodejs.org/dist/index.json | Where-Object { $_.version -like 'v24.*' } | Select-Object -First 1).version
+        Invoke-WebRequest "https://nodejs.org/dist/$v/node-$v-win-x64.zip" -OutFile "$tools\node.zip"
+        Expand-Archive "$tools\node.zip" $tools -Force; Remove-Item "$tools\node.zip"
+        $node = Get-Item "$tools\node-$v-win-x64"
+      }
+      $env:PATH = "$($node.FullName);$env:PATH"
+    - |
+      $env:CARGO_HOME = "$tools\cargo"; $env:RUSTUP_HOME = "$tools\rustup"
+      if (-not (Test-Path "$env:CARGO_HOME\bin\cargo.exe")) {
+        Invoke-WebRequest https://win.rustup.rs/x86_64 -OutFile "$tools\rustup-init.exe"
+        & "$tools\rustup-init.exe" -y --profile minimal --default-toolchain none --no-modify-path
+      }
+      $env:PATH = "$env:CARGO_HOME\bin;$env:PATH"
+    - |
+      $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+      Write-Output "Visual Studio: $vs"
+    - node --version
     - corepack enable; corepack prepare pnpm@10.7.0 --activate
     - pnpm install --frozen-lockfile
+    - node node_modules/electron/install.js
   script:
     - pnpm -r typecheck
     - pnpm -r test
@@ -109,12 +137,16 @@ test:macos:
   tags: [macos]
   # one Mac runs every spec in turn (GitHub splits them over 4 machines)
   timeout: 2h
+  variables:
+    # this runner is someone's own Mac: the app stays hidden so it never takes the screen or focus
+    EURAIKA_NOTETAKER_BACKGROUND: '1'
   before_script:
     - export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
     - xcodebuild -version | head -1
     - corepack enable && corepack prepare pnpm@10.7.0 --activate
     - node --version && pnpm --version
     - pnpm install --frozen-lockfile
+    - node node_modules/electron/install.js
   script:
     - pnpm -r typecheck
     - pnpm -r test
