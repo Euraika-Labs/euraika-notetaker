@@ -12,24 +12,24 @@ import {
 } from "obsidian";
 import type { Meeting } from "./src/notes.ts";
 import { importMeetings, type Vault } from "./src/sync.ts";
-import { openYogurt, YogurtError, type Yogurt } from "./src/yogurt.ts";
+import { openEuraikaNotetaker, EuraikaNotetakerError, type Notetaker } from "./src/notetaker.ts";
 
 type Settings = { folder: string; includeTranscript: boolean; syncOnStartup: boolean; insert: "summary" | "link" };
-const DEFAULTS: Settings = { folder: "Yogurt", includeTranscript: false, syncOnStartup: false, insert: "summary" };
+const DEFAULTS: Settings = { folder: "Euraika-Notetaker", includeTranscript: false, syncOnStartup: false, insert: "summary" };
 
-export default class YogurtPlugin extends Plugin {
+export default class EuraikaNotetakerPlugin extends Plugin {
   settings: Settings = { ...DEFAULTS };
   private importing = false;
 
   async onload() {
     this.settings = { ...DEFAULTS, ...(await this.loadData()) };
-    this.addCommand({ id: "import", name: "Import meetings from Yogurt", callback: () => this.import() });
+    this.addCommand({ id: "import", name: "Import meetings from Euraika-Notetaker", callback: () => this.import() });
     this.addCommand({
       id: "insert",
-      name: "Insert a Yogurt meeting",
+      name: "Insert a Euraika-Notetaker meeting",
       editorCallback: (editor, view) => this.pickMeeting(editor, view),
     });
-    this.addSettingTab(new YogurtSettings(this.app, this));
+    this.addSettingTab(new EuraikaNotetakerSettings(this.app, this));
     // after the vault's notes and their properties are loaded, so notes already imported are found
     if (this.settings.syncOnStartup) this.app.workspace.onLayoutReady(() => this.import());
   }
@@ -38,7 +38,7 @@ export default class YogurtPlugin extends Plugin {
     await this.saveData(this.settings);
   }
 
-  /** the vault as import sees it: notes with their yogurt-id, read from Obsidian's own index of properties */
+  /** the vault as import sees it: notes with their euraika-notetaker-id, read from Obsidian's own index of properties */
   private vault(): Vault {
     const { vault, metadataCache } = this.app;
     const file = (path: string) => vault.getFileByPath(path)!;
@@ -46,7 +46,7 @@ export default class YogurtPlugin extends Plugin {
       notes: () =>
         vault.getMarkdownFiles().map((f) => {
           const cache = metadataCache.getFileCache(f);
-          const id = cache?.frontmatter?.["yogurt-id"];
+          const id = cache?.frontmatter?.["euraika-notetaker-id"];
           return { path: f.path, id: id == null ? undefined : String(id), unread: !cache };
         }),
       read: (path) => vault.read(file(path)),
@@ -62,16 +62,16 @@ export default class YogurtPlugin extends Plugin {
   async import() {
     if (this.importing) return;
     this.importing = true;
-    const working = new Notice("Bringing in your meetings from Yogurt…", 0);
+    const working = new Notice("Bringing in your meetings from Euraika-Notetaker…", 0);
     try {
-      const { created, updated } = await withYogurt((yogurt) =>
-        importMeetings(yogurt, this.vault(), {
+      const { created, updated } = await withEuraikaNotetaker((notetaker) =>
+        importMeetings(notetaker, this.vault(), {
           folder: normalizePath(this.settings.folder.trim() || DEFAULTS.folder),
           includeTranscript: this.settings.includeTranscript,
         }),
       );
       new Notice(
-        created || updated ? `Yogurt meetings: ${created} new, ${updated} updated.` : "Your Yogurt meetings are up to date.",
+        created || updated ? `Euraika-Notetaker meetings: ${created} new, ${updated} updated.` : "Your Euraika-Notetaker meetings are up to date.",
       );
     } catch (e) {
       tell(e);
@@ -83,8 +83,8 @@ export default class YogurtPlugin extends Plugin {
 
   private async pickMeeting(editor: Editor, view: MarkdownView | MarkdownFileInfo) {
     try {
-      const meetings = await withYogurt(async (y) => JSON.parse(await y.call("list_meetings", { limit: 100 })) as Meeting[]);
-      if (!meetings.length) return void new Notice("There are no meetings in Yogurt yet.");
+      const meetings = await withEuraikaNotetaker(async (y) => JSON.parse(await y.call("list_meetings", { limit: 100 })) as Meeting[]);
+      if (!meetings.length) return void new Notice("There are no meetings in Euraika-Notetaker yet.");
       new MeetingPicker(this.app, meetings, (m) => this.insert(m, editor, view)).open();
     } catch (e) {
       tell(e);
@@ -99,7 +99,7 @@ export default class YogurtPlugin extends Plugin {
         editor.replaceSelection(this.app.fileManager.generateMarkdownLink(file, view.file?.path ?? ""));
         return;
       }
-      const got = await withYogurt(async (y) => JSON.parse(await y.call("get_meeting", { id: m.id })));
+      const got = await withEuraikaNotetaker(async (y) => JSON.parse(await y.call("get_meeting", { id: m.id })));
       const text = (got.summary || got.myNotes || "").trim();
       if (!text) return void new Notice("This meeting has no summary yet.");
       editor.replaceSelection(text + "\n");
@@ -110,18 +110,18 @@ export default class YogurtPlugin extends Plugin {
 }
 
 /** one helper for one job, always closed after */
-async function withYogurt<T>(job: (yogurt: Yogurt) => Promise<T>): Promise<T> {
-  const yogurt = await openYogurt();
+async function withEuraikaNotetaker<T>(job: (notetaker: Notetaker) => Promise<T>): Promise<T> {
+  const notetaker = await openEuraikaNotetaker();
   try {
-    return await job(yogurt);
+    return await job(notetaker);
   } finally {
-    yogurt.close();
+    notetaker.close();
   }
 }
 
 function tell(e: unknown) {
-  if (!(e instanceof YogurtError)) console.error("Yogurt:", e);
-  new Notice(e instanceof YogurtError ? e.message : "Something went wrong talking to Yogurt. Try again.", 10_000);
+  if (!(e instanceof EuraikaNotetakerError)) console.error("Euraika-Notetaker:", e);
+  new Notice(e instanceof EuraikaNotetakerError ? e.message : "Something went wrong talking to Euraika-Notetaker. Try again.", 10_000);
 }
 
 const when = (iso: string) =>
@@ -147,9 +147,9 @@ class MeetingPicker extends FuzzySuggestModal<Meeting> {
   }
 }
 
-class YogurtSettings extends PluginSettingTab {
-  private plugin: YogurtPlugin;
-  constructor(app: App, plugin: YogurtPlugin) {
+class EuraikaNotetakerSettings extends PluginSettingTab {
+  private plugin: EuraikaNotetakerPlugin;
+  constructor(app: App, plugin: EuraikaNotetakerPlugin) {
     super(app, plugin);
     this.plugin = plugin;
   }
@@ -179,7 +179,7 @@ class YogurtSettings extends PluginSettingTab {
       );
     new Setting(containerEl)
       .setName("Import when Obsidian opens")
-      .setDesc("Bring in new and changed meetings each time you open Obsidian. Yogurt needs to be open.")
+      .setDesc("Bring in new and changed meetings each time you open Obsidian. Euraika-Notetaker needs to be open.")
       .addToggle((t) =>
         t.setValue(s.syncOnStartup).onChange((v) => {
           s.syncOnStartup = v;
@@ -188,7 +188,7 @@ class YogurtSettings extends PluginSettingTab {
       );
     new Setting(containerEl)
       .setName("Insert a meeting as")
-      .setDesc("What “Insert a Yogurt meeting” puts in your note. A link needs the meeting imported first; until then, you get its summary.")
+      .setDesc("What “Insert a Euraika-Notetaker meeting” puts in your note. A link needs the meeting imported first; until then, you get its summary.")
       .addDropdown((d) =>
         d
           .addOptions({ summary: "Its summary", link: "A link to its note" })

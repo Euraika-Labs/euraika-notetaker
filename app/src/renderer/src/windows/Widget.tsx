@@ -133,7 +133,7 @@ function Recording({ view, time, layout }: RecordingProps) {
       {feedback.message}
       {note && <div className="widget-preview-warning" role="status">
         <p data-testid="widget-note" data-tone={note.tone}><TriangleAlert data-testid="widget-warning" size={14} aria-hidden="true" />{note.text}</p>
-        {permission && <button className="workspace-button widget-settings" onClick={() => { void window.yogurt.permissions.open(permission) }}>{t('Open Settings')}</button>}
+        {permission && <button className="workspace-button widget-settings" onClick={() => { void window.notetaker.permissions.open(permission) }}>{t('Open Settings')}</button>}
       </div>}
       {liveTranscript && <PreviewTranscript meetingId={view.meetingId} open={hover.open} />}
     </div>}
@@ -164,7 +164,7 @@ export function RecordingNotch({ view, time, layout }: RecordingProps) {
     onFocus={e => { if (e.target.matches(':focus-visible')) hover.focus(true) }}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) hover.focus(false) }}>
     <div ref={card} className="notch-shape" aria-hidden="true" />
-    <button type="button" className="notch-open" aria-label={t('Open {title}', { title: view.title })} onClick={() => window.yogurt.widget.open()} />
+    <button type="button" className="notch-open" aria-label={t('Open {title}', { title: view.title })} onClick={() => window.notetaker.widget.open()} />
     <div className="notch-ears" dir="ltr">
       <span className="notch-mark" aria-hidden="true"><Logo size={20} className="text-white" /></span>
       <div className="notch-mic" inert={!hover.open} aria-hidden={!hover.open}>
@@ -184,7 +184,7 @@ export function RecordingNotch({ view, time, layout }: RecordingProps) {
       <span>{time}</span>
     </div>
     {live && <div className="notch-panel" inert={!hover.open} aria-hidden={!hover.open} onClick={e => {
-      if (!(e.target as HTMLElement).closest('button')) window.yogurt.widget.open()
+      if (!(e.target as HTMLElement).closest('button')) window.notetaker.widget.open()
     }}>
       {showStatus && <p className="notch-status" dir="auto" title={detail}>{detail}</p>}
       <div data-testid="widget-preview" className="widget-preview" dir="ltr" role="region" aria-label={t('Transcript')} inert={!hover.open} aria-hidden={!hover.open}>
@@ -290,7 +290,7 @@ function PreviewTranscript({ meetingId, open, notch = false, onHeight }: { meeti
       setBehind(!stick.current)
     }}>
       <div ref={content}>
-      {!loaded ? <Loading layout="transcript" testId="widget-preview-loading" /> : !grouped.length && <p className="widget-preview-empty">{failed ? t("Couldn't load the transcript. Open Yogurt to try again.") : t('Listening for speech…')}</p>}
+      {!loaded ? <Loading layout="transcript" testId="widget-preview-loading" /> : !grouped.length && <p className="widget-preview-empty">{failed ? t("Couldn't load the transcript. Open Euraika-Notetaker to try again.") : t('Listening for speech…')}</p>}
       {grouped.map((turn, i) => {
         if (notch && i < grouped.length - 2) return null
         const first = turn[0], me = isMine(first)

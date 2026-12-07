@@ -5,12 +5,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { importMeetings } from "../src/sync.ts";
-import { connect, problems } from "../src/yogurt.ts";
+import { connect, problems } from "../src/notetaker.ts";
 import { findHelper } from "../src/find.ts";
 
 process.env.TZ = "UTC";
-const fake = fileURLToPath(new URL("fake-yogurt.mjs", import.meta.url));
-const dir = mkdtempSync(join(tmpdir(), "yogurt-obsidian-"));
+const fake = fileURLToPath(new URL("fake-notetaker.mjs", import.meta.url));
+const dir = mkdtempSync(join(tmpdir(), "euraika-notetaker-obsidian-"));
 after(() => rmSync(dir, { recursive: true, force: true }));
 
 // Made-up meetings only.
@@ -45,20 +45,20 @@ let meetings: Fake[] = [
   })),
 ];
 let n = 0;
-function yogurtWith(env: Record<string, string> = {}) {
+function euraikaNotetakerWith(env: Record<string, string> = {}) {
   const file = join(dir, `meetings-${n++}.json`);
   writeFileSync(file, JSON.stringify(meetings));
   return connect(process.execPath, [fake], { ...process.env, FAKE_MEETINGS: file, FAKE_LOG: log, ...env });
 }
 const log = join(dir, "tools.log");
 
-/** An Obsidian vault in memory: what the plugin reads from Obsidian's own metadata (each note's yogurt-id) and its files. */
+/** An Obsidian vault in memory: what the plugin reads from Obsidian's own metadata (each note's euraika-notetaker-id) and its files. */
 function memoryVault() {
   const files = new Map<string, string>();
   const writes: string[] = [];
   // notes Obsidian hasn't indexed yet: its first start in a vault, or after its cache is rebuilt
   const unindexed = new Set<string>();
-  const idOf = (text: string) => /^---\n[\s\S]*?^yogurt-id: (.+)$[\s\S]*?^---$/m.exec(text)?.[1];
+  const idOf = (text: string) => /^---\n[\s\S]*?^euraika-notetaker-id: (.+)$[\s\S]*?^---$/m.exec(text)?.[1];
   return {
     files,
     writes,
@@ -71,28 +71,28 @@ function memoryVault() {
 }
 
 async function run(vault: ReturnType<typeof memoryVault>, includeTranscript = false) {
-  const yogurt = await yogurtWith();
+  const notetaker = await euraikaNotetakerWith();
   try {
-    return await importMeetings(yogurt, vault, { folder: "Yogurt", includeTranscript });
+    return await importMeetings(notetaker, vault, { folder: "Euraika-Notetaker", includeTranscript });
   } finally {
-    yogurt.close();
+    notetaker.close();
   }
 }
 
-test("the first import makes a note per meeting, with Yogurt's properties and no transcript", async () => {
+test("the first import makes a note per meeting, with Euraika-Notetaker's properties and no transcript", async () => {
   const vault = memoryVault();
-  vault.files.set("Yogurt/Weekly sync 2026-11-10.md", "Someone else's note");
+  vault.files.set("Euraika-Notetaker/Weekly sync 2026-11-10.md", "Someone else's note");
   assert.deepEqual(await run(vault), { created: 3, updated: 0 });
   assert.deepEqual([...vault.files.keys()].sort(), [
-    "Yogurt/Budget review Q3 Q4 2026-11-03.md",
-    "Yogurt/Weekly sync 2026-11-10 (2).md",
-    "Yogurt/Weekly sync 2026-11-10 (3).md",
-    "Yogurt/Weekly sync 2026-11-10.md",
+    "Euraika-Notetaker/Budget review Q3 Q4 2026-11-03.md",
+    "Euraika-Notetaker/Weekly sync 2026-11-10 (2).md",
+    "Euraika-Notetaker/Weekly sync 2026-11-10 (3).md",
+    "Euraika-Notetaker/Weekly sync 2026-11-10.md",
   ]);
-  assert.equal(vault.files.get("Yogurt/Weekly sync 2026-11-10.md"), "Someone else's note");
+  assert.equal(vault.files.get("Euraika-Notetaker/Weekly sync 2026-11-10.md"), "Someone else's note");
   assert.equal(
-    vault.files.get("Yogurt/Budget review Q3 Q4 2026-11-03.md"),
-    "---\nyogurt-id: m-budget\ndate: 2026-11-03T15:00\nattendees:\n  - Priya Nair\n  - Dana Lund\nfolders:\n  - Planning\n---\n\nNovember 3, 2026\n\n## Decisions\n\n- Launch moves to March.\n",
+    vault.files.get("Euraika-Notetaker/Budget review Q3 Q4 2026-11-03.md"),
+    "---\neuraika-notetaker-id: m-budget\ndate: 2026-11-03T15:00\nattendees:\n  - Priya Nair\n  - Dana Lund\nfolders:\n  - Planning\n---\n\nNovember 3, 2026\n\n## Decisions\n\n- Launch moves to March.\n",
   );
 });
 
@@ -107,9 +107,9 @@ test("importing again writes nothing when nothing changed", async () => {
 test("a renamed, moved note with the person's own properties is updated in place, keeping them", async () => {
   const vault = memoryVault();
   await run(vault);
-  const old = vault.files.get("Yogurt/Budget review Q3 Q4 2026-11-03.md")!;
-  vault.files.delete("Yogurt/Budget review Q3 Q4 2026-11-03.md");
-  const mine = old.replace("---\nyogurt-id", "---\nproject: \"[[Launch]]\"\nyogurt-id");
+  const old = vault.files.get("Euraika-Notetaker/Budget review Q3 Q4 2026-11-03.md")!;
+  vault.files.delete("Euraika-Notetaker/Budget review Q3 Q4 2026-11-03.md");
+  const mine = old.replace("---\neuraika-notetaker-id", "---\nproject: \"[[Launch]]\"\neuraika-notetaker-id");
   vault.files.set("Projects/Launch budget.md", mine);
 
   meetings = meetings.map((m) =>
@@ -119,10 +119,10 @@ test("a renamed, moved note with the person's own properties is updated in place
   assert.deepEqual(await run(vault, true), { created: 0, updated: 1 });
   assert.deepEqual(vault.writes, ["Projects/Launch budget.md"]);
   const now = vault.files.get("Projects/Launch budget.md")!;
-  assert.match(now, /^---\nproject: "\[\[Launch\]\]"\nyogurt-id: m-budget\n/);
+  assert.match(now, /^---\nproject: "\[\[Launch\]\]"\neuraika-notetaker-id: m-budget\n/);
   assert.match(now, /folders:\n  - Planning\n  - Finance\n---/);
   assert.match(now, /Launch moves to April\.\n\n## Transcript\n\n\*\*Priya Nair\*\* \(0:04\)/);
-  assert.ok(![...vault.files.keys()].some((p) => p.startsWith("Yogurt/Budget")));
+  assert.ok(![...vault.files.keys()].some((p) => p.startsWith("Euraika-Notetaker/Budget")));
 });
 
 test("notes Obsidian hasn't indexed yet are read, so they aren't imported twice", async () => {
@@ -134,37 +134,37 @@ test("notes Obsidian hasn't indexed yet are read, so they aren't imported twice"
   assert.deepEqual(vault.writes, []);
 });
 
-test("it only ever reads from Yogurt", () => {
+test("it only ever reads from Euraika-Notetaker", () => {
   const called = new Set(readFileSync(log, "utf8").trim().split("\n"));
   assert.deepEqual([...called].sort(), ["export_meeting", "list_meetings"]);
 });
 
 test("AI apps access off: says where to turn it on", async () => {
-  const yogurt = await yogurtWith({ FAKE_SCENARIO: "access-off" });
+  const notetaker = await euraikaNotetakerWith({ FAKE_SCENARIO: "access-off" });
   try {
-    await assert.rejects(importMeetings(yogurt, memoryVault(), { folder: "Yogurt", includeTranscript: false }), {
+    await assert.rejects(importMeetings(notetaker, memoryVault(), { folder: "Euraika-Notetaker", includeTranscript: false }), {
       message: problems.access,
     });
   } finally {
-    yogurt.close();
+    notetaker.close();
   }
   assert.match(problems.access, /Settings › Connections/);
   assert.match(problems.access, /Let AI apps read your meetings/);
 });
 
-test("Yogurt closed: says to open it", async () => {
-  await assert.rejects(yogurtWith({ FAKE_SCENARIO: "closed" }), { message: problems.closed });
+test("Euraika-Notetaker closed: says to open it", async () => {
+  await assert.rejects(euraikaNotetakerWith({ FAKE_SCENARIO: "closed" }), { message: problems.closed });
 });
 
-test("no Yogurt on this computer: the helper isn't found, and the plugin says to install it", async () => {
+test("no Euraika-Notetaker on this computer: the helper isn't found, and the plugin says to install it", async () => {
   assert.equal(findHelper({ platform: "darwin", env: {}, home: "/Users/sam", runs: () => false }), undefined);
   assert.equal(
     findHelper({ platform: "darwin", env: {}, home: "/Users/sam", runs: (f) => f.startsWith("/Users/sam") }),
-    "/Users/sam/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp",
+    "/Users/sam/Applications/Euraika-Notetaker.app/Contents/Resources/bin/euraika-notetaker-mcp",
   );
   assert.equal(
     findHelper({ platform: "linux", env: { XDG_CONFIG_HOME: "/c" }, home: "/home/sam", runs: () => true }),
-    "/c/Yogurt/bin/yogurt-mcp",
+    "/c/Euraika-Notetaker/bin/euraika-notetaker-mcp",
   );
   await assert.rejects(connect(join(dir, "no-such-helper")), { message: problems.missing });
 });
@@ -187,9 +187,9 @@ test("works with the browser's timers, which Obsidian's window has (numbers, no 
   const browserLike = (f: () => void, ms?: number) => Number(real(f, ms));
   globalThis.setTimeout = browserLike as unknown as typeof setTimeout;
   try {
-    await assert.rejects(yogurtWith({ FAKE_SCENARIO: "closed" }), { message: problems.closed });
-    const yogurt = await yogurtWith();
-    yogurt.close();
+    await assert.rejects(euraikaNotetakerWith({ FAKE_SCENARIO: "closed" }), { message: problems.closed });
+    const notetaker = await euraikaNotetakerWith();
+    notetaker.close();
   } finally {
     globalThis.setTimeout = real;
   }

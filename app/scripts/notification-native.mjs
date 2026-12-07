@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url'
 
 if (process.platform !== 'darwin') process.exit(0)
 const app = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const source = join(app, 'native/yogurt-notifications/main.m')
-const output = join(app, 'resources/bin/yogurt-notifications.node')
+const source = join(app, 'native/euraika-notetaker-notifications/main.m')
+const output = join(app, 'resources/bin/euraika-notetaker-notifications.node')
 const stamp = join(app, 'native/.notification-headers/build.sha256')
 const hash = createHash('sha256').update(readFileSync(source)).update(readFileSync(fileURLToPath(import.meta.url))).digest('hex')
 if (existsSync(output) && existsSync(stamp) && readFileSync(stamp, 'utf8') === hash) process.exit(0)
@@ -32,4 +32,4 @@ if (result.status !== 0) process.exit(result.status ?? 1)
 // The stamp belongs outside resources/bin so signing never treats it as a native binary.
 mkdirSync(dirname(stamp), { recursive: true })
 writeFileSync(stamp, hash)
-console.log('built yogurt-notifications.node')
+console.log('built euraika-notetaker-notifications.node')

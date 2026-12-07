@@ -284,7 +284,7 @@ export function Search({ onSearchAll, initial, recent, inSettings = false, folde
       <li id="search-ask" data-testid="search-ask" role="option" aria-selected={activeIndex === i} aria-disabled={running}
         onMouseMove={(e) => hover(e, i)} onClick={() => void ask(row.query)} className="search-row command-row search-ask">
         <MessageCircle size={16} aria-hidden="true" />
-        <span className="shrink-0">{t('Ask Yogurt')}</span><span aria-hidden="true">·</span><span className="command-label">{row.query}</span>
+        <span className="shrink-0">{t('Ask Euraika-Notetaker')}</span><span aria-hidden="true">·</span><span className="command-label">{row.query}</span>
         {returnKey}
       </li>
     </Fragment>

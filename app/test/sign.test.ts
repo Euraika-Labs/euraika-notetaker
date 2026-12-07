@@ -17,7 +17,7 @@ describe('each helper gets only what it uses', () => {
     expect(keys(helperEntitlements(`${bin}/euraika-notetaker-mac`, build))).toEqual(['com.apple.security.automation.apple-events', 'com.apple.security.device.audio-input', 'com.apple.security.personal-information.calendars'])
   })
   it('notification bridge runs inside the signed app with no extra entitlements', () => {
-    expect(keys(helperEntitlements(`${bin}/yogurt-notifications.node`, build))).toEqual([])
+    expect(keys(helperEntitlements(`${bin}/euraika-notetaker-notifications.node`, build))).toEqual([])
   })
   it('whisper-server: nothing', () => {
     expect(keys(helperEntitlements(`${bin}/whisper-server`, build))).toEqual([])

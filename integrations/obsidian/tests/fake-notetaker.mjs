@@ -1,11 +1,11 @@
-// A stand-in for Yogurt's helper: MCP over stdio, one JSON message a line, with made-up meetings from FAKE_MEETINGS.
-// It never contacts Yogurt. FAKE_LOG gets each tool called; FAKE_SCENARIO plays Yogurt closed or with AI apps off.
+// A stand-in for Euraika-Notetaker's helper: MCP over stdio, one JSON message a line, with made-up meetings from FAKE_MEETINGS.
+// It never contacts Euraika-Notetaker. FAKE_LOG gets each tool called; FAKE_SCENARIO plays Euraika-Notetaker closed or with AI apps off.
 import { appendFileSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
 const scenario = process.env.FAKE_SCENARIO ?? "ok";
 if (scenario === "closed") {
-  process.stderr.write("Yogurt isn't running, and it couldn't be opened. Open Yogurt, then try again.\n");
+  process.stderr.write("Euraika-Notetaker isn't running, and it couldn't be opened. Open Euraika-Notetaker, then try again.\n");
   process.exit(1);
 }
 const meetings = JSON.parse(readFileSync(process.env.FAKE_MEETINGS, "utf8"));
@@ -18,12 +18,12 @@ createInterface({ input: process.stdin })
     const { id, method, params } = JSON.parse(line);
     if (id === undefined) return;
     if (method === "initialize")
-      return send(id, { protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "yogurt", version: "0" } });
+      return send(id, { protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "notetaker", version: "0" } });
     if (method !== "tools/call") return send(id, {});
     const { name, arguments: a = {} } = params;
     if (process.env.FAKE_LOG) appendFileSync(process.env.FAKE_LOG, name + "\n");
     if (scenario === "access-off")
-      return said(id, "Yogurt has connecting AI apps turned off. The person can turn it on in Yogurt: Settings, AI apps.", true);
+      return said(id, "Euraika-Notetaker has connecting AI apps turned off. The person can turn it on in Euraika-Notetaker: Settings, AI apps.", true);
     const one = meetings.find((m) => m.id === a.id);
     const { exported, summary, ...brief } = one ?? {};
     switch (name) {
@@ -40,7 +40,7 @@ createInterface({ input: process.stdin })
       case "get_meeting":
         return one ? said(id, JSON.stringify({ ...brief, myNotes: "", summary })) : said(id, `No meeting with id "${a.id}".`, true);
       default:
-        return said(id, `Yogurt has no tool called ${name}.`, true);
+        return said(id, `Euraika-Notetaker has no tool called ${name}.`, true);
     }
   })
   .on("close", () => process.exit(0));

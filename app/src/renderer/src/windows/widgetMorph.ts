@@ -19,8 +19,8 @@ export function useWidgetLayout() {
   const [layout, setLayout] = useState<WidgetLayout | null>(null)
   useEffect(() => {
     let initial = true
-    const off = window.yogurt.widget.onLayout(next => { initial = false; setLayout(next) })
-    void window.yogurt.widget.layout().then(next => { if (initial) setLayout(next) })
+    const off = window.notetaker.widget.onLayout(next => { initial = false; setLayout(next) })
+    void window.notetaker.widget.layout().then(next => { if (initial) setLayout(next) })
     return () => { initial = false; off() }
   }, [])
   return layout

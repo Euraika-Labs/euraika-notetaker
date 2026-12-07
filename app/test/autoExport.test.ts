@@ -215,7 +215,7 @@ describe('createAutoExporter', () => {
     const m = add('Standup')
     await settle(x)
     const file = join(folder, files()[0])
-    writeFileSync(file, readFileSync(file, 'utf8').replace(`yogurt-id: ${m.id}`, `project: Atlas\nyogurt-id: ${m.id}\nstatus: draft`))
+    writeFileSync(file, readFileSync(file, 'utf8').replace(`euraika-notetaker-id: ${m.id}`, `project: Atlas\neuraika-notetaker-id: ${m.id}\nstatus: draft`))
     await settle(x)
     expect(readFileSync(file, 'utf8')).toContain('project: Atlas')
     store.setNotes(m.id, { mine: 'later' }); await settle(x)
@@ -223,7 +223,7 @@ describe('createAutoExporter', () => {
     expect(after).toContain('project: Atlas')
     expect(after).toContain('status: draft')
     expect(after).toContain('later')
-    expect(after.match(/^yogurt-id:/gm)).toHaveLength(1)
+    expect(after.match(/^euraika-notetaker-id:/gm)).toHaveLength(1)
   })
 
   it('leaves a file whose front matter never closes as it is, and writes beside it', async () => {

@@ -11,7 +11,7 @@ vi.mock('electron', () => ({ app: { getPreferredSystemLanguages: () => ['en-US']
   ipcMain: { handle: (channel: string, fn: Function) => handlers.set(channel, fn) }, BrowserWindow: {}, nativeTheme: {} }))
 const dirs: string[] = []
 afterEach(() => { dirs.splice(0).forEach(dir => rmSync(dir, { recursive: true, force: true })); handlers.clear() })
-const directory = () => { const dir = mkdtempSync(join(tmpdir(), 'yogurt-rollout-')); dirs.push(dir); return dir }
+const directory = () => { const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-rollout-')); dirs.push(dir); return dir }
 const invoke = (channel: string, ...args: unknown[]) => handlers.get(channel)!({}, ...args)
 
 function fixture(existing?: Settings) {
@@ -50,13 +50,14 @@ it('marks only a profile with neither settings nor a notes database, before othe
   expect(loadSettings(file)).toEqual({ reminderOnboarding: 'pending', introSeen: true })
 })
 
-it.each(['empty', 'malformed', 'notes'] as const)('does not mistake an existing %s profile for a fresh install', existing => {
+it.each(['empty', 'malformed', 'notes', 'legacy notes'] as const)('does not mistake an existing %s profile for a fresh install', existing => {
   const dir = directory(), file = join(dir, 'settings.json')
-  if (existing === 'notes') writeFileSync(join(dir, 'yogurt.db'), 'fixture only')
+  if (existing === 'notes') writeFileSync(join(dir, 'euraika-notetaker.db'), 'fixture only')
+  else if (existing === 'legacy notes') writeFileSync(join(dir, 'yogurt.db'), 'fixture only')
   else writeFileSync(file, existing === 'empty' ? '{}' : '{broken')
   beginReminderOnboarding(file)
   expect(loadSettings(file).reminderOnboarding).toBeUndefined()
-  if (existing === 'notes') expect(existsSync(file)).toBe(false)
+  if (existing.endsWith('notes')) expect(existsSync(file)).toBe(false)
 })
 
 it('enrolls a fresh install after notification consent with a connected calendar, and consumes the marker', async () => {

@@ -6,7 +6,7 @@ import {
   noteContent,
   noteName,
   ownProperties,
-  yogurtIdOf,
+  euraikaNotetakerIdOf,
 } from "../src/notes.ts";
 
 process.env.TZ = "UTC";
@@ -22,10 +22,10 @@ const own = ownProperties(meeting);
 const exported =
   "# Budget review: Q3/Q4\n\nNovember 3, 2026 at 3:00 PM\n\n## Decisions\n\n- Launch moves to March.\n\n## Transcript\n\n**Priya Nair** (0:04)\n\nLet us move the launch to March.\n";
 
-test("a new note: Yogurt's properties, then the meeting", () => {
+test("a new note: Euraika-Notetaker's properties, then the meeting", () => {
   assert.equal(
     noteContent(undefined, own, "# Body\n"),
-    "---\nyogurt-id: m-1\ndate: 2026-11-03T15:00\nattendees:\n  - Priya Nair\n  - Dana Lund\nfolders:\n  - Planning\n---\n\n# Body\n",
+    "---\neuraika-notetaker-id: m-1\ndate: 2026-11-03T15:00\nattendees:\n  - Priya Nair\n  - Dana Lund\nfolders:\n  - Planning\n---\n\n# Body\n",
   );
 });
 
@@ -45,7 +45,7 @@ test("names that YAML would misread are quoted", () => {
   assert.match(text, /  - "Clients: Acme"\n/);
 });
 
-test("re-import keeps every property the person added, in place, and replaces only Yogurt's", () => {
+test("re-import keeps every property the person added, in place, and replaces only Euraika-Notetaker's", () => {
   const before = [
     "---",
     "tags:",
@@ -54,7 +54,7 @@ test("re-import keeps every property the person added, in place, and replaces on
     "attendees:",
     "  - Old Name",
     "status: done # my own comment",
-    "yogurt-id: m-1",
+    "euraika-notetaker-id: m-1",
     "related: \"[[Roadmap]]\"",
     "date: 2026-01-01",
     "nested:",
@@ -76,7 +76,7 @@ test("re-import keeps every property the person added, in place, and replaces on
       "  - Priya Nair",
       "  - Dana Lund",
       "status: done # my own comment",
-      "yogurt-id: m-1",
+      "euraika-notetaker-id: m-1",
       "related: \"[[Roadmap]]\"",
       "date: 2026-11-03T15:00",
       "nested:",
@@ -91,11 +91,11 @@ test("re-import keeps every property the person added, in place, and replaces on
   );
 });
 
-test("a property of Yogurt's that the person deleted comes back at the end", () => {
-  const before = "---\ncssclasses: wide\nyogurt-id: m-1\n---\n\nbody";
+test("a property of Euraika-Notetaker's that the person deleted comes back at the end", () => {
+  const before = "---\ncssclasses: wide\neuraika-notetaker-id: m-1\n---\n\nbody";
   assert.equal(
     noteContent(before, own, "body"),
-    "---\ncssclasses: wide\nyogurt-id: m-1\ndate: 2026-11-03T15:00\nattendees:\n  - Priya Nair\n  - Dana Lund\nfolders:\n  - Planning\n---\n\nbody",
+    "---\ncssclasses: wide\neuraika-notetaker-id: m-1\ndate: 2026-11-03T15:00\nattendees:\n  - Priya Nair\n  - Dana Lund\nfolders:\n  - Planning\n---\n\nbody",
   );
 });
 
@@ -107,8 +107,8 @@ test("unchanged in, the very same text out, so nothing needs writing", () => {
 });
 
 test("Windows line endings in the person's note don't break the properties", () => {
-  const before = "---\r\nmood: good\r\nyogurt-id: m-1\r\n---\r\n\r\nold";
-  assert.match(noteContent(before, own, "new"), /^---\nmood: good\nyogurt-id: m-1\ndate: /);
+  const before = "---\r\nmood: good\r\neuraika-notetaker-id: m-1\r\n---\r\n\r\nold";
+  assert.match(noteContent(before, own, "new"), /^---\nmood: good\neuraika-notetaker-id: m-1\ndate: /);
 });
 
 test("the transcript stays only when asked for", () => {
@@ -133,17 +133,17 @@ test("file names: title and date, nothing a file system or a link can't hold", (
 });
 
 test("two meetings with the same name and day get their own notes", () => {
-  const taken = new Set(["yogurt/weekly sync 2026-11-10.md"]);
-  assert.equal(freePath("Yogurt", "Weekly sync 2026-11-10", taken), "Yogurt/Weekly sync 2026-11-10 (2).md");
-  taken.add("yogurt/weekly sync 2026-11-10 (2).md");
-  assert.equal(freePath("Yogurt", "Weekly sync 2026-11-10", taken), "Yogurt/Weekly sync 2026-11-10 (3).md");
+  const taken = new Set(["euraika-notetaker/weekly sync 2026-11-10.md"]);
+  assert.equal(freePath("Euraika-Notetaker", "Weekly sync 2026-11-10", taken), "Euraika-Notetaker/Weekly sync 2026-11-10 (2).md");
+  taken.add("euraika-notetaker/weekly sync 2026-11-10 (2).md");
+  assert.equal(freePath("Euraika-Notetaker", "Weekly sync 2026-11-10", taken), "Euraika-Notetaker/Weekly sync 2026-11-10 (3).md");
   assert.equal(freePath("", "Solo 2026-11-10", taken), "Solo 2026-11-10.md");
 });
 
-test("a note's yogurt-id, read from its text, wherever it is in the front matter", () => {
-  assert.equal(yogurtIdOf("---\ntags:\n  - a\nyogurt-id: m-1\n---\n\nbody"), "m-1");
-  assert.equal(yogurtIdOf("---\r\n\"yogurt-id\": \"m-2\"\r\n---\r\n"), "m-2");
-  assert.equal(yogurtIdOf("---\nyogurt-id: 'm-3' # mine\n---\n"), "m-3");
-  assert.equal(yogurtIdOf("---\ntitle: x\n---\n\nyogurt-id: m-4\n"), undefined);
-  assert.equal(yogurtIdOf("no front matter"), undefined);
+test("a note's euraika-notetaker-id, read from its text, wherever it is in the front matter", () => {
+  assert.equal(euraikaNotetakerIdOf("---\ntags:\n  - a\neuraika-notetaker-id: m-1\n---\n\nbody"), "m-1");
+  assert.equal(euraikaNotetakerIdOf("---\r\n\"euraika-notetaker-id\": \"m-2\"\r\n---\r\n"), "m-2");
+  assert.equal(euraikaNotetakerIdOf("---\neuraika-notetaker-id: 'm-3' # mine\n---\n"), "m-3");
+  assert.equal(euraikaNotetakerIdOf("---\ntitle: x\n---\n\neuraika-notetaker-id: m-4\n"), undefined);
+  assert.equal(euraikaNotetakerIdOf("no front matter"), undefined);
 });

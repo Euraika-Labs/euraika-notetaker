@@ -12,7 +12,7 @@ typedef struct {
   char *error;
 } Query;
 
-// This is loaded into Electron's main process, so macOS sees Yogurt's actual bundle and signer.
+// This is loaded into Electron's main process, so macOS sees Euraika-Notetaker's actual bundle and signer.
 static void Read(napi_env env, void *data) {
   Query *query = data;
   @autoreleasepool {
@@ -78,7 +78,7 @@ static napi_value Settings(napi_env env, napi_callback_info info) {
   if (!query) { napi_throw_error(env, NULL, "Could not allocate notification query"); return NULL; }
   query->request = request;
   napi_status status = napi_create_promise(env, &query->result, &promise);
-  if (status == napi_ok) status = napi_create_string_utf8(env, "Yogurt notification settings", NAPI_AUTO_LENGTH, &name);
+  if (status == napi_ok) status = napi_create_string_utf8(env, "Euraika-Notetaker notification settings", NAPI_AUTO_LENGTH, &name);
   if (status == napi_ok) status = napi_create_async_work(env, NULL, name, Read, Complete, query, &query->work);
   if (status == napi_ok) status = napi_queue_async_work(env, query->work);
   if (status != napi_ok) {

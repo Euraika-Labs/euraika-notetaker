@@ -322,7 +322,7 @@ it('follows a long transcript page by page and joins a line cut between pages', 
   expect((await unpaged.read())[0].transcript).toBe('Ana Ruiz: First point.')
   expect(unpaged.pages.every(p => p.offset === undefined)).toBe(true)
   const stuck = readFixture(details, ({ meeting_id }) => ({ structuredContent: { meeting_id, transcript: 'Again', truncated: true, next_offset: 0 } }))
-  await expect(stuck.read()).rejects.toThrow("Yogurt couldn't read Granola's response")
+  await expect(stuck.read()).rejects.toThrow("Euraika-Notetaker couldn't read Granola's response")
 })
 
 it('asks again, alone, for a meeting Granola left out of a full response', async () => {

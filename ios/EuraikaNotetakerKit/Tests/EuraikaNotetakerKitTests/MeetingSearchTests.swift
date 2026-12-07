@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import YogurtKit
+@testable import EuraikaNotetakerKit
 
 @Suite struct MeetingSearchTests {
     private let today = Date(timeIntervalSince1970: 1_800_000_000)

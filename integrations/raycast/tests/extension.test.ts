@@ -4,7 +4,7 @@ import { readFile, rm, stat } from "node:fs/promises";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, resolve, join } from "node:path";
-import { createCaller, callYogurt } from "../src/lib/mcp";
+import { createCaller, callEuraikaNotetaker } from "../src/lib/mcp";
 import {
   api,
   meetingsApi,

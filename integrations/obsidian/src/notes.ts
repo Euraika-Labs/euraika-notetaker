@@ -1,4 +1,4 @@
-// What a meeting's note says: its file name, the properties Yogurt owns and its text. Pure, so it is tested on its own.
+// What a meeting's note says: its file name, the properties Euraika-Notetaker owns and its text. Pure, so it is tested on its own.
 
 export type Meeting = {
   id: string;
@@ -8,8 +8,8 @@ export type Meeting = {
   folders: Array<{ name: string }>;
 };
 
-/** The properties Yogurt writes. Every other property in a note is the person's and is never touched. */
-export type Own = { "yogurt-id": string; date: string; attendees: string[]; folders: string[] };
+/** The properties Euraika-Notetaker writes. Every other property in a note is the person's and is never touched. */
+export type Own = { "euraika-notetaker-id": string; date: string; attendees: string[]; folders: string[] };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const day = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -17,7 +17,7 @@ const day = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.ge
 export function ownProperties(m: Meeting): Own {
   const d = new Date(m.start);
   return {
-    "yogurt-id": m.id,
+    "euraika-notetaker-id": m.id,
     // Obsidian's own date-and-time property format, in this computer's time
     date: `${day(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`,
     attendees: m.attendees.map((a) => a.name.trim()).filter(Boolean),
@@ -48,7 +48,7 @@ export function freePath(folder: string, stem: string, taken: Set<string>): stri
 
 /**
  * Export Markdown's text, without its transcript unless asked for. The transcript is always last: a heading, then a
- * speaker in bold with a time, like "**Dana Lund** (0:04)". The heading is in Yogurt's language, so it is found by that shape.
+ * speaker in bold with a time, like "**Dana Lund** (0:04)". The heading is in Euraika-Notetaker's language, so it is found by that shape.
  */
 export function noteBody(markdown: string, includeTranscript: boolean): string {
   // no title heading: Obsidian already shows the file name, which is the title, above the note
@@ -86,15 +86,15 @@ function frontMatter(text: string): string[] {
 }
 
 /** The meeting a note is of, from its text: for notes Obsidian hasn't indexed yet */
-export function yogurtIdOf(text: string): string | undefined {
+export function euraikaNotetakerIdOf(text: string): string | undefined {
   for (const line of frontMatter(text)) {
-    const m = /^(["']?)yogurt-id\1\s*:\s*(.*?)(?:\s+#.*)?$/.exec(line);
+    const m = /^(["']?)euraika-notetaker-id\1\s*:\s*(.*?)(?:\s+#.*)?$/.exec(line);
     if (m) return m[2].replace(/^(["'])(.*)\1$/, "$2") || undefined;
   }
 }
 
 /**
- * The whole note: the person's own properties exactly as they were, Yogurt's replaced where they stand (added at the
+ * The whole note: the person's own properties exactly as they were, Euraika-Notetaker's replaced where they stand (added at the
  * end when missing), then the meeting's text. Gives back the same text when nothing changed, so there is nothing to write.
  */
 export function noteContent(existing: string | undefined, own: Own, body: string): string {

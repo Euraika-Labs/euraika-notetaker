@@ -54,7 +54,7 @@ export function hookSearch(store: Store) {
   ipcMain.handle('search:query', async (_e, q: unknown, folder: unknown, people: unknown) => {
     if (typeof q !== 'string' || folder !== undefined && !isId(folder) || !validPeople(store, people)) return []
     const query = q.slice(0, 200)
-    if (isFake() && process.env.YOGURT_FAKE_SEARCH_SLOW === '1' && query.trim().length <= 4) await new Promise(r => setTimeout(r, 1000))
+    if (isFake() && process.env.EURAIKA_NOTETAKER_FAKE_SEARCH_SLOW === '1' && query.trim().length <= 4) await new Promise(r => setTimeout(r, 1000))
     const hits = query.trim() || people?.length ? store.search(query, PALETTE_MEETINGS, folder, { ...searchLocale(), people }) : undefined
     return resultCards(store, folder, hits)
   })

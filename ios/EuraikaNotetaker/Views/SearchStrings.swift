@@ -1,5 +1,5 @@
 import Foundation
-import YogurtKit
+import EuraikaNotetakerKit
 
 extension S {
     static let keywords = String(localized: "Keywords")
@@ -8,7 +8,7 @@ extension S {
     static func withPerson(_ name: String) -> String { String(localized: "With \(name)") }
     static func searchAll(_ words: String) -> String { String(localized: "Search all meetings for “\(words)”") }
     static func searchThese(_ words: String) -> String { String(localized: "Search these meetings for “\(words)”") }
-    static let askYogurt = String(localized: "Ask Yogurt")
+    static let askEuraikaNotetaker = String(localized: "Ask Euraika-Notetaker")
     static let people = String(localized: "People")
     static let companies = String(localized: "Companies")
     static let folders = String(localized: "Folders")

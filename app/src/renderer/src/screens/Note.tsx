@@ -440,7 +440,7 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
                     </button>}
                   </div>}
                   {m.state === 'prepared' && !trashed && <PreparedRecording state={preCall} starting={starting} onStart={() => { void startPrepared() }}
-                    onCancel={() => { void window.yogurt.preCall.cancel(id).catch(() => setStartFailed(true)) }} />}
+                    onCancel={() => { void window.notetaker.preCall.cancel(id).catch(() => setStartFailed(true)) }} />}
                 </div>
               </div>
               {transcribing&&<TranscriptionControl state={m.transcriptionState!} onStop={()=>void window.notetaker.transcript.stop(id).catch(()=>toasts.add({title:t("Euraika-Notetaker couldn't transcribe this file.")}))}/>}

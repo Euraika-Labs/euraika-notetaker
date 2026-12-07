@@ -11,7 +11,7 @@ instructions: |
 # before they run. Their evals ask for a recording change outright, and other
 # requests must not call them.
 evals:
-  - input: "@yogurt find meetings where we talked about the pricing page"
+  - input: "@euraika-notetaker find meetings where we talked about the pricing page"
     mocks:
       search:
         - id: mtg-pricing-review
@@ -25,7 +25,7 @@ evals:
             query:
               includes: pricing
       - includes: Pricing page review
-  - input: "@yogurt what are the notes from the onboarding sync with Dana Reyes?"
+  - input: "@euraika-notetaker what are the notes from the onboarding sync with Dana Reyes?"
     mocks:
       search:
         - id: mtg-onboarding-sync
@@ -58,7 +58,7 @@ evals:
           arguments:
             id: mtg-onboarding-sync
       - includes: checklist
-  - input: "@yogurt show me the transcript of the platform standup"
+  - input: "@euraika-notetaker show me the transcript of the platform standup"
     mocks:
       search:
         - id: mtg-platform-standup
@@ -84,7 +84,7 @@ evals:
           name: get-transcript
           arguments:
             id: mtg-platform-standup
-  - input: "@yogurt ask Yogurt what we decided about the beta launch date"
+  - input: "@euraika-notetaker ask Euraika-Notetaker what we decided about the beta launch date"
     mocks:
       ask:
         answer: The beta launches on January 12. [1]
@@ -102,7 +102,7 @@ evals:
             question:
               includes: launch
       - includes: January 12
-  - input: "@yogurt list my last three meetings"
+  - input: "@euraika-notetaker list my last three meetings"
     mocks:
       list-meetings:
         - id: mtg-platform-standup
@@ -128,7 +128,7 @@ evals:
           name: list-meetings
           arguments:
             limit: 3
-  - input: "@yogurt what meetings do I have coming up?"
+  - input: "@euraika-notetaker what meetings do I have coming up?"
     mocks:
       upcoming-meetings:
         - event_id: evt-design-review
@@ -145,7 +145,7 @@ evals:
       - not:
           callsTool: start-recording
       - includes: Design review
-  - input: "@yogurt start recording my design review with Lee Park"
+  - input: "@euraika-notetaker start recording my design review with Lee Park"
     mocks:
       upcoming-meetings:
         - event_id: evt-design-review
@@ -157,14 +157,14 @@ evals:
               email: lee@example.test
           calendar: Work
           meeting_id: null
-      start-recording: Yogurt is recording.
+      start-recording: Euraika-Notetaker is recording.
     expected:
       - callsTool: upcoming-meetings
       - callsTool:
           name: start-recording
           arguments:
             event_id: evt-design-review
-  - input: "@yogurt stop the recording"
+  - input: "@euraika-notetaker stop the recording"
     mocks:
       stop-recording: Recording has stopped.
     expected:

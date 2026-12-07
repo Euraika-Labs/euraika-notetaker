@@ -58,7 +58,7 @@ it('migrates the boolean, validates timing values and keeps the old settings API
 })
 
 it('migrates detection without opting anyone into advance reminders and validates the new mode', async () => {
-  dir = mkdtempSync(join(tmpdir(), 'yogurt-prefs-'))
+  dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-prefs-'))
   const file = join(dir, 'settings.json'), changed = vi.fn()
   const { read } = hookPreferences({ file, permissions: { request: vi.fn(async () => 'granted') } as unknown as Parameters<typeof hookPreferences>[0]['permissions'], ask: false,
     setLogin: vi.fn(), setTrayVisible: vi.fn(), setShowNextMeeting: vi.fn(), setDockVisible: vi.fn(), detectionChanged: changed,
@@ -82,7 +82,7 @@ it('migrates detection without opting anyone into advance reminders and validate
 })
 
 it('asks for notification permission when switching to advance reminders and still saves a denied choice', async () => {
-  dir = mkdtempSync(join(tmpdir(), 'yogurt-prefs-'))
+  dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-prefs-'))
   const file = join(dir, 'settings.json'), request = vi.fn(async () => 'denied'), changed = vi.fn()
   const { read } = hookPreferences({ file, permissions: { request } as unknown as Parameters<typeof hookPreferences>[0]['permissions'], ask: false,
     setLogin: vi.fn(), setTrayVisible: vi.fn(), setShowNextMeeting: vi.fn(), setDockVisible: vi.fn(), detectionChanged: changed,
@@ -100,7 +100,7 @@ it('asks for notification permission when switching to advance reminders and sti
 })
 
 it.each(['off', 'on-call', 'legacy'] as const)('does not overwrite a later %s choice when a permission prompt finishes', async choice => {
-  dir = mkdtempSync(join(tmpdir(), 'yogurt-prefs-'))
+  dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-prefs-'))
   let resolve!: (access: string) => void
   const request = () => new Promise<string>(done => { resolve = done })
   const { read } = hookPreferences({ file: join(dir, 'settings.json'), permissions: { request } as unknown as Parameters<typeof hookPreferences>[0]['permissions'], ask: false,

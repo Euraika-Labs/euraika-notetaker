@@ -110,7 +110,8 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
 
 /** A missing welcome flag is not a fresh install; a profile with either settings or notes is already in use. */
 export function beginReminderOnboarding(file: string): void {
-  if (!existsSync(file) && !existsSync(join(dirname(file), 'yogurt.db'))) updateSettings(file, { reminderOnboarding: 'pending' })
+  // a profile with a database is an existing one: today's name, or the one from before the rename
+  if (!existsSync(file) && !['euraika-notetaker.db', 'yogurt.db'].some((db) => existsSync(join(dirname(file), db)))) updateSettings(file, { reminderOnboarding: 'pending' })
 }
 
 /** "English only" unless Multi-language or another language was picked */

@@ -26,21 +26,21 @@
     {
       "name": "search-meetings",
       "title": "Search Meetings",
-      "subtitle": "Yogurt",
+      "subtitle": "Euraika-Notetaker",
       "description": "Find meetings by title, notes or transcript.",
       "mode": "view"
     },
     {
       "name": "recent-meetings",
       "title": "Recent Meetings",
-      "subtitle": "Yogurt",
+      "subtitle": "Euraika-Notetaker",
       "description": "Read notes and copy transcripts from your latest meetings.",
       "mode": "view"
     },
     {
       "name": "upcoming-meetings",
       "title": "Upcoming Meetings",
-      "subtitle": "Yogurt",
+      "subtitle": "Euraika-Notetaker",
       "description": "See today's and tomorrow's calendar meetings and start recording.",
       "mode": "view"
     },
@@ -61,14 +61,14 @@
     {
       "name": "pause-recording",
       "title": "Pause Recording",
-      "subtitle": "Yogurt",
+      "subtitle": "Euraika-Notetaker",
       "description": "Pause the current recording.",
       "mode": "no-view"
     },
     {
       "name": "resume-recording",
       "title": "Resume Recording",
-      "subtitle": "Yogurt",
+      "subtitle": "Euraika-Notetaker",
       "description": "Resume a paused recording.",
       "mode": "no-view"
     },

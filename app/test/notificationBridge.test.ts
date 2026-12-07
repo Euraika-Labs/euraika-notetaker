@@ -9,7 +9,7 @@ it('loads the in-process addon once and forwards read versus request without a h
   expect(await macNotificationSettings(false)).toMatchObject({ authorization: 2 })
   await macNotificationSettings(true)
   expect(native.load).toHaveBeenCalledOnce()
-  expect(native.load.mock.calls[0][0].replaceAll('\\', '/')).toMatch(/resources\/bin\/yogurt-notifications\.node$/)
+  expect(native.load.mock.calls[0][0].replaceAll('\\', '/')).toMatch(/resources\/bin\/euraika-notetaker-notifications\.node$/)
   expect(native.settings.mock.calls).toEqual([[false], [true]])
 })
 

@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain, net, Notification } from 'electron'
 import type { AppUpdater } from 'electron-updater'
 import { t } from '../shared/i18n'
+import { RELEASES_REPO } from '../shared/brand'
 import type { UpdateStatus } from '../shared/types'
 import { autoUpdateOn, loadSettings, updateSettings } from './settings'
 
@@ -29,7 +30,7 @@ export function feedFile(platform: string): string {
 }
 
 /** The newest release's feed, as GitHub serves it: the same file, and the same download count, as the updater's own check. */
-export const feedUrl = (platform: string): string => `https://github.com/FrigadeHQ/yogurt/releases/latest/download/${feedFile(platform)}`
+export const feedUrl = (platform: string): string => `https://github.com/${RELEASES_REPO}/releases/latest/download/${feedFile(platform)}`
 
 /**
  * Installed copies update themselves from GitHub Releases (latest-mac.yml, latest.yml for the Windows installer,
@@ -110,7 +111,7 @@ export async function hookUpdates(d: { file: string; available: boolean; recordi
   const checked = () => updateSettings(d.file, { lastUpdateCheck: now() })
   // A copy with a version downloaded and waiting for a restart doesn't ask the updater again, so it would drop out of the
   // daily count until it quits. It fetches the same feed file instead, once a day, and nothing changes in the app:
-  // no download, no notification, Settings still says Restart Yogurt. Nothing else is sent.
+  // no download, no notification, Settings still says Restart Euraika-Notetaker. Nothing else is sent.
   const ping = d.ping ?? ((url: string) => net.fetch(url, { cache: 'no-store' }))
   let pinging = false
   const pingFeed = () => {

@@ -720,7 +720,7 @@ app.whenReady().then(() => {
   quietStart = createQuietStart({ reason: started, quit: () => app.quit(), busy: () => busyNow() })
   // Local Electron launches need the same Dock icon as the packaged application.
   if (!app.isPackaged && process.platform === 'darwin') app.dock?.setIcon(join(__dirname, '../../build/icon.png'))
-  const askOnboarding = !isFake() || !!process.env.YOGURT_FAKE_PERMISSIONS
+  const askOnboarding = !isFake() || !!process.env.EURAIKA_NOTETAKER_FAKE_PERMISSIONS
   if (askOnboarding) beginReminderOnboarding(join(userDataDir(), 'settings.json'))
   const settings = loadSettings(join(userDataDir(), 'settings.json'))
   // Repair conflicting saved choices before the first window or recording.

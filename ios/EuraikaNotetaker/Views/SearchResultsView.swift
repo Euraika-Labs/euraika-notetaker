@@ -1,5 +1,5 @@
 import SwiftUI
-import YogurtKit
+import EuraikaNotetakerKit
 
 struct SearchResultsView: View {
     let query: MeetingSearch

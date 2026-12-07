@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import YogurtKit
+@testable import EuraikaNotetakerKit
 
 @Suite struct SearchPerformanceTests {
     @Test(.enabled(if: ProcessInfo.processInfo.environment["MEASURE_MEETING_SEARCH"] == "1"))

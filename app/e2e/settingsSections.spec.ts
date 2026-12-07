@@ -95,7 +95,7 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(page.getByTestId('autostop-toggle')).toHaveCount(0)
       await expect(page.getByTestId('detect-meetings')).toHaveValue('on-call')
       await page.getByTestId('detect-meetings').selectOption('off')
-      await expect.poll(() => page.evaluate(async () => (await window.yogurt.settings.get()).meetingReminders)).toBe('off')
+      await expect.poll(() => page.evaluate(async () => (await window.notetaker.settings.get()).meetingReminders)).toBe('off')
       await page.getByTestId('settings-nav-recording').click()
       await expect(page.getByTestId('autostop-toggle')).toBeDisabled()
       await expect(page.getByTestId('autostop-toggle')).toBeChecked()

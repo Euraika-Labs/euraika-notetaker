@@ -110,7 +110,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
     window.addEventListener('focus', reload)
     return () => window.removeEventListener('focus', reload)
   }, [reload])
-  useEffect(() => window.yogurt.settings.onNotchAvailable(available => {
+  useEffect(() => window.notetaker.settings.onNotchAvailable(available => {
     setPrefs(p => p && { ...p, notchAvailable: available })
   }), [])
   const refreshGeneral = useCallback(() => {
@@ -251,8 +251,8 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
                   disabled={!prefs || general.busy('recording-indicator-retry')} onChange={e => {
                     const value = e.target.value as RecordingIndicator
                     void general.save(async () => {
-                      await window.yogurt.settings.setRecordingIndicator(value)
-                      setPrefs(await window.yogurt.settings.get())
+                      await window.notetaker.settings.setRecordingIndicator(value)
+                      setPrefs(await window.notetaker.settings.get())
                     }, 'recording-indicator-retry')
                   }}>
                   <option value="pill">{t('Pill')}</option>

@@ -101,7 +101,7 @@ it.each([false, true])('fits the compact notch when the clock gains a digit, inc
   const root = { style: { setProperty: vi.fn() }, querySelector: () => ears }
   const card = { parentElement: root, getBoundingClientRect: () => ({ ...layout.pill, width }) }
   const surface = vi.fn()
-  vi.stubGlobal('window', { yogurt: { widget: { surface } } })
+  vi.stubGlobal('window', { notetaker: { widget: { surface } } })
   vi.stubGlobal('getComputedStyle', () => ({ borderBottomLeftRadius: '12px' }))
   vi.stubGlobal('ResizeObserver', class { constructor(callback: () => void) { resized = callback } observe() {} disconnect() {} })
   useWidgetMorph({ current: card as unknown as HTMLDivElement }, layout, false, '1:37', false)

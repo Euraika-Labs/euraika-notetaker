@@ -18,24 +18,24 @@ def production(path):
     return (ios / path).read_text()
 
 
-transcriber = production('Yogurt/Recording/LiveTranscriber.swift')
-transcript = production('YogurtKit/Sources/YogurtKit/Recording/LiveTranscript.swift')
-bubbles = production('YogurtKit/Sources/YogurtKit/Recording/RoomBubble.swift')
-for source, imports in [(transcriber, 'import YogurtKit\n'), (transcript, 'import Foundation\n'), (bubbles, 'import Foundation\n')]:
+transcriber = production('EuraikaNotetaker/Recording/LiveTranscriber.swift')
+transcript = production('EuraikaNotetakerKit/Sources/EuraikaNotetakerKit/Recording/LiveTranscript.swift')
+bubbles = production('EuraikaNotetakerKit/Sources/EuraikaNotetakerKit/Recording/RoomBubble.swift')
+for source, imports in [(transcriber, 'import EuraikaNotetakerKit\n'), (transcript, 'import Foundation\n'), (bubbles, 'import Foundation\n')]:
     assert source.count(imports) == 1
-transcriber = transcriber.replace('import YogurtKit\n', '')
+transcriber = transcriber.replace('import EuraikaNotetakerKit\n', '')
 if baseline:
     # the committed Pause only stopped the microphone: nothing told the transcriber
     transcriber += '\nextension TranscriberRelay { func pause() {} }\n'
 else:
     # every Pause (yours, the Live Activity's, a call's) tells the transcriber right after the microphone stops
-    controller = (ios / 'Yogurt/Recording/Recordings.swift').read_text()
+    controller = (ios / 'EuraikaNotetaker/Recording/Recordings.swift').read_text()
     assert len(re.findall(r'recorder\.pause\([^)]*\)\n\s*relay\.pause\(\)', controller)) == 2
     assert len(re.findall(r'recorder\.pause\(', controller)) == 2
 
 fixture = (ios / 'Tests/PauseTranscriptChecks.swift').read_text()
 assert fixture.count('// PRODUCTION TRANSCRIPT') == 1
-with tempfile.TemporaryDirectory(prefix='yogurt-pause-check-') as temporary:
+with tempfile.TemporaryDirectory(prefix='euraika-notetaker-pause-check-') as temporary:
     root = Path(temporary)
     # fictional sentences, spoken by the Mac
     for name, words in [('before', 'Okay, so the plan for Thursday is to ship the new onboarding screens, and then review '

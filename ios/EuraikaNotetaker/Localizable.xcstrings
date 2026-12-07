@@ -1769,198 +1769,198 @@
         }
       }
     },
-    "Ask Yogurt" : {
+    "Ask Euraika-Notetaker" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ask Yogurt"
+            "value" : "Ask Euraika-Notetaker"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اسأل Yogurt"
+            "value" : "اسأل Euraika-Notetaker"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt-কে জিজ্ঞাসা করুন"
+            "value" : "Euraika-Notetaker-কে জিজ্ঞাসা করুন"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeptat se Yogurtu"
+            "value" : "Zeptat se Euraika-Notetakeru"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spørg Yogurt"
+            "value" : "Spørg Euraika-Notetaker"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt fragen"
+            "value" : "Euraika-Notetaker fragen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ρωτήστε το Yogurt"
+            "value" : "Ρωτήστε το Euraika-Notetaker"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preguntar a Yogurt"
+            "value" : "Preguntar a Euraika-Notetaker"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kysy Yogurtilta"
+            "value" : "Kysy Euraika-Notetakerilta"
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanungin ang Yogurt"
+            "value" : "Tanungin ang Euraika-Notetaker"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demander à Yogurt"
+            "value" : "Demander à Euraika-Notetaker"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "לשאול את Yogurt"
+            "value" : "לשאול את Euraika-Notetaker"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt से पूछें"
+            "value" : "Euraika-Notetaker से पूछें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kérdezd a Yogurtot"
+            "value" : "Kérdezd a Euraika-Notetakerot"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanya Yogurt"
+            "value" : "Tanya Euraika-Notetaker"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chiedi a Yogurt"
+            "value" : "Chiedi a Euraika-Notetaker"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt に質問"
+            "value" : "Euraika-Notetaker に質問"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt에 질문하기"
+            "value" : "Euraika-Notetaker에 질문하기"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanya Yogurt"
+            "value" : "Tanya Euraika-Notetaker"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spør Yogurt"
+            "value" : "Spør Euraika-Notetaker"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vraag het aan Yogurt"
+            "value" : "Vraag het aan Euraika-Notetaker"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapytaj Yogurt"
+            "value" : "Zapytaj Euraika-Notetaker"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perguntar ao Yogurt"
+            "value" : "Perguntar ao Euraika-Notetaker"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Întreabă Yogurt"
+            "value" : "Întreabă Euraika-Notetaker"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спросить Yogurt"
+            "value" : "Спросить Euraika-Notetaker"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fråga Yogurt"
+            "value" : "Fråga Euraika-Notetaker"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ถาม Yogurt"
+            "value" : "ถาม Euraika-Notetaker"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt’a sor"
+            "value" : "Euraika-Notetaker’a sor"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запитати Yogurt"
+            "value" : "Запитати Euraika-Notetaker"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hỏi Yogurt"
+            "value" : "Hỏi Euraika-Notetaker"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "询问 Yogurt"
+            "value" : "询问 Euraika-Notetaker"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "詢問 Yogurt"
+            "value" : "詢問 Euraika-Notetaker"
           }
         }
       }

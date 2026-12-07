@@ -122,7 +122,7 @@ it('a late initial IPC snapshot cannot overwrite the live in-place handoff', asy
   const h = hooks()
   let resolve!: (view: PromptView) => void, publish!: (view: PromptView) => void
   const off = vi.fn()
-  vi.stubGlobal('window', { yogurt: { prompt: { state: () => new Promise<PromptView>(done => { resolve = done }), onState: (cb: typeof publish) => { publish = cb; return off } } } })
+  vi.stubGlobal('window', { notetaker: { prompt: { state: () => new Promise<PromptView>(done => { resolve = done }), onState: (cb: typeof publish) => { publish = cb; return off } } } })
   h.render(Prompt)
   publish(start); resolve(reminder); await Promise.resolve()
   expect(h.render(Prompt).props.view).toEqual(start)

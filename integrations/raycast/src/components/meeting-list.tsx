@@ -24,7 +24,7 @@ export default function MeetingList() {
       title="Ask Euraika-Notetaker"
       icon={Icon.Message}
       target={
-        <AskYogurt initialQuestion={query} navigationTitle="Ask Euraika-Notetaker" />
+        <AskEuraikaNotetaker initialQuestion={query} navigationTitle="Ask Euraika-Notetaker" />
       }
     />
   );

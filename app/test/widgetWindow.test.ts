@@ -534,7 +534,7 @@ describe('the MacBook notch during a background recording', () => {
     expect(widget.snapshot().view?.meetingId).toBe('sample')
   })
 
-  it('shows the same panel when switching from Yogurt’s Space to another app’s Space', () => {
+  it('shows the same panel when switching from Euraika-Notetaker’s Space to another app’s Space', () => {
     expect(win.setVisibleOnAllWorkspaces).toHaveBeenCalledWith(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
     const frame = win.getBounds()
     foreground = true; widget.visibilityChanged()

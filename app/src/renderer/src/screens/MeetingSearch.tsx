@@ -25,13 +25,13 @@ export function MeetingSearch({ state, change, position, folders, back, open }: 
   const [failed, setFailed] = useState(false)
   const refresh = () => setRevision(v => v + 1)
   useEffect(() => {
-    const offMeetings = window.yogurt.meetings.onChange(refresh)
-    const offFolders = window.yogurt.folders.onChange(refresh)
+    const offMeetings = window.notetaker.meetings.onChange(refresh)
+    const offFolders = window.notetaker.folders.onChange(refresh)
     return () => { offMeetings(); offFolders() }
   }, [])
   useEffect(() => {
     let live = true
-    void Promise.all([window.yogurt.search.peopleWithCounts(), window.yogurt.search.companies()]).then(([rows, domains]) => {
+    void Promise.all([window.notetaker.search.peopleWithCounts(), window.notetaker.search.companies()]).then(([rows, domains]) => {
       if (live) { setPeople(rows.map(({ name, email }) => ({ name, email }))); setCompanies(domains); setDirectoryFailed(false) }
     }, () => { if (live) setDirectoryFailed(true) })
     return () => { live = false }
@@ -40,7 +40,7 @@ export function MeetingSearch({ state, change, position, folders, back, open }: 
     let live = true
     setFailed(false)
     const timer = setTimeout(() => {
-      void window.yogurt.search.page(state).then(data => {
+      void window.notetaker.search.page(state).then(data => {
         if (!live) return
         if (state.offset && state.offset >= data.total) change({ ...state, offset: Math.floor(Math.max(0, data.total - 1) / SEARCH_PAGE_SIZE) * SEARCH_PAGE_SIZE })
         else setPage({ state, data })

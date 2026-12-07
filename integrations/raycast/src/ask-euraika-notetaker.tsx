@@ -58,7 +58,7 @@ function AnswerView({ question }: { question: string }) {
 }
 
 // The command root takes its title from the manifest. Only a pushed form passes one.
-export default function AskYogurt({
+export default function AskEuraikaNotetaker({
   initialQuestion = "",
   navigationTitle,
 }: {

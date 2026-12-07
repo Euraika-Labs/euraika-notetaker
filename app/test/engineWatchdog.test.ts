@@ -220,13 +220,13 @@ it('passes native agent history, function results, tokens and cancellation throu
   e.dispose()
 })
 
-describe('the notes engine when Yogurt quits (#241)', () => {
+describe('the notes engine when Euraika-Notetaker quits (#241)', () => {
   it('quitting while the model loads on the graphics card stops it plainly, and nothing starts again', async () => {
     const e = new UtilityEngine('engine.js', { gpuFallback: true, ...limits })
     const caught = e.load('m.gguf', 32768, 8192).catch((x) => x)
     e.dispose()
     const err = await caught
-    // not a graphics failure: that would load the model again without the card, keeping the old Yogurt alive
+    // not a graphics failure: that would load the model again without the card, keeping the old Euraika-Notetaker alive
     expect(err).not.toBeInstanceOf(GraphicsGaveUpError)
     await expect(e.load('m.gguf', 32768, 8192)).rejects.toThrow()
     expect(procs).toHaveLength(1)

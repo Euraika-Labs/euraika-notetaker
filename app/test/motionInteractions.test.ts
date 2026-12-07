@@ -497,7 +497,7 @@ it.each([
   expect(options.at(-1).props.disabled).toBe(os === 'darwin' && !showInMenuBar)
   const hint = renderToStaticMarkup(find(tree, select.props['aria-describedby']))
   expect(hint).toContain(os === 'darwin' && !showInMenuBar
-    ? 'Show Yogurt in the menu bar to turn this off.' : 'Appears while you record with Yogurt in the background.')
+    ? 'Show Euraika-Notetaker in the menu bar to turn this off.' : 'Appears while you record with Euraika-Notetaker in the background.')
   expect(hint.includes('The Notch option uses your MacBook’s built-in screen.')).toBe(os === 'darwin' && (notchAvailable || recordingIndicator === 'notch'))
 })
 
@@ -813,7 +813,7 @@ it('prepares recents during App startup and supplies them on every palette open'
   vi.useFakeTimers()
   const recent = [{ meetingId: 'm1', title: 'Sample meeting', startedAt: 1, attendees: [], parts: [], preview: 'Sample preview' }]
   const query = vi.fn().mockResolvedValue(recent)
-  vi.stubGlobal('window', { innerWidth: 1100, yogurt: {
+  vi.stubGlobal('window', { innerWidth: 1100, notetaker: {
     setup: { state: async () => ({ phase: 'ready' }), onState: () => () => {} },
     onboarding: { plan: async () => ({ steps: [], intro: false }) },
     search: { query }, meetings: { onChange: () => () => {} }, folders: { onChange: () => () => {} },
@@ -847,7 +847,7 @@ it.each([
   vi.stubGlobal('document', { activeElement: null })
   vi.stubGlobal('HTMLButtonElement', class {})
   const recent = ['m1', 'm2', 'm3'].map(meetingId => ({ meetingId, title: 'Settings review', startedAt: 1000, parts: [], attendees: [], preview: 'Sample notes' }))
-  vi.stubGlobal('window', { yogurt: { capabilities: {}, search: { query: async () => recent } } })
+  vi.stubGlobal('window', { notetaker: { capabilities: {}, search: { query: async () => recent } } })
   const onOpen = vi.fn(), onNavigate = vi.fn()
   const draw = renderer(() => Search({ initial: { query }, recent, inSettings, onSearchAll() {}, onOpen, onNavigate,
     onSettingsChange() {}, onShortcuts() {}, onClose() {}, sidebarCollapsed: false }))
@@ -879,7 +879,7 @@ it.each([false, true])('draws recent meetings and commands without a summary on 
   const recent = ['m1', 'm2', 'm3'].map(meetingId => ({ meetingId, title: 'Sample meeting', startedAt: 1000, parts: [], attendees: [], preview: 'Sample notes' }))
   const query = vi.fn()
   vi.stubGlobal('document', { activeElement: null })
-  vi.stubGlobal('window', { yogurt: { capabilities: {}, search: { query, peopleWithCounts: async () => [{ name: 'Sample Participant', email: null, count: 1 }] },
+  vi.stubGlobal('window', { notetaker: { capabilities: {}, search: { query, peopleWithCounts: async () => [{ name: 'Sample Participant', email: null, count: 1 }] },
     settings: { get: async () => ({ theme: 'light' }) }, meetings: { onChange: () => () => {} },
   } })
   for (let opened = 0; opened < 2; opened++) {
@@ -909,7 +909,7 @@ it('warms the palette before it opens and refreshes scoped recents without accep
   const pending: ((list: SearchResult[]) => void)[] = []
   const query = vi.fn(() => new Promise<SearchResult[]>(resolve => pending.push(resolve)))
   const offMeetings = vi.fn(), offFolders = vi.fn()
-  vi.stubGlobal('window', { yogurt: { search: { query },
+  vi.stubGlobal('window', { notetaker: { search: { query },
     meetings: { onChange: (cb: () => void) => { changed = cb; return offMeetings } },
     folders: { onChange: (cb: () => void) => { foldersChanged = cb; return offFolders } },
   } })
@@ -949,7 +949,7 @@ it('opens complete after a cold read, and Escape cancels even before that read f
     let finish!: (rows: SearchResult[]) => void
     let key!: (event: { key: string; preventDefault(): void }) => void
     vi.stubGlobal('window', { addEventListener: (_name: string, cb: typeof key) => { key = cb }, removeEventListener() {},
-      yogurt: { capabilities: {}, search: { query: () => new Promise<SearchResult[]>(resolve => { finish = resolve }) } },
+      notetaker: { capabilities: {}, search: { query: () => new Promise<SearchResult[]>(resolve => { finish = resolve }) } },
     })
     const draw = renderer(() => Search({ onSearchAll() {}, onOpen() {}, onNavigate() {}, onSettingsChange() {}, onShortcuts() {}, onClose() {}, sidebarCollapsed: false }))
     expect((draw() as ReactElement<any>).props.open).toBe(false)
@@ -968,7 +968,7 @@ it('opens complete after a cold read, and Escape cancels even before that read f
 it('warms empty libraries too and clears a failed warm read so opening can retry', async () => {
   let recent: SearchResult[] | undefined, changed!: () => void
   const query = vi.fn().mockResolvedValueOnce([]).mockRejectedValueOnce(new Error('read failed')).mockResolvedValue([])
-  vi.stubGlobal('window', { yogurt: { search: { query },
+  vi.stubGlobal('window', { notetaker: { search: { query },
     meetings: { onChange: (cb: () => void) => { changed = cb; return () => {} } }, folders: { onChange: () => () => {} },
   } })
   const draw = renderer(() => { recent = useSearchRecents(); return null })
@@ -1029,7 +1029,7 @@ it('keeps the count last on people and folders when the keyboard hint changes', 
   vi.stubGlobal('document', { activeElement: null })
   const person = { name: 'Mara Vale', email: 'mara@vale.example', count: 136 }
   const folder = { id: 'f1', name: 'Marble proofs', icon: 'folder' as const, color: 'teal' as const, count: 1, createdAt: 1 }
-  vi.stubGlobal('window', { yogurt: { capabilities: {}, meetings: { onChange: () => () => {} }, search: {
+  vi.stubGlobal('window', { notetaker: { capabilities: {}, meetings: { onChange: () => () => {} }, search: {
     peopleWithCounts: async () => [person],
     query: async () => [{ meetingId: 'm1', title: 'Paper review', startedAt: 1, parts: [], attendees: [], preview: '' }],
   } } })
@@ -1064,7 +1064,7 @@ it('carries a resolved person, folder, date and the remaining words from the las
   const person = { name: 'Mara Vale', email: 'mara@vale.example' }
   const folder: Folder = { id: 'f1', name: 'Paper', icon: 'folder', color: 'teal', count: 7, createdAt: 1 }
   const onSearchAll = vi.fn()
-  vi.stubGlobal('window', { yogurt: { capabilities: {}, meetings: { onChange: () => () => {} }, search: {
+  vi.stubGlobal('window', { notetaker: { capabilities: {}, meetings: { onChange: () => () => {} }, search: {
     peopleWithCounts: async () => [{ ...person, count: 7 }],
     query: async () => Array.from({ length: 8 }, (_, i) => ({ meetingId: 'm' + i, title: 'Paper', startedAt: i, parts: [], attendees: [], preview: '' })),
   } } })
@@ -1090,7 +1090,7 @@ it('edits and clears each full-search filter with multi-selection and resets pag
   vi.setSystemTime(new Date(2026, 10, 14, 12))
   const mara = { name: 'Mara Vale', email: 'mara@vale.example' }, rowan = { name: 'Rowan Ellis', email: 'rowan@vale.example' }
   const folder: Folder = { id: 'f1', name: 'Paper', icon: 'folder', color: 'teal', count: 2, createdAt: 1 }
-  vi.stubGlobal('window', { yogurt: { search: { peopleWithCounts: async () => [{ ...mara, count: 7 }, { ...rowan, count: 2 }], companies: async () => [{ domain: 'vale.example', count: 7 }] } } })
+  vi.stubGlobal('window', { notetaker: { search: { peopleWithCounts: async () => [{ ...mara, count: 7 }, { ...rowan, count: 2 }], companies: async () => [{ domain: 'vale.example', count: 7 }] } } })
   let state: SearchRequest = { text: 'paper', offset: 50, people: [mara, rowan] }
   const draw = renderer(() => MeetingSearch({ state, change: next => { state = next }, position: { current: 0 }, folders: [folder], back() {}, open() {} }))
   draw(); vi.mocked(useEffect).mock.calls[1][0](); await vi.runAllTimersAsync()
@@ -1115,7 +1115,7 @@ it('edits and clears each full-search filter with multi-selection and resets pag
 it.each(['', '/note/original', '/folder/f1', '/search'])('returns search to its origin %s after a note visit, preserving filters and never reopening the palette', async origin => {
   vi.useFakeTimers()
   const go = vi.fn()
-  vi.stubGlobal('window', { innerWidth: 1100, yogurt: {
+  vi.stubGlobal('window', { innerWidth: 1100, notetaker: {
     setup: { state: async () => ({ phase: 'ready' }), onState: () => () => {} },
     onboarding: { plan: async () => ({ steps: [], intro: false }) }, nav: { go },
   } })
@@ -1153,7 +1153,7 @@ it('ignores an older page after editing the full search and opens the current ma
   vi.useFakeTimers()
   const pending: ((data: MeetingSearchPage) => void)[] = []
   const read = vi.fn(() => new Promise<MeetingSearchPage>(resolve => pending.push(resolve)))
-  vi.stubGlobal('window', { yogurt: { search: { page: read } } })
+  vi.stubGlobal('window', { notetaker: { search: { page: read } } })
   let state: SearchRequest = { text: 'paper', companies: ['sample.test'], date: { start: 1, end: 10 }, field: 'mine', offset: 50 }
   const change = (next: SearchRequest) => { state = next }
   const open = vi.fn(), position = { current: 80 }
@@ -2115,7 +2115,7 @@ it('keeps single-choice pickers unfiltered and closes after choosing', () => {
 
 it('uses the shared Ask pill for Back and Ask destinations', async () => {
   const go = vi.fn(), back = vi.fn()
-  vi.stubGlobal('window', { yogurt: { conversations: { current: async () => 'home', get: async () => ({ id: 'home', turns: [] }) } } })
+  vi.stubGlobal('window', { notetaker: { conversations: { current: async () => 'home', get: async () => ({ id: 'home', turns: [] }) } } })
   const search = renderer(() => MeetingSearch({ state: { text: '' }, change() {}, position: { current: 0 }, back, open() {} }))()
   const searchBack = find(search, 'BackButton')
   expect(searchBack.type).toBe(BackButton)

@@ -1,5 +1,5 @@
 import SwiftUI
-import YogurtKit
+import EuraikaNotetakerKit
 
 enum SearchFilter: String, CaseIterable, Identifiable {
     case with, company, folder, date, scope = "in", sort
