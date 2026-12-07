@@ -918,7 +918,6 @@
   "Improved Ask": "改善版Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "ツール呼び出しで会議を検索し、回答までの各ステップを表示する、より使いやすいAskを開発しています。すべてこのコンピュータ上で動作します。現在はベータ版ですが、まもなくすべての方に提供されます。オンにすると先行して利用できます。",
   "Keep meetings in Nowledge Mem": "会議を Nowledge Mem に保存",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "各文字起こしとそのメモは、Nowledge Mem アプリが使用している Nowledge Mem サーバーにも送られます。",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem に接続できませんでした。1 分後に再試行します。",
   "Each folder gets a Space of its own.": "フォルダごとに専用の Space が作られます。",
   "Pick one or type a new name; it's made when needed.": "既存の Space を選ぶか新しい名前を入力してください。必要になったときに作成されます。",
@@ -927,5 +926,16 @@
   "Send": "送信",
   "Sending {done} of {total}…": "{total} 件中 {done} 件を送信中…",
   "Sending…": "送信中…",
-  "Earlier meetings sent.": "以前の会議を送信しました。"
+  "Earlier meetings sent.": "以前の会議を送信しました。",
+  "Each transcript and its notes also go to Nowledge Mem.": "各文字起こしとそのメモは Nowledge Mem にも送られます。",
+  "Server": "サーバー",
+  "Automatic": "自動",
+  "Other server": "別のサーバー",
+  "Automatic: {url}": "自動: {url}",
+  "Server address": "サーバーのアドレス",
+  "API key, if the server needs one": "API キー（サーバーが必要とする場合）",
+  "Test connection": "接続をテスト",
+  "Connected to {url}.": "{url} に接続しました。",
+  "Couldn't reach {url}.": "{url} に接続できませんでした。",
+  "Enter an address that starts with http:// or https://.": "http:// または https:// で始まるアドレスを入力してください。"
 }

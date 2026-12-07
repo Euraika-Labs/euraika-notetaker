@@ -232,6 +232,10 @@ export function createNowledgeSync(d: {
     }),
     /** the Space for meetings in no folder changed: those already sent move on the next tick */
     refile() { for (const [id, e] of Object.entries(index.meetings)) if (!e.folder) debounce.touch(id, now()) },
+    /** whether the server answers, with its key: for Settings' Test connection */
+    check: (): Promise<boolean> => call('GET', '/health').then(() => true, () => false),
+    /** another server: it has none of what was sent, so everything counts as unsent and its Spaces are learnt again */
+    forgetSent() { index.meetings = {}; spaces = new Map(); retry.clear(); save(); setFailed(false) },
     /** the server's Spaces by name, for the person to pick from; none when it can't be reached */
     spaces: (): Promise<string[]> => call('GET', '/spaces').then((r) => ((r as { spaces?: Space[] }).spaces ?? []).map((sp) => sp.name), () => []),
     status: (): NowledgeStatus => ({ failed }),

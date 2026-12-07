@@ -918,7 +918,6 @@
   "Improved Ask": "Ask yang ditingkatkan",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Kami sedang membuat Ask yang lebih baik, yang menggunakan pemanggilan alat untuk mencari dalam rapat Anda dan menampilkan setiap langkah saat menjawab, semuanya di komputer ini. Fitur ini masih dalam versi beta dan akan segera tersedia untuk semua orang. Aktifkan untuk mendapatkan akses awal.",
   "Keep meetings in Nowledge Mem": "Simpan rapat di Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Setiap transkrip beserta catatannya juga dikirim ke server Nowledge Mem yang digunakan aplikasi Nowledge Mem Anda.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Tidak dapat menghubungi Nowledge Mem. Mencoba lagi dalam satu menit.",
   "Each folder gets a Space of its own.": "Setiap folder mendapat Space sendiri.",
   "Pick one or type a new name; it's made when needed.": "Pilih salah satu atau ketik nama baru; Space akan dibuat saat diperlukan.",
@@ -927,5 +926,16 @@
   "Send": "Kirim",
   "Sending {done} of {total}…": "Mengirim {done} dari {total}…",
   "Sending…": "Mengirim…",
-  "Earlier meetings sent.": "Rapat sebelumnya terkirim."
+  "Earlier meetings sent.": "Rapat sebelumnya terkirim.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Setiap transkrip beserta catatannya juga dikirim ke Nowledge Mem.",
+  "Server": "Server",
+  "Automatic": "Otomatis",
+  "Other server": "Server lain",
+  "Automatic: {url}": "Otomatis: {url}",
+  "Server address": "Alamat server",
+  "API key, if the server needs one": "Kunci API, jika server memerlukannya",
+  "Test connection": "Uji koneksi",
+  "Connected to {url}.": "Terhubung ke {url}.",
+  "Couldn't reach {url}.": "Tidak dapat menghubungi {url}.",
+  "Enter an address that starts with http:// or https://.": "Masukkan alamat yang diawali http:// atau https://."
 }

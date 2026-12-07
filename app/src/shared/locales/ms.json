@@ -918,7 +918,6 @@
   "Improved Ask": "Ask yang ditambah baik",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Kami sedang membina Ask yang lebih baik, yang menggunakan panggilan alat untuk mencari dalam mesyuarat anda dan menunjukkan setiap langkah semasa menjawab, semuanya pada komputer ini. Ciri ini masih dalam versi beta dan akan tersedia kepada semua orang tidak lama lagi. Hidupkannya untuk akses awal.",
   "Keep meetings in Nowledge Mem": "Simpan mesyuarat dalam Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Setiap transkrip dan notanya turut dihantar ke pelayan Nowledge Mem yang digunakan oleh apl Nowledge Mem anda.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Tidak dapat menghubungi Nowledge Mem. Mencuba semula dalam seminit.",
   "Each folder gets a Space of its own.": "Setiap folder mendapat Space sendiri.",
   "Pick one or type a new name; it's made when needed.": "Pilih satu atau taip nama baharu; ia dicipta apabila perlu.",
@@ -927,5 +926,16 @@
   "Send": "Hantar",
   "Sending {done} of {total}…": "Menghantar {done} daripada {total}…",
   "Sending…": "Menghantar…",
-  "Earlier meetings sent.": "Mesyuarat terdahulu dihantar."
+  "Earlier meetings sent.": "Mesyuarat terdahulu dihantar.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Setiap transkrip dan notanya turut dihantar ke Nowledge Mem.",
+  "Server": "Pelayan",
+  "Automatic": "Automatik",
+  "Other server": "Pelayan lain",
+  "Automatic: {url}": "Automatik: {url}",
+  "Server address": "Alamat pelayan",
+  "API key, if the server needs one": "Kunci API, jika pelayan memerlukannya",
+  "Test connection": "Uji sambungan",
+  "Connected to {url}.": "Disambungkan ke {url}.",
+  "Couldn't reach {url}.": "Tidak dapat menghubungi {url}.",
+  "Enter an address that starts with http:// or https://.": "Masukkan alamat yang bermula dengan http:// atau https://."
 }

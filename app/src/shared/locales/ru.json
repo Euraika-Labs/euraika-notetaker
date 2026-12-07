@@ -1013,7 +1013,6 @@
   "Improved Ask": "Улучшенный Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Мы создаём улучшенный Ask, который использует вызовы инструментов для поиска по вашим встречам и показывает каждый шаг при ответе, всё на этом компьютере. Он пока в бета-версии и скоро станет доступен всем. Включите его, чтобы получить ранний доступ.",
   "Keep meetings in Nowledge Mem": "Сохранять встречи в Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Каждая расшифровка и её заметки также отправляются на сервер Nowledge Mem, который использует ваше приложение Nowledge Mem.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Не удалось подключиться к Nowledge Mem. Повторная попытка через минуту.",
   "Each folder gets a Space of its own.": "Каждая папка получает свой Space.",
   "Pick one or type a new name; it's made when needed.": "Выберите существующий или введите новое имя — он будет создан при необходимости.",
@@ -1022,5 +1021,16 @@
   "Send": "Отправить",
   "Sending {done} of {total}…": "Отправка: {done} из {total}…",
   "Sending…": "Отправка…",
-  "Earlier meetings sent.": "Прошлые встречи отправлены."
+  "Earlier meetings sent.": "Прошлые встречи отправлены.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Каждая расшифровка и её заметки также отправляются в Nowledge Mem.",
+  "Server": "Сервер",
+  "Automatic": "Автоматически",
+  "Other server": "Другой сервер",
+  "Automatic: {url}": "Автоматически: {url}",
+  "Server address": "Адрес сервера",
+  "API key, if the server needs one": "API-ключ, если сервер его требует",
+  "Test connection": "Проверить подключение",
+  "Connected to {url}.": "Подключено к {url}.",
+  "Couldn't reach {url}.": "Не удалось подключиться к {url}.",
+  "Enter an address that starts with http:// or https://.": "Введите адрес, начинающийся с http:// или https://."
 }

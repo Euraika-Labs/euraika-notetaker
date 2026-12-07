@@ -918,7 +918,6 @@
   "Improved Ask": "改进版 Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "我们正在打造更好的 Ask，通过工具调用搜索你的会议，并在回答时显示每一步，所有操作都在这台电脑上完成。目前仍处于测试阶段，很快将向所有人开放。开启即可抢先体验。",
   "Keep meetings in Nowledge Mem": "在 Nowledge Mem 中保留会议",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "每份转录及其笔记也会发送到你的 Nowledge Mem 应用所用的 Nowledge Mem 服务器。",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "无法连接 Nowledge Mem。将在一分钟后重试。",
   "Each folder gets a Space of its own.": "每个文件夹都有自己的 Space。",
   "Pick one or type a new name; it's made when needed.": "选择一个，或输入新名称；需要时会自动创建。",
@@ -927,5 +926,16 @@
   "Send": "发送",
   "Sending {done} of {total}…": "正在发送第 {done} 个，共 {total} 个…",
   "Sending…": "正在发送…",
-  "Earlier meetings sent.": "以前的会议已发送。"
+  "Earlier meetings sent.": "以前的会议已发送。",
+  "Each transcript and its notes also go to Nowledge Mem.": "每份转录及其笔记也会发送到 Nowledge Mem。",
+  "Server": "服务器",
+  "Automatic": "自动",
+  "Other server": "其他服务器",
+  "Automatic: {url}": "自动：{url}",
+  "Server address": "服务器地址",
+  "API key, if the server needs one": "API 密钥（如果服务器需要）",
+  "Test connection": "测试连接",
+  "Connected to {url}.": "已连接到 {url}。",
+  "Couldn't reach {url}.": "无法连接 {url}。",
+  "Enter an address that starts with http:// or https://.": "请输入以 http:// 或 https:// 开头的地址。"
 }

@@ -996,7 +996,6 @@
   "Improved Ask": "Ask migliorato",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Stiamo creando un Ask migliore che usa chiamate a strumenti per cercare nelle tue riunioni e mostra ogni passaggio mentre risponde, tutto su questo computer. È ancora in beta e presto sarà disponibile per tutti. Attivalo per accedervi in anteprima.",
   "Keep meetings in Nowledge Mem": "Conserva le riunioni in Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Ogni trascrizione e le sue note vanno anche al server Nowledge Mem usato dalla tua app Nowledge Mem.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Impossibile raggiungere Nowledge Mem. Nuovo tentativo tra un minuto.",
   "Each folder gets a Space of its own.": "Ogni cartella ha il suo Space.",
   "Pick one or type a new name; it's made when needed.": "Scegline uno o scrivi un nuovo nome; verrà creato quando serve.",
@@ -1005,5 +1004,16 @@
   "Send": "Invia",
   "Sending {done} of {total}…": "Invio di {done} su {total}…",
   "Sending…": "Invio…",
-  "Earlier meetings sent.": "Riunioni precedenti inviate."
+  "Earlier meetings sent.": "Riunioni precedenti inviate.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Ogni trascrizione e le sue note vanno anche in Nowledge Mem.",
+  "Server": "Server",
+  "Automatic": "Automatico",
+  "Other server": "Altro server",
+  "Automatic: {url}": "Automatico: {url}",
+  "Server address": "Indirizzo del server",
+  "API key, if the server needs one": "Chiave API, se il server la richiede",
+  "Test connection": "Prova connessione",
+  "Connected to {url}.": "Connesso a {url}.",
+  "Couldn't reach {url}.": "Impossibile raggiungere {url}.",
+  "Enter an address that starts with http:// or https://.": "Inserisci un indirizzo che inizi con http:// o https://."
 }

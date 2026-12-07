@@ -981,7 +981,6 @@
   "Improved Ask": "Parannettu Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Kehitämme parempaa Ask-toimintoa, joka etsii kokouksistasi työkalukutsuilla ja näyttää jokaisen vaiheen vastatessaan, kaikki tällä tietokoneella. Se on vielä beetavaiheessa ja tulee pian kaikkien saataville. Ota se käyttöön, niin pääset kokeilemaan sitä ennakkoon.",
   "Keep meetings in Nowledge Mem": "Säilytä kokoukset Nowledge Memissä",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Jokainen litterointi muistiinpanoineen menee myös Nowledge Mem -palvelimelle, jota Nowledge Mem -sovelluksesi käyttää.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Memiin ei saatu yhteyttä. Yritetään uudelleen minuutin kuluttua.",
   "Each folder gets a Space of its own.": "Jokainen kansio saa oman Spacen.",
   "Pick one or type a new name; it's made when needed.": "Valitse yksi tai kirjoita uusi nimi; se luodaan tarvittaessa.",
@@ -990,5 +989,16 @@
   "Send": "Lähetä",
   "Sending {done} of {total}…": "Lähetetään {done}/{total}…",
   "Sending…": "Lähetetään…",
-  "Earlier meetings sent.": "Aiemmat kokoukset lähetetty."
+  "Earlier meetings sent.": "Aiemmat kokoukset lähetetty.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Jokainen litterointi muistiinpanoineen menee myös Nowledge Memiin.",
+  "Server": "Palvelin",
+  "Automatic": "Automaattinen",
+  "Other server": "Muu palvelin",
+  "Automatic: {url}": "Automaattinen: {url}",
+  "Server address": "Palvelimen osoite",
+  "API key, if the server needs one": "API-avain, jos palvelin vaatii sen",
+  "Test connection": "Testaa yhteys",
+  "Connected to {url}.": "Yhdistetty: {url}.",
+  "Couldn't reach {url}.": "Ei yhteyttä: {url}.",
+  "Enter an address that starts with http:// or https://.": "Anna osoite, joka alkaa http:// tai https://."
 }

@@ -918,7 +918,6 @@
   "Improved Ask": "Ask cải tiến",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Chúng tôi đang xây dựng Ask tốt hơn, sử dụng lệnh gọi công cụ để tìm trong các cuộc họp của bạn và hiển thị từng bước khi trả lời, tất cả trên máy tính này. Tính năng này vẫn đang ở giai đoạn beta và sắp được cung cấp cho mọi người. Bật để truy cập sớm.",
   "Keep meetings in Nowledge Mem": "Lưu cuộc họp vào Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Mỗi bản ghi lời và ghi chú của nó cũng được gửi đến máy chủ Nowledge Mem mà ứng dụng Nowledge Mem của bạn sử dụng.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Không kết nối được với Nowledge Mem. Sẽ thử lại sau một phút.",
   "Each folder gets a Space of its own.": "Mỗi thư mục có một Space riêng.",
   "Pick one or type a new name; it's made when needed.": "Chọn một Space hoặc nhập tên mới; Space sẽ được tạo khi cần.",
@@ -927,5 +926,16 @@
   "Send": "Gửi",
   "Sending {done} of {total}…": "Đang gửi {done}/{total}…",
   "Sending…": "Đang gửi…",
-  "Earlier meetings sent.": "Đã gửi các cuộc họp trước đó."
+  "Earlier meetings sent.": "Đã gửi các cuộc họp trước đó.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Mỗi bản ghi lời và ghi chú của nó cũng được gửi đến Nowledge Mem.",
+  "Server": "Máy chủ",
+  "Automatic": "Tự động",
+  "Other server": "Máy chủ khác",
+  "Automatic: {url}": "Tự động: {url}",
+  "Server address": "Địa chỉ máy chủ",
+  "API key, if the server needs one": "Khóa API, nếu máy chủ yêu cầu",
+  "Test connection": "Kiểm tra kết nối",
+  "Connected to {url}.": "Đã kết nối với {url}.",
+  "Couldn't reach {url}.": "Không kết nối được với {url}.",
+  "Enter an address that starts with http:// or https://.": "Nhập địa chỉ bắt đầu bằng http:// hoặc https://."
 }

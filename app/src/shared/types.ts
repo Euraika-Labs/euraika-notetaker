@@ -230,6 +230,10 @@ export type EuraikaNotetakerApi = {
     spaces(): Promise<string[]>
     /** answers "Send earlier meetings": true sends them now */
     earlier(send: boolean): Promise<{ sent: number; failed: boolean }>
+    /** the person's own server and its key (undefined keeps the saved key, '' removes it); null: the Nowledge Mem app's again */
+    server(url: string | null, key?: string): Promise<NowledgeState | { error: string }>
+    /** whether the server answers */
+    test(): Promise<boolean>
     onState(fn: (s: NowledgeState) => void): () => void
     onProgress(fn: (p: { done: number; total: number }) => void): () => void
   }
@@ -470,7 +474,8 @@ export type SearchResult = {
  * the model), writing (draft streaming in), done (enhanced saved), failed, or empty (nothing was said or typed)
  */
 /** failed: the folder couldn't be written last time (tried again on the next change); audio: recordings are saved there too */
-export type NowledgeState = { on: boolean; failed: boolean; space: string; offerEarlier: boolean }
+/** server: where meetings go now; ownServer: the person named it (else the Nowledge Mem app's); hasKey: a key is saved for it */
+export type NowledgeState = { on: boolean; failed: boolean; space: string; offerEarlier: boolean; server: string; ownServer: boolean; hasKey: boolean }
 export type AutoExportState ={ on: boolean; folder: string | null; failed: boolean; offerEarlier: boolean; audio: boolean }
 export type NoteStatus = 'idle' | 'waiting' | 'writing' | 'done' | 'failed' | 'empty' | 'stopped'
 export type NoteSide = 'mine' | 'enhanced'

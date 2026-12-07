@@ -975,7 +975,6 @@
   "Improved Ask": "Verbeterde Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "We bouwen een betere Ask die toolaanroepen gebruikt om je vergaderingen te doorzoeken en elke stap laat zien tijdens het antwoorden, allemaal op deze computer. De functie is nog in bèta en komt binnenkort voor iedereen beschikbaar. Zet deze aan voor vroege toegang.",
   "Keep meetings in Nowledge Mem": "Meetings bijhouden in Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Elk transcript en de notities ervan gaan ook naar de Nowledge Mem-server die je Nowledge Mem-app gebruikt.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem is niet bereikbaar. Nieuwe poging over een minuut.",
   "Each folder gets a Space of its own.": "Elke map krijgt een eigen Space.",
   "Pick one or type a new name; it's made when needed.": "Kies er een of typ een nieuwe naam; die wordt aangemaakt wanneer nodig.",
@@ -984,5 +983,16 @@
   "Send": "Versturen",
   "Sending {done} of {total}…": "{done} van {total} versturen…",
   "Sending…": "Versturen…",
-  "Earlier meetings sent.": "Eerdere meetings verstuurd."
+  "Earlier meetings sent.": "Eerdere meetings verstuurd.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Elk transcript en de notities ervan gaan ook naar Nowledge Mem.",
+  "Server": "Server",
+  "Automatic": "Automatisch",
+  "Other server": "Andere server",
+  "Automatic: {url}": "Automatisch: {url}",
+  "Server address": "Serveradres",
+  "API key, if the server needs one": "API-sleutel, als de server er een vraagt",
+  "Test connection": "Verbinding testen",
+  "Connected to {url}.": "Verbonden met {url}.",
+  "Couldn't reach {url}.": "{url} is niet bereikbaar.",
+  "Enter an address that starts with http:// or https://.": "Vul een adres in dat begint met http:// of https://."
 }

@@ -951,7 +951,6 @@
   "Improved Ask": "Geliştirilmiş Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Toplantılarınızda arama yapmak için araç çağrılarını kullanan ve yanıt verirken her adımı gösteren daha iyi bir Ask geliştiriyoruz. Tüm işlemler bu bilgisayarda gerçekleşir. Hâlâ beta aşamasında ve yakında herkesin kullanımına sunulacak. Erken erişim için açın.",
   "Keep meetings in Nowledge Mem": "Toplantıları Nowledge Mem'de tut",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Her transkript ve notları, Nowledge Mem uygulamanızın kullandığı Nowledge Mem sunucusuna da gider.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem'e ulaşılamadı. Bir dakika içinde yeniden denenecek.",
   "Each folder gets a Space of its own.": "Her klasör kendi Space'ini alır.",
   "Pick one or type a new name; it's made when needed.": "Birini seçin ya da yeni bir ad yazın; gerektiğinde oluşturulur.",
@@ -960,5 +959,16 @@
   "Send": "Gönder",
   "Sending {done} of {total}…": "{total} toplantıdan {done} tanesi gönderiliyor…",
   "Sending…": "Gönderiliyor…",
-  "Earlier meetings sent.": "Önceki toplantılar gönderildi."
+  "Earlier meetings sent.": "Önceki toplantılar gönderildi.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Her transkript ve notları Nowledge Mem'e de gider.",
+  "Server": "Sunucu",
+  "Automatic": "Otomatik",
+  "Other server": "Başka sunucu",
+  "Automatic: {url}": "Otomatik: {url}",
+  "Server address": "Sunucu adresi",
+  "API key, if the server needs one": "Sunucu isterse API anahtarı",
+  "Test connection": "Bağlantıyı test et",
+  "Connected to {url}.": "{url} adresine bağlanıldı.",
+  "Couldn't reach {url}.": "{url} adresine ulaşılamadı.",
+  "Enter an address that starts with http:// or https://.": "http:// veya https:// ile başlayan bir adres girin."
 }

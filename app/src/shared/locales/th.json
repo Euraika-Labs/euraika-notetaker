@@ -918,7 +918,6 @@
   "Improved Ask": "Ask ที่ปรับปรุงใหม่",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "เรากำลังพัฒนา Ask ที่ดียิ่งขึ้น โดยใช้การเรียกใช้เครื่องมือเพื่อค้นหาในการประชุมของคุณและแสดงแต่ละขั้นตอนขณะตอบ ทั้งหมดทำงานบนคอมพิวเตอร์เครื่องนี้ ฟีเจอร์นี้ยังอยู่ในช่วงเบต้าและจะเปิดให้ทุกคนใช้งานเร็ว ๆ นี้ เปิดใช้เพื่อลองก่อนใคร",
   "Keep meetings in Nowledge Mem": "เก็บการประชุมไว้ใน Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "ทุกบทถอดเสียงและบันทึกของมันจะถูกส่งไปยังเซิร์ฟเวอร์ Nowledge Mem ที่แอป Nowledge Mem ของคุณใช้ด้วย",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "เชื่อมต่อ Nowledge Mem ไม่ได้ จะลองใหม่ในอีกหนึ่งนาที",
   "Each folder gets a Space of its own.": "แต่ละโฟลเดอร์จะมี Space ของตัวเอง",
   "Pick one or type a new name; it's made when needed.": "เลือกหนึ่งรายการหรือพิมพ์ชื่อใหม่ ระบบจะสร้างให้เมื่อจำเป็น",
@@ -927,5 +926,16 @@
   "Send": "ส่ง",
   "Sending {done} of {total}…": "กำลังส่ง {done} จาก {total}…",
   "Sending…": "กำลังส่ง…",
-  "Earlier meetings sent.": "ส่งการประชุมก่อนหน้าแล้ว"
+  "Earlier meetings sent.": "ส่งการประชุมก่อนหน้าแล้ว",
+  "Each transcript and its notes also go to Nowledge Mem.": "ทุกบทถอดเสียงและบันทึกของมันจะถูกส่งไปยัง Nowledge Mem ด้วย",
+  "Server": "เซิร์ฟเวอร์",
+  "Automatic": "อัตโนมัติ",
+  "Other server": "เซิร์ฟเวอร์อื่น",
+  "Automatic: {url}": "อัตโนมัติ: {url}",
+  "Server address": "ที่อยู่เซิร์ฟเวอร์",
+  "API key, if the server needs one": "คีย์ API หากเซิร์ฟเวอร์ต้องการ",
+  "Test connection": "ทดสอบการเชื่อมต่อ",
+  "Connected to {url}.": "เชื่อมต่อกับ {url} แล้ว",
+  "Couldn't reach {url}.": "เชื่อมต่อ {url} ไม่ได้",
+  "Enter an address that starts with http:// or https://.": "ป้อนที่อยู่ที่ขึ้นต้นด้วย http:// หรือ https://"
 }

@@ -918,7 +918,6 @@
   "Improved Ask": "改進版 Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "我們正在打造更好的 Ask，透過工具呼叫搜尋你的會議，並在回答時顯示每一步，所有操作都在這部電腦上完成。目前仍處於測試階段，很快將向所有人開放。開啟即可搶先體驗。",
   "Keep meetings in Nowledge Mem": "在 Nowledge Mem 中保留會議",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "每份逐字稿及其筆記也會傳送到你的 Nowledge Mem 應用程式所使用的 Nowledge Mem 伺服器。",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "無法連線至 Nowledge Mem。將在一分鐘後重試。",
   "Each folder gets a Space of its own.": "每個資料夾都有自己的 Space。",
   "Pick one or type a new name; it's made when needed.": "選擇一個，或輸入新名稱；需要時會自動建立。",
@@ -927,5 +926,16 @@
   "Send": "傳送",
   "Sending {done} of {total}…": "正在傳送第 {done} 個，共 {total} 個…",
   "Sending…": "正在傳送…",
-  "Earlier meetings sent.": "先前的會議已傳送。"
+  "Earlier meetings sent.": "先前的會議已傳送。",
+  "Each transcript and its notes also go to Nowledge Mem.": "每份逐字稿及其筆記也會傳送到 Nowledge Mem。",
+  "Server": "伺服器",
+  "Automatic": "自動",
+  "Other server": "其他伺服器",
+  "Automatic: {url}": "自動：{url}",
+  "Server address": "伺服器位址",
+  "API key, if the server needs one": "API 金鑰（若伺服器需要）",
+  "Test connection": "測試連線",
+  "Connected to {url}.": "已連線至 {url}。",
+  "Couldn't reach {url}.": "無法連線至 {url}。",
+  "Enter an address that starts with http:// or https://.": "請輸入以 http:// 或 https:// 開頭的位址。"
 }

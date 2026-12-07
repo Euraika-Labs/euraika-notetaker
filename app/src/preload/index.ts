@@ -282,6 +282,8 @@ const api: EuraikaNotetakerApi = {
     space: (name) => ipcRenderer.invoke('nowledge:space', name),
     spaces: () => ipcRenderer.invoke('nowledge:spaces'),
     earlier: (send) => ipcRenderer.invoke('nowledge:earlier', send),
+    server: (url, key) => ipcRenderer.invoke('nowledge:server', url, key),
+    test: () => ipcRenderer.invoke('nowledge:test'),
     onState: (fn) => { const f = (_e: unknown, s: NowledgeState) => fn(s); ipcRenderer.on('nowledge:state', f); return () => { ipcRenderer.off('nowledge:state', f) } },
     onProgress: (fn) => { const f = (_e: unknown, p: { done: number; total: number }) => fn(p); ipcRenderer.on('nowledge:progress', f); return () => { ipcRenderer.off('nowledge:progress', f) } },
   },

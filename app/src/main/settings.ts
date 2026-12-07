@@ -93,6 +93,10 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   nowledge?: boolean
   /** the Space for meetings in no folder; Default when left out */
   nowledgeSpace?: string
+  /** the person's own Nowledge Mem server; the Nowledge Mem app's (~/.nowledge-mem/config.json) when left out */
+  nowledgeUrl?: string
+  /** its API key, sealed with safeStorage (base64) */
+  nowledgeKey?: string
   /** "Send earlier meetings" was answered since it was last turned on */
   nowledgeAsked?: boolean
   /** new versions download by themselves; on unless turned off */

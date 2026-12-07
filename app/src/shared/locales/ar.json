@@ -1030,7 +1030,6 @@
   "Improved Ask": "Ask محسّن",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "نعمل على تطوير نسخة أفضل من Ask تستخدم استدعاءات الأدوات للبحث في اجتماعاتك وتعرض كل خطوة أثناء الإجابة، وكل ذلك على هذا الكمبيوتر. لا تزال في الإصدار التجريبي وستتوفر للجميع قريبًا. فعّلها للحصول على وصول مبكر.",
   "Keep meetings in Nowledge Mem": "الاحتفاظ بالاجتماعات في Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "يُرسَل كل نص مُفرَّغ وملاحظاته أيضًا إلى خادم Nowledge Mem الذي يستخدمه تطبيق Nowledge Mem لديك.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "تعذّر الوصول إلى Nowledge Mem. ستتم إعادة المحاولة بعد دقيقة.",
   "Each folder gets a Space of its own.": "يحصل كل مجلد على Space خاص به.",
   "Pick one or type a new name; it's made when needed.": "اختر واحدًا أو اكتب اسمًا جديدًا، وسيُنشأ عند الحاجة.",
@@ -1039,5 +1038,16 @@
   "Send": "إرسال",
   "Sending {done} of {total}…": "جارٍ إرسال {done} من {total}…",
   "Sending…": "جارٍ الإرسال…",
-  "Earlier meetings sent.": "تم إرسال الاجتماعات السابقة."
+  "Earlier meetings sent.": "تم إرسال الاجتماعات السابقة.",
+  "Each transcript and its notes also go to Nowledge Mem.": "يُرسَل كل نص مُفرَّغ وملاحظاته أيضًا إلى Nowledge Mem.",
+  "Server": "الخادم",
+  "Automatic": "تلقائي",
+  "Other server": "خادم آخر",
+  "Automatic: {url}": "تلقائي: {url}",
+  "Server address": "عنوان الخادم",
+  "API key, if the server needs one": "مفتاح API، إذا طلبه الخادم",
+  "Test connection": "اختبار الاتصال",
+  "Connected to {url}.": "تم الاتصال بـ {url}.",
+  "Couldn't reach {url}.": "تعذّر الوصول إلى {url}.",
+  "Enter an address that starts with http:// or https://.": "أدخل عنوانًا يبدأ بـ http:// أو https://."
 }
