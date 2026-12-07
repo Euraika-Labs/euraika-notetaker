@@ -1,7 +1,7 @@
 # GitLab CI on git.euraika.net: the same checks as .github/workflows/ci.yml, on Euraika's own runners.
 # Linux (Docker, untagged): typecheck, unit tests, Rust helpers, @everywhere end-to-end specs under Xvfb.
 # Windows (shell runner): typecheck, unit tests, helpers, @everywhere specs, and the installer is packaged.
-# macOS (the M5 Pro shell runner, tag macos): typecheck, unit tests and every end-to-end spec, as on GitHub.
+# macOS (the M5 Pro shell runner, tag macos, someone's own laptop): by hand only; typecheck, unit tests and every end-to-end spec, one at a time.
 # The project pull-mirrors GitHub, so pipelines start on each mirror update as well as on direct pushes.
 
 workflow:
@@ -96,7 +96,10 @@ test:windows:
     - |
       $node = Get-ChildItem $tools -Directory -Filter 'node-v24.*-win-x64' | Select-Object -First 1
       if (-not $node) {
-        $v = (Invoke-RestMethod https://nodejs.org/dist/index.json | Where-Object { $_.version -like 'v24.*' } | Select-Object -First 1).version
+        # PowerShell 7 hands the JSON list over as one object: from a variable it goes item by item
+        $all = Invoke-RestMethod https://nodejs.org/dist/index.json
+        $v = @($all | Where-Object { $_.version -like 'v24.*' })[0].version
+        Write-Output "Node $v"
         Invoke-WebRequest "https://nodejs.org/dist/$v/node-$v-win-x64.zip" -OutFile "$tools\node.zip"
         Expand-Archive "$tools\node.zip" $tools -Force; Remove-Item "$tools\node.zip"
         $node = Get-Item "$tools\node-$v-win-x64"
@@ -130,8 +133,11 @@ test:windows:
     expire_in: 7 days
 
 test:macos:
-  extends: .code-changed
   stage: test
+  # the macos runner is someone's own MacBook: every spec starts the whole app, so this runs only when started by hand
+  rules:
+    - when: manual
+      allow_failure: true
   needs: []
   interruptible: true
   tags: [macos]
@@ -150,7 +156,8 @@ test:macos:
   script:
     - pnpm -r typecheck
     - pnpm -r test
-    - pnpm -C app e2e
+    # one app at a time, so the Mac stays usable
+    - pnpm -C app e2e --workers=1
   artifacts:
     when: on_failure
     paths: [app/test-results]
