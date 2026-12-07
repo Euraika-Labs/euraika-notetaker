@@ -429,7 +429,6 @@
   "Improved Ask": "Improved Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.",
   "Keep meetings in Nowledge Mem": "Keep meetings in Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Couldn't reach Nowledge Mem. Trying again in a minute.",
   "Each folder gets a Space of its own.": "Each folder gets a Space of its own.",
   "Pick one or type a new name; it's made when needed.": "Pick one or type a new name; it's made when needed.",
@@ -438,5 +437,16 @@
   "Send": "Send",
   "Sending {done} of {total}…": "Sending {done} of {total}…",
   "Sending…": "Sending…",
-  "Earlier meetings sent.": "Earlier meetings sent."
+  "Earlier meetings sent.": "Earlier meetings sent.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Each transcript and its notes also go to Nowledge Mem.",
+  "Server": "Server",
+  "Automatic": "Automatic",
+  "Other server": "Other server",
+  "Automatic: {url}": "Automatic: {url}",
+  "Server address": "Server address",
+  "API key, if the server needs one": "API key, if the server needs one",
+  "Test connection": "Test connection",
+  "Connected to {url}.": "Connected to {url}.",
+  "Couldn't reach {url}.": "Couldn't reach {url}.",
+  "Enter an address that starts with http:// or https://.": "Enter an address that starts with http:// or https://."
 }

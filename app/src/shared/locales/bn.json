@@ -951,7 +951,6 @@
   "Improved Ask": "উন্নত Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "আমরা আরও উন্নত Ask তৈরি করছি, যা টুল কল ব্যবহার করে আপনার মিটিং খুঁজবে এবং উত্তর দেওয়ার সময় প্রতিটি ধাপ দেখাবে, সবই এই কম্পিউটারে। এটি এখনও বিটা পর্যায়ে আছে এবং শীঘ্রই সবার জন্য আসছে। আগেভাগে ব্যবহার করতে এটি চালু করুন।",
   "Keep meetings in Nowledge Mem": "মিটিং Nowledge Mem-এ রাখুন",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "প্রতিটি ট্রান্সক্রিপ্ট ও তার নোট সেই Nowledge Mem সার্ভারেও যায়, যেটি আপনার Nowledge Mem অ্যাপ ব্যবহার করে।",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem-এ পৌঁছানো যায়নি। এক মিনিট পরে আবার চেষ্টা করা হবে।",
   "Each folder gets a Space of its own.": "প্রতিটি ফোল্ডার নিজস্ব Space পায়।",
   "Pick one or type a new name; it's made when needed.": "একটি বেছে নিন বা নতুন নাম লিখুন; প্রয়োজনে সেটি তৈরি হবে।",
@@ -960,5 +959,16 @@
   "Send": "পাঠান",
   "Sending {done} of {total}…": "{total}টির মধ্যে {done}টি পাঠানো হচ্ছে…",
   "Sending…": "পাঠানো হচ্ছে…",
-  "Earlier meetings sent.": "আগের মিটিং পাঠানো হয়েছে।"
+  "Earlier meetings sent.": "আগের মিটিং পাঠানো হয়েছে।",
+  "Each transcript and its notes also go to Nowledge Mem.": "প্রতিটি ট্রান্সক্রিপ্ট ও তার নোট Nowledge Mem-এও যায়।",
+  "Server": "সার্ভার",
+  "Automatic": "স্বয়ংক্রিয়",
+  "Other server": "অন্য সার্ভার",
+  "Automatic: {url}": "স্বয়ংক্রিয়: {url}",
+  "Server address": "সার্ভারের ঠিকানা",
+  "API key, if the server needs one": "API কী, যদি সার্ভার চায়",
+  "Test connection": "সংযোগ পরীক্ষা করুন",
+  "Connected to {url}.": "{url}-এর সাথে সংযুক্ত।",
+  "Couldn't reach {url}.": "{url}-এ পৌঁছানো যায়নি।",
+  "Enter an address that starts with http:// or https://.": "http:// বা https:// দিয়ে শুরু হওয়া একটি ঠিকানা দিন।"
 }

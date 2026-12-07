@@ -975,7 +975,6 @@
   "Improved Ask": "Forbedret Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Vi lager en bedre Ask som bruker verktøykall til å søke i møtene dine og viser hvert trinn mens den svarer, alt på denne datamaskinen. Den er fortsatt i beta og blir snart tilgjengelig for alle. Slå den på for å få tidlig tilgang.",
   "Keep meetings in Nowledge Mem": "Ta vare på møter i Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Hver transkripsjon og notatene til den sendes også til Nowledge Mem-serveren som Nowledge Mem-appen din bruker.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Fikk ikke kontakt med Nowledge Mem. Prøver igjen om et minutt.",
   "Each folder gets a Space of its own.": "Hver mappe får sitt eget Space.",
   "Pick one or type a new name; it's made when needed.": "Velg et, eller skriv inn et nytt navn; det opprettes når det trengs.",
@@ -984,5 +983,16 @@
   "Send": "Send",
   "Sending {done} of {total}…": "Sender {done} av {total} …",
   "Sending…": "Sender …",
-  "Earlier meetings sent.": "Tidligere møter er sendt."
+  "Earlier meetings sent.": "Tidligere møter er sendt.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Hver transkripsjon og notatene til den sendes også til Nowledge Mem.",
+  "Server": "Server",
+  "Automatic": "Automatisk",
+  "Other server": "Annen server",
+  "Automatic: {url}": "Automatisk: {url}",
+  "Server address": "Serveradresse",
+  "API key, if the server needs one": "API-nøkkel, hvis serveren krever en",
+  "Test connection": "Test tilkoblingen",
+  "Connected to {url}.": "Koblet til {url}.",
+  "Couldn't reach {url}.": "Fikk ikke kontakt med {url}.",
+  "Enter an address that starts with http:// or https://.": "Skriv inn en adresse som begynner med http:// eller https://."
 }

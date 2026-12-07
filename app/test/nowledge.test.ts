@@ -158,6 +158,22 @@ describe('createNowledgeSync', () => {
     expect(await x.spaces()).toEqual(['Default', 'Meetings'])
   })
 
+  it('checks the server, and after a switch to another server sends everything again', async () => {
+    const x = make(); x.start()
+    const m = add('Sync'); say(m.id, 'me', 0, 'hi')
+    await settle(x)
+    expect(await x.check()).toBe(true)
+    expect(calls.at(-1)).toMatchObject({ method: 'GET', url: 'http://mem/health', auth: 'Bearer k' })
+    calls = []
+    await x.sendEarlier()
+    expect(calls).toEqual([])
+    x.forgetSent()
+    await x.sendEarlier()
+    expect(paths()).toEqual(['POST /threads/import'])
+    down = true
+    expect(await x.check()).toBe(false)
+  })
+
   it('when the server is down, tries again a minute later with everything that waited', async () => {
     const x = make(); x.start()
     const a = add('A'); say(a.id, 'me', 0, 'a')

@@ -371,6 +371,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
         {page('connections', () => <>
           {window.notetaker.capabilities.calendar && <CalendarSettings connect={focus === 'calendar'} access={perms?.calendar} onAccessChanged={reload} />}
           <AiApps />
+          <Nowledge />
 
           {onMac() && <PhoneSettings />}
         </>)}
@@ -570,7 +571,6 @@ function Backup({ onImported }: { onImported(): void }) {
         </div>
       </div>
       <AutoExport />
-      <Nowledge />
     </>
   )
 }
@@ -597,7 +597,7 @@ function Nowledge() {
     setEarlier((e) => earlierStep(e, { finished: send && !r.failed }))
   }
   const label = t('Keep meetings in Nowledge Mem')
-  const description = t('Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.')
+  const description = t('Each transcript and its notes also go to Nowledge Mem.')
   const spaceLabel = t('Space for meetings in no folder')
   return (
     <LoadingContent pending={!s} testId="nowledge-loading"><div data-testid="nowledge" className="settings-group mt-3">
@@ -611,6 +611,7 @@ function Nowledge() {
         <SettingsToggle data-testid="nowledge-toggle" role="switch" aria-checked={!!s?.on} aria-label={label} aria-describedby="nowledge-description" disabled={!s}
           onClick={() => { if (s) void window.notetaker.nowledge.set(!s.on).then(setS) }} className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
       </div>
+      {s && <NowledgeServer s={s} onChange={setS} />}
       {s?.on && <div data-testid="nowledge-space-row" className="settings-row">
         <div className="settings-row-copy">
           <label htmlFor="nowledge-space" className="settings-label">{spaceLabel}</label>
@@ -635,6 +636,55 @@ function Nowledge() {
         </p>
       </div>}
     </div></LoadingContent>
+  )
+}
+
+/** Where meetings go: the Nowledge Mem app's own server, or one the person names (with its key, sealed in main) */
+function NowledgeServer({ s, onChange }: { s: NowledgeState; onChange: (s: NowledgeState) => void }) {
+  const [own, setOwn] = useState(s.ownServer)
+  const [url, setUrl] = useState(s.ownServer ? s.server : '')
+  const [key, setKey] = useState('')
+  const [said, setSaid] = useState<{ ok: boolean; text: string } | null>(null)
+  const [busy, setBusy] = useState(false)
+  const apply = async (next: string | null) => {
+    setBusy(true); setSaid(null)
+    const r = await window.notetaker.nowledge.server(next, next === null ? undefined : key || undefined).catch(() => ({ error: t('Try again') }))
+    setBusy(false)
+    if ('error' in r) { setSaid({ ok: false, text: r.error }); return }
+    setKey(''); onChange(r)
+  }
+  const test = async () => {
+    setBusy(true); setSaid(null)
+    const ok = await window.notetaker.nowledge.test().catch(() => false)
+    setBusy(false)
+    setSaid({ ok, text: ok ? t('Connected to {url}.', { url: s.server }) : t("Couldn't reach {url}.", { url: s.server }) })
+  }
+  return (
+    <div data-testid="nowledge-server" className="settings-row">
+      <div className="settings-row-copy">
+        <label htmlFor="nowledge-server-choice" className="settings-label">{t('Server')}</label>
+        {!own && <p data-testid="nowledge-server-auto" className="settings-description"><bdi dir="ltr">{t('Automatic: {url}', { url: s.server })}</bdi></p>}
+      </div>
+      <div className="settings-row-actions">
+        <span className="settings-select-wrap">
+          <select id="nowledge-server-choice" data-testid="nowledge-server-choice" className="settings-select" value={own ? 'own' : 'auto'} disabled={busy}
+            onChange={(e) => { const next = e.target.value === 'own'; setOwn(next); setSaid(null); if (!next && s.ownServer) void apply(null) }}>
+            <option value="auto">{t('Automatic')}</option>
+            <option value="own">{t('Other server')}</option>
+          </select>
+          <ChevronDown size={14} aria-hidden="true" />
+        </span>
+        <button data-testid="nowledge-test" disabled={busy} onClick={() => void test()} className="workspace-button settings-action">{t('Test connection')}</button>
+      </div>
+      {own && <form className="flex w-full flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); void apply(url) }}>
+        <input data-testid="nowledge-url" aria-label={t('Server address')} placeholder="https://mem.example:14443/remote-api" dir="ltr" value={url} spellCheck={false} autoComplete="off"
+          onChange={(e) => setUrl(e.target.value)} className="settings-name-field min-w-0 flex-1" />
+        <input data-testid="nowledge-key" type="password" aria-label={t('API key, if the server needs one')} placeholder={s.hasKey && s.ownServer ? '••••••••' : t('API key, if the server needs one')}
+          value={key} autoComplete="off" onChange={(e) => setKey(e.target.value)} className="settings-name-field min-w-0 flex-1" />
+        <button data-testid="nowledge-save" type="submit" disabled={busy || !url.trim()} className="workspace-button settings-action primary">{t('Save')}</button>
+      </form>}
+      {said && <p data-testid="nowledge-said" role="status" className={`settings-description ${said.ok ? '' : 'text-danger'}`}>{said.text}</p>}
+    </div>
   )
 }
 

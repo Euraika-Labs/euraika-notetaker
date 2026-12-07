@@ -1016,7 +1016,6 @@
   "Improved Ask": "Vylepšený Ask",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Připravujeme lepší Ask, který pomocí volání nástrojů prohledává vaše schůzky a při odpovídání ukazuje každý krok, vše na tomto počítači. Zatím je v beta verzi a brzy bude dostupný všem. Zapněte ho a vyzkoušejte si ho předem.",
   "Keep meetings in Nowledge Mem": "Ukládat schůzky do Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Každý přepis a jeho poznámky se odešlou také na server Nowledge Mem, který používá vaše aplikace Nowledge Mem.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem není dostupný. Další pokus za minutu.",
   "Each folder gets a Space of its own.": "Každá složka dostane vlastní Space.",
   "Pick one or type a new name; it's made when needed.": "Vyberte jeden, nebo zadejte nový název; vytvoří se, až bude potřeba.",
@@ -1025,5 +1024,16 @@
   "Send": "Odeslat",
   "Sending {done} of {total}…": "Odesílání {done} z {total}…",
   "Sending…": "Odesílání…",
-  "Earlier meetings sent.": "Dřívější schůzky odeslány."
+  "Earlier meetings sent.": "Dřívější schůzky odeslány.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Každý přepis a jeho poznámky se odešlou také do Nowledge Mem.",
+  "Server": "Server",
+  "Automatic": "Automaticky",
+  "Other server": "Jiný server",
+  "Automatic: {url}": "Automaticky: {url}",
+  "Server address": "Adresa serveru",
+  "API key, if the server needs one": "Klíč API, pokud ho server vyžaduje",
+  "Test connection": "Otestovat připojení",
+  "Connected to {url}.": "Připojeno k {url}.",
+  "Couldn't reach {url}.": "{url} není dostupný.",
+  "Enter an address that starts with http:// or https://.": "Zadejte adresu začínající http:// nebo https://."
 }

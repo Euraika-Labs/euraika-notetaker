@@ -990,7 +990,6 @@
   "Improved Ask": "Ask mejorado",
   "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Estamos creando un Ask mejor que usa llamadas a herramientas para buscar en tus reuniones y muestra cada paso mientras responde, todo en este ordenador. Todavía está en beta y pronto estará disponible para todos. Actívalo para tener acceso anticipado.",
   "Keep meetings in Nowledge Mem": "Guardar las reuniones en Nowledge Mem",
-  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Cada transcripción y sus notas también van al servidor de Nowledge Mem que usa tu app Nowledge Mem.",
   "Couldn't reach Nowledge Mem. Trying again in a minute.": "No se pudo conectar con Nowledge Mem. Se volverá a intentar en un minuto.",
   "Each folder gets a Space of its own.": "Cada carpeta tiene su propio Space.",
   "Pick one or type a new name; it's made when needed.": "Elige uno o escribe un nombre nuevo; se crea cuando haga falta.",
@@ -999,5 +998,16 @@
   "Send": "Enviar",
   "Sending {done} of {total}…": "Enviando {done} de {total}…",
   "Sending…": "Enviando…",
-  "Earlier meetings sent.": "Reuniones anteriores enviadas."
+  "Earlier meetings sent.": "Reuniones anteriores enviadas.",
+  "Each transcript and its notes also go to Nowledge Mem.": "Cada transcripción y sus notas también van a Nowledge Mem.",
+  "Server": "Servidor",
+  "Automatic": "Automático",
+  "Other server": "Otro servidor",
+  "Automatic: {url}": "Automático: {url}",
+  "Server address": "Dirección del servidor",
+  "API key, if the server needs one": "Clave de API, si el servidor la pide",
+  "Test connection": "Probar conexión",
+  "Connected to {url}.": "Conectado a {url}.",
+  "Couldn't reach {url}.": "No se pudo conectar con {url}.",
+  "Enter an address that starts with http:// or https://.": "Escribe una dirección que empiece por http:// o https://."
 }

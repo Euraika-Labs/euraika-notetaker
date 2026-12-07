@@ -40,7 +40,7 @@ test('turned on, meetings go to Nowledge Mem with its key: earlier ones on reque
     await expect(page.getByTestId('home')).toBeVisible()
     // meetings from before it was turned on go only when asked
     const [pricing] = await fake<string[]>(app, 'chatMeetings')
-    await openFromCorner(page, 'settings-open', 'storage')
+    await openFromCorner(page, 'settings-open', 'connections')
     const toggle = page.getByTestId('nowledge-toggle')
     await expect(toggle).toHaveAttribute('aria-checked', 'false')
     await toggle.click()
@@ -70,6 +70,29 @@ test('turned on, meetings go to Nowledge Mem with its key: earlier ones on reque
     }, pricing)
     await expect.poll(() => server.calls.some((c) => c.method === 'POST' && c.path === '/spaces' && c.body.name === 'Sales'), { timeout: 20_000 }).toBe(true)
     await expect.poll(() => server.calls.filter((c) => c.path === '/threads/import' && c.body.space_id === 'sales').length, { timeout: 20_000 }).toBe(1)
+
+    // the person names another server with its key: it answers the test, and everything is offered again for it
+    const other = await nowledge()
+    try {
+      await expect(page.getByTestId('nowledge-server-auto')).toContainText(server.url)
+      await page.getByTestId('nowledge-server-choice').selectOption('own')
+      await page.getByTestId('nowledge-url').fill('ftp://nope')
+      await page.getByTestId('nowledge-save').click()
+      await expect(page.getByTestId('nowledge-said')).toHaveText('Enter an address that starts with http:// or https://.')
+      await page.getByTestId('nowledge-url').fill(other.url + '/')
+      await page.getByTestId('nowledge-key').fill('nmem_other')
+      await page.getByTestId('nowledge-save').click()
+      await expect(page.getByTestId('nowledge-earlier')).toBeVisible()
+      await page.getByTestId('nowledge-test').click()
+      await expect(page.getByTestId('nowledge-said')).toHaveText(`Connected to ${other.url}.`)
+      expect(other.calls.find((c) => c.path === '/health')?.auth).toBe('Bearer nmem_other')
+      await page.getByTestId('nowledge-earlier-send').click()
+      await expect(page.getByTestId('nowledge-earlier-status')).toHaveText('Earlier meetings sent.')
+      expect(other.calls.filter((c) => c.path === '/threads/import')).toHaveLength(2)
+      // back to the Nowledge Mem app's server
+      await page.getByTestId('nowledge-server-choice').selectOption('auto')
+      await expect(page.getByTestId('nowledge-server-auto')).toContainText(server.url)
+    } finally { await other.close().catch(() => {}) }
 
     // Nowledge goes away: the person is told, and nothing is lost
     await server.close()
