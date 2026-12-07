@@ -2,7 +2,7 @@ import ActivityKit
 import os
 import UIKit
 
-private let activityLog = Logger(subsystem: "so.yogurt.ios", category: "recording-activity")
+private let activityLog = Logger(subsystem: "net.euraika.notetaker", category: "recording-activity")
 
 @MainActor
 enum RecordingActivity {

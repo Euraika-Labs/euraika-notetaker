@@ -64,7 +64,7 @@ import Foundation
         let stale = await cold.destination(model: model)
         assert(stale == .saved(old) && recording.running && recording.stops == 0)
         assert(recording.starts == 1)
-        for invalid in ["https://recording/\(id)", "other-app://recording/\(id)", "yogurt://stop/\(id)", "yogurt://recording/invalid", "yogurt://recording/\(id)?action=stop", "yogurt://recording/\(id)/extra", "yogurt://user@recording/\(id)"] {
+        for invalid in ["https://recording/\(id)", "other-app://recording/\(id)", "euraika-notetaker://stop/\(id)", "euraika-notetaker://recording/invalid", "euraika-notetaker://recording/\(id)?action=stop", "euraika-notetaker://recording/\(id)/extra", "euraika-notetaker://user@recording/\(id)"] {
             assert(RecordingLink.recordingID(in: URL(string: invalid)!) == nil, invalid)
         }
         print("PASS: stale link leaves newer audio untouched; malformed and command-like URLs are ignored")

@@ -66,8 +66,8 @@ enum RecordingIntentError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .openApp: String(localized: "Open Yogurt to start recording.")
-        case .activitiesOff: String(localized: "Allow Live Activities for Yogurt in Settings.")
+        case .openApp: String(localized: "Open Euraika-Notetaker to start recording.")
+        case .activitiesOff: String(localized: "Allow Live Activities for Euraika-Notetaker in Settings.")
         case .failed(let message): message
         }
     }

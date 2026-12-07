@@ -8,17 +8,17 @@ root=Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='recording-activity-') as tmp:
  out=Path(tmp)
  state=out/'RecordingState.swift'
- state.write_text((root/'YogurtKit/Sources/YogurtKit/Recording/RecordingState.swift').read_text().split('/// What the Summary pane')[0])
+ state.write_text((root/'EuraikaNotetakerKit/Sources/EuraikaNotetakerKit/Recording/RecordingState.swift').read_text().split('/// What the Summary pane')[0])
  shared=root/'RecordingShared'
  for name,files in [
-  ('activity',[state,shared/'RecordingActivityState.swift',shared/'RecordingActivityLifecycle.swift',root/'Yogurt/Recording/RecordingCommands.swift',root/'Tests/RecordingActivityCheck.swift']),
-  ('navigation',[shared/'RecordingLink.swift',root/'Yogurt/Recording/RecordingNavigation.swift',root/'Tests/RecordingNavigationCheck.swift'])]:
+  ('activity',[state,shared/'RecordingActivityState.swift',shared/'RecordingActivityLifecycle.swift',root/'EuraikaNotetaker/Recording/RecordingCommands.swift',root/'Tests/RecordingActivityCheck.swift']),
+  ('navigation',[shared/'RecordingLink.swift',root/'EuraikaNotetaker/Recording/RecordingNavigation.swift',root/'Tests/RecordingNavigationCheck.swift'])]:
   binary=out/name
   flags=['-Xfrontend','-disable-sandbox'] if args.disable_macro_sandbox else []
   subprocess.run(['xcrun','swiftc','-swift-version','6','-strict-concurrency=complete',*flags,'-module-cache-path',str(out/'cache'),*map(str,files),'-o',str(binary)],check=True)
   subprocess.run([str(binary)],check=True)
-strings=json.loads((root/'Yogurt/Localizable.xcstrings').read_text())['strings']
-for key in ['Stop recording','Pause or resume recording','Open Yogurt','Open Yogurt to start recording.','Allow Live Activities for Yogurt in Settings.','Show transcript on the Lock Screen']:
+strings=json.loads((root/'EuraikaNotetaker/Localizable.xcstrings').read_text())['strings']
+for key in ['Stop recording','Pause or resume recording','Open Euraika-Notetaker','Open Euraika-Notetaker to start recording.','Allow Live Activities for Euraika-Notetaker in Settings.','Show transcript on the Lock Screen']:
  assert set(strings[key]['localizations'])==set(strings['Recording']['localizations']),key
  assert len(strings[key]['localizations'])==32
  assert all(v['stringUnit']['value'] for v in strings[key]['localizations'].values())

@@ -395,593 +395,593 @@
         }
       }
     },
-    "Open Yogurt" : {
+    "Open Euraika-Notetaker" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Yogurt"
+            "value" : "Open Euraika-Notetaker"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فتح Yogurt"
+            "value" : "فتح Euraika-Notetaker"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt খুলুন"
+            "value" : "Euraika-Notetaker খুলুন"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřít Yogurt"
+            "value" : "Otevřít Euraika-Notetaker"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Yogurt"
+            "value" : "Åbn Euraika-Notetaker"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt öffnen"
+            "value" : "Euraika-Notetaker öffnen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άνοιγμα του Yogurt"
+            "value" : "Άνοιγμα του Euraika-Notetaker"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir Yogurt"
+            "value" : "Abrir Euraika-Notetaker"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa Yogurt"
+            "value" : "Avaa Euraika-Notetaker"
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buksan ang Yogurt"
+            "value" : "Buksan ang Euraika-Notetaker"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir Yogurt"
+            "value" : "Ouvrir Euraika-Notetaker"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתיחת Yogurt"
+            "value" : "פתיחת Euraika-Notetaker"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt खोलें"
+            "value" : "Euraika-Notetaker खोलें"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt megnyitása"
+            "value" : "Euraika-Notetaker megnyitása"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Yogurt"
+            "value" : "Buka Euraika-Notetaker"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Yogurt"
+            "value" : "Apri Euraika-Notetaker"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurtを開く"
+            "value" : "Euraika-Notetakerを開く"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt 열기"
+            "value" : "Euraika-Notetaker 열기"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Yogurt"
+            "value" : "Buka Euraika-Notetaker"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Yogurt"
+            "value" : "Åpne Euraika-Notetaker"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Yogurt"
+            "value" : "Open Euraika-Notetaker"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Yogurt"
+            "value" : "Otwórz Euraika-Notetaker"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir Yogurt"
+            "value" : "Abrir Euraika-Notetaker"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide Yogurt"
+            "value" : "Deschide Euraika-Notetaker"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открыть Yogurt"
+            "value" : "Открыть Euraika-Notetaker"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Yogurt"
+            "value" : "Öppna Euraika-Notetaker"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิด Yogurt"
+            "value" : "เปิด Euraika-Notetaker"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yogurt’u aç"
+            "value" : "Euraika-Notetaker’u aç"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрити Yogurt"
+            "value" : "Відкрити Euraika-Notetaker"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở Yogurt"
+            "value" : "Mở Euraika-Notetaker"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 Yogurt"
+            "value" : "打开 Euraika-Notetaker"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打開 Yogurt"
+            "value" : "打開 Euraika-Notetaker"
           }
         }
       }
     },
-    "Open Yogurt to start recording." : {
+    "Open Euraika-Notetaker to start recording." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Yogurt to start recording."
+            "value" : "Open Euraika-Notetaker to start recording."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح Yogurt لبدء التسجيل."
+            "value" : "افتح Euraika-Notetaker لبدء التسجيل."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "রেকর্ডিং শুরু করতে Yogurt খুলুন।"
+            "value" : "রেকর্ডিং শুরু করতে Euraika-Notetaker খুলুন।"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chcete-li začít nahrávat, otevřete Yogurt."
+            "value" : "Chcete-li začít nahrávat, otevřete Euraika-Notetaker."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Yogurt for at starte optagelsen."
+            "value" : "Åbn Euraika-Notetaker for at starte optagelsen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Yogurt, um eine Aufnahme zu starten."
+            "value" : "Öffne Euraika-Notetaker, um eine Aufnahme zu starten."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανοίξτε το Yogurt για να ξεκινήσετε την εγγραφή."
+            "value" : "Ανοίξτε το Euraika-Notetaker για να ξεκινήσετε την εγγραφή."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Yogurt para iniciar la grabación."
+            "value" : "Abre Euraika-Notetaker para iniciar la grabación."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa Yogurt aloittaaksesi tallennuksen."
+            "value" : "Avaa Euraika-Notetaker aloittaaksesi tallennuksen."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buksan ang Yogurt para simulan ang pag-record."
+            "value" : "Buksan ang Euraika-Notetaker para simulan ang pag-record."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Yogurt pour démarrer un enregistrement."
+            "value" : "Ouvrez Euraika-Notetaker pour démarrer un enregistrement."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש לפתוח את Yogurt כדי להתחיל להקליט."
+            "value" : "יש לפתוח את Euraika-Notetaker כדי להתחיל להקליט."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रिकॉर्डिंग शुरू करने के लिए Yogurt खोलें।"
+            "value" : "रिकॉर्डिंग शुरू करने के लिए Euraika-Notetaker खोलें।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A felvétel indításához nyisd meg a Yogurtot."
+            "value" : "A felvétel indításához nyisd meg a Euraika-Notetakerot."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Yogurt untuk mulai merekam."
+            "value" : "Buka Euraika-Notetaker untuk mulai merekam."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Yogurt per avviare una registrazione."
+            "value" : "Apri Euraika-Notetaker per avviare una registrazione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "録音を開始するにはYogurtを開いてください。"
+            "value" : "録音を開始するにはEuraika-Notetakerを開いてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "녹음을 시작하려면 Yogurt를 여세요."
+            "value" : "녹음을 시작하려면 Euraika-Notetaker를 여세요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka Yogurt untuk mula merakam."
+            "value" : "Buka Euraika-Notetaker untuk mula merakam."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Yogurt for å starte opptaket."
+            "value" : "Åpne Euraika-Notetaker for å starte opptaket."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Yogurt om een opname te starten."
+            "value" : "Open Euraika-Notetaker om een opname te starten."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Yogurt, aby rozpocząć nagrywanie."
+            "value" : "Otwórz Euraika-Notetaker, aby rozpocząć nagrywanie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Yogurt para iniciar uma gravação."
+            "value" : "Abra o Euraika-Notetaker para iniciar uma gravação."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide Yogurt pentru a începe înregistrarea."
+            "value" : "Deschide Euraika-Notetaker pentru a începe înregistrarea."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте Yogurt, чтобы начать запись."
+            "value" : "Откройте Euraika-Notetaker, чтобы начать запись."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Yogurt för att starta inspelningen."
+            "value" : "Öppna Euraika-Notetaker för att starta inspelningen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิด Yogurt เพื่อเริ่มบันทึกเสียง"
+            "value" : "เปิด Euraika-Notetaker เพื่อเริ่มบันทึกเสียง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaydı başlatmak için Yogurt’u açın."
+            "value" : "Kaydı başlatmak için Euraika-Notetaker’u açın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрийте Yogurt, щоб почати запис."
+            "value" : "Відкрийте Euraika-Notetaker, щоб почати запис."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở Yogurt để bắt đầu ghi âm."
+            "value" : "Mở Euraika-Notetaker để bắt đầu ghi âm."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 Yogurt 以开始录音。"
+            "value" : "打开 Euraika-Notetaker 以开始录音。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打開 Yogurt 以開始錄音。"
+            "value" : "打開 Euraika-Notetaker 以開始錄音。"
           }
         }
       }
     },
-    "Allow Live Activities for Yogurt in Settings." : {
+    "Allow Live Activities for Euraika-Notetaker in Settings." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow Live Activities for Yogurt in Settings."
+            "value" : "Allow Live Activities for Euraika-Notetaker in Settings."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اسمح بالأنشطة المباشرة لتطبيق Yogurt في الإعدادات."
+            "value" : "اسمح بالأنشطة المباشرة لتطبيق Euraika-Notetaker في الإعدادات."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "সেটিংসে Yogurt-এর জন্য লাইভ অ্যাক্টিভিটি চালু করুন।"
+            "value" : "সেটিংসে Euraika-Notetaker-এর জন্য লাইভ অ্যাক্টিভিটি চালু করুন।"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V Nastavení povolte pro Yogurt živé aktivity."
+            "value" : "V Nastavení povolte pro Euraika-Notetaker živé aktivity."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillad liveaktiviteter for Yogurt i Indstillinger."
+            "value" : "Tillad liveaktiviteter for Euraika-Notetaker i Indstillinger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erlaube Live-Aktivitäten für Yogurt in den Einstellungen."
+            "value" : "Erlaube Live-Aktivitäten für Euraika-Notetaker in den Einstellungen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιτρέψτε τις Ζωντανές δραστηριότητες για το Yogurt στις Ρυθμίσεις."
+            "value" : "Επιτρέψτε τις Ζωντανές δραστηριότητες για το Euraika-Notetaker στις Ρυθμίσεις."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite las actividades en directo de Yogurt en Ajustes."
+            "value" : "Permite las actividades en directo de Euraika-Notetaker en Ajustes."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salli Yogurtin live-aktiviteetit asetuksissa."
+            "value" : "Salli Euraika-Notetakerin live-aktiviteetit asetuksissa."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Payagan ang Mga Live Activity para sa Yogurt sa Settings."
+            "value" : "Payagan ang Mga Live Activity para sa Euraika-Notetaker sa Settings."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisez les activités en direct de Yogurt dans Réglages."
+            "value" : "Autorisez les activités en direct de Euraika-Notetaker dans Réglages."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש לאפשר פעילויות חיות עבור Yogurt בהגדרות."
+            "value" : "יש לאפשר פעילויות חיות עבור Euraika-Notetaker בהגדרות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सेटिंग्स में Yogurt के लिए लाइव ऐक्टिविटी की अनुमति दें।"
+            "value" : "सेटिंग्स में Euraika-Notetaker के लिए लाइव ऐक्टिविटी की अनुमति दें।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Engedélyezd a Yogurt élő tevékenységeit a Beállításokban."
+            "value" : "Engedélyezd a Euraika-Notetaker élő tevékenységeit a Beállításokban."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izinkan Aktivitas Langsung untuk Yogurt di Pengaturan."
+            "value" : "Izinkan Aktivitas Langsung untuk Euraika-Notetaker di Pengaturan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenti le attività in tempo reale per Yogurt in Impostazioni."
+            "value" : "Consenti le attività in tempo reale per Euraika-Notetaker in Impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「設定」でYogurtのライブアクティビティを許可してください。"
+            "value" : "「設定」でEuraika-Notetakerのライブアクティビティを許可してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "설정에서 Yogurt의 실시간 현황을 허용하세요."
+            "value" : "설정에서 Euraika-Notetaker의 실시간 현황을 허용하세요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benarkan Aktiviti Langsung untuk Yogurt dalam Tetapan."
+            "value" : "Benarkan Aktiviti Langsung untuk Euraika-Notetaker dalam Tetapan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillat direkteaktiviteter for Yogurt i Innstillinger."
+            "value" : "Tillat direkteaktiviteter for Euraika-Notetaker i Innstillinger."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sta liveactiviteiten voor Yogurt toe in Instellingen."
+            "value" : "Sta liveactiviteiten voor Euraika-Notetaker toe in Instellingen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zezwól na aktywności na żywo dla Yogurt w Ustawieniach."
+            "value" : "Zezwól na aktywności na żywo dla Euraika-Notetaker w Ustawieniach."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permita as Atividades ao Vivo do Yogurt nos Ajustes."
+            "value" : "Permita as Atividades ao Vivo do Euraika-Notetaker nos Ajustes."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite Activitățile live pentru Yogurt în Configurări."
+            "value" : "Permite Activitățile live pentru Euraika-Notetaker în Configurări."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешите Эфир активности для Yogurt в Настройках."
+            "value" : "Разрешите Эфир активности для Euraika-Notetaker в Настройках."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillåt liveaktiviteter för Yogurt i Inställningar."
+            "value" : "Tillåt liveaktiviteter för Euraika-Notetaker i Inställningar."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อนุญาตกิจกรรมสดสำหรับ Yogurt ในการตั้งค่า"
+            "value" : "อนุญาตกิจกรรมสดสำหรับ Euraika-Notetaker ในการตั้งค่า"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayarlar’da Yogurt için Canlı Etkinliklere izin verin."
+            "value" : "Ayarlar’da Euraika-Notetaker için Canlı Etkinliklere izin verin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дозвольте Живі активності для Yogurt у Параметрах."
+            "value" : "Дозвольте Живі активності для Euraika-Notetaker у Параметрах."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cho phép Hoạt động trực tiếp cho Yogurt trong Cài đặt."
+            "value" : "Cho phép Hoạt động trực tiếp cho Euraika-Notetaker trong Cài đặt."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”中允许 Yogurt 使用实时活动。"
+            "value" : "请在“设置”中允许 Euraika-Notetaker 使用实时活动。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請在「設定」中允許 Yogurt 使用即時動態。"
+            "value" : "請在「設定」中允許 Euraika-Notetaker 使用即時動態。"
           }
         }
       }

@@ -7,9 +7,9 @@ struct RecordingMark: View {
     var size: CGFloat = 20
     var ink: Color = .white
     var body: some View {
-        Image("YogurtSymbol").resizable().renderingMode(.template).scaledToFit()
+        Image("NotetakerMark").resizable().renderingMode(.template).scaledToFit()
             .frame(width: size, height: size).foregroundStyle(ink)
-            .accessibilityLabel(Text(verbatim: "Yogurt"))
+            .accessibilityLabel(Text(verbatim: "Euraika-Notetaker"))
     }
 }
 
@@ -36,7 +36,8 @@ struct RecordingColors {
     var background: Color { scheme == .dark ? .black : .white }
     var muted: Color { scheme == .dark ? Color(red: 167/255, green: 164/255, blue: 173/255) : Color(red: 96/255, green: 96/255, blue: 102/255) }
     var control: Color { scheme == .dark ? Color(red: 51/255, green: 51/255, blue: 53/255) : Color(red: 236/255, green: 236/255, blue: 238/255) }
-    var accent: Color { scheme == .dark ? Color(red: 183/255, green: 128/255, blue: 1) : Color(red: 111/255, green: 0, blue: 1) }
+    // Euraika's accent, as on the desktop: gold on dark, navy (#001C3A) on light
+    var accent: Color { scheme == .dark ? Color(red: 244/255, green: 166/255, blue: 22/255) : Color(red: 0, green: 28/255, blue: 58/255) }
     var onAccent: Color { scheme == .dark ? .black : .white }
 }
 
@@ -71,7 +72,7 @@ struct RecordingActivityCompactTimer: View {
             // Reserve the hour format so live digits grow left without changing the right edge.
             .frame(width: 52, height: 20, alignment: .trailing)
             .foregroundStyle(.white)
-            .accessibilityLabel(stale ? "Open Yogurt" : state.paused ? "Paused" : "Recording")
+            .accessibilityLabel(stale ? "Open Euraika-Notetaker" : state.paused ? "Paused" : "Recording")
             .accessibilityValue(Text(verbatim: state.elapsedText))
     }
 }
@@ -80,7 +81,7 @@ struct RecordingActivityGrain: View {
     @Environment(\.isLuminanceReduced) private var reduced
     var body: some View {
         if !reduced {
-            Image("YogurtGrain").resizable(resizingMode: .tile).interpolation(.none)
+            Image("Grain").resizable(resizingMode: .tile).interpolation(.none)
                 .opacity(0.12)
                 .mask(LinearGradient(stops: [
                     .init(color: .clear, location: 0), .init(color: .white, location: 1/6),
@@ -113,7 +114,7 @@ struct RecordingActivityStatus: View {
     var body: some View {
         HStack(spacing: 7) {
             RecordingMark(size: small ? 16 : 20, ink: RecordingColors(scheme: scheme).ink)
-            Text(stale ? "Open Yogurt" : state.paused ? "Paused" : "Recording")
+            Text(stale ? "Open Euraika-Notetaker" : state.paused ? "Paused" : "Recording")
                 .font(small ? .caption2 : .caption).foregroundStyle(RecordingColors(scheme: scheme).muted)
                 .lineLimit(1)
         }

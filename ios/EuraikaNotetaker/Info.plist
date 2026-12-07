@@ -57,10 +57,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>so.yogurt.ios.recording</string>
+			<string>net.euraika.notetaker.recording</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>yogurt</string>
+				<string>euraika-notetaker</string>
 			</array>
 		</dict>
 	</array>

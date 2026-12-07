@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 import os
 
-private let renderLog = Logger(subsystem: "so.yogurt.ios", category: "recording-activity-render")
+private let renderLog = Logger(subsystem: "net.euraika.notetaker", category: "recording-activity-render")
 
 @main
 struct RecordingWidgets: WidgetBundle {
