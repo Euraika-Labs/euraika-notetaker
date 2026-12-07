@@ -12,7 +12,9 @@ from pywinauto import Desktop
 INSTALLER = Path(sys.argv[1]).resolve()
 SHOTS = Path(sys.argv[2]).resolve()
 SHOTS.mkdir(parents=True, exist_ok=True)
-APP_DIR = Path(r'C:\EuraikaNotetakerTest\app')
+# the folder holds the app's name (Euraika-Notetaker, with its hyphen): electron-builder adds a folder of that name
+# to a chosen one that lacks it, so an uninstall never empties someone's own folder
+APP_DIR = Path(r'C:\Euraika-NotetakerTest\app')
 MODELS = Path(r'C:\EuraikaNotetakerModels')
 PROFILE = Path(os.environ['APPDATA']) / 'Euraika-Notetaker'
 DEFAULT_APP_DIR = Path(os.environ['LOCALAPPDATA']) / 'Programs' / 'Euraika-Notetaker'
