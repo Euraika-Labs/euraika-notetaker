@@ -20,6 +20,9 @@ jobs:
   test:
     # Xcode 26: the helpers use macOS 26's speech APIs. The Mac end-to-end tests are split over 4 machines at once
     # (about 53 min on one); this is a public repo, so the Mac runners cost nothing. Part 1 also typechecks and unit-tests.
+    # By hand only: GitHub's hosted macOS arm64 runners were often not acquired for this org, so every night
+    # nightly-mac-e2e.yml runs the same checks on the team's own Mac.
+    if: github.event_name == 'workflow_dispatch'
     name: test (${{ matrix.shard }}/4)
     strategy:
       fail-fast: false
