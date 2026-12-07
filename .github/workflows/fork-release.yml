@@ -48,9 +48,13 @@ jobs:
       - name: Xcode
         # the newest Xcode 26 on the runner (iOS 26 / macOS 26 SDKs); macos-26 runners aren't always available to this org
         run: |
+          # GitHub's Macs: the newest Xcode 26. A self-hosted Mac: its own Xcode, if it is 26 or newer. DEVELOPER_DIR, not sudo xcode-select
           x=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          [ -n "$x" ] || { echo "::error::No Xcode 26 on this runner"; ls /Applications | grep -i xcode; exit 1; }
-          sudo xcode-select -s "$x" && xcodebuild -version
+          [ -n "$x" ] || x=$(dirname "$(dirname "$(xcode-select -p)")")
+          v=$(DEVELOPER_DIR="$x/Contents/Developer" xcodebuild -version | awk 'NR==1{print int($2)}')
+          [ "${v:-0}" -ge 26 ] || { echo "::error::No Xcode 26 or newer on this runner ($x)"; ls /Applications | grep -i xcode; exit 1; }
+          echo "DEVELOPER_DIR=$x/Contents/Developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$x/Contents/Developer" xcodebuild -version
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
