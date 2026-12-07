@@ -1,5 +1,5 @@
 #!/bin/sh
-# A new Yogurt for Mac, Windows and Linux: sh app/scripts/release.sh 0.3.0
+# A new Euraika-Notetaker for Mac, Windows and Linux: sh app/scripts/release.sh 0.3.0
 # Sets the version, commits, tags v0.3.0 and pushes. GitHub Actions (.github/workflows/release.yml) builds all three,
 # signs and notarizes the Mac, and publishes one release once all three built; the download links and installed
 # copies pick it up from there.
@@ -8,7 +8,7 @@
 # signed, notarized Mac here (release-mac.sh), commits and pushes main (no tag), puts the Mac in a draft release at that
 # commit and starts release.yml to add Windows and Linux to the draft. Nothing is published: check the draft, then
 #   gh release edit v0.3.0 --draft=false --latest
-# Run it in a checkout no Yogurt from app/dist/ is running from (release-mac.sh rebuilds dist/ and the helpers).
+# Run it in a checkout no Euraika-Notetaker from app/dist/ is running from (release-mac.sh rebuilds dist/ and the helpers).
 set -e
 cd "$(dirname "$0")/../.."
 VERSION="$1"

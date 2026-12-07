@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 async function launchEdited() {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-rewrite-confirm-'))
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-rewrite-confirm-'))
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, YOGURT_FAKE_LLM_MS: '2',
+    ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, EURAIKA_NOTETAKER_FAKE_LLM_MS: '2',
   } })
   const page = await app.firstWindow()
   await expect(page.getByTestId('home')).toBeVisible()

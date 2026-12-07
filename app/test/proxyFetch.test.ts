@@ -10,7 +10,7 @@ import { friendly } from '../src/main/setup'
 
 // Node's own fetch never looks at the system proxy, so behind Clash or v2rayN in "system proxy" mode the model
 // downloads went straight out and were cut (#199). Behind a proxy they go through the system's network instead.
-const dir = () => mkdtempSync(join(tmpdir(), 'yogurt-proxy-'))
+const dir = () => mkdtempSync(join(tmpdir(), 'euraika-notetaker-proxy-'))
 const ok = () => new Response('x')
 
 describe('usesProxy', () => {

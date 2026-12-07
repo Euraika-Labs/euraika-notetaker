@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { api, dateLabel } from "../lib/meetings";
 import { useLoad } from "../lib/use-load";
 import { MeetingActions, MeetingPane } from "./meeting";
-import AskYogurt from "../ask-yogurt";
+import AskEuraikaNotetaker from "../ask-euraika-notetaker";
 
 export default function MeetingList({ search = false }: { search?: boolean }) {
   const [query, setQuery] = useState("");
@@ -23,7 +23,7 @@ export default function MeetingList({ search = false }: { search?: boolean }) {
     <Action.Push
       title="Ask Euraika-Notetaker"
       icon={Icon.Message}
-      target={<AskYogurt initialQuestion={query} />}
+      target={<AskEuraikaNotetaker initialQuestion={query} />}
     />
   );
   return (

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { Meeting, YogurtApi } from '../../shared/types'
+import type { Meeting, EuraikaNotetakerApi } from '../../shared/types'
 
-type CalendarList = Awaited<ReturnType<YogurtApi['calendar']['list']>>
-export type NoteCalendar = { key: string; result: Awaited<ReturnType<YogurtApi['calendar']['day']>>; colors: Record<string, string> }
+type CalendarList = Awaited<ReturnType<EuraikaNotetakerApi['calendar']['list']>>
+export type NoteCalendar = { key: string; result: Awaited<ReturnType<EuraikaNotetakerApi['calendar']['day']>>; colors: Record<string, string> }
 let calendars: Promise<CalendarList> | undefined
 let watching = false
 
@@ -10,11 +10,11 @@ function calendarList() {
   if (!watching) {
     watching = true
     const invalidate = () => { calendars = undefined }
-    window.yogurt.calendar.onChange(invalidate)
+    window.notetaker.calendar.onChange(invalidate)
     window.addEventListener('focus', invalidate)
   }
   if (!calendars) {
-    const read = window.yogurt.calendar.list()
+    const read = window.notetaker.calendar.list()
     calendars = read
     void read.then(value => { if (value.status !== 'granted' && calendars === read) calendars = undefined }, () => { if (calendars === read) calendars = undefined })
   }
@@ -28,17 +28,17 @@ export function useNoteCalendar(m: Meeting) {
   const refresh = useCallback(() => setRevision(n => n + 1), [])
   const at = m.eventStartedAt ?? m.startedAt
   const key = `${m.id}/${m.eventId}/${at}`
-  const enabled = window.yogurt.capabilities.calendar && !!m.eventId
+  const enabled = window.notetaker.capabilities.calendar && !!m.eventId
   useEffect(() => {
     if (!enabled) return
     let active = true
     void Promise.all([
-      window.yogurt.calendar.day(at, 'link-event').catch(() => ({ status: 'error' as const, events: [] })),
+      window.notetaker.calendar.day(at, 'link-event').catch(() => ({ status: 'error' as const, events: [] })),
       calendarList().catch(() => null),
     ]).then(([result, list]) => {
       if (active) setDetails({ key, result, colors: Object.fromEntries((list?.calendars ?? []).filter(c => /^#[0-9a-f]{6}$/i.test(c.color ?? '')).map(c => [c.id, c.color!])) })
     })
-    const off = window.yogurt.calendar.onChange(refresh)
+    const off = window.notetaker.calendar.onChange(refresh)
     window.addEventListener('focus', refresh)
     return () => { active = false; off(); window.removeEventListener('focus', refresh) }
   }, [enabled, key, at, revision, refresh])

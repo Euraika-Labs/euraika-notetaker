@@ -18,9 +18,9 @@ export function FolderName({ folder, onDone }: { folder?: Folder; onDone: (made?
     if (!name.trim() || busy) return
     setBusy(true); setFailed(false)
     try {
-      if (folder) { await window.yogurt.folders.rename(folder.id, name); onDone() }
+      if (folder) { await window.notetaker.folders.rename(folder.id, name); onDone() }
       else {
-        const made = await window.yogurt.folders.create(name, appearance)
+        const made = await window.notetaker.folders.create(name, appearance)
         if (!made) throw new Error('Folder not created')
         onDone(made)
       }
@@ -54,7 +54,7 @@ export function DeleteFolder({ folder, onDone }: { folder: Folder; onDone: (dele
   const [failed, setFailed] = useState(false)
   const yes = async () => {
     setBusy(true); setFailed(false)
-    try { await window.yogurt.folders.delete(folder.id); onDone(true) } catch { setFailed(true); setBusy(false) }
+    try { await window.notetaker.folders.delete(folder.id); onDone(true) } catch { setFailed(true); setBusy(false) }
   }
   return (
     <Modal testId="folder-delete-confirm" role="alertdialog" title={t('Delete “{name}”?', { name: folder.name })}
@@ -76,7 +76,7 @@ export function FolderAppearanceDialog({ folder, onDone }: { folder: Folder; onD
     if (busy) return
     setBusy(true); setFailed(false)
     try {
-      if (!await window.yogurt.folders.appearance(folder.id, appearance)) throw new Error('Folder not saved')
+      if (!await window.notetaker.folders.appearance(folder.id, appearance)) throw new Error('Folder not saved')
       onDone()
     } catch { setFailed(true); setBusy(false) }
   }

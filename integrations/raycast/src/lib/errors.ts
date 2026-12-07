@@ -1,4 +1,4 @@
-export class YogurtError extends Error {}
+export class EuraikaNotetakerError extends Error {}
 
 export const states = {
   missing:
@@ -18,7 +18,7 @@ export const states = {
     "The connection to Euraika-Notetaker closed. You can check its recording state before trying again.",
 };
 
-export function refusal(message: string): YogurtError {
+export function refusal(message: string): EuraikaNotetakerError {
   const lower = message.toLowerCase();
   let text =
     "Euraika-Notetaker could not complete this request. You can check the app and try again.";
@@ -50,11 +50,11 @@ export function refusal(message: string): YogurtError {
   else if (lower.includes("not coming up"))
     text =
       "This event is no longer coming up. You can refresh the meeting list.";
-  return new YogurtError(text);
+  return new EuraikaNotetakerError(text);
 }
 
 export function errorMessage(error: unknown): string {
-  return error instanceof YogurtError
+  return error instanceof EuraikaNotetakerError
     ? error.message
     : "Euraika-Notetaker could not complete this request. You can try again.";
 }

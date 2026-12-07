@@ -988,5 +988,16 @@
   "These meetings do not have summaries yet.": "Estas reuniones aún no tienen resúmenes.",
   "There are too many meetings in this period. Try a shorter period.": "Hay demasiadas reuniones en este período. Prueba un período más corto.",
   "Improved Ask": "Ask mejorado",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Estamos creando un Ask mejor que usa llamadas a herramientas para buscar en tus reuniones y muestra cada paso mientras responde, todo en este ordenador. Todavía está en beta y pronto estará disponible para todos. Actívalo para tener acceso anticipado."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Estamos creando un Ask mejor que usa llamadas a herramientas para buscar en tus reuniones y muestra cada paso mientras responde, todo en este ordenador. Todavía está en beta y pronto estará disponible para todos. Actívalo para tener acceso anticipado.",
+  "Keep meetings in Nowledge Mem": "Guardar las reuniones en Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Cada transcripción y sus notas también van al servidor de Nowledge Mem que usa tu app Nowledge Mem.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "No se pudo conectar con Nowledge Mem. Se volverá a intentar en un minuto.",
+  "Each folder gets a Space of its own.": "Cada carpeta tiene su propio Space.",
+  "Pick one or type a new name; it's made when needed.": "Elige uno o escribe un nombre nuevo; se crea cuando haga falta.",
+  "Space for meetings in no folder": "Space para reuniones sin carpeta",
+  "Send earlier meetings": "Enviar reuniones anteriores",
+  "Send": "Enviar",
+  "Sending {done} of {total}…": "Enviando {done} de {total}…",
+  "Sending…": "Enviando…",
+  "Earlier meetings sent.": "Reuniones anteriores enviadas."
 }

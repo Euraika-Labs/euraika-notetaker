@@ -6,8 +6,8 @@ import { SettingsWindowArt } from './OnboardingArt'
 import { t } from '../../../shared/i18n'
 
 /**
- * While the person is in System Settings: where to click, with a picture of it, and that Yogurt notices by itself.
- * Some permissions only apply once Yogurt opens again, so one button does that (never while recording).
+ * While the person is in System Settings: where to click, with a picture of it, and that Euraika-Notetaker notices by itself.
+ * Some permissions only apply once Euraika-Notetaker opens again, so one button does that (never while recording).
  */
 export function SettingsGuide({ kind, onOpenAgain, canRelaunch, art = true }: { kind: PermissionKind; onOpenAgain(): void; canRelaunch: boolean; /** false: the picture is shown elsewhere (the first run's illustration slot) */ art?: boolean }) {
   const [relaunchFailed, setRelaunchFailed] = useState(false)
@@ -27,7 +27,7 @@ export function SettingsGuide({ kind, onOpenAgain, canRelaunch, art = true }: { 
         <div className="ob-guide-help-content">
         {(kind === 'accessibility' || kind === 'systemAudio') && <p>{t('Not in the list? Click +, then choose Euraika-Notetaker in Applications.')}</p>}
         {canRelaunch && <><p>{t('If you turned access on and this stays open, restart Euraika-Notetaker.')}</p><button data-testid="settings-guide-relaunch" className="workspace-button no-drag" onClick={() => {
-          void window.yogurt.permissions.relaunch().then((ok) => setRelaunchFailed(!ok), () => setRelaunchFailed(true))
+          void window.notetaker.permissions.relaunch().then((ok) => setRelaunchFailed(!ok), () => setRelaunchFailed(true))
         }}><span>{t('Restart Euraika-Notetaker')}</span></button></>}
       </div>
       </details>}
@@ -36,7 +36,7 @@ export function SettingsGuide({ kind, onOpenAgain, canRelaunch, art = true }: { 
   )
 }
 
-/** The pane as System Settings shows it, with Yogurt's switch */
+/** The pane as System Settings shows it, with Euraika-Notetaker's switch */
 export function SettingsArt({ kind }: { kind: PermissionKind }) {
   return <SettingsWindowArt pane={permissionCopy(kind).pane} section={kind === 'systemAudio' ? t('System Audio Recording Only') : undefined} />
 }

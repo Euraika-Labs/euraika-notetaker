@@ -27,7 +27,7 @@ export function ModelsSettings() {
     let stopped = false, timer: ReturnType<typeof setTimeout>
     const refresh = async () => {
       try {
-        const next = await window.yogurt.models.list()
+        const next = await window.notetaker.models.list()
         if (!stopped) { setInventory(next); setFailed(false) }
       } catch { if (!stopped) setFailed(true) }
       finally { if (!stopped) timer = setTimeout(() => void refresh(), 1000) }
@@ -78,7 +78,7 @@ function RemoveModel({ model, onCancel, onRemoved }: { model: LocalModel; onCanc
   const remove = async () => {
     setBusy(true); setError(undefined)
     try {
-      const result = await window.yogurt.models.remove(model.id)
+      const result = await window.notetaker.models.remove(model.id)
       if (result === 'removed' || result === 'missing') { onRemoved(); return }
       setError(result === 'failed' ? t('Euraika-Notetaker couldn’t remove these files.') : blockedCopy(result))
     } catch { setError(t('Euraika-Notetaker couldn’t remove these files.')) }

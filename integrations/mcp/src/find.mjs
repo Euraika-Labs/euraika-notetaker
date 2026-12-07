@@ -1,7 +1,7 @@
 import { accessSync, constants, existsSync, readFileSync } from "node:fs";
 import nodePath from "node:path";
 
-// New profiles use Euraika-Notetaker; before the app renames it, an existing Yogurt profile is still found.
+// New profiles use Euraika-Notetaker; before the app renames it, an existing Euraika-Notetaker profile is still found.
 function preferredProfile(path, base) {
   const current = path.join(base, "Euraika-Notetaker");
   const legacy = path.join(base, "Yogurt");
@@ -10,7 +10,7 @@ function preferredProfile(path, base) {
 
 export function profileFolder(platform, env, home) {
   const path = platform === "win32" ? nodePath.win32 : nodePath.posix;
-  if (env.YOGURT_USER_DATA) return env.YOGURT_USER_DATA;
+  if (env.EURAIKA_NOTETAKER_USER_DATA) return env.EURAIKA_NOTETAKER_USER_DATA;
   if (platform === "darwin")
     return preferredProfile(path, path.join(home, "Library", "Application Support"));
   if (platform === "win32")
@@ -22,34 +22,41 @@ export function profileFolder(platform, env, home) {
 export function helperPlaces(platform, env, home, read = readText) {
   const path = platform === "win32" ? nodePath.win32 : nodePath.posix;
   const profile = profileFolder(platform, env, home);
+  // An installation from before the rename has the helper under its old name.
+  const helpers = ["euraika-notetaker-mcp", "yogurt-mcp"];
   if (platform === "darwin") {
-    return [
-      ...["Euraika-Notetaker.app", "Yogurt.app"].flatMap((app) => {
-        const inside = [app, "Contents", "Resources", "bin", "yogurt-mcp"];
+    return ["Euraika-Notetaker.app", "Yogurt.app"].flatMap((app) =>
+      helpers.flatMap((helper) => {
+        const inside = [app, "Contents", "Resources", "bin", helper];
         return [
           path.join("/Applications", ...inside),
           path.join(home, "Applications", ...inside),
         ];
       }),
-    ];
+    );
   }
   if (platform === "win32") {
-    const inside = ["resources", "bin", "yogurt-mcp.exe"];
-    // Yogurt writes where it was installed each time it opens, which covers a folder the person chose.
+    const inside = (helper) => ["resources", "bin", `${helper}.exe`];
+    // Euraika-Notetaker writes where it was installed each time it opens, which covers a folder the person chose.
     const exe = profile && read(path.join(profile, "mcp-launch"))?.trim();
     return [
-      exe && path.join(path.dirname(exe), ...inside),
-      ...["Euraika-Notetaker", "Yogurt"].map((app) =>
-        env.LOCALAPPDATA &&
-        path.join(env.LOCALAPPDATA, "Programs", app, ...inside)
+      ...(exe
+        ? helpers.map((helper) => path.join(path.dirname(exe), ...inside(helper)))
+        : []),
+      ...["Euraika-Notetaker", "Yogurt"].flatMap((app) =>
+        env.LOCALAPPDATA
+          ? helpers.map((helper) =>
+              path.join(env.LOCALAPPDATA, "Programs", app, ...inside(helper)),
+            )
+          : [],
       ),
-    ].filter(Boolean);
+    ];
   }
-  // Linux: the AppImage mounts somewhere new each time, so Yogurt keeps a copy of the helper in its profile folder.
-  return [path.join(profile, "bin", "yogurt-mcp")];
+  // Linux: the AppImage mounts somewhere new each time, so Euraika-Notetaker keeps a copy of the helper in its profile folder.
+  return helpers.map((helper) => path.join(profile, "bin", helper));
 }
 
-// YOGURT_MCP_HELPER, when set, is the only place looked at.
+// EURAIKA_NOTETAKER_MCP_HELPER, when set, is the only place looked at.
 export function findHelper({
   platform = process.platform,
   env = process.env,
@@ -57,8 +64,8 @@ export function findHelper({
   runs = canRun,
   read = readText,
 } = {}) {
-  const places = env.YOGURT_MCP_HELPER
-    ? [env.YOGURT_MCP_HELPER]
+  const places = env.EURAIKA_NOTETAKER_MCP_HELPER
+    ? [env.EURAIKA_NOTETAKER_MCP_HELPER]
     : helperPlaces(platform, env, home, read);
   return places.find(runs);
 }

@@ -1,5 +1,5 @@
 // parakeet-server: Parakeet TDT through whisper.cpp's own parakeet.h, kept loaded, behind the same small HTTP surface
-// Yogurt uses on whisper-server (GET / answers when the model is in, POST /inference takes a 16 kHz WAV as "file").
+// Euraika-Notetaker uses on whisper-server (GET / answers when the model is in, POST /inference takes a 16 kHz WAV as "file").
 // Built by scripts/native.sh and scripts/whisper-build.mjs inside the pinned whisper.cpp, as examples/parakeet-server.
 //
 //   parakeet-server -m MODEL --host 127.0.0.1 --port N -t THREADS [-ng]

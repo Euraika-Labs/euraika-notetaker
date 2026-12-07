@@ -68,7 +68,7 @@ it.each([[.42, 42], [1, 100], [-.1, 0], [1.1, 100]])('reports actual download pr
 it('retries from the button once while pending and leaves a failed retry available', async () => {
   let reject!: (error: Error) => void
   const retry = vi.fn(() => new Promise<void>((_resolve, no) => { reject = no }))
-  vi.stubGlobal('window', { yogurt: { voiceModel: { retry } } })
+  vi.stubGlobal('window', { notetaker: { voiceModel: { retry } } })
   hooks.cells = [{ phase: 'failed' }]
   const button = () => elements(render()).find(e => e.props['data-testid'] === 'voice-model-retry')!
   const pending = button().props.onClick()
@@ -88,7 +88,7 @@ it('retries from the button once while pending and leaves a failed retry availab
 it('subscribes before reading, preserves newer events and unsubscribes on leaving Settings', async () => {
   let resolve!: (state: VoiceModelState) => void, changed!: (state: VoiceModelState) => void
   const off = vi.fn()
-  vi.stubGlobal('window', { yogurt: { voiceModel: {
+  vi.stubGlobal('window', { notetaker: { voiceModel: {
     state: () => new Promise<VoiceModelState>(yes => { resolve = yes }),
     onState: (callback: typeof changed) => { changed = callback; return off },
   } } })

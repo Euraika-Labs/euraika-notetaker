@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "yogurt",
+  "name": "euraika-notetaker",
   "version": "0.1.0",
-  "description": "Search and read the meeting notes and transcripts in Yogurt, the free meeting notes app that runs on your own computer.",
+  "description": "Search and read the meeting notes and transcripts in Euraika-Notetaker, the free meeting notes app that runs on your own computer.",
   "author": {
     "name": "Frigade",
     "url": "https://www.euraika-labs.net"
@@ -10,11 +10,11 @@
   "homepage": "https://www.euraika-labs.net",
   "repository": "https://github.com/Euraika-Labs/euraika-notetaker",
   "license": "MIT",
-  "keywords": ["yogurt", "meeting-notes", "transcripts", "local", "mcp"],
+  "keywords": ["euraika-notetaker", "meeting-notes", "transcripts", "local", "mcp"],
   "extensions": {
     "com.nousresearch.hermes": {
       "servers": {
-        "yogurt": { "trust": "untrusted" }
+        "euraika-notetaker": { "trust": "untrusted" }
       }
     }
   }

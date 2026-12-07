@@ -16,7 +16,7 @@ async function offer(show: boolean) {
   vi.mocked(useRef).mockReturnValue(cleared)
   vi.mocked(useState).mockImplementation(() => [visible, (value: unknown) => { visible = value as boolean } ] as never)
   const api = { granola: { offer: vi.fn(async () => show), dismiss: vi.fn(async () => {}), onChange: vi.fn((_refresh: () => void) => () => {}) }, meetings: { onChange: vi.fn((_refresh: () => void) => () => {}) }, nav: { go: vi.fn() } }
-  vi.stubGlobal('window', { yogurt: api })
+  vi.stubGlobal('window', { notetaker: api })
   expect(Announcements({})).toBeNull()
   const cleanup = vi.mocked(useEffect).mock.calls.at(-1)![0]()
   await Promise.resolve()
@@ -80,6 +80,6 @@ it('has no fixture layer or fictional announcement copy in shipped source', () =
   const source = fileURLToPath(new URL('../src/', import.meta.url))
   function files(dir: string): string[] { return readdirSync(dir, { withFileTypes:true }).flatMap(file => file.isDirectory() ? files(join(dir,file.name)) : [join(dir,file.name)]) }
   for (const file of files(source).filter(file => /\.(tsx?|json|css)$/.test(file))) {
-    expect(readFileSync(file,'utf8'), file).not.toMatch(/mockAnnouncements|MockAnnouncements|announcementPreview|YOGURT_MOCK_ANNOUNCEMENTS|This is a temporary announcement\.|Related notes|Weekly recap/)
+    expect(readFileSync(file,'utf8'), file).not.toMatch(/mockAnnouncements|MockAnnouncements|announcementPreview|EURAIKA_NOTETAKER_MOCK_ANNOUNCEMENTS|This is a temporary announcement\.|Related notes|Weekly recap/)
   }
 })

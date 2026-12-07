@@ -1,4 +1,4 @@
-// Bonjour for the companion: the phone finds this computer as _yogurt._tcp on the local network.
+// Bonjour for the companion: the phone finds this computer as _notetaker._tcp on the local network.
 import { Bonjour, type Service } from 'bonjour-service'
 import { networkInterfaces } from 'node:os'
 
@@ -64,7 +64,7 @@ export function bonjourAdvertiser(log: (...parts: unknown[]) => void): Advertise
           const b = new Bonjour(undefined, (err: NodeJS.ErrnoException) => { if (bonjour === b) failure(err, 'mdns error') })
           bonjour = b
         }
-        const s = service = bonjour.publish({ name: a.name, type: 'yogurt', protocol: 'tcp', port: a.port, txt: a.txt })
+        const s = service = bonjour.publish({ name: a.name, type: 'notetaker', protocol: 'tcp', port: a.port, txt: a.txt })
         // The dependency patch forwards send errors and emits up only after a successful announcement.
         s.on('error', (err: NodeJS.ErrnoException) => { if (service === s) failure(err, 'advert error') })
         s.on('up', () => {

@@ -1,4 +1,4 @@
-# Every push and pull request: typecheck, unit tests, then the end-to-end tests with stand-ins (YOGURT_FAKE), hidden.
+# Every push and pull request: typecheck, unit tests, then the end-to-end tests with stand-ins (EURAIKA_NOTETAKER_FAKE), hidden.
 # The Mac job runs everything; Windows and Linux typecheck, unit-test, build their helpers and run the e2e specs that work there.
 name: CI
 
@@ -47,7 +47,7 @@ jobs:
       - name: End-to-end tests
         # windows are shown on CI (nobody is watching)
         env:
-          YOGURT_BACKGROUND: '0'
+          EURAIKA_NOTETAKER_BACKGROUND: '0'
         run: pnpm -C app e2e --shard=${{ matrix.shard }}/4
       - name: Keep agenda motion review
         if: always()
@@ -120,7 +120,7 @@ jobs:
       - name: Build
         # the Rust helpers (scripts/native.mjs); whisper-server is left out here (fake mode doesn't use it), the preview builds and native-whisper.yml build it
         env:
-          YOGURT_NO_WHISPER: '1'
+          EURAIKA_NOTETAKER_NO_WHISPER: '1'
         run: pnpm -C app build
       - name: The helpers run
         shell: bash
@@ -138,7 +138,7 @@ jobs:
         shell: bash
         # the specs tagged @everywhere (launch, and the Mac-only features hidden); windows are shown, hidden ones pause animation frames here
         env:
-          YOGURT_BACKGROUND: '0'
+          EURAIKA_NOTETAKER_BACKGROUND: '0'
         run: |
           cd app
           if [ "$RUNNER_OS" = "Linux" ]; then xvfb-run -a pnpm exec playwright test --grep @everywhere; else pnpm exec playwright test --grep @everywhere; fi
@@ -151,7 +151,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: |
           mkdir -p app/resources/vad
-          cd app && pnpm exec electron-builder --win --publish never -c.extraMetadata.yogurtPreview=true
+          cd app && pnpm exec electron-builder --win --publish never -c.extraMetadata.euraikaNotetakerPreview=true
       - uses: actions/setup-python@v5
         if: runner.os == 'Windows'
         with:

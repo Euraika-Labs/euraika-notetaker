@@ -1,7 +1,7 @@
-# XcodeGen spec for the iPhone app: `xcodegen --spec ios/project.yml` regenerates ios/Yogurt.xcodeproj.
-name: Yogurt
+# XcodeGen spec for the iPhone app: `xcodegen --spec ios/project.yml` regenerates ios/EuraikaNotetaker.xcodeproj.
+name: EuraikaNotetaker
 options:
-  bundleIdPrefix: so.yogurt
+  bundleIdPrefix: so.euraika-notetaker
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -9,8 +9,8 @@ options:
 packages:
   WatchTransfer:
     path: WatchTransfer
-  YogurtKit:
-    path: YogurtKit
+  EuraikaNotetakerKit:
+    path: EuraikaNotetakerKit
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -19,33 +19,33 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "14"
 targets:
-  Yogurt:
+  EuraikaNotetaker:
     type: application
     platform: iOS
     sources:
-      - path: Yogurt
+      - path: EuraikaNotetaker
     dependencies:
-      - package: YogurtKit
+      - package: EuraikaNotetakerKit
       - package: WatchTransfer
-      - target: YogurtWatch
+      - target: EuraikaNotetakerWatch
         embed: true
         link: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: net.euraika.notetaker
-        PRODUCT_NAME: Yogurt
+        PRODUCT_NAME: EuraikaNotetaker
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: Yogurt/Info.plist
+        INFOPLIST_FILE: EuraikaNotetaker/Info.plist
         ENABLE_PREVIEWS: YES
     info:
-      path: Yogurt/Info.plist
+      path: EuraikaNotetaker/Info.plist
       properties:
         CFBundleName: Euraika-Notetaker
         CFBundleDisplayName: Euraika-Notetaker
-        # the languages Localizable.xcstrings has, the same as desktop Yogurt's: iOS shows its per-app Language picker
+        # the languages Localizable.xcstrings has, the same as desktop Euraika-Notetaker's: iOS shows its per-app Language picker
         CFBundleLocalizations:
           - en
           - ar
@@ -88,34 +88,34 @@ targets:
           - UIInterfaceOrientationPortrait
         NSLocalNetworkUsageDescription: Euraika-Notetaker finds your computer on this Wi-Fi to keep your meetings in sync. Nothing goes through the internet.
         NSBonjourServices:
-          - _yogurt._tcp
+          - _notetaker._tcp
         NSMicrophoneUsageDescription: Euraika-Notetaker records your meetings so it can write the transcript and notes.
         NSSpeechRecognitionUsageDescription: Euraika-Notetaker turns your recordings into a transcript on this iPhone.
         NSFaceIDUsageDescription: Euraika-Notetaker can ask for Face ID before showing your meetings.
         UIBackgroundModes:
           - audio
 
-  YogurtWatch:
+  EuraikaNotetakerWatch:
     type: application
     platform: watchOS
     deploymentTarget: "26.0"
     sources:
-      - path: YogurtWatch
+      - path: EuraikaNotetakerWatch
     dependencies:
       - package: WatchTransfer
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: net.euraika.notetaker.watchkitapp
-        PRODUCT_NAME: YogurtWatch
+        PRODUCT_NAME: EuraikaNotetakerWatch
         TARGETED_DEVICE_FAMILY: "4"
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: YogurtWatch/Info.plist
+        INFOPLIST_FILE: EuraikaNotetakerWatch/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SDKROOT: watchos
         SWIFT_STRICT_CONCURRENCY: complete
         SKIP_INSTALL: YES
     info:
-      path: YogurtWatch/Info.plist
+      path: EuraikaNotetakerWatch/Info.plist
       properties:
         CFBundleDisplayName: Euraika-Notetaker
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -127,11 +127,11 @@ targets:
         UIBackgroundModes:
           - audio
 schemes:
-  Yogurt:
+  EuraikaNotetaker:
     build:
       targets:
-        Yogurt: all
-  YogurtWatch:
+        EuraikaNotetaker: all
+  EuraikaNotetakerWatch:
     build:
       targets:
-        YogurtWatch: all
+        EuraikaNotetakerWatch: all

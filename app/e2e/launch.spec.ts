@@ -6,21 +6,21 @@ import { join } from 'node:path'
 const main = join(import.meta.dirname, '../out/main/index.js')
 
 test('@everywhere opens a window called Euraika-Notetaker with the app shell', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData } })
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData } })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('app-shell')).toBeVisible()
     await expect(page).toHaveTitle('Euraika-Notetaker')
     // the bridge is there, and knows it's a test run
-    expect(await page.evaluate(() => window.yogurt.fake)).toBe(true)
+    expect(await page.evaluate(() => window.notetaker.fake)).toBe(true)
   } finally { await app.close() }
 })
 
 test('@everywhere shows the Euraika-Notetaker mark at launch and on the sidebar menu button', async ({}, info) => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
   const app = await electron.launch({ args: [main], env: {
-    ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, YOGURT_FAKE_BOOT_MS: '8000',
+    ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, EURAIKA_NOTETAKER_FAKE_BOOT_MS: '8000',
   } })
   try {
     const page = await app.firstWindow()

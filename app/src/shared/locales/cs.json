@@ -1014,5 +1014,16 @@
   "These meetings do not have summaries yet.": "Tyto schůzky zatím nemají souhrny.",
   "There are too many meetings in this period. Try a shorter period.": "V tomto období je příliš mnoho schůzek. Zkuste kratší období.",
   "Improved Ask": "Vylepšený Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Připravujeme lepší Ask, který pomocí volání nástrojů prohledává vaše schůzky a při odpovídání ukazuje každý krok, vše na tomto počítači. Zatím je v beta verzi a brzy bude dostupný všem. Zapněte ho a vyzkoušejte si ho předem."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Připravujeme lepší Ask, který pomocí volání nástrojů prohledává vaše schůzky a při odpovídání ukazuje každý krok, vše na tomto počítači. Zatím je v beta verzi a brzy bude dostupný všem. Zapněte ho a vyzkoušejte si ho předem.",
+  "Keep meetings in Nowledge Mem": "Ukládat schůzky do Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Každý přepis a jeho poznámky se odešlou také na server Nowledge Mem, který používá vaše aplikace Nowledge Mem.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem není dostupný. Další pokus za minutu.",
+  "Each folder gets a Space of its own.": "Každá složka dostane vlastní Space.",
+  "Pick one or type a new name; it's made when needed.": "Vyberte jeden, nebo zadejte nový název; vytvoří se, až bude potřeba.",
+  "Space for meetings in no folder": "Space pro schůzky bez složky",
+  "Send earlier meetings": "Odeslat dřívější schůzky",
+  "Send": "Odeslat",
+  "Sending {done} of {total}…": "Odesílání {done} z {total}…",
+  "Sending…": "Odesílání…",
+  "Earlier meetings sent.": "Dřívější schůzky odeslány."
 }

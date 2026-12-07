@@ -41,7 +41,7 @@ beforeEach(() => {
   vi.resetAllMocks()
   includeCredit = true
   segments = []
-  dir = mkdtempSync(join(tmpdir(), 'yogurt-share-test-'))
+  dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-share-test-'))
   handlers.clear(); written.length = 0; state.clipboardFails = false; state.dialog = { canceled: false, filePath: join(dir, 'notes.md') }
   store.notes = () => ({ mine: 'my line', enhanced: null, edited: false })
   hookShare({ store: store as never, includeRecordingCredit: () => includeCredit, window: () => undefined })

@@ -9,7 +9,7 @@ import { FRAME, type Canceller } from '../src/main/asr/aec'
 const RATE = 16000
 const dirs: string[] = []
 afterEach(() => { dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })) })
-const temp = () => { const d = mkdtempSync(join(tmpdir(), 'yogurt-clean-')); dirs.push(d); return d }
+const temp = () => { const d = mkdtempSync(join(tmpdir(), 'euraika-notetaker-clean-')); dirs.push(d); return d }
 const tone = (n: number, level = 0.5) => Float32Array.from({ length: n }, (_, i) => level * Math.sin(i / 7))
 /** the samples of a 16-bit mono WAV, as -1..1 */
 function samplesOf(file: string): number[] {

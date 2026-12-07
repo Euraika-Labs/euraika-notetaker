@@ -123,7 +123,7 @@ it('keeps the collapsed search label concise and makes a truncated meeting name 
   expect(html).toContain('title="Lantern planning"')
 })
 
-it.each(['thinking', 'between', 'read', 'search', 'writing', 'done', 'failed', 'stopped'] as const)('shows the existing yogurt dots only while working without answer words in %s', state => {
+it.each(['thinking', 'between', 'read', 'search', 'writing', 'done', 'failed', 'stopped'] as const)('shows the existing euraika-notetaker dots only while working without answer words in %s', state => {
   const turn: ConversationTurn = { id: 1, question: '', answer: state === 'writing' ? 'First words' : '', sources: [], status: state === 'done' || state === 'failed' || state === 'stopped' ? state : 'answering',
     steps: state === 'thinking' ? [] : [stepFor(state === 'read' ? 'get_summary' : 'search_words', state === 'read' || state === 'search' ? 'running' : 'done')] }
   const html = renderToStaticMarkup(createElement(AgentActivity, { turn, onSource() {} }))

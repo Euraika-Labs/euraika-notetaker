@@ -976,5 +976,16 @@
   "These meetings do not have summaries yet.": "Αυτές οι συναντήσεις δεν έχουν ακόμη περιλήψεις.",
   "There are too many meetings in this period. Try a shorter period.": "Υπάρχουν πάρα πολλές συναντήσεις σε αυτή την περίοδο. Δοκιμάστε μικρότερη περίοδο.",
   "Improved Ask": "Βελτιωμένο Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Δημιουργούμε ένα καλύτερο Ask που χρησιμοποιεί κλήσεις εργαλείων για να αναζητά στις συναντήσεις σας και δείχνει κάθε βήμα καθώς απαντά, όλα σε αυτόν τον υπολογιστή. Είναι ακόμα σε beta και σύντομα θα είναι διαθέσιμο σε όλους. Ενεργοποιήστε το για πρώιμη πρόσβαση."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Δημιουργούμε ένα καλύτερο Ask που χρησιμοποιεί κλήσεις εργαλείων για να αναζητά στις συναντήσεις σας και δείχνει κάθε βήμα καθώς απαντά, όλα σε αυτόν τον υπολογιστή. Είναι ακόμα σε beta και σύντομα θα είναι διαθέσιμο σε όλους. Ενεργοποιήστε το για πρώιμη πρόσβαση.",
+  "Keep meetings in Nowledge Mem": "Διατήρηση συσκέψεων στο Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Κάθε απομαγνητοφώνηση και οι σημειώσεις της στέλνονται επίσης στον διακομιστή Nowledge Mem που χρησιμοποιεί η εφαρμογή Nowledge Mem σας.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Δεν ήταν δυνατή η σύνδεση με το Nowledge Mem. Νέα προσπάθεια σε ένα λεπτό.",
+  "Each folder gets a Space of its own.": "Κάθε φάκελος αποκτά δικό του Space.",
+  "Pick one or type a new name; it's made when needed.": "Επιλέξτε ένα ή πληκτρολογήστε νέο όνομα· θα δημιουργηθεί όταν χρειαστεί.",
+  "Space for meetings in no folder": "Space για συσκέψεις χωρίς φάκελο",
+  "Send earlier meetings": "Αποστολή προηγούμενων συσκέψεων",
+  "Send": "Αποστολή",
+  "Sending {done} of {total}…": "Αποστολή {done} από {total}…",
+  "Sending…": "Αποστολή…",
+  "Earlier meetings sent.": "Οι προηγούμενες συσκέψεις στάλθηκαν."
 }

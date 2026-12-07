@@ -973,5 +973,16 @@
   "These meetings do not have summaries yet.": "Für diese Besprechungen gibt es noch keine Zusammenfassungen.",
   "There are too many meetings in this period. Try a shorter period.": "In diesem Zeitraum gibt es zu viele Besprechungen. Versuche einen kürzeren Zeitraum.",
   "Improved Ask": "Verbessertes Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Wir entwickeln ein besseres Ask, das mit Werkzeugaufrufen deine Besprechungen durchsucht und beim Antworten jeden Schritt zeigt, alles auf diesem Computer. Es ist noch in der Beta und bald für alle verfügbar. Schalte es ein, um es schon jetzt auszuprobieren."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Wir entwickeln ein besseres Ask, das mit Werkzeugaufrufen deine Besprechungen durchsucht und beim Antworten jeden Schritt zeigt, alles auf diesem Computer. Es ist noch in der Beta und bald für alle verfügbar. Schalte es ein, um es schon jetzt auszuprobieren.",
+  "Keep meetings in Nowledge Mem": "Meetings in Nowledge Mem behalten",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Jedes Transkript und seine Notizen gehen auch an den Nowledge Mem-Server, den deine Nowledge Mem-App verwendet.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem ist nicht erreichbar. Neuer Versuch in einer Minute.",
+  "Each folder gets a Space of its own.": "Jeder Ordner bekommt einen eigenen Space.",
+  "Pick one or type a new name; it's made when needed.": "Wähle einen aus oder gib einen neuen Namen ein; er wird bei Bedarf angelegt.",
+  "Space for meetings in no folder": "Space für Meetings ohne Ordner",
+  "Send earlier meetings": "Frühere Meetings senden",
+  "Send": "Senden",
+  "Sending {done} of {total}…": "{done} von {total} werden gesendet…",
+  "Sending…": "Wird gesendet…",
+  "Earlier meetings sent.": "Frühere Meetings gesendet."
 }

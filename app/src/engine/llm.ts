@@ -20,7 +20,7 @@ const toConsole: EngineLog = (level, text) => console[level](text)
 
 /**
  * The notes model itself: load, count tokens, write. Used by the worker process. Callers run one thing at a time (the worker's serial()).
- * log: only Yogurt's own lines about memory and fallbacks, never meeting text.
+ * log: only Euraika-Notetaker's own lines about memory and fallbacks, never meeting text.
  */
 export function createLlm(o: { platform?: string; log?: EngineLog } = {}) {
   const platform = o.platform ?? process.platform
@@ -35,9 +35,9 @@ export function createLlm(o: { platform?: string; log?: EngineLog } = {}) {
   let main: LlamaContextSequence | undefined
   /** the embedding model (meaning search across meetings): small, its own context, kept until let go */
   let embedder: { path: string; model: LlamaModel; context: LlamaEmbeddingContext } | undefined
-  // YOGURT_ENGINE_GPU=off: the graphics card crashed the engine before, on Windows or Linux; =vulkan: the default
+  // EURAIKA_NOTETAKER_ENGINE_GPU=off: the graphics card crashed the engine before, on Windows or Linux; =vulkan: the default
   // (CUDA) build found no card but Vulkan did (#32). Both come from src/main/engine.ts.
-  const gpu = process.env.YOGURT_ENGINE_GPU
+  const gpu = process.env.EURAIKA_NOTETAKER_ENGINE_GPU
   /** the graphics memory as node-llama-cpp found it, before the cap below: what the probe reports */
   let found: { total: number; unifiedSize: number } | undefined
   /** plans only for the card's own memory, less room for whisper-server (#165: a 4 GB card counted as 21 GB) */

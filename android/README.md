@@ -13,7 +13,7 @@ You need Android 10 or newer. For a live transcript while recording, you need An
 ## Connect it to Euraika-Notetaker on your computer (optional)
 
 1. Open Euraika-Notetaker on your computer, go to **Settings → Phone** and click **Pair a phone**. A 6-digit code shows.
-   On Windows and Linux, phone pairing is still behind a switch: start Euraika-Notetaker with `YOGURT_PHONE=1`.
+   On Windows and Linux, phone pairing is still behind a switch: start Euraika-Notetaker with `EURAIKA_NOTETAKER_PHONE=1`.
 2. On the phone, open **Settings → Connect to your computer** and allow **Nearby devices**.
 3. Pick your computer and type the code.
 
@@ -21,7 +21,7 @@ Both need to be on the same Wi-Fi. If the phone stays on "Looking for your compu
 
 ## For developers
 
-The project is in this folder: `kit/` holds the app's logic as plain Kotlin, ported from `ios/YogurtKit` (storage, search, sync and its encryption, recording state). `app/` holds the Android app, written with Jetpack Compose.
+The project is in this folder: `kit/` holds the app's logic as plain Kotlin, ported from `ios/EuraikaNotetakerKit` (storage, search, sync and its encryption, recording state). `app/` holds the Android app, written with Jetpack Compose.
 
 ```sh
 cd android

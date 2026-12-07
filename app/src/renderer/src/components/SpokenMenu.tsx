@@ -9,12 +9,12 @@ export function useSpoken(): readonly [Spoken | undefined, (v: Spoken) => void] 
   const [spoken, setSpoken] = useState<Spoken>()
   useEffect(() => {
     // the note's menu and Settings both change it: read again when the window comes back
-    const load = () => void window.yogurt.settings.get().then((p) => setSpoken(p.spoken)).catch(() => {})
+    const load = () => void window.notetaker.settings.get().then((p) => setSpoken(p.spoken)).catch(() => {})
     load()
     window.addEventListener('focus', load)
     return () => window.removeEventListener('focus', load)
   }, [])
-  return [spoken, (v) => { setSpoken(v); void window.yogurt.settings.setSpoken(v).catch(() => {}) }]
+  return [spoken, (v) => { setSpoken(v); void window.notetaker.settings.setSpoken(v).catch(() => {}) }]
 }
 
 /** the spoken language under the note's bar, beside the mic */
@@ -22,7 +22,7 @@ export const SpokenMenu = () => <SpokenPicker state={useSpoken()} />
 
 /**
  * The spoken language as a menu: English only (faster, nothing guessed) or Other language, which turns the menu into
- * the list to pick from, in the style of the one Ask picks meetings from: Auto (Yogurt hears which
+ * the list to pick from, in the style of the one Ask picks meetings from: Auto (Euraika-Notetaker hears which
  * language it is) and every language to pin instead, so none is guessed. Choosing counts for the recording going on
  * from its next words, and is remembered for the next ones. settings: the control in Settings, which opens downward.
  */

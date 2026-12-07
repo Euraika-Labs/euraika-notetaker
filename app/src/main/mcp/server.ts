@@ -11,12 +11,12 @@ import { changeTools, changeHandlers } from './changes'
 import { importTools, importHandlers } from './importMeeting'
 
 /**
- * Yogurt as an MCP server, so an AI app on this Mac (Claude, Cursor, …) can use the person's meetings: JSON-RPC
- * messages in, answers out (socket.ts carries them; the yogurt-mcp helper connects the app to it).
+ * Euraika-Notetaker as an MCP server, so an AI app on this Mac (Claude, Cursor, …) can use the person's meetings: JSON-RPC
+ * messages in, answers out (socket.ts carries them; the euraika-notetaker-mcp helper connects the app to it).
  * Off until the person turns it on in Settings: until then every tool says where to turn it on and gives nothing.
  * Reading is all it does unless the person also lets AI apps make changes; then each change goes through the same
  * functions the app's own buttons use. Nothing is ever deleted for good: meetings go to the Trash.
- * Text here goes to the other app's model, never to Yogurt's interface, so it is not translated.
+ * Text here goes to the other app's model, never to Euraika-Notetaker's interface, so it is not translated.
  */
 
 type Track = 'me' | 'them'
@@ -57,7 +57,7 @@ export type McpDeps = {
   enabled: () => boolean
   /** Settings' "Let AI apps make changes": off unless the person turned it on */
   changesEnabled: () => boolean
-  /** the person using Yogurt, by name: "You" means nothing to another app */
+  /** the person using Euraika-Notetaker, by name: "You" means nothing to another app */
   me: () => string
   version: string
   /** a finished meeting's audio files (none while it records) */
@@ -169,7 +169,7 @@ export function createMcp(d: McpDeps): Mcp {
     if (!m || m.trashedAt != null) throw new Refusal(`No meeting with id ${JSON.stringify(v ?? null)}. list_meetings or search gives the ids.`)
     return m
   }
-  /** the folder Yogurt suggests for a meeting not filed yet, as the note's header offers it */
+  /** the folder Euraika-Notetaker suggests for a meeting not filed yet, as the note's header offers it */
   const suggestedFolder = (m: Meeting) => {
     if (d.store.foldersOf(m.id).length) return null
     const s = d.store.folderSuggestion(m.id)
@@ -296,7 +296,7 @@ export function createMcp(d: McpDeps): Mcp {
         return ok(msgId, {
           protocolVersion: VERSIONS.includes(String(asked)) ? asked : VERSIONS[0],
           capabilities: { tools: {} },
-          serverInfo: { name: 'yogurt', title: 'Euraika-Notetaker', version: d.version },
+          serverInfo: { name: 'euraika-notetaker', title: 'Euraika-Notetaker', version: d.version },
           instructions: `Euraika-Notetaker holds the person's meeting notes, transcripts and recordings on this ${mac ? 'Mac' : 'computer'}. Use list_meetings or search to find a meeting, then get_meeting, get_transcript or get_audio.`
             + " With changes allowed in Euraika-Notetaker's Settings, it can also file and edit meetings, take notes of a call, and bring in meetings from other notes apps (create_meeting).",
         })

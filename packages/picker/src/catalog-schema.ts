@@ -41,7 +41,7 @@ const Asr = z.object({
 /** Parakeet for the languages it covers; languageId is the whisper in `asr` that hears which language a track is in */
 const Parakeet = Asr.extend({ languageId: Id, attribution: z.string().min(1) })
 
-/** the model that turns text into vectors for meaning search across meetings (EmbeddingGemma); dims: the length Yogurt keeps */
+/** the model that turns text into vectors for meaning search across meetings (EmbeddingGemma); dims: the length Euraika-Notetaker keeps */
 const Embedding = z.object({
   id: Id, name: z.string().min(1), license: z.string().min(1),
   url: z.string().url(), sha256: Sha, bytes: z.number().int().positive(), dims: z.number().int().positive(),
@@ -53,7 +53,7 @@ const Voices = z.object({
   url: z.string().url(), sha256: Sha, bytes: z.number().int().positive(),
 })
 
-// a program Yogurt downloads has url, sha256 and bytes; one that is pending or bundled in the app has none
+// a program Euraika-Notetaker downloads has url, sha256 and bytes; one that is pending or bundled in the app has none
 const Binary = z.object({
   id: Id, tag: z.string().min(1),
   url: z.string().url().optional(), sha256: Sha.optional(), bytes: z.number().int().positive().optional(),

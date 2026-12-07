@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { callYogurt, type Call } from "./mcp";
-import { refusal, states, YogurtError } from "./errors";
+import { callEuraikaNotetaker, type Call } from "./mcp";
+import { refusal, states, EuraikaNotetakerError } from "./errors";
 
 const timestamp = z
   .string()
@@ -62,26 +62,26 @@ function parse<T>(schema: z.ZodType<T>, text: string): T {
   try {
     return schema.parse(JSON.parse(text));
   } catch {
-    throw new YogurtError(states.invalid);
+    throw new EuraikaNotetakerError(states.invalid);
   }
 }
 function input(value: string, max: number): string {
   const trimmed = value.trim();
   if (!trimmed || trimmed.length > max)
-    throw new YogurtError(`You can enter between 1 and ${max} characters.`);
+    throw new EuraikaNotetakerError(`You can enter between 1 and ${max} characters.`);
   return trimmed;
 }
 function limit(value = 100): number {
   if (!Number.isInteger(value) || value < 1 || value > 100)
-    throw new YogurtError("You can request between 1 and 100 meetings.");
+    throw new EuraikaNotetakerError("You can request between 1 and 100 meetings.");
   return value;
 }
 
-export function meetingsApi(call: Call = callYogurt) {
+export function meetingsApi(call: Call = callEuraikaNotetaker) {
   return {
     async recent(before?: string, count = 100, signal?: AbortSignal) {
       if (before && !timestamp.safeParse(before).success)
-        throw new YogurtError(
+        throw new EuraikaNotetakerError(
           "You can use an ISO date to request older meetings.",
         );
       const rows = parse(

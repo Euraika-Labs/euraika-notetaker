@@ -17,11 +17,11 @@ vi.mock('node:child_process', () => ({ execFile: (_cmd: string, _args: string[],
 } }))
 const { createNotificationPermission, notificationIdentity } = await import('../src/main/notificationPermission')
 const local = 'designated => identifier "net.euraika.notetaker" and certificate leaf = H"1111111111111111111111111111111111111111"'
-const review = local.replace('net.euraika.notetaker', 'local.yogurt.native-review')
+const review = local.replace('net.euraika.notetaker', 'local.euraika-notetaker.native-review')
 const otherSigner = local.replace(/1/g, '2')
 const dirs: string[] = []
 function rig() {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-notification-test-')); dirs.push(dir)
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-notification-test-')); dirs.push(dir)
   const path = join(dir, 'settings.json')
   native.requirement = `Executable=/build/Euraika-Notetaker.app/Contents/MacOS/Euraika-Notetaker\n${local}\n`
   return { path, permission: createNotificationPermission(path) }

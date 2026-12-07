@@ -1,5 +1,5 @@
 {
-  "name": "yogurt-mcp",
+  "name": "euraika-notetaker-mcp",
   "version": "0.1.0",
   "description": "Starts the MCP server of Euraika-Notetaker, the free local meeting notes app, so AI apps can read your meetings.",
   "mcpName": "io.github.Euraika-Labs/euraika-notetaker",
@@ -17,11 +17,11 @@
     "model-context-protocol",
     "meeting-notes",
     "transcripts",
-    "yogurt"
+    "euraika-notetaker"
   ],
   "type": "module",
   "bin": {
-    "yogurt-mcp": "bin/yogurt-mcp.mjs"
+    "euraika-notetaker-mcp": "bin/euraika-notetaker-mcp.mjs"
   },
   "files": [
     "bin",

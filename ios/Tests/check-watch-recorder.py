@@ -6,16 +6,16 @@ import sys
 import tempfile
 
 ios = Path(__file__).resolve().parents[1]
-source = (ios / 'YogurtWatch/WatchRecorder.swift').read_text()
+source = (ios / 'EuraikaNotetakerWatch/WatchRecorder.swift').read_text()
 if '--baseline' in sys.argv:
-    source = subprocess.check_output(['git', 'show', 'HEAD:ios/YogurtWatch/WatchRecorder.swift'], cwd=ios.parent, text=True)
+    source = subprocess.check_output(['git', 'show', 'HEAD:ios/EuraikaNotetakerWatch/WatchRecorder.swift'], cwd=ios.parent, text=True)
 for line in ['@preconcurrency import AVFoundation\n', 'import SwiftUI\n', 'import WatchKit\n', 'import WatchTransfer\n']:
     assert source.count(line) == 1
     source = source.replace(line, '')
 fixture = (ios / 'Tests/WatchRecorderChecks.swift').read_text()
 assert fixture.count('// PRODUCTION RECORDER') == 1
 transfer = (ios / 'WatchTransfer/Sources/WatchTransfer/WatchTransfer.swift').read_text()
-info = plistlib.loads((ios / 'YogurtWatch/Info.plist').read_bytes())
+info = plistlib.loads((ios / 'EuraikaNotetakerWatch/Info.plist').read_bytes())
 assert info['NSMicrophoneUsageDescription'] and 'audio' in info['UIBackgroundModes']
 if '--baseline' not in sys.argv:
     assert 'AVSampleRateKey: 16000, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 32000' in source  # AAC at 16 kHz rejects 64 kbps
@@ -23,7 +23,7 @@ if '--baseline' not in sys.argv:
     assert 'error.domain' in logging and 'error.code' in logging
     assert 'localizedDescription' not in logging and 'privacy: .private' not in logging
     assert 'underlying.domain' in logging and 'underlying.code' in logging
-with tempfile.TemporaryDirectory(prefix='yogurt-watch-recorder-check-') as temporary:
+with tempfile.TemporaryDirectory(prefix='euraika-notetaker-watch-recorder-check-') as temporary:
     root = Path(temporary)
     swift = root / 'Check.swift'
     swift.write_text(fixture.replace('// PRODUCTION RECORDER', transfer + '\n' + source))

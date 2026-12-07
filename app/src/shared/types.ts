@@ -31,11 +31,11 @@ export type MeetingView = Meeting & { stopSavePending?: true; paused?: true }
 export type FolderMeetingChoice = Pick<Meeting, 'id' | 'title' | 'startedAt'> & { inFolder: boolean }
 export type MeetingCard = StoredMeetingCard & { paused?: true }
 
-/** What the window sees of the app: window.yogurt (the preload bridge, contextIsolation on) */
-export type YogurtApi = {
+/** What the window sees of the app: window.notetaker (the preload bridge, contextIsolation on) */
+export type EuraikaNotetakerApi = {
   reportRendererError(report: RendererError): void
   platform: NodeJS.Platform
-  /** the computer the screens are for: the real one, or in fake mode the one YOGURT_FAKE_PLATFORM pretends to be (shortcut keys follow it) */
+  /** the computer the screens are for: the real one, or in fake mode the one EURAIKA_NOTETAKER_FAKE_PLATFORM pretends to be (shortcut keys follow it) */
   os: string
   /** what this computer can do (shared/platform.ts): Windows and Linux hide the calendar and names from calls */
   capabilities: Capabilities
@@ -170,7 +170,7 @@ export type YogurtApi = {
     onChange(cb: (v: NoteView) => void): () => void
   }
   share: {
-    /** opens the Mac share menu for the public Yogurt website, anchored in renderer CSS pixels */
+    /** opens the Mac share menu for the public Euraika-Notetaker website, anchored in renderer CSS pixels */
     appLink(x: number, y: number): Promise<boolean>
     /** puts the notes or the transcript on the clipboard as text and HTML; nothing: there was nothing to copy */
     copy(meetingId: string, what: 'notes' | 'transcript', side: 'mine' | 'enhanced'): Promise<'copied' | 'nothing' | 'failed'>
@@ -220,6 +220,19 @@ export type YogurtApi = {
     onState(fn: (s: AutoExportState) => void): () => void
     onProgress(fn: (p: { done: number; total: number }) => void): () => void
   }
+  /** Settings → Backup: each meeting kept in Nowledge Mem */
+  nowledge: {
+    get(): Promise<NowledgeState>
+    set(on: boolean): Promise<NowledgeState>
+    /** the Space for meetings in no folder; '' for Default. Made in Nowledge when first used */
+    space(name: string): Promise<NowledgeState>
+    /** the Spaces Nowledge has, to pick from; none when it can't be reached */
+    spaces(): Promise<string[]>
+    /** answers "Send earlier meetings": true sends them now */
+    earlier(send: boolean): Promise<{ sent: number; failed: boolean }>
+    onState(fn: (s: NowledgeState) => void): () => void
+    onProgress(fn: (p: { done: number; total: number }) => void): () => void
+  }
   granola: {
     connect(importAfterSignIn?: boolean): Promise<void>
     disconnect(): Promise<void>
@@ -245,7 +258,7 @@ export type YogurtApi = {
     /** the file just exported, in Finder */
     show(): void
   }
-  /** a meeting's recording, played at yogurt-audio://<meetingId>/<track> */
+  /** a meeting's recording, played at euraika-notetaker-audio://<meetingId>/<track> */
   audioUpload: {
     pick(): Promise<AudioUploadFile | null>
     inspect(token: string): Promise<number>
@@ -317,12 +330,12 @@ export type YogurtApi = {
     addLink(url: string): Promise<{ ok: true; id: string; name: string } | { ok: false; error: 'bad-url' | 'unreachable' | 'not-calendar' | 'public-address' | 'too-big' }>
     removeLink(id: string): Promise<boolean>
   }
-  /** what Yogurt may use: read it, ask for it (the Mac's own prompt), or open its pane of System Settings */
+  /** what Euraika-Notetaker may use: read it, ask for it (the Mac's own prompt), or open its pane of System Settings */
   permissions: {
     status(): Promise<PermissionStatus>
     request(kind: PermissionKind): Promise<Access>
     open(kind: PermissionKind): Promise<void>
-    /** quit and open Yogurt again, for a permission the Mac applies only then; false while recording */
+    /** quit and open Euraika-Notetaker again, for a permission the Mac applies only then; false while recording */
     relaunch(): Promise<boolean>
   }
   /** first run: the intro and the questions still to ask (none once answered or put off); home's Finish setup after */
@@ -340,7 +353,7 @@ export type YogurtApi = {
   settings: {
     /** myName: what the person is called in meetings (their Mac's full name, macName, when they never changed it) */
     setDetectMeetingsAutomatically(on: boolean): Promise<void>
-    get(): Promise<{ detectMeetingsAutomatically: boolean; theme: Theme; openAtLogin: boolean; showInMenuBar: boolean; showNextMeeting: boolean; showRecordingPill: boolean; appVisibility: AppVisibility; /** the language picked; '' follows the Mac */ language: string; /** the language in use */ locale: string; /** the Mac's language, among Yogurt's */ systemLocale: string; myName: string; macName: string; /** a recording stops by itself when its call ends (off: ask first) */ stopWhenCallEnds: boolean; recordingReminder: boolean; liveTranscript: boolean; transcriptionTiming: TranscriptionTiming; summaryTiming: SummaryTiming; includeRecordingCredit: boolean; /** Settings → Beta: which of the things still being worked on are switched on */ beta: Record<import('./beta').BetaKey, boolean>; keepRecordings: boolean; /** personal jargon, spelled as typed */ jargon: string[]; /** the language people speak in meetings */ spoken: import('./spoken').Spoken; /** default summary language; '' follows the meeting */ summaryLanguage: string }>
+    get(): Promise<{ detectMeetingsAutomatically: boolean; theme: Theme; openAtLogin: boolean; showInMenuBar: boolean; showNextMeeting: boolean; showRecordingPill: boolean; appVisibility: AppVisibility; /** the language picked; '' follows the Mac */ language: string; /** the language in use */ locale: string; /** the Mac's language, among Euraika-Notetaker's */ systemLocale: string; myName: string; macName: string; /** a recording stops by itself when its call ends (off: ask first) */ stopWhenCallEnds: boolean; recordingReminder: boolean; liveTranscript: boolean; transcriptionTiming: TranscriptionTiming; summaryTiming: SummaryTiming; includeRecordingCredit: boolean; /** Settings → Beta: which of the things still being worked on are switched on */ beta: Record<import('./beta').BetaKey, boolean>; keepRecordings: boolean; /** personal jargon, spelled as typed */ jargon: string[]; /** the language people speak in meetings */ spoken: import('./spoken').Spoken; /** default summary language; '' follows the meeting */ summaryLanguage: string }>
     /** blank goes back to the Mac's full name */
     setName(name: string): Promise<void>
     setTheme(v: Theme): Promise<void>
@@ -457,7 +470,8 @@ export type SearchResult = {
  * the model), writing (draft streaming in), done (enhanced saved), failed, or empty (nothing was said or typed)
  */
 /** failed: the folder couldn't be written last time (tried again on the next change); audio: recordings are saved there too */
-export type AutoExportState = { on: boolean; folder: string | null; failed: boolean; offerEarlier: boolean; audio: boolean }
+export type NowledgeState = { on: boolean; failed: boolean; space: string; offerEarlier: boolean }
+export type AutoExportState ={ on: boolean; folder: string | null; failed: boolean; offerEarlier: boolean; audio: boolean }
 export type NoteStatus = 'idle' | 'waiting' | 'writing' | 'done' | 'failed' | 'empty' | 'stopped'
 export type NoteSide = 'mine' | 'enhanced'
 export type NoteSaveResult = { revision: number; status: 'saved' | 'failed'; retained?: boolean; reason?: 'too-long' }

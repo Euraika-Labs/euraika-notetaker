@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import type { Catalog, Hardware } from '@yogurt/picker'
+import type { Catalog, Hardware } from '@euraika-notetaker/picker'
 import catalogJson from '../../catalog/catalog.json'
 import { createModelStorage, modelFiles, modelsInUse, type ModelActivity } from '../src/main/models'
 import { SetupController, type Installed } from '../src/main/setup'
@@ -12,7 +12,7 @@ import { FakeEngine } from '../src/main/notes/fake'
 
 const catalog = catalogJson as Catalog
 const roots: string[] = []
-const temp = () => { const p = mkdtempSync(join(tmpdir(), 'yogurt-models-')); roots.push(p); return p }
+const temp = () => { const p = mkdtempSync(join(tmpdir(), 'euraika-notetaker-models-')); roots.push(p); return p }
 afterEach(() => { roots.splice(0).forEach(p => rmSync(p, { recursive: true, force: true })) })
 function rig() {
   const dir = temp()
@@ -189,7 +189,7 @@ it('uses the approved summary copy and keeps a single search model and the one v
 })
 
 it('lists the voice model of Tell speakers apart by its name, in use while that is switched on and removable once it is off', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-models-voices-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-models-voices-'))
   try {
     const voices = catalog.voices!
     const file = join(dir, 'voices', 'nemo_en_titanet_large.onnx')

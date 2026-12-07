@@ -15,7 +15,7 @@ async function openRowMenu(row: Locator) {
 
 test('the header recorder returns from every other page and follows pause, rename and finish', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_BACKGROUND: '1', YOGURT_FAKE: '1', YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-recording-return-')),
+    ...process.env, EURAIKA_NOTETAKER_BACKGROUND: '1', EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-recording-return-')),
   } })
   try {
     const page = await app.firstWindow()
@@ -24,10 +24,10 @@ test('the header recorder returns from every other page and follows pause, renam
     await expect(link).toHaveCount(0)
     await app.evaluate(() => (globalThis as unknown as { __fake__: { manyMeetings(o: { n: number; clean: boolean }): void } }).__fake__.manyMeetings({ n: 1, clean: true }))
     await page.reload()
-    const other = (await page.evaluate(() => window.yogurt.meetings.cards({ limit: 10 })))[0].id
+    const other = (await page.evaluate(() => window.notetaker.meetings.cards({ limit: 10 })))[0].id
     await page.getByTestId('new-note').click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-    const id = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
+    const id = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
     await page.getByTestId('note-title').getByRole('button').click()
     await page.getByTestId('note-title-input').fill('Launch planning and customer feedback')
     await page.getByTestId('note-title-input').press('Enter')
@@ -35,8 +35,8 @@ test('the header recorder returns from every other page and follows pause, renam
     await expect(link).toHaveCount(0)
 
     const go = async (route: string) => {
-      await page.evaluate((route) => window.yogurt.nav.go(route), route)
-      await expect.poll(() => page.evaluate(() => window.yogurt.nav.current())).toBe(route)
+      await page.evaluate((route) => window.notetaker.nav.go(route), route)
+      await expect.poll(() => page.evaluate(() => window.notetaker.nav.current())).toBe(route)
     }
     for (const route of ['/chat', '/trash', '/settings', '', `/note/${other}`]) {
       await go(route)
@@ -61,7 +61,7 @@ test('the header recorder returns from every other page and follows pause, renam
       await link.click()
       await expect(page.getByTestId('note-title')).toHaveText('Launch planning and customer feedback')
       await expect(link).toHaveCount(0)
-      await expect.poll(() => page.evaluate(() => window.yogurt.nav.current())).toBe(`/note/${id}`)
+      await expect.poll(() => page.evaluate(() => window.notetaker.nav.current())).toBe(`/note/${id}`)
     }
 
     await go('/chat')
@@ -113,7 +113,7 @@ test('the header recorder returns from every other page and follows pause, renam
     await page.waitForTimeout(200)
     expect(await meterHeights(link.getByTestId('recording-return-wave'))).toEqual(still)
     expect(await link.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
-    await page.evaluate((id) => window.yogurt.meetings.stop(id), id)
+    await page.evaluate((id) => window.notetaker.meetings.stop(id), id)
     await expect(link).toHaveCount(0)
     await expect(page.getByTestId('assistant-open')).toHaveCount(0)
   } finally { await app.close() }
@@ -122,16 +122,16 @@ test('the header recorder returns from every other page and follows pause, renam
 
 test('recording row and note overflows share Pause, Resume and Stop, including keyboard order', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_BACKGROUND: '1', YOGURT_FAKE: '1', YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-recording-menus-')),
+    ...process.env, EURAIKA_NOTETAKER_BACKGROUND: '1', EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-recording-menus-')),
   } })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('home')).toBeVisible()
     await page.getByTestId('new-note').click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-    const id = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
-    const confirmed = async (paused: boolean) => expect.poll(() => page.evaluate(async id => !!(await window.yogurt.meetings.get(id))?.paused, id)).toBe(paused)
-    await page.evaluate(() => window.yogurt.nav.go(''))
+    const id = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
+    const confirmed = async (paused: boolean) => expect.poll(() => page.evaluate(async id => !!(await window.notetaker.meetings.get(id))?.paused, id)).toBe(paused)
+    await page.evaluate(() => window.notetaker.nav.go(''))
     const row = page.locator(`[data-row-id="${id}"]`)
     const menu = page.getByTestId('meeting-row-menu')
     await row.getByTestId('past-note-more').focus()
@@ -156,12 +156,12 @@ test('recording row and note overflows share Pause, Resume and Stop, including k
     await expect(noteMenu.getByRole('menuitem').nth(0)).toHaveText('Resume')
     await expect(noteMenu.getByRole('menuitem').nth(1)).toHaveText('Stop')
     await noteMenu.getByRole('menuitem', { name: 'Stop', exact: true }).click()
-    await expect.poll(() => page.evaluate(async id => (await window.yogurt.meetings.get(id))?.state, id)).toMatch(/^(stopped|done)$/)
+    await expect.poll(() => page.evaluate(async id => (await window.notetaker.meetings.get(id))?.state, id)).toMatch(/^(stopped|done)$/)
     await page.getByTestId('note-menu-button').click()
     await expect(noteMenu.getByTestId('meeting-recording-pause')).toHaveCount(0)
     await expect(noteMenu.getByTestId('meeting-recording-stop')).toHaveCount(0)
     await page.keyboard.press('Escape')
-    await page.evaluate(() => window.yogurt.nav.go(''))
+    await page.evaluate(() => window.notetaker.nav.go(''))
     await openRowMenu(row)
     await expect(menu.getByRole('menuitem').nth(0)).toHaveText('Select')
     await expect(menu.getByTestId('meeting-recording-pause')).toHaveCount(0)
@@ -169,30 +169,30 @@ test('recording row and note overflows share Pause, Resume and Stop, including k
     await page.keyboard.press('Escape')
     await page.getByTestId('new-note').click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-    const nextId = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
-    await page.evaluate(() => window.yogurt.nav.go(''))
+    const nextId = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
+    await page.evaluate(() => window.notetaker.nav.go(''))
     await openRowMenu(page.locator(`[data-row-id="${nextId}"]`))
     await menu.getByRole('menuitem', { name: 'Stop', exact: true }).click()
     await expect(page.getByTestId('recording-return')).toHaveCount(0)
-    await expect.poll(() => page.evaluate(async id => (await window.yogurt.meetings.get(id))?.state, nextId)).toMatch(/^(stopped|done)$/)
+    await expect.poll(() => page.evaluate(async id => (await window.notetaker.meetings.get(id))?.state, nextId)).toMatch(/^(stopped|done)$/)
   } finally { await app.close() }
 })
 
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) test(`meeting status responds immediately without moving its dot; symmetric fades (${reducedMotion})`, async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_BACKGROUND: '1', YOGURT_FAKE: '1', YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-status-feedback-')),
+    ...process.env, EURAIKA_NOTETAKER_BACKGROUND: '1', EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-status-feedback-')),
   } })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('home')).toBeVisible()
     await app.evaluate(() => (globalThis as unknown as { __fake__: { manyMeetings(o: { n: number; clean: boolean }): void } }).__fake__.manyMeetings({ n: 1, clean: true }))
     await page.reload(); await page.emulateMedia({ reducedMotion })
-    const other = (await page.evaluate(() => window.yogurt.meetings.cards({ limit: 10 })))[0].id
+    const other = (await page.evaluate(() => window.notetaker.meetings.cards({ limit: 10 })))[0].id
     await page.getByTestId('new-note').click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-    const id = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
-    await page.evaluate(() => window.yogurt.nav.go(''))
+    const id = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
+    await page.evaluate(() => window.notetaker.nav.go(''))
     const row = page.locator(`[data-row-id="${id}"]`), otherTime = page.locator(`[data-row-id="${other}"] time`)
     const label = row.locator('.meeting-live-label>[aria-hidden=false]')
     await expect(label).toHaveText('Recording')

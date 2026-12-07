@@ -11,13 +11,13 @@ const { addWindowsRuntime, RUNTIME_FILES } = createRequire(import.meta.url)('../
 
 /** an unpacked Windows app with the notes engine's builds in it, and a folder standing in for System32 */
 function app(builds = ['win-x64', 'win-x64-vulkan', 'win-x64-cuda']) {
-  const out = mkdtempSync(join(tmpdir(), 'yogurt-win-'))
+  const out = mkdtempSync(join(tmpdir(), 'euraika-notetaker-win-'))
   const engine = join(out, 'resources', 'app.asar.unpacked', 'node_modules', '@node-llama-cpp')
   for (const b of builds) {
     mkdirSync(join(engine, b, 'bins', b), { recursive: true })
     writeFileSync(join(engine, b, 'bins', b, 'llama-addon.node'), 'addon')
   }
-  const system = mkdtempSync(join(tmpdir(), 'yogurt-sys-'))
+  const system = mkdtempSync(join(tmpdir(), 'euraika-notetaker-sys-'))
   for (const f of RUNTIME_FILES) writeFileSync(join(system, f), `runtime ${f}`)
   return { out, engine, system }
 }
@@ -42,6 +42,6 @@ describe("the notes engine's C++ runtime on Windows", () => {
   })
   it('stops the build when the computer building it has no runtime to copy', () => {
     const { out } = app()
-    expect(() => addWindowsRuntime(out, mkdtempSync(join(tmpdir(), 'yogurt-empty-')))).toThrow(/msvcp140\.dll/)
+    expect(() => addWindowsRuntime(out, mkdtempSync(join(tmpdir(), 'euraika-notetaker-empty-')))).toThrow(/msvcp140\.dll/)
   })
 })

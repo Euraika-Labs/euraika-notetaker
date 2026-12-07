@@ -57,11 +57,12 @@ describe('pickName', () => {
 
 describe('idInFile', () => {
   it('reads the meeting id from the front matter', () => {
+    expect(idInFile('---\neuraika-notetaker-id: abc-123\n---\n\n# Hi')).toBe('abc-123')
     expect(idInFile('---\nyogurt-id: abc-123\n---\n\n# Hi')).toBe('abc-123')
-    expect(idInFile('---\r\nyogurt-id: abc\r\n---')).toBe('abc')
+    expect(idInFile('---\r\neuraika-notetaker-id: abc\r\n---')).toBe('abc')
   })
   it('is null for any other file', () => {
-    expect(idInFile('# Notes\nyogurt-id: abc')).toBeNull()
+    expect(idInFile('# Notes\neuraika-notetaker-id: abc')).toBeNull()
     expect(idInFile('')).toBeNull()
   })
 })
@@ -74,7 +75,7 @@ describe('exportMarkdown', () => {
   const segments = [seg(0, 'me', 'Hello there.'), seg(65_000, 'them', 'Hi!', 'Ada')]
   it('has the id up front, then title, date, people, summary, own notes and the transcript with names and times', () => {
     const out = exportMarkdown(meeting(), { mine: 'call the bank', enhanced: '## Summary\n- ship it', edited: false }, segments, false)
-    expect(out.startsWith('---\nyogurt-id: m1\n---\n\n# Roadmap\n')).toBe(true)
+    expect(out.startsWith('---\neuraika-notetaker-id: m1\n---\n\n# Roadmap\n')).toBe(true)
     expect(out).toContain('With: Ada, Lin')
     expect(out.indexOf('## Summary')).toBeLessThan(out.indexOf('## My notes'))
     expect(out.indexOf('call the bank')).toBeGreaterThan(out.indexOf('## My notes'))
@@ -163,7 +164,7 @@ describe('createAutoExporter', () => {
 
   beforeEach(() => {
     store = openStore(':memory:')
-    root = mkdtempSync(join(tmpdir(), 'yogurt-auto-export-'))
+    root = mkdtempSync(join(tmpdir(), 'euraika-notetaker-auto-export-'))
     folder = join(root, 'Notes'); mkdirSync(folder)
     on = true; busy = new Set(); now = 0; statuses.length = 0; recordings = undefined
     vi.spyOn(console, 'error').mockImplementation(() => {})

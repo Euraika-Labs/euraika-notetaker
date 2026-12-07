@@ -102,12 +102,12 @@ describe('a meeting without Parakeet', () => {
   it('the kill switch: whisper reads every language as before, and the log says the switch is why', async () => {
     const log = asrLog()
     try {
-      const h = hooks({ whisper: '/m/ggml-large-v3-turbo-q5_0.bin', off: 'YOGURT_ASR=whisper' })
+      const h = hooks({ whisper: '/m/ggml-large-v3-turbo-q5_0.bin', off: 'EURAIKA_NOTETAKER_ASR=whisper' })
       const m = meeting()
       h.begin(m)
       expect(h.s.made.map((x) => x.model)).toEqual(['/m/ggml-large-v3-turbo-q5_0.bin'])
       expect(h.s.made[0].urls).toBe(1)
-      expect(log.lines().find((l) => l.startsWith('meeting start'))).toMatch(/whisper \(ggml-large-v3-turbo-q5_0\.bin\) reads every language: YOGURT_ASR=whisper/)
+      expect(log.lines().find((l) => l.startsWith('meeting start'))).toMatch(/whisper \(ggml-large-v3-turbo-q5_0\.bin\) reads every language: EURAIKA_NOTETAKER_ASR=whisper/)
       await h.end(m)
     } finally { log.restore() }
   })

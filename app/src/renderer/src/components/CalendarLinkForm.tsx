@@ -54,7 +54,7 @@ export function CalendarLinkForm({ onConnected, onCancel, onBusyChange, autoFocu
     if (!valid) { if (url.trim()) setError('bad-url'); return }
     setBusy(true); onBusyChange?.(true); setError(null)
     try {
-      const got = await window.yogurt.calendar.addLink(url)
+      const got = await window.notetaker.calendar.addLink(url)
       if (got.ok) { setUrl(''); onConnected(got.name) } else setError(got.error)
     } catch { setError('unreachable') } finally { setBusy(false); onBusyChange?.(false) }
   }

@@ -1,7 +1,7 @@
 import { transcriptSpeaker } from './transcript'
 import { tidyCitations } from './citations'
 /**
- * Notes out of Yogurt: plain text and simple HTML for the clipboard (Gmail, Docs and Slack paste them cleanly), and a
+ * Notes out of Euraika-Notetaker: plain text and simple HTML for the clipboard (Gmail, Docs and Slack paste them cleanly), and a
  * Markdown file with the notes and the transcript. Built from the same document the editor uses (markdown.ts), so
  * what is copied is what is shown. The person's own words keep their text, not their styling.
  */
@@ -105,7 +105,7 @@ export function toClipboard(md: string, includeCredit = false): { text: string; 
   }
 }
 
-/** The question is literal user text; only the answer is Markdown. Citation numbers stay in Yogurt. */
+/** The question is literal user text; only the answer is Markdown. Citation numbers stay in Euraika-Notetaker. */
 export function questionAnswerClipboard(question: string, answer: string): { text: string; html: string } {
   const body = toClipboard(tidyCitations(answer, []))
   return { text: `${question}\n\n${body.text}`, html: `<p style="white-space:pre-wrap">${esc(question)}</p>${body.html}` }
@@ -140,7 +140,7 @@ export function transcriptDoc(lines: Segment[], o: { gap?: boolean } = {}): PMNo
 
 // ---------- file ----------
 
-/** The Markdown file: title, date and a link to Yogurt, people, a line of its own when given (links to the recording), the notes (and the person's own under them when given), then the transcript with names */
+/** The Markdown file: title, date and a link to Euraika-Notetaker, people, a line of its own when given (links to the recording), the notes (and the person's own under them when given), then the transcript with names */
 export function toMarkdownFile(meeting: Meeting, notes: string, segments: Segment[], includeCredit = true, myNotes = '', line = ''): string {
   const when = new Date(meeting.startedAt).toLocaleString(language(), { dateStyle: 'long', timeStyle: 'short' })
   const title = meeting.title.replace(/\s+/g, ' ').trim()

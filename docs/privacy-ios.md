@@ -86,6 +86,6 @@ We may update this policy when the app’s behavior or legal requirements change
 
 - Publisher: **Euraika**
 - Privacy contact: **hello@euraika.net**
-- Product support: <https://github.com/Euraika-Labs/yogurt/issues>
+- Product support: <https://github.com/Euraika-Labs/euraika-notetaker/issues>
 
 Do not include meeting recordings, transcripts, notes or other confidential meeting content in a public GitHub issue.

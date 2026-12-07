@@ -16,7 +16,7 @@ vi.mock('node:child_process', async (original) => {
 beforeEach(() => vi.resetAllMocks())
 
 const dirs: string[] = []
-const tmp = () => { const d = mkdtempSync(join(tmpdir(), 'yogurt-zip-')); dirs.push(d); return d }
+const tmp = () => { const d = mkdtempSync(join(tmpdir(), 'euraika-notetaker-zip-')); dirs.push(d); return d }
 afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })))
 
 /** every file under dir, as relative paths with / */
@@ -202,7 +202,7 @@ describe.skipIf(process.platform !== 'darwin')('backup zip, Mac and the others',
 
   it('pack is ditto on a Mac, with a sequestered resource folder', async () => {
     const src = sample(), zip = join(tmp(), 'mac.zip')
-    execFileSync('/usr/bin/xattr', ['-w', 'com.yogurt.test', '1', join(src, 'manifest.json')])
+    execFileSync('/usr/bin/xattr', ['-w', 'net.euraika.notetaker.test', '1', join(src, 'manifest.json')])
     await pack(src, zip)
     expect(execFileSync('/usr/bin/unzip', ['-Z1', zip], { encoding: 'utf8' })).toContain('__MACOSX/')
   })

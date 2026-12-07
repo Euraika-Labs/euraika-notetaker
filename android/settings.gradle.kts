@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Yogurt"
+rootProject.name = "EuraikaNotetaker"
 include(":kit", ":app")

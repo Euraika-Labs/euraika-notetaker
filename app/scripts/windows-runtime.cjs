@@ -1,7 +1,7 @@
 // electron-builder afterPack: on Windows, the notes engine's prebuilt files (node-llama-cpp) need Microsoft's Visual
 // C++ runtime, and a fresh Windows does not have it. Without it the engine did not load ("The specified module could
 // not be found") and no notes were written. The runtime's files go beside each build of the engine, where Windows
-// looks first; Yogurt's own helpers already carry theirs inside (whisper-build.mjs, the native-* workflows).
+// looks first; Euraika-Notetaker's own helpers already carry theirs inside (whisper-build.mjs, the native-* workflows).
 const { copyFileSync, existsSync, readdirSync } = require('node:fs')
 const { join } = require('node:path')
 

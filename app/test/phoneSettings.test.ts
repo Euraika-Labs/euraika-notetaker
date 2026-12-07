@@ -7,7 +7,7 @@ import type { CompanionStatus } from '../src/shared/companion'
 
 vi.mock('react', async original => ({ ...await original<typeof import('react')>(), useState: vi.fn() }))
 const NOW = Date.UTC(2026, 10, 20, 12)
-beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(NOW); vi.stubGlobal('window', { yogurt: { phone: true } }) })
+beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(NOW); vi.stubGlobal('window', { notetaker: { phone: true } }) })
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); setLanguage('en') })
 
 const idle: CompanionStatus = { paired: null, pairing: null, pairingClosed: null, error: null, connected: false, syncing: false }
@@ -89,7 +89,7 @@ const NETWORK_BUTTON = 'Open Privacy & Security settings'
 const PC_NETWORK = "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks."
 
 it('an advert the network refused says how to let the iPhone see this computer, while pairing and once paired', async () => {
-  vi.stubGlobal('window', { yogurt: { phone: true, platform: 'darwin' } })
+  vi.stubGlobal('window', { notetaker: { phone: true, platform: 'darwin' } })
   try {
     const pairing = await render({ ...idle, error: 'network', pairing: { code: '482913', expiresAt: NOW + 102_000, attemptsLeft: 5 } })
     expect(pairing).toContain(MAC_NETWORK)
@@ -105,17 +105,17 @@ it('an advert the network refused says how to let the iPhone see this computer, 
     expect(paired).toContain(MAC_NETWORK)
     expect(paired).not.toContain(WIFI)
     for (const platform of ['win32', 'linux']) {
-      vi.stubGlobal('window', { yogurt: { phone: true, platform } })
+      vi.stubGlobal('window', { notetaker: { phone: true, platform } })
       const other = await render({ ...idle, error: 'network', paired: { name: 'Test iPhone', lastSeen: NOW } })
       expect(other).toContain(PC_NETWORK)
       expect(other).not.toContain(MAC_NETWORK)
       expect(other).not.toContain(NETWORK_BUTTON)
     }
-  } finally { vi.stubGlobal('window', { yogurt: { phone: true } }) }
+  } finally { vi.stubGlobal('window', { notetaker: { phone: true } }) }
 })
 
 it('keeps the callout while the network error persists, and removes it when the error clears', async () => {
-  vi.stubGlobal('window', { yogurt: { phone: true, platform: 'darwin' } })
+  vi.stubGlobal('window', { notetaker: { phone: true, platform: 'darwin' } })
   for (const pairingClosed of [null, 'expired', 'tooMany'] as const) {
     const status = { ...idle, pairingClosed, error: 'network' as const }
     const html = await render(status)

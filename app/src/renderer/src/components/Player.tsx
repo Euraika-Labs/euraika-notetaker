@@ -139,7 +139,7 @@ function MeetingPlayer({ id, tracks, openTranscript, ref, onTime, onPlaying, onB
   return (
     <div data-testid="player" className="transcript-player text-xs text-muted">
       {shown.map((tr) => (
-        <audio key={tr} data-testid={`player-audio-${tr}`} data-track={tr} preload="metadata" src={`yogurt-audio://${id}/${tr}`}
+        <audio key={tr} data-testid={`player-audio-${tr}`} data-track={tr} preload="metadata" src={`euraika-notetaker-audio://${id}/${tr}`}
           ref={(a) => { if (a) { els.current[tr] = a; owned.current.add(a) } else delete els.current[tr] }}
           onLoadedMetadata={e => {
             const track = e.currentTarget
@@ -194,7 +194,7 @@ export function DeleteRecording({ id, onCancel, onDeleted }: { id: string; onCan
   const yes = async () => {
     if (busy) return
     setBusy(true); setFailed(undefined)
-    const result = await window.yogurt.audio.delete(id).catch(() => 'failed' as const)
+    const result = await window.notetaker.audio.delete(id).catch(() => 'failed' as const)
     setBusy(false)
     if (result === 'deleted') void recordingDeletedToast()
     if (result === 'deleted' || result === 'missing') onDeleted()

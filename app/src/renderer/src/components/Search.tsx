@@ -53,15 +53,15 @@ export function Search({ inSettings = false, folder, folders, onOpen, onNavigate
   const request = { q, scope, peopleKey, people: selectedPeople, date: parsed.date, jumpAt: parsed.jumpAt, suggestions: personQuery.suggestions.slice(0, 5) }
   const [results, setResults] = useState<typeof request & { list: SearchResult[] }>()
   const [active, setActive] = useState<number | null>(null)
-  const [prefs, setPrefs] = useState<Awaited<ReturnType<typeof window.yogurt.settings.get>>>()
+  const [prefs, setPrefs] = useState<Awaited<ReturnType<typeof window.notetaker.settings.get>>>()
   const [error, setError] = useState(false)
   const [running, setRunning] = useState(false)
-  useEffect(() => { void window.yogurt.settings.get().then(setPrefs) }, [])
+  useEffect(() => { void window.notetaker.settings.get().then(setPrefs) }, [])
   useEffect(() => {
     let live = true
-    const load = () => void window.yogurt.search.people().then(p => { if (live) setPeople(p) }).catch(() => { if (live) setError(true) })
+    const load = () => void window.notetaker.search.people().then(p => { if (live) setPeople(p) }).catch(() => { if (live) setError(true) })
     load()
-    const off = window.yogurt.meetings.onChange(load)
+    const off = window.notetaker.meetings.onChange(load)
     return () => { live = false; off() }
   }, [])
   const [queryFailed, setQueryFailed] = useState(false)
@@ -82,7 +82,7 @@ export function Search({ inSettings = false, folder, folders, onOpen, onNavigate
     const run = (sequence: number) => {
       // Enter or Retry can supersede this read before the debounce fires.
       if (sequence !== seq.current) return
-      void window.yogurt.search.query(q, scope?.id, selectedPeople).then(list => {
+      void window.notetaker.search.query(q, scope?.id, selectedPeople).then(list => {
         if (sequence !== seq.current) return
         setQueryFailed(false); setResults({ ...request, list }); setActive(null)
       }, () => { if (sequence === seq.current) setQueryFailed(true) })
@@ -123,12 +123,12 @@ export function Search({ inSettings = false, folder, folders, onOpen, onNavigate
     { id: 'shortcuts', label: t('Keyboard shortcuts'), group: t('Go to'), Icon: Keyboard, run: onShortcuts, shortcut: keys('⌘/') },
     ...(onToggleSidebar ? [{ id: 'sidebar', label: sidebarCollapsed ? t('Show Sidebar') : t('Hide Sidebar'), group: t('Go to'), synonyms: [t('View')], Icon: PanelLeft, run: onToggleSidebar, shortcut: keys('⌃⌘S') }] : []),
     ...(folders ?? []).map((f) => ({ id: `folder-${f.id}`, label: f.name, group: t('Go to'), synonyms: [t('Folders')], Icon: FolderIcon, folder: f, run: () => navigate(`/folder/${f.id}`) })),
-    { id: 'theme-light', synonyms: ['theme', 'appearance', 'mode', 'light'], label: t('Light theme'), group: t('Appearance'), Icon: Sun, run: () => settingsAction(() => window.yogurt.settings.setTheme('light')) },
-    { id: 'theme-dark', synonyms: ['theme', 'appearance', 'mode', 'dark'], label: t('Dark theme'), group: t('Appearance'), Icon: Moon, run: () => settingsAction(() => window.yogurt.settings.setTheme('dark')) },
-    { id: 'theme-system', synonyms: ['theme', 'appearance', 'mode', 'system'], label: osWords({ mac: t('Match my Mac'), windows: t('Match Windows'), linux: t('Match my system') }), group: t('Appearance'), Icon: Monitor, run: () => settingsAction(() => window.yogurt.settings.setTheme('system')) },
+    { id: 'theme-light', synonyms: ['theme', 'appearance', 'mode', 'light'], label: t('Light theme'), group: t('Appearance'), Icon: Sun, run: () => settingsAction(() => window.notetaker.settings.setTheme('light')) },
+    { id: 'theme-dark', synonyms: ['theme', 'appearance', 'mode', 'dark'], label: t('Dark theme'), group: t('Appearance'), Icon: Moon, run: () => settingsAction(() => window.notetaker.settings.setTheme('dark')) },
+    { id: 'theme-system', synonyms: ['theme', 'appearance', 'mode', 'system'], label: osWords({ mac: t('Match my Mac'), windows: t('Match Windows'), linux: t('Match my system') }), group: t('Appearance'), Icon: Monitor, run: () => settingsAction(() => window.notetaker.settings.setTheme('system')) },
     ...(prefs ? [
-      { id: 'login', label: prefs.openAtLogin ? t('Turn off open at login') : t('Open Euraika-Notetaker at login'), group: t('Settings'), Icon: LogIn, run: () => settingsAction(() => window.yogurt.settings.setOpenAtLogin(!prefs.openAtLogin)) },
-      { id: 'auto-stop', label: prefs.stopWhenCallEnds ? t('Keep recording when the call ends') : t('Stop recording when the call ends'), group: t('Settings'), Icon: AudioLines, run: () => settingsAction(() => window.yogurt.settings.setStopWhenCallEnds(!prefs.stopWhenCallEnds)) },
+      { id: 'login', label: prefs.openAtLogin ? t('Turn off open at login') : t('Open Euraika-Notetaker at login'), group: t('Settings'), Icon: LogIn, run: () => settingsAction(() => window.notetaker.settings.setOpenAtLogin(!prefs.openAtLogin)) },
+      { id: 'auto-stop', label: prefs.stopWhenCallEnds ? t('Keep recording when the call ends') : t('Stop recording when the call ends'), group: t('Settings'), Icon: AudioLines, run: () => settingsAction(() => window.notetaker.settings.setStopWhenCallEnds(!prefs.stopWhenCallEnds)) },
     ] : []),
   ].filter(c => (!c.id.startsWith('theme-') || !!prefs) && (c.id !== 'auto-stop' || prefs?.detectMeetingsAutomatically !== false))
   const defaultSelection = useRef<string | undefined>(undefined)
@@ -183,10 +183,10 @@ export function Search({ inSettings = false, folder, folders, onOpen, onNavigate
     if (running || !query.trim()) return
     setRunning(true); setError(false)
     try {
-      const id = await window.yogurt.conversations.current(scope ? [{ kind: 'folder', id: scope.id }] : [], true)
-      const sent = await window.yogurt.conversations.ask(id, query)
+      const id = await window.notetaker.conversations.current(scope ? [{ kind: 'folder', id: scope.id }] : [], true)
+      const sent = await window.notetaker.conversations.ask(id, query)
       if (!sent) throw new Error('Question was not saved')
-      if (typeof sent !== 'string') await window.yogurt.conversations.draft(id, query)
+      if (typeof sent !== 'string') await window.notetaker.conversations.draft(id, query)
       onNavigate(`/chat/${typeof sent === 'string' ? sent : id}`); setOpen(false)
     } catch { setError(true); setRunning(false) }
   }
@@ -219,7 +219,7 @@ export function Search({ inSettings = false, folder, folders, onOpen, onNavigate
     // Enter before the debounce finishes must act on the new query.
     if (isSearchQuestion(q)) { void ask(q.trim()); return }
     const mine = ++seq.current
-    void window.yogurt.search.query(q, scope?.id, selectedPeople).then(list => {
+    void window.notetaker.search.query(q, scope?.id, selectedPeople).then(list => {
       if (mine !== seq.current) return
       setQueryFailed(false); setResults({ ...request, list }); setActive(null)
       const next = rank(request, list)

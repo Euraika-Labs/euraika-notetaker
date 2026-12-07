@@ -60,7 +60,7 @@ describe('Mac text', () => {
 it('names the Accessibility permission only on platforms that request it', () => {
   try {
     for (const os of ['darwin', 'win32', 'linux']) {
-      vi.stubGlobal('window', { yogurt: { os } })
+      vi.stubGlobal('window', { notetaker: { os } })
       const text = screenCopy('accessibility').text
       expect(text).toContain('reads speaker names from supported call windows')
       expect(text.includes('Accessibility')).toBe(os === 'darwin')

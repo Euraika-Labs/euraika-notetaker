@@ -40,7 +40,7 @@ export function FoldersNav({ folders, route, go }: { folders?: Folder[]; route: 
     if (next.every((id, i) => id === folders?.[i]?.id)) { setOrder(undefined); return }
     setOrder(next); setBusy(true)
     try {
-      if (!await window.yogurt.folders.reorder(next)) throw new Error('Folder list changed')
+      if (!await window.notetaker.folders.reorder(next)) throw new Error('Folder list changed')
     } catch {
       setOrder(undefined)
       toasts.add({ title: t("Euraika-Notetaker couldn't make that change. Try again.") })

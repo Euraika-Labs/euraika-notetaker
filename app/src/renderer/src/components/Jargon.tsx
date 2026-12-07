@@ -10,9 +10,9 @@ export function Jargon() {
   const [terms, setTerms] = useState<string[]>([])
   const [text, setText] = useState('')
   const input = useRef<HTMLInputElement>(null)
-  useEffect(() => { void window.yogurt.settings.get().then((p) => { setTerms(p.jargon); setLoaded(true) }) }, [])
+  useEffect(() => { void window.notetaker.settings.get().then((p) => { setTerms(p.jargon); setLoaded(true) }) }, [])
   // main cleans the list the same way, so what is shown is what is saved
-  const save = (next: string[]) => { setTerms(next); void window.yogurt.settings.setJargon(next) }
+  const save = (next: string[]) => { setTerms(next); void window.notetaker.settings.setJargon(next) }
   const next = addTerm(terms, text)
   const fresh = next !== terms
   const full = terms.length >= MAX_TERMS

@@ -6,7 +6,7 @@ import { join } from 'node:path'
 
 test('compact meeting labels stop at three first names and the note keeps every full name', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-e2e-')),
+    ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-')),
   } })
   try {
     const page = await app.firstWindow()
@@ -14,12 +14,12 @@ test('compact meeting labels stop at three first names and the note keeps every 
     await app.evaluate(() => (globalThis as unknown as { __fake__: { manyMeetings(o: unknown): void } }).__fake__.manyMeetings({ n: 1, clean: true }))
     const names = ['Sam Rivera', 'Ann Lee', 'Bo Park', 'Cy Ho', 'Di Wu', 'Eli Grey', 'Finn Day', 'Gia Ray', 'Hal Kim']
     const ids = await page.evaluate(async (names) => {
-      await window.yogurt.settings.setName(names[0])
-      const [meeting] = await window.yogurt.meetings.cards({ limit: 1 })
-      await window.yogurt.meetings.setAttendees(meeting.id, names.map(name => ({ name, email: null })))
-      const folder = await window.yogurt.folders.create('Research')
+      await window.notetaker.settings.setName(names[0])
+      const [meeting] = await window.notetaker.meetings.cards({ limit: 1 })
+      await window.notetaker.meetings.setAttendees(meeting.id, names.map(name => ({ name, email: null })))
+      const folder = await window.notetaker.folders.create('Research')
       if (!folder) throw new Error('Could not create fixture folder')
-      await window.yogurt.folders.add(folder.id, meeting.id)
+      await window.notetaker.folders.add(folder.id, meeting.id)
       return { meeting: meeting.id, folder: folder.id }
     }, names)
     await page.reload()
@@ -33,7 +33,7 @@ test('compact meeting labels stop at three first names and the note keeps every 
     await expect(page.getByTestId('people-row')).toHaveCount(names.length)
     for (const name of names) await expect(page.getByTestId('people-list')).toContainText(name)
     await page.keyboard.press('Escape')
-    await page.evaluate(id => window.yogurt.meetings.trash(id), ids.meeting)
+    await page.evaluate(id => window.notetaker.meetings.trash(id), ids.meeting)
     await openFromCorner(page, 'nav-trash')
     await expect(page.getByTestId('past-note-attendees')).toHaveText('Ann, Bo, Cy and 5 more')
   } finally { await app.close() }

@@ -95,7 +95,7 @@ it('continues word release for a buffered answer and flushes saved answers, stop
   vi.mocked(useReducedMotion).mockReturnValue(false)
 })
 
-it('starts each run with Thinking and pauses yogurt words while real steps are active', () => {
+it('starts each run with Thinking and pauses euraika-notetaker words while real steps are active', () => {
   vi.useFakeTimers()
   let run = 1, active = true
   const view = harness(() => useThinkingWord(run, active))

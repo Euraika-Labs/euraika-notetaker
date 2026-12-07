@@ -11,15 +11,15 @@ export function VoiceModelStatus() {
   const pending = useRef(false)
   useEffect(() => {
     let current = false, active = true
-    const off = window.yogurt.voiceModel.onState(next => { current = true; setState(next); setRetryFailed(false) })
-    void window.yogurt.voiceModel.state().then(next => { if (active && !current) setState(next) })
+    const off = window.notetaker.voiceModel.onState(next => { current = true; setState(next); setRetryFailed(false) })
+    void window.notetaker.voiceModel.state().then(next => { if (active && !current) setState(next) })
     return () => { active = false; off() }
   }, [])
   const retry = async () => {
     if (pending.current) return
     pending.current = true
     setRetrying(true); setRetryFailed(false)
-    try { await window.yogurt.voiceModel.retry() } catch { setRetryFailed(true) }
+    try { await window.notetaker.voiceModel.retry() } catch { setRetryFailed(true) }
     finally { pending.current = false; setRetrying(false) }
   }
   if (state.phase === 'off') return null

@@ -8,8 +8,8 @@ const main = join(import.meta.dirname, '../out/main/index.js')
 const zoom = { bundleId: 'us.zoom.xos', name: 'zoom.us' }
 
 async function launch(env: Record<string, string> = {}) {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, ...env } })
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, ...env } })
   const page = await app.firstWindow()
   await expect(page.getByTestId('home')).toBeVisible()
   return { app, page }
@@ -111,8 +111,8 @@ test('the menu copies the notes as text and HTML, the transcript, and Mac shortc
 })
 
 test('Save Markdown writes the title, notes and transcript to the file the save step gives', async () => {
-  const file = join(mkdtempSync(join(tmpdir(), 'yogurt-export-')), 'out.md')
-  const { app, page } = await launch({ YOGURT_EXPORT_PATH: file })
+  const file = join(mkdtempSync(join(tmpdir(), 'euraika-notetaker-export-')), 'out.md')
+  const { app, page } = await launch({ EURAIKA_NOTETAKER_EXPORT_PATH: file })
   try {
     await finished(app, page)
     // The auto-title is a separate job after notes finish; compare one settled snapshot.
@@ -133,8 +133,8 @@ test('Save Markdown writes the title, notes and transcript to the file the save 
 })
 
 test('while the notes are still being written, copy and export do nothing and say so', async () => {
-  const file = join(mkdtempSync(join(tmpdir(), 'yogurt-export-')), 'out.md')
-  const { app, page } = await launch({ YOGURT_EXPORT_PATH: file, YOGURT_FAKE_LLM_MS: '500' })
+  const file = join(mkdtempSync(join(tmpdir(), 'euraika-notetaker-export-')), 'out.md')
+  const { app, page } = await launch({ EURAIKA_NOTETAKER_EXPORT_PATH: file, EURAIKA_NOTETAKER_FAKE_LLM_MS: '500' })
   try {
     // This app must never touch the clipboard; other apps may use the system clipboard during the test.
     await app.evaluate(({ clipboard }) => {

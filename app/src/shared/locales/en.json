@@ -427,5 +427,16 @@
   "There are too many meetings in this period. Try a shorter period.": "There are too many meetings in this period. Try a shorter period.",
   "Thinking…": "Thinking…",
   "Improved Ask": "Improved Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.",
+  "Keep meetings in Nowledge Mem": "Keep meetings in Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Couldn't reach Nowledge Mem. Trying again in a minute.",
+  "Each folder gets a Space of its own.": "Each folder gets a Space of its own.",
+  "Pick one or type a new name; it's made when needed.": "Pick one or type a new name; it's made when needed.",
+  "Space for meetings in no folder": "Space for meetings in no folder",
+  "Send earlier meetings": "Send earlier meetings",
+  "Send": "Send",
+  "Sending {done} of {total}…": "Sending {done} of {total}…",
+  "Sending…": "Sending…",
+  "Earlier meetings sent.": "Earlier meetings sent."
 }

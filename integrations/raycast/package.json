@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
-  "name": "yogurt",
+  "name": "euraika-notetaker",
   "title": "Euraika-Notetaker",
   "description": "Search your meeting notes, ask questions across meetings, and control recording in Euraika-Notetaker.",
   "keywords": [
@@ -67,7 +67,7 @@
       "mode": "no-view"
     },
     {
-      "name": "ask-yogurt",
+      "name": "ask-euraika-notetaker",
       "title": "Ask Euraika-Notetaker",
       "description": "Ask a question across your meetings and see the meetings behind the answer.",
       "mode": "view"

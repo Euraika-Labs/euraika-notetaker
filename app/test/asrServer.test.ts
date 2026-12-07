@@ -11,7 +11,7 @@ import { createTranscriber } from '../src/main/asr/transcribe'
  * slow (answers after 800 ms).
  */
 function fakeBinary(loadMs = 0, modes: string[] = ['ok']) {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-ws-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-ws-'))
   const js = join(dir, 'ws.js')
   writeFileSync(join(dir, 'modes'), modes.join('\n'))
   writeFileSync(js, `
@@ -96,7 +96,7 @@ describe.skipIf(process.platform === 'win32')('whisper server', () => {
   })
 
   it('fails when the program exits before it answers', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'yogurt-ws-'))
+    const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-ws-'))
     const bin = join(dir, 'whisper-server')
     writeFileSync(bin, '#!/bin/sh\nexit 3\n'); chmodSync(bin, 0o755)
     await expect(make(bin).url()).rejects.toThrow(/exited/)
@@ -435,7 +435,7 @@ describe('pid file', () => {
     const killed: number[] = []
     return { killed, deps: { name: (pid: number) => names[pid] ?? null, kill: (pid: number) => { killed.push(pid) } } }
   }
-  const pidFile = () => join(mkdtempSync(join(tmpdir(), 'yogurt-pid-')), 'whisper-server.pid')
+  const pidFile = () => join(mkdtempSync(join(tmpdir(), 'euraika-notetaker-pid-')), 'whisper-server.pid')
 
   it('kills a left-over whisper-server and removes the file', () => {
     const f = pidFile(); writeFileSync(f, '4242')

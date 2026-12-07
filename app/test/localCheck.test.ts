@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Hardware } from '@yogurt/picker'
+import type { Hardware } from '@euraika-notetaker/picker'
 import { MIN_CPU_CORES, tooSlow, tooWeak } from '../src/main/localCheck'
 
 const pc = (o: Partial<Hardware> = {}): Hardware => ({ os: 'win32', arch: 'x64', cpuModel: 'Intel Core i5-1135G7', totalRamGB: 16, freeDiskGB: 200, gpu: { kind: 'none', name: '', vramGB: 0 }, cores: 8, ...o })

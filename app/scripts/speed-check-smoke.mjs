@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 const picker = new URL('../../packages/picker/src/asr.ts', import.meta.url).href
 registerHooks({
   resolve(spec, ctx, next) {
-    if (spec === '@yogurt/picker') return next(picker, ctx)
+    if (spec === '@euraika-notetaker/picker') return next(picker, ctx)
     try { return next(spec, ctx) } catch (e) { if (spec.startsWith('.')) return next(spec + '.ts', ctx); throw e }
   },
 })

@@ -6,7 +6,7 @@ import { join } from 'node:path'
 
 test('delete distinguishes a recording from removal failure and keeps the note available to retry', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-delete-recovery-')),
+    ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-delete-recovery-')),
   } })
   try {
     const page = await app.firstWindow()
@@ -14,7 +14,7 @@ test('delete distinguishes a recording from removal failure and keeps the note a
     await app.evaluate(() => (globalThis as unknown as { __fake__: { manyMeetings: (n: number) => unknown } }).__fake__.manyMeetings(1))
     await page.reload()
     // Delete forever lives in the Trash: every meeting goes there first
-    await page.evaluate(async () => { for (const c of await window.yogurt.meetings.cards({ limit: 10 })) await window.yogurt.meetings.trash(c.id) })
+    await page.evaluate(async () => { for (const c of await window.notetaker.meetings.cards({ limit: 10 })) await window.notetaker.meetings.trash(c.id) })
     await openFromCorner(page, 'nav-trash')
     await expect(page.getByTestId('trash-row')).toHaveCount(1)
     await page.getByTestId('trash-row').hover()

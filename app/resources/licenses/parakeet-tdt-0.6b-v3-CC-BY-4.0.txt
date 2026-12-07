@@ -1,10 +1,10 @@
 Parakeet TDT 0.6B v3
 
-Yogurt transcribes the languages this model covers with Parakeet TDT 0.6B v3 by NVIDIA
+Euraika-Notetaker transcribes the languages this model covers with Parakeet TDT 0.6B v3 by NVIDIA
 (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), licensed under the Creative Commons
 Attribution 4.0 International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
 
-The model is not shipped with Yogurt: it is downloaded on first use. Yogurt downloads converted
+The model is not shipped with Euraika-Notetaker: it is downloaded on first use. Euraika-Notetaker downloads converted
 weights, not NVIDIA's original files: the GGML file ggml-parakeet-tdt-0.6b-v3-q8_0.bin from
 https://huggingface.co/ggml-org/parakeet-GGUF (revision 35156454d1a39de06863303dd209fd2bed6ee079),
 converted from the original for whisper.cpp and quantized to 8 bits. No other changes were made.

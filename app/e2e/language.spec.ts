@@ -7,8 +7,8 @@ import { join } from 'node:path'
 const main = join(import.meta.dirname, '../out/main/index.js')
 
 /** system: the Mac's languages, as the Mac lists them */
-async function launch(system: string, userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))) {
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, YOGURT_SYSTEM_LANGUAGES: system } })
+async function launch(system: string, userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-e2e-'))) {
+  const app = await electron.launch({ args: [main], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData, EURAIKA_NOTETAKER_SYSTEM_LANGUAGES: system } })
   const page = await app.firstWindow()
   await expect(page.getByTestId('home')).toBeVisible()
   return { app, page, userData }
@@ -90,13 +90,13 @@ test('summary language defaults to the meeting and persists independently of app
     await expect(page.getByTestId('settings-app-language')).toHaveValue('')
     await page.getByTestId('settings-nav-recording').click()
     await expect(page.getByTestId('settings-spoken')).toHaveText('English only')
-    await expect.poll(() => page.evaluate(() => window.yogurt.settings.get().then(s => s.summaryLanguage))).toBe('fr')
+    await expect.poll(() => page.evaluate(() => window.notetaker.settings.get().then(s => s.summaryLanguage))).toBe('fr')
     await app.close()
     ;({ app, page } = await launch('en-US', a.userData))
     await openFromCorner(page, 'settings-open', 'recording')
     await expect(page.getByTestId('settings-summary-language')).toHaveValue('fr')
     await page.getByTestId('settings-summary-language').selectOption('')
-    await expect.poll(() => page.evaluate(() => window.yogurt.settings.get().then(s => s.summaryLanguage))).toBe('')
+    await expect.poll(() => page.evaluate(() => window.notetaker.settings.get().then(s => s.summaryLanguage))).toBe('')
     await expect(page.getByTestId('settings-heading')).toHaveText('Settings')
   } finally { await app.close() }
 })

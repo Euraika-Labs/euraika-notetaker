@@ -7,14 +7,14 @@ const fake = <T>(app: ElectronApplication, fn: string, arg?: unknown): Promise<T
   app.evaluate((_e, [fn, arg]) => (globalThis as unknown as Record<string, Record<string, (a?: unknown) => unknown>>).__fake__[fn as string](arg), [fn, arg] as const) as Promise<T>
 
 test('the mic picker lists the mics, switches the live recording, remembers the choice and falls back to Auto', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-mic-'))
-  const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData } })
+  const userData = mkdtempSync(join(tmpdir(), 'euraika-notetaker-mic-'))
+  const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: { ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: userData } })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('home')).toBeVisible()
     await page.locator('#workspace-actions').getByRole('button', { name: 'Record', exact: true }).click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-    const id = (await page.evaluate(() => window.yogurt.nav.current())).slice('/note/'.length)
+    const id = (await page.evaluate(() => window.notetaker.nav.current())).slice('/note/'.length)
     const chip = page.getByTestId('rec-mic-chip')
     await expect(page.getByTestId('rec-mic')).toHaveText('MacBook Pro Microphone')
 
@@ -29,16 +29,16 @@ test('the mic picker lists the mics, switches the live recording, remembers the 
     await expect(page.getByTestId('mic-auto')).toHaveAttribute('aria-checked', 'true')
 
     // choosing one switches the recording: the recorder says it uses it, and the meeting goes on in the same note
-    const lines = async () => (await page.evaluate((id) => window.yogurt.transcript.get(id), id)).length
+    const lines = async () => (await page.evaluate((id) => window.notetaker.transcript.get(id), id)).length
     await page.getByTestId('mic-option').filter({ hasText: 'Yeti' }).click()
     await expect(menu).toHaveCount(0)
     await expect(page.getByTestId('rec-mic')).toHaveText('Yeti Stereo Microphone')
-    await expect.poll(async () => (await page.evaluate(() => window.yogurt.audio.mics())).choice).toBe('fake-yeti')
+    await expect.poll(async () => (await page.evaluate(() => window.notetaker.audio.mics())).choice).toBe('fake-yeti')
     expect(JSON.parse(readFileSync(join(userData, 'settings.json'), 'utf8')).mic).toBe('fake-yeti')
     const before = await lines()
     await expect.poll(lines, { timeout: 30_000 }).toBeGreaterThan(before)
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
-    expect((await page.evaluate(() => window.yogurt.nav.current()))).toBe(`/note/${id}`)
+    expect((await page.evaluate(() => window.notetaker.nav.current()))).toBe(`/note/${id}`)
     await chip.click()
     await expect(page.getByTestId('mic-option').filter({ hasText: 'Yeti' })).toHaveAttribute('aria-checked', 'true')
     await expect(page.getByTestId('mic-auto')).toHaveAttribute('aria-checked', 'false')
@@ -54,7 +54,7 @@ test('the mic picker lists the mics, switches the live recording, remembers the 
     // Auto again: the Mac's own mic
     await page.getByTestId('mic-auto').click()
     await expect(page.getByTestId('rec-mic')).toHaveText('MacBook Pro Microphone')
-    await expect.poll(async () => (await page.evaluate(() => window.yogurt.audio.mics())).choice).toBeNull()
+    await expect.poll(async () => (await page.evaluate(() => window.notetaker.audio.mics())).choice).toBeNull()
     expect(JSON.parse(readFileSync(join(userData, 'settings.json'), 'utf8')).mic).toBeUndefined()
 
     // the chosen mic is unplugged mid-meeting: Auto takes over, with a plain note, and recording goes on
@@ -79,7 +79,7 @@ test('the mic picker lists the mics, switches the live recording, remembers the 
     await page.locator('#workspace-actions').getByRole('button', { name: 'Record', exact: true }).click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
     await expect(page.getByTestId('rec-mic')).toHaveText('iPhone Microphone')
-    await expect.poll(async () => (await page.evaluate(() => window.yogurt.audio.mics())).choice).toBe('fake-iphone')
+    await expect.poll(async () => (await page.evaluate(() => window.notetaker.audio.mics())).choice).toBe('fake-iphone')
     await page.getByTestId('note-stop').click()
 
     // and if it isn't plugged in next time, the recording uses Auto
@@ -89,7 +89,7 @@ test('the mic picker lists the mics, switches the live recording, remembers the 
     await page.locator('#workspace-actions').getByRole('button', { name: 'Record', exact: true }).click()
     await expect(page.getByTestId('note-state')).toHaveAttribute('data-state', 'recording')
     await expect(page.getByTestId('rec-mic')).toHaveText('MacBook Pro Microphone')
-    await expect.poll(async () => (await page.evaluate(() => window.yogurt.audio.mics())).choice).toBeNull()
+    await expect.poll(async () => (await page.evaluate(() => window.notetaker.audio.mics())).choice).toBeNull()
     await expect(page.getByTestId('rec-mic-note')).toHaveCount(0)
   } finally { await app.close() }
 })

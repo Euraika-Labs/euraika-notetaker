@@ -4,12 +4,12 @@ import { TRASH_DAYS } from '../../../shared/trash'
 import { sectionFor, sections } from '../settingsSections'
 import { BETA_FEATURES } from '../../../shared/beta'
 import { ImportSettings } from '../components/GranolaImport'
-import { AboutYogurt } from '../components/AboutYogurt'
+import { AboutEuraikaNotetaker } from '../components/AboutEuraikaNotetaker'
 import { retryToast, toasts } from '../components/TrashToast'
 import { LoadingContent } from '../components/LoadingContent'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronRight, Check, ChevronDown, Copy, Download, FileText, Folder, Lock, Upload } from '../components/Icons'
-import type { AppVisibility, AutoExportState, McpStatus, PermissionKind, PermissionStatus, SetupState, Theme, UpdateStatus } from '../../../shared/types'
+import type { AppVisibility, AutoExportState, NowledgeState, McpStatus, PermissionKind, PermissionStatus, SetupState, Theme, UpdateStatus } from '../../../shared/types'
 import { notesDownloadText, notesUpgradeSize } from '../notesSetup'
 import { PermissionRow } from '../components/PermissionRow'
 import { LOCALES, t } from '../../../shared/i18n'
@@ -48,7 +48,7 @@ export function NextMeetingSetting({ visible, on, onChange }: { visible: boolean
 const THEMES = () => [['system', osWords({ mac: t('Match my Mac'), windows: t('Match Windows'), linux: t('Match my system') })], ['light', t('Light')], ['dark', t('Dark')]] as const
 // each computer's own words for starting at login and its icon's place: the menu bar, the notification area, the tray
 const loginLabel = () => osWords({ mac: t('Open Euraika-Notetaker when your Mac starts'), windows: t('Open Euraika-Notetaker when Windows starts'), linux: t('Open Euraika-Notetaker when you log in') })
-const trayLabel = () => window.yogurt.os === 'win32' ? t('Show Euraika-Notetaker in the notification area') : t('Show Euraika-Notetaker in the tray')
+const trayLabel = () => window.notetaker.os === 'win32' ? t('Show Euraika-Notetaker in the notification area') : t('Show Euraika-Notetaker in the tray')
 
 const settingsRetried = new EventTarget()
 
@@ -88,28 +88,28 @@ function useSettingSave(actionId: string, refresh: () => void) {
 export function Settings({ revision = 0, indexing = false, focus, shortcuts }: { revision?: number; indexing?: boolean; focus?: string; shortcuts?(): void }) {
   const section = sectionFor(focus)
   const [perms, setPerms] = useState<PermissionStatus>()
-  const [prefs, setPrefs] = useState<Awaited<ReturnType<typeof window.yogurt.settings.get>>>()
+  const [prefs, setPrefs] = useState<Awaited<ReturnType<typeof window.notetaker.settings.get>>>()
   // The deep link takes focus after the loading mask lifts and scroll restoration finishes.
   const [storageReady, setStorageReady] = useState(false)
   const [name, setName] = useState('')
   const scrollKey = 'settings/' + (focus ?? 'general')
   const scroll = useScrollMemory<HTMLDivElement>(scrollKey, !!prefs && !!perms)
   useLayoutEffect(() => { if (scroll.current && rememberedScroll(scrollKey) === undefined) scroll.current.scrollTop = 0 }, [scrollKey])
-  useEffect(() => { void window.yogurt.settings.get().then(setPrefs) }, [revision])
-  const reload = useCallback(() => { void window.yogurt.permissions.status().then(setPerms) }, [])
+  useEffect(() => { void window.notetaker.settings.get().then(setPrefs) }, [revision])
+  const reload = useCallback(() => { void window.notetaker.permissions.status().then(setPerms) }, [])
   useEffect(() => {
     reload()
-    void window.yogurt.settings.get().then((p) => { setPrefs(p); setName(p.myName) })
+    void window.notetaker.settings.get().then((p) => { setPrefs(p); setName(p.myName) })
     // back from System Settings: show what changed there
     window.addEventListener('focus', reload)
     return () => window.removeEventListener('focus', reload)
   }, [reload])
   const refreshGeneral = useCallback(() => {
-    void window.yogurt.settings.get().then(p => { setPrefs(p); setName(p.myName) })
+    void window.notetaker.settings.get().then(p => { setPrefs(p); setName(p.myName) })
   }, [])
   const general = useSettingSave('settings-save-retry', refreshGeneral)
   const theme = (v: Theme) => general.save(async () => {
-    await window.yogurt.settings.setTheme(v)
+    await window.notetaker.settings.setTheme(v)
     setPrefs(p => p && { ...p, theme: v })
   }, 'settings-theme-retry')
   /** saved when they leave the field or press Return; blank goes back to the Mac's name */
@@ -119,25 +119,25 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
     const next = clean || prefs.macName
     if (next === prefs.myName) { setName(next); return }
     return general.save(async () => {
-      await window.yogurt.settings.setName(clean)
+      await window.notetaker.settings.setName(clean)
       setName(next); setPrefs(p => p && { ...p, myName: next })
     }, 'settings-name-retry')
   }
   const login = () => {
     if (!prefs) return
     const on = !prefs.openAtLogin
-    return general.save(async () => { await window.yogurt.settings.setOpenAtLogin(on); setPrefs(p => p && { ...p, openAtLogin: on }) }, 'settings-login-retry')
+    return general.save(async () => { await window.notetaker.settings.setOpenAtLogin(on); setPrefs(p => p && { ...p, openAtLogin: on }) }, 'settings-login-retry')
   }
   const autoStop = () => {
     if (!prefs) return
     const on = !prefs.stopWhenCallEnds
-    return general.save(async () => { await window.yogurt.settings.setStopWhenCallEnds(on); setPrefs(p => p && { ...p, stopWhenCallEnds: on }) }, 'settings-auto-stop-retry')
+    return general.save(async () => { await window.notetaker.settings.setStopWhenCallEnds(on); setPrefs(p => p && { ...p, stopWhenCallEnds: on }) }, 'settings-auto-stop-retry')
   }
   const menuBar = () => {
     if (!prefs) return
     const on = !prefs.showInMenuBar
     return general.save(async () => {
-      await window.yogurt.settings.setShowInMenuBar(on)
+      await window.notetaker.settings.setShowInMenuBar(on)
       setPrefs(p => p && { ...p, showInMenuBar: on })
     }, 'settings-menu-bar-retry')
   }
@@ -145,22 +145,22 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
     if (!prefs?.showInMenuBar || general.busy('recording-pill-retry')) return
     const on = !prefs.showRecordingPill
     return general.save(async () => {
-      await window.yogurt.settings.setShowRecordingPill(on)
-      const saved = await window.yogurt.settings.get()
+      await window.notetaker.settings.setShowRecordingPill(on)
+      const saved = await window.notetaker.settings.get()
       setPrefs(p => p && { ...p, showRecordingPill: saved.showRecordingPill })
     }, 'recording-pill-retry')
   }
   const visibility = async (choice: AppVisibility) => {
-    await window.yogurt.settings.setAppVisibility(choice)
-    setPrefs(await window.yogurt.settings.get())
+    await window.notetaker.settings.setAppVisibility(choice)
+    setPrefs(await window.notetaker.settings.get())
   }
 
   const permissions = (kinds: PermissionKind[], heading = t('What Euraika-Notetaker can use')) => {
-    const supported = supportedKinds(window.yogurt.capabilities).filter(k => kinds.includes(k))
+    const supported = supportedKinds(window.notetaker.capabilities).filter(k => kinds.includes(k))
     return supported.length > 0 && <>
       <h2 className="settings-section-heading">{heading}</h2>
       <LoadingContent pending={!perms}><ul className="settings-group">
-        {supported.map(k => <PermissionRow key={k} kind={k} status={perms?.[k]} onAsk={() => void window.yogurt.permissions.request(k).then(reload)} />)}
+        {supported.map(k => <PermissionRow key={k} kind={k} status={perms?.[k]} onAsk={() => void window.notetaker.permissions.request(k).then(reload)} />)}
       </ul></LoadingContent>
     </>
   }
@@ -202,7 +202,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               </span>
             </div>
             <AppLanguage language={prefs?.language ?? ''} systemLocale={prefs?.systemLocale} onChange={value => {
-              void window.yogurt.settings.setLanguage(value).then(locale => {
+              void window.notetaker.settings.setLanguage(value).then(locale => {
                 setPrefs(p => p && { ...p, language: value, locale })
                 applyLanguage(locale)
               })
@@ -234,7 +234,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
                 className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
             </div>}
             <NextMeetingSetting visible={!!prefs?.showInMenuBar} on={prefs?.showNextMeeting ?? true} onChange={on => general.save(async () => {
-              await window.yogurt.settings.setShowNextMeeting(on)
+              await window.notetaker.settings.setShowNextMeeting(on)
               setPrefs(p => p && { ...p, showNextMeeting: on })
             }, 'settings-next-meeting-retry')} />
             {onMac() && <div className="settings-row">
@@ -254,7 +254,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             <span className="settings-row-arrow"><ChevronRight size={15} aria-hidden="true" className="rtl:-scale-x-100" /></span>
           </button>
           <Updates />
-          <AboutYogurt />
+          <AboutEuraikaNotetaker />
         </>)}
         {page('recording', () => <>
           <div className="settings-group"><LoadingContent pending={!prefs} testId="settings-loading">
@@ -270,7 +270,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               <span className="settings-select-wrap">
                 <select id="settings-transcription-timing" data-testid="settings-transcription-timing" aria-describedby="transcription-timing-description" className="settings-select" value={transcriptionTiming} disabled={!prefs || general.busy('transcription-timing-retry')} onChange={e => {
                   const value = e.target.value as typeof transcriptionTiming
-                  void general.save(async () => { await window.yogurt.settings.setTranscriptionTiming(value); setPrefs(p => p && { ...p, transcriptionTiming: value, liveTranscript: value === 'live' }) }, 'transcription-timing-retry')
+                  void general.save(async () => { await window.notetaker.settings.setTranscriptionTiming(value); setPrefs(p => p && { ...p, transcriptionTiming: value, liveTranscript: value === 'live' }) }, 'transcription-timing-retry')
                 }}>
                   <option value="live">{t('During the call')}</option>
                   <option value="after-call">{t('After the call')}</option>
@@ -287,7 +287,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               <span className="settings-select-wrap">
                 <select id="settings-summary-timing" data-testid="settings-summary-timing" aria-describedby="summary-timing-description" className="settings-select" value={summaryTiming} disabled={!prefs || general.busy('summary-timing-retry')} onChange={e => {
                   const value = e.target.value as typeof summaryTiming
-                  void general.save(async () => { await window.yogurt.settings.setSummaryTiming(value); setPrefs(p => p && { ...p, summaryTiming: value }) }, 'summary-timing-retry')
+                  void general.save(async () => { await window.notetaker.settings.setSummaryTiming(value); setPrefs(p => p && { ...p, summaryTiming: value }) }, 'summary-timing-retry')
                 }}>
                   <option value="after-call">{t('After the call')}</option>
                   <option value="manual">{t('Manually')}</option>
@@ -334,7 +334,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
                   if (!prefs) return
                   const on = !prefs.includeRecordingCredit
                   return general.save(async () => {
-                    await window.yogurt.settings.setIncludeRecordingCredit(on)
+                    await window.notetaker.settings.setIncludeRecordingCredit(on)
                     setPrefs(p => p && { ...p, includeRecordingCredit: on })
                   }, 'recording-credit-retry')
                 }}><span className="settings-toggle-knob" /></SettingsToggle>
@@ -352,7 +352,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               <SettingsToggle id="detect-meetings" data-testid="detect-meetings" role="switch" className="settings-toggle"
                 aria-checked={!detectionOff} aria-describedby="detect-meetings-description" disabled={!prefs}
                 onClick={() => general.save(async () => {
-                  await window.yogurt.settings.setDetectMeetingsAutomatically(detectionOff)
+                  await window.notetaker.settings.setDetectMeetingsAutomatically(detectionOff)
                   setPrefs(p => p && { ...p, detectMeetingsAutomatically: detectionOff })
                 }, 'detect-meetings-retry')}><span className="settings-toggle-knob" /></SettingsToggle>
             </div>
@@ -362,14 +362,14 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
                 <p className="settings-description">{t('Show a brief reminder when recording starts.')}</p>
               </div>
               <SettingsToggle data-testid="recording-reminder-toggle" disabled={!prefs} role="switch" aria-checked={!!prefs?.recordingReminder} aria-label={t('Remind me to tell others I’m recording')}
-                onClick={() => { if (!prefs) return; const on = !prefs.recordingReminder; return general.save(async () => { await window.yogurt.settings.setRecordingReminder(on); setPrefs(p => p && { ...p, recordingReminder: on }) }, 'recording-reminder-retry') }}
+                onClick={() => { if (!prefs) return; const on = !prefs.recordingReminder; return general.save(async () => { await window.notetaker.settings.setRecordingReminder(on); setPrefs(p => p && { ...p, recordingReminder: on }) }, 'recording-reminder-retry') }}
                 className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
             </div>
           </LoadingContent></div>
           {permissions(['notifications'], t('System notifications'))}
         </>)}
         {page('connections', () => <>
-          {window.yogurt.capabilities.calendar && <CalendarSettings connect={focus === 'calendar'} access={perms?.calendar} onAccessChanged={reload} />}
+          {window.notetaker.capabilities.calendar && <CalendarSettings connect={focus === 'calendar'} access={perms?.calendar} onAccessChanged={reload} />}
           <AiApps />
 
           {onMac() && <PhoneSettings />}
@@ -377,13 +377,13 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
         {page('storage', () => <>
           <div className="settings-group"><LoadingContent pending={!prefs} testId="settings-loading" onReady={() => setStorageReady(true)}>
             <RecordingSetting reveal={focus === 'recordings' && storageReady && !!perms} on={prefs?.keepRecordings ?? true} disabled={!prefs} onChange={async on => {
-              await window.yogurt.settings.setKeepRecordings(on)
+              await window.notetaker.settings.setKeepRecordings(on)
               setPrefs(p => p && { ...p, keepRecordings: on })
             }} />
           </LoadingContent></div>
           <ModelsSettings />
           <ImportSettings reveal={focus === 'import' && storageReady && !!perms} />
-          <Backup onImported={() => { void window.yogurt.settings.get().then(setPrefs) }} />
+          <Backup onImported={() => { void window.notetaker.settings.get().then(setPrefs) }} />
           <p className="settings-privacy">{t("Meetings you remove stay in the Trash for {count} days, then they're deleted for good.", { count: TRASH_DAYS })}</p>
           <p className="settings-privacy"><Lock size={12} aria-hidden="true" />{t('Euraika-Notetaker stores your meetings, notes and audio on this computer.')}</p>
         </>)}
@@ -403,7 +403,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
                     disabled={!prefs} className="settings-toggle" onClick={() => {
                       if (!prefs) return
                       return general.save(async () => {
-                        await window.yogurt.settings.setBeta(key, !on)
+                        await window.notetaker.settings.setBeta(key, !on)
                         setPrefs(p => p && { ...p, beta: { ...p.beta, [key]: !on } })
                       }, `beta-${key}-retry`)
                     }}><span className="settings-toggle-knob" /></SettingsToggle>
@@ -425,8 +425,8 @@ function NotesModel({ reveal = false }: { reveal?: boolean }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let current = false, active = true
-    const off = window.yogurt.setup.onState(state => { current = true; setSetup(state) })
-    void window.yogurt.setup.state().then(state => { if (active && !current) setSetup(state) })
+    const off = window.notetaker.setup.onState(state => { current = true; setSetup(state) })
+    void window.notetaker.setup.state().then(state => { if (active && !current) setSetup(state) })
     return () => { active = false; off() }
   }, [])
   if (!setup?.notesUpgradeBytes) return null
@@ -434,9 +434,9 @@ function NotesModel({ reveal = false }: { reveal?: boolean }) {
   const act = async () => {
     setBusy(true); setFailed(false)
     try {
-      if (setup.notesUpgradeInstalled) await window.yogurt.setup.removeUpgrade()
-      else if (downloading) await window.yogurt.setup.skipUpgrade()
-      else await window.yogurt.setup.downloadUpgrade()
+      if (setup.notesUpgradeInstalled) await window.notetaker.setup.removeUpgrade()
+      else if (downloading) await window.notetaker.setup.skipUpgrade()
+      else await window.notetaker.setup.downloadUpgrade()
     } catch { setFailed(true) }
     finally { setBusy(false) }
   }
@@ -481,10 +481,10 @@ function AppLanguage({ language, systemLocale, onChange }: { language: string; s
 
 function SummaryLanguage() {
   const [language, setLanguage] = useState<string>()
-  useEffect(() => { void window.yogurt.settings.get().then((s) => setLanguage(s.summaryLanguage)) }, [])
+  useEffect(() => { void window.notetaker.settings.get().then((s) => setLanguage(s.summaryLanguage)) }, [])
   const pick = (value: string) => {
     setLanguage(value)
-    void window.yogurt.settings.setSummaryLanguage(value)
+    void window.notetaker.settings.setSummaryLanguage(value)
   }
   return (
     <LoadingContent pending={language === undefined}><div className="settings-row">
@@ -512,9 +512,9 @@ function Backup({ onImported }: { onImported(): void }) {
   const [busy, setBusy] = useState<'export' | 'import' | null>(null)
   const [said, setSaid] = useState<Said | null>(null)
   useEffect(() => {
-    const check = () => void window.yogurt.backup.status().then((s) => setRecording(s.recording))
+    const check = () => void window.notetaker.backup.status().then((s) => setRecording(s.recording))
     check()
-    return window.yogurt.meetings.onChange(check)
+    return window.notetaker.meetings.onChange(check)
   }, [])
   const exportAll = async () => {
     setBusy('export'); setSaid(null)
@@ -522,14 +522,14 @@ function Backup({ onImported }: { onImported(): void }) {
     if (!await flushOpenNotes().catch(() => false)) {
       setBusy(null); setSaid({ kind: 'error', text: t("Couldn't save your latest changes. Return to your note and try again.") }); return
     }
-    const r = await window.yogurt.backup.export().catch(() => ({ ok: false, error: 'failed' } as const)).finally(() => setBusy(null))
+    const r = await window.notetaker.backup.export().catch(() => ({ ok: false, error: 'failed' } as const)).finally(() => setBusy(null))
     if (r.ok) setSaid({ kind: 'exported', count: r.meetings })
     else if (r.error === 'failed') setSaid({ kind: 'error', text: t("Couldn't save the backup. Try again, or pick another place.") })
     else if (r.error === 'unsaved') setSaid({ kind: 'error', text: t("Save your latest note changes before exporting a backup."), meetingId: r.meetingId })
   }
   const importAll = async () => {
     setBusy('import'); setSaid(null)
-    const r = await window.yogurt.backup.import().catch(() => ({ ok: false, error: 'failed' } as const)).finally(() => setBusy(null))
+    const r = await window.notetaker.backup.import().catch(() => ({ ok: false, error: 'failed' } as const)).finally(() => setBusy(null))
     if (r.ok) { onImported(); setSaid({ kind: 'imported', added: r.added, skipped: r.skipped }); return }
     const text = {
       cancelled: '', recording: t('You can import once the recording stops.'),
@@ -559,18 +559,82 @@ function Backup({ onImported }: { onImported(): void }) {
             <p data-testid="backup-said" data-kind={said.kind} className={`settings-backup-status ${said.kind === 'error' ? 'text-danger' : 'text-ink'}`}>
               {said.kind === 'exported' && <>
                 <span className="flex items-center gap-1.5"><Check size={14} aria-hidden="true" className="text-muted" />{t('Exported {count} meetings', { count: said.count })}</span>
-                <button data-testid="backup-show" onClick={() => window.yogurt.backup.show()} className="ghost-btn">{osWords({ mac: t('Show in Finder'), windows: t('Show in File Explorer'), linux: t('Show in Files') })}</button>
+                <button data-testid="backup-show" onClick={() => window.notetaker.backup.show()} className="ghost-btn">{osWords({ mac: t('Show in Finder'), windows: t('Show in File Explorer'), linux: t('Show in Files') })}</button>
               </>}
               {said.kind === 'imported' && <span className="flex items-center gap-1.5"><Check size={14} aria-hidden="true" className="text-muted" />
                 {said.added ? t('Added {count} meetings.', { count: said.added }) : t('Nothing new in this backup.')}
                 {said.skipped > 0 && ' ' + t('{count} were already here.', { count: said.skipped })}</span>}
-              {said.kind === 'error' && <>{said.text}{said.meetingId && <button data-testid="backup-open-note" className="ghost-btn" onClick={() => window.yogurt.nav.go(`/note/${said.meetingId}`)}>{t('Open note')}</button>}</>}
+              {said.kind === 'error' && <>{said.text}{said.meetingId && <button data-testid="backup-open-note" className="ghost-btn" onClick={() => window.notetaker.nav.go(`/note/${said.meetingId}`)}>{t('Open note')}</button>}</>}
             </p>
           )}
         </div>
       </div>
       <AutoExport />
+      <Nowledge />
     </>
+  )
+}
+
+/** each meeting in the person's Nowledge Mem, wherever their Nowledge Mem app keeps its memory */
+function Nowledge() {
+  const [s, setS] = useState<NowledgeState>()
+  const [space, setSpace] = useState('')
+  const [spaces, setSpaces] = useState<string[]>([])
+  const [earlier, setEarlier] = useState<Earlier>(null)
+  useEffect(() => {
+    void window.notetaker.nowledge.get().then((v) => { setS(v); setSpace(v.space) })
+    const offState = window.notetaker.nowledge.onState(setS)
+    const offProgress = window.notetaker.nowledge.onProgress((progress) => setEarlier((e) => earlierStep(e, { progress })))
+    return () => { offState(); offProgress() }
+  }, [])
+  // the Spaces Nowledge has, to pick from, once it's on
+  useEffect(() => { if (s?.on) void window.notetaker.nowledge.spaces().then(setSpaces) }, [s?.on])
+  const saveSpace = () => { if (s && space.trim() !== s.space) void window.notetaker.nowledge.space(space).then((v) => { setS(v); setSpace(v.space) }) }
+  const answer = async (send: boolean) => {
+    setS((v) => v && { ...v, offerEarlier: false })
+    if (send) setEarlier(earlierStep(null, { start: true }))
+    const r = await window.notetaker.nowledge.earlier(send).catch(() => ({ sent: 0, failed: true }))
+    setEarlier((e) => earlierStep(e, { finished: send && !r.failed }))
+  }
+  const label = t('Keep meetings in Nowledge Mem')
+  const description = t('Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.')
+  const spaceLabel = t('Space for meetings in no folder')
+  return (
+    <LoadingContent pending={!s} testId="nowledge-loading"><div data-testid="nowledge" className="settings-group mt-3">
+      <div className="settings-row">
+        <div className="settings-row-copy">
+          <p className="settings-label" data-settings-keywords={description}>{label}</p>
+          <p id="nowledge-description" className="settings-description">{description}</p>
+          <p className="settings-description">{t('Each folder gets a Space of its own.')}</p>
+          {s?.failed && <p data-testid="nowledge-failed" role="alert" className="settings-description text-danger">{t("Couldn't reach Nowledge Mem. Trying again in a minute.")}</p>}
+        </div>
+        <SettingsToggle data-testid="nowledge-toggle" role="switch" aria-checked={!!s?.on} aria-label={label} aria-describedby="nowledge-description" disabled={!s}
+          onClick={() => { if (s) void window.notetaker.nowledge.set(!s.on).then(setS) }} className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
+      </div>
+      {s?.on && <div data-testid="nowledge-space-row" className="settings-row">
+        <div className="settings-row-copy">
+          <label htmlFor="nowledge-space" className="settings-label">{spaceLabel}</label>
+          <p className="settings-description">{t("Pick one or type a new name; it's made when needed.")}</p>
+        </div>
+        <input id="nowledge-space" data-testid="nowledge-space" list="nowledge-spaces" value={space} maxLength={80} spellCheck={false} placeholder="Default"
+          onChange={(e) => setSpace(e.target.value)} onBlur={saveSpace} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
+          className="settings-name-field" />
+        <datalist id="nowledge-spaces">{spaces.map((name) => <option key={name} value={name} />)}</datalist>
+      </div>}
+      {s?.on && !s.failed && s.offerEarlier && <div data-testid="nowledge-earlier" className="settings-row settings-row-inline">
+        <div className="settings-row-copy"><p className="settings-label">{t('Send earlier meetings')}</p></div>
+        <div className="settings-row-actions">
+          <button data-testid="nowledge-earlier-skip" onClick={() => void answer(false)} className="ghost-btn settings-action">{t('Not now')}</button>
+          <button data-testid="nowledge-earlier-send" onClick={() => void answer(true)} className="workspace-button settings-action primary">{t('Send')}</button>
+        </div>
+      </div>}
+      {s?.on && !s.offerEarlier && earlier && <div className="settings-row settings-row-inline">
+        <p data-testid="nowledge-earlier-status" role="status" className="settings-description settings-row-status">
+          {earlier === 'done' ? <><Check size={14} aria-hidden="true" />{t('Earlier meetings sent.')}</>
+            : earlier.total ? t('Sending {done} of {total}…', earlier) : t('Sending…')}
+        </p>
+      </div>}
+    </div></LoadingContent>
   )
 }
 
@@ -580,9 +644,9 @@ function AutoExport() {
   const [busy, setBusy] = useState(false)
   const [earlier, setEarlier] = useState<Earlier>(null)
   useEffect(() => {
-    void window.yogurt.autoExport.get().then(setS)
-    const offState = window.yogurt.autoExport.onState(setS)
-    const offProgress = window.yogurt.autoExport.onProgress((progress) => setEarlier((s) => earlierStep(s, { progress })))
+    void window.notetaker.autoExport.get().then(setS)
+    const offState = window.notetaker.autoExport.onState(setS)
+    const offProgress = window.notetaker.autoExport.onProgress((progress) => setEarlier((s) => earlierStep(s, { progress })))
     return () => { offState(); offProgress() }
   }, [])
   const act = async (f: () => Promise<AutoExportState>) => {
@@ -592,7 +656,7 @@ function AutoExport() {
   const answer = async (save: boolean) => {
     setS((p) => p && { ...p, offerEarlier: false })
     if (save) setEarlier((s) => earlierStep(s, { start: true }))
-    const r = await window.yogurt.autoExport.earlier(save).catch(() => ({ saved: 0, failed: true }))
+    const r = await window.notetaker.autoExport.earlier(save).catch(() => ({ saved: 0, failed: true }))
     setEarlier((s) => earlierStep(s, { finished: save && !r.failed }))
   }
   const label = t('Save a copy of each meeting to a folder')
@@ -605,7 +669,7 @@ function AutoExport() {
           <p id="auto-export-description" className="settings-description">{t('Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.')}</p>
         </div>
         <SettingsToggle data-testid="auto-export-toggle" role="switch" aria-checked={!!s?.on} aria-label={label} aria-describedby="auto-export-description" disabled={!s || busy}
-          onClick={() => { if (s) return act(() => window.yogurt.autoExport.set(!s.on)) }} className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
+          onClick={() => { if (s) return act(() => window.notetaker.autoExport.set(!s.on)) }} className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
       </div>
       {s?.on && s.folder && <div data-testid="auto-export-folder-row" className="settings-row settings-row-inline">
         <span className="settings-permission-icon"><Folder size={17} aria-hidden="true" /></span>
@@ -615,8 +679,8 @@ function AutoExport() {
           {s.failed && <p data-testid="auto-export-failed" role="alert" className="settings-description text-danger">{t("Couldn't save to this folder. Choose another.")}</p>}
         </div>
         <div className="settings-row-actions">
-          <button data-testid="auto-export-open" onClick={() => void window.yogurt.autoExport.open()} className="workspace-button settings-action">{t('Open folder')}</button>
-          <button data-testid="auto-export-change" disabled={busy} onClick={() => void act(() => window.yogurt.autoExport.choose())} className="workspace-button settings-action">{t('Change')}</button>
+          <button data-testid="auto-export-open" onClick={() => void window.notetaker.autoExport.open()} className="workspace-button settings-action">{t('Open folder')}</button>
+          <button data-testid="auto-export-change" disabled={busy} onClick={() => void act(() => window.notetaker.autoExport.choose())} className="workspace-button settings-action">{t('Change')}</button>
         </div>
       </div>}
       {s?.on && s.folder && <div data-testid="auto-export-audio-row" className="settings-row">
@@ -624,7 +688,7 @@ function AutoExport() {
           <p className="settings-label">{audioLabel}</p>
         </div>
         <SettingsToggle data-testid="auto-export-audio-toggle" role="switch" aria-checked={s.audio} aria-label={audioLabel} disabled={busy}
-          onClick={() => act(() => window.yogurt.autoExport.audio(!s.audio))} className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
+          onClick={() => act(() => window.notetaker.autoExport.audio(!s.audio))} className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
       </div>}
       {s?.on && s.folder && !s.failed && s.offerEarlier && <div data-testid="auto-export-earlier" className="settings-row settings-row-inline">
         <div className="settings-row-copy"><p className="settings-label">{t('Save earlier meetings')}</p></div>
@@ -647,16 +711,16 @@ function AiApps() {
   const [status, setStatus] = useState<McpStatus>()
   const [copied, setCopied] = useState(false)
   useEffect(() => {
-    void window.yogurt.mcp.status().then(setStatus)
-    return window.yogurt.mcp.onClients((clients) => setStatus((s) => s && { ...s, clients }))
+    void window.notetaker.mcp.status().then(setStatus)
+    return window.notetaker.mcp.onClients((clients) => setStatus((s) => s && { ...s, clients }))
   }, [])
-  const change = useSettingSave('ai-apps-retry', useCallback(() => { void window.yogurt.mcp.status().then(setStatus) }, []))
+  const change = useSettingSave('ai-apps-retry', useCallback(() => { void window.notetaker.mcp.status().then(setStatus) }, []))
   const toggle = () => status && change.save(async () => {
-    const next = await window.yogurt.mcp.set(!status.enabled)
+    const next = await window.notetaker.mcp.set(!status.enabled)
     setStatus(s => s && { ...s, enabled: next.enabled, command: next.command })
   })
   const toggleChanges = () => status && change.save(async () => {
-    const next = await window.yogurt.mcp.setChanges(!status.changes)
+    const next = await window.notetaker.mcp.setChanges(!status.changes)
     setStatus(s => s && { ...s, changes: next.changes })
   }, 'ai-apps-changes-retry')
   const copy = () => { if (status) void navigator.clipboard.writeText(status.command).then(() => setCopied(true)) }
@@ -707,17 +771,17 @@ function AiApps() {
   )
 }
 
-/** the version, and in a build that updates itself: the switch, what it's doing, Check now, and Restart Yogurt once a new version is ready */
+/** the version, and in a build that updates itself: the switch, what it's doing, Check now, and Restart Euraika-Notetaker once a new version is ready */
 function Updates() {
   const [status, setStatus] = useState<UpdateStatus>()
   const [blocked, setBlocked] = useState(false)
   useEffect(() => {
-    void window.yogurt.updates.status().then(setStatus)
-    return window.yogurt.updates.onStatus(setStatus)
+    void window.notetaker.updates.status().then(setStatus)
+    return window.notetaker.updates.onStatus(setStatus)
   }, [])
-  const change = useSettingSave('updates-save-retry', useCallback(() => { void window.yogurt.updates.status().then(setStatus) }, []))
-  const toggle = () => status && change.save(async () => { setStatus(await window.yogurt.updates.set(!status.on)) })
-  const restart = () => void window.yogurt.updates.restart().then((ok) => setBlocked(!ok))
+  const change = useSettingSave('updates-save-retry', useCallback(() => { void window.notetaker.updates.status().then(setStatus) }, []))
+  const toggle = () => status && change.save(async () => { setStatus(await window.notetaker.updates.set(!status.on)) })
+  const restart = () => void window.notetaker.updates.restart().then((ok) => setBlocked(!ok))
   const said = status?.available ? {
     idle: '', latest: t('Up to date'), checking: t('Checking for updates…'), error: t("Couldn't check for updates."),
     downloading: t('Downloading version {version}…', { version: status.next ?? '' }), ready: t('Euraika-Notetaker {version} is ready', { version: status.next ?? '' }),
@@ -746,7 +810,7 @@ function Updates() {
           {status?.state === 'ready' &&
             <button data-settings-item data-testid="updates-restart" onClick={restart} className="workspace-button settings-action primary">{t('Restart Euraika-Notetaker')}</button>}
           {status?.available && status.on && (status.state === 'idle' || status.state === 'latest' || status.state === 'error') &&
-            <button data-settings-item data-testid="updates-check" onClick={() => void window.yogurt.updates.check()} className="workspace-button settings-action">{status.state === 'error' ? t('Try again') : t('Check now')}</button>}
+            <button data-settings-item data-testid="updates-check" onClick={() => void window.notetaker.updates.check()} className="workspace-button settings-action">{status.state === 'error' ? t('Try again') : t('Check now')}</button>}
         </div>
       </div></LoadingContent>
     </>

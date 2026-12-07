@@ -949,5 +949,16 @@
   "These meetings do not have summaries yet.": "Bu toplantıların henüz özeti yok.",
   "There are too many meetings in this period. Try a shorter period.": "Bu dönemde çok fazla toplantı var. Daha kısa bir dönem deneyin.",
   "Improved Ask": "Geliştirilmiş Ask",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Toplantılarınızda arama yapmak için araç çağrılarını kullanan ve yanıt verirken her adımı gösteren daha iyi bir Ask geliştiriyoruz. Tüm işlemler bu bilgisayarda gerçekleşir. Hâlâ beta aşamasında ve yakında herkesin kullanımına sunulacak. Erken erişim için açın."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Toplantılarınızda arama yapmak için araç çağrılarını kullanan ve yanıt verirken her adımı gösteren daha iyi bir Ask geliştiriyoruz. Tüm işlemler bu bilgisayarda gerçekleşir. Hâlâ beta aşamasında ve yakında herkesin kullanımına sunulacak. Erken erişim için açın.",
+  "Keep meetings in Nowledge Mem": "Toplantıları Nowledge Mem'de tut",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Her transkript ve notları, Nowledge Mem uygulamanızın kullandığı Nowledge Mem sunucusuna da gider.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Nowledge Mem'e ulaşılamadı. Bir dakika içinde yeniden denenecek.",
+  "Each folder gets a Space of its own.": "Her klasör kendi Space'ini alır.",
+  "Pick one or type a new name; it's made when needed.": "Birini seçin ya da yeni bir ad yazın; gerektiğinde oluşturulur.",
+  "Space for meetings in no folder": "Klasörü olmayan toplantılar için Space",
+  "Send earlier meetings": "Önceki toplantıları gönder",
+  "Send": "Gönder",
+  "Sending {done} of {total}…": "{total} toplantıdan {done} tanesi gönderiliyor…",
+  "Sending…": "Gönderiliyor…",
+  "Earlier meetings sent.": "Önceki toplantılar gönderildi."
 }

@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 for (const width of [1100, 720]) for (const theme of ['light', 'dark'] as const) test(`Granola clears its card and remembers CSV imports (${width}, ${theme})`, async ({}, info) => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_FAKE: '1', YOGURT_FAKE_GRANOLA: '1', YOGURT_USER_DATA: mkdtempSync(join(tmpdir(), 'yogurt-granola-')),
+    ...process.env, EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_FAKE_GRANOLA: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-granola-')),
   } })
   try {
     const page = await app.firstWindow()
@@ -13,7 +13,7 @@ for (const width of [1100, 720]) for (const theme of ['light', 'dark'] as const)
     const settings = page.getByTestId('import-settings')
     const result = settings.locator('.granola-result').getByRole('status')
     const anyCard = page.getByRole('article', { name: 'Use Granola?', exact: true, includeHidden: true })
-    await page.evaluate(() => window.yogurt.nav.go('/meetings'))
+    await page.evaluate(() => window.notetaker.nav.go('/meetings'))
     await expect(page.getByTestId('home')).toBeVisible()
     await page.setViewportSize({ width, height: width === 720 ? 520 : 760 })
     await page.emulateMedia({ colorScheme: theme })
@@ -30,15 +30,15 @@ for (const width of [1100, 720]) for (const theme of ['light', 'dark'] as const)
     await prompt.getByRole('button', { name: 'Import now', exact: true }).click()
     await expect(settings.getByRole('heading', { name: 'Import', exact: true })).toBeInViewport()
     await expect(settings.getByRole('button', { name: 'Granola', exact: true })).toHaveAttribute('aria-expanded', 'true')
-    await page.evaluate(() => window.yogurt.nav.go('/meetings'))
+    await page.evaluate(() => window.notetaker.nav.go('/meetings'))
     await expect(page.getByTestId('home')).toBeVisible()
-    await expect.poll(() => page.evaluate(() => window.yogurt.granola.offer())).toBe(false)
+    await expect.poll(() => page.evaluate(() => window.notetaker.granola.offer())).toBe(false)
     await expect(anyCard).toHaveCount(0)
     await page.reload()
     await expect(page.getByTestId('home')).toBeVisible({ timeout: 15_000 })
-    await expect.poll(() => page.evaluate(() => window.yogurt.granola.offer())).toBe(false)
+    await expect.poll(() => page.evaluate(() => window.notetaker.granola.offer())).toBe(false)
     await expect(anyCard).toHaveCount(0)
-    await page.evaluate(() => window.yogurt.nav.go('/settings/import'))
+    await page.evaluate(() => window.notetaker.nav.go('/settings/import'))
     await expect(settings.getByRole('button', { name: 'Granola', exact: true })).toHaveAttribute('aria-expanded', 'true')
     await expect(settings.getByRole('button', {name:'Connect Granola'})).toBeInViewport()
     await expect(settings.getByRole('button', {name:'Connect Granola'})).toBeEnabled()
@@ -61,7 +61,7 @@ for (const width of [1100, 720]) for (const theme of ['light', 'dark'] as const)
     await settings.locator('input[type=file]').setInputFiles(file)
     await expect(result).toContainText('Added 0 meetings')
     await expect(result).toContainText('1 was already here.')
-    await page.evaluate(() => window.yogurt.nav.go('/meetings'))
+    await page.evaluate(() => window.notetaker.nav.go('/meetings'))
     await expect(page.getByTestId('past-note').filter({ hasText: 'Paper samples' })).toBeVisible()
     await expect(page.getByRole('article', {name:'Use Granola?', exact:true, includeHidden:true})).toHaveCount(0)
   } finally { await app.close() }
@@ -69,8 +69,8 @@ for (const width of [1100, 720]) for (const theme of ['light', 'dark'] as const)
 
 for (const action of ['skip','csv'] as const) test('optional first-run Granola step: ' + action, async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
-    ...process.env, YOGURT_FAKE:'1', YOGURT_FAKE_PLATFORM:'darwin', YOGURT_FAKE_GRANOLA:'1', YOGURT_FAKE_PERMISSIONS:'granted',
-    YOGURT_FAKE_CALENDAR:'granted', YOGURT_USER_DATA:mkdtempSync(join(tmpdir(), 'yogurt-granola-first-run-')),
+    ...process.env, EURAIKA_NOTETAKER_FAKE:'1', EURAIKA_NOTETAKER_FAKE_PLATFORM:'darwin', EURAIKA_NOTETAKER_FAKE_GRANOLA:'1', EURAIKA_NOTETAKER_FAKE_PERMISSIONS:'granted',
+    EURAIKA_NOTETAKER_FAKE_CALENDAR:'granted', EURAIKA_NOTETAKER_USER_DATA:mkdtempSync(join(tmpdir(), 'euraika-notetaker-granola-first-run-')),
   } })
   try {
     const page = await app.firstWindow()
@@ -95,7 +95,7 @@ for (const action of ['skip','csv'] as const) test('optional first-run Granola s
     }
     await expect(page.getByTestId('home')).toBeVisible({timeout:15_000})
     await expect(page.getByRole('article', {name:'Use Granola?', exact:true, includeHidden:true})).toHaveCount(0)
-    await page.evaluate(() => window.yogurt.nav.go('/settings/import'))
+    await page.evaluate(() => window.notetaker.nav.go('/settings/import'))
     const settings = page.getByTestId('import-settings')
     const result = settings.locator('.granola-result').getByRole('status')
     if (action === 'csv') {

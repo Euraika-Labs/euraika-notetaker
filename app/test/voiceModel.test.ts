@@ -15,7 +15,7 @@ const deferred = () => {
   return { promise, resolve }
 }
 function setup() {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-voice-model-')); dirs.push(dir)
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-voice-model-')); dirs.push(dir)
   const item = bundled.voices
   const download: DownloadDeps = {
     download: vi.fn(async (_url, folder, file) => { mkdirSync(folder, { recursive: true }); writeFileSync(join(folder, file), 'fake weights') }),

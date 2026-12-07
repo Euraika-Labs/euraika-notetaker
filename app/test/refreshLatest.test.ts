@@ -9,7 +9,7 @@ import { refreshLatest } from '../scripts/refresh-latest.mjs'
 const sha = (b: Buffer) => createHash('sha512').update(b).digest('base64')
 
 it('after stapling changed the disk image, latest-mac.yml gets its new checksum and size again', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-latest-'))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-latest-'))
   writeFileSync(join(dir, 'Euraika-Notetaker-mac-arm64.zip'), 'zip')
   writeFileSync(join(dir, 'Euraika-Notetaker-mac-arm64.dmg'), 'dmg, stapled')
   const yml = join(dir, 'latest-mac.yml')

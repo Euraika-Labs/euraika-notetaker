@@ -985,5 +985,16 @@
   "These meetings do not have summaries yet.": "לפגישות האלה עדיין אין סיכומים.",
   "There are too many meetings in this period. Try a shorter period.": "יש יותר מדי פגישות בתקופה הזו. נסו תקופה קצרה יותר.",
   "Improved Ask": "Ask משופר",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "אנחנו בונים Ask טוב יותר שמשתמש בקריאות לכלים כדי לחפש בפגישות שלך ומציג כל שלב בזמן שהוא עונה, הכול במחשב הזה. הוא עדיין בגרסת בטא ובקרוב יהיה זמין לכולם. אפשר להפעיל אותו כדי לקבל גישה מוקדמת."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "אנחנו בונים Ask טוב יותר שמשתמש בקריאות לכלים כדי לחפש בפגישות שלך ומציג כל שלב בזמן שהוא עונה, הכול במחשב הזה. הוא עדיין בגרסת בטא ובקרוב יהיה זמין לכולם. אפשר להפעיל אותו כדי לקבל גישה מוקדמת.",
+  "Keep meetings in Nowledge Mem": "שמירת פגישות ב-Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "כל תמלול וההערות שלו נשלחים גם לשרת Nowledge Mem שאפליקציית Nowledge Mem שלך משתמשת בו.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "לא ניתן להתחבר ל-Nowledge Mem. ננסה שוב בעוד דקה.",
+  "Each folder gets a Space of its own.": "כל תיקייה מקבלת Space משלה.",
+  "Pick one or type a new name; it's made when needed.": "בחרו אחד או הקלידו שם חדש; הוא ייווצר כשיהיה צורך.",
+  "Space for meetings in no folder": "Space לפגישות שאינן בתיקייה",
+  "Send earlier meetings": "שליחת פגישות קודמות",
+  "Send": "שליחה",
+  "Sending {done} of {total}…": "שולח {done} מתוך {total}…",
+  "Sending…": "שולח…",
+  "Earlier meetings sent.": "הפגישות הקודמות נשלחו."
 }

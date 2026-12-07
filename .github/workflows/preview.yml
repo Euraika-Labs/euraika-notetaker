@@ -132,7 +132,7 @@ jobs:
         run: |
           cd app
           set -- ${{ matrix.platform }} --publish never
-          [ "$PREVIEW" = true ] && set -- "$@" -c.extraMetadata.yogurtPreview=true
+          [ "$PREVIEW" = true ] && set -- "$@" -c.extraMetadata.euraikaNotetakerPreview=true
           if [ "$RUNNER_OS" = Windows ] && [ "$SIGN" = true ]; then
             echo "::notice::Signing the Windows installer as $PUBLISHER"
             set -- "$@" "-c.win.azureSignOptions.publisherName=$PUBLISHER" -c.win.azureSignOptions.endpoint=https://eus.codesigning.azure.net/ \
@@ -150,14 +150,14 @@ jobs:
             Write-Host "$f : $($s.Status) $($s.SignerCertificate.Subject)"
             if ($s.Status -ne 'Valid') { throw "$f is not signed: $($s.Status)" }
           }
-          # every program and library Yogurt ships is signed: Code Integrity blocks an unsigned one from loading (#99).
-          # Yogurt's own helpers must be; anything else unsigned is listed, so it can be added
+          # every program and library Euraika-Notetaker ships is signed: Code Integrity blocks an unsigned one from loading (#99).
+          # Euraika-Notetaker's own helpers must be; anything else unsigned is listed, so it can be added
           $all = Get-ChildItem app/dist/win-unpacked -Recurse -File -Include *.exe,*.dll,*.node
           $unsigned = $all | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne 'Valid' }
           Write-Host "signed $($all.Count - $unsigned.Count) of $($all.Count) programs and libraries"
           $unsigned | ForEach-Object { Write-Host "::warning::not signed: $($_.FullName)" }
           $ours = $unsigned | Where-Object { $_.FullName -match '\\resources\\bin\\' }
-          if ($ours) { throw "Yogurt's own helpers are not all signed: $($ours.Name -join ', ')" }
+          if ($ours) { throw "Euraika-Notetaker's own helpers are not all signed: $($ours.Name -join ', ')" }
       # a release also carries a website-only copy of the installer under its own name, so GitHub's download counts tell
       # new installs (the website's links) from updates (latest.yml / latest-linux.yml keep the plain name; never change it)
       - name: Website copy (release)
@@ -172,7 +172,7 @@ jobs:
       # kept before the checks below, so testers get the installer even when one of them fails
       - uses: actions/upload-artifact@v4
         with:
-          name: yogurt-preview-${{ runner.os }}
+          name: euraika-notetaker-preview-${{ runner.os }}
           # what installed copies update from goes too: latest.yml / latest-linux.yml and the installer's blockmap
           path: |
             ${{ matrix.files }}
@@ -187,7 +187,7 @@ jobs:
           node app/scripts/asar-check.mjs app/dist/${{ matrix.unpacked }}/resources/app.asar
           cd app
           # a preview never looks for updates; a release build does
-          node -e "const p=JSON.parse(require('@electron/asar').extractFile(process.argv[1],'package.json'));const want=process.argv[2]==='true';if((p.yogurtPreview===true)!==want){console.error('yogurtPreview is',p.yogurtPreview,'but this build is',want?'a preview':'for a release');process.exit(1)}" dist/${{ matrix.unpacked }}/resources/app.asar ${{ inputs.release != true }}
+          node -e "const p=JSON.parse(require('@electron/asar').extractFile(process.argv[1],'package.json'));const want=process.argv[2]==='true';if((p.euraikaNotetakerPreview===true)!==want){console.error('euraikaNotetakerPreview is',p.euraikaNotetakerPreview,'but this build is',want?'a preview':'for a release');process.exit(1)}" dist/${{ matrix.unpacked }}/resources/app.asar ${{ inputs.release != true }}
           if [ "$RUNNER_OS" = "Linux" ]; then
             xvfb-run -a pnpm exec electron scripts/engine-smoke.cjs dist/${{ matrix.unpacked }}/resources/app.asar
           else
@@ -199,7 +199,7 @@ jobs:
             # one-click, per user: %LOCALAPPDATA%\Programs\Euraika-Notetaker, as on a person's PC
             ./app/dist/Euraika-Notetaker-windows-x64.exe //S
             dir="$LOCALAPPDATA/Programs/Euraika-Notetaker/resources"
-            for i in $(seq 1 60); do [ -f "$dir/bin/yogurt-audio.exe" ] && break; sleep 2; done
+            for i in $(seq 1 60); do [ -f "$dir/bin/euraika-notetaker-audio.exe" ] && break; sleep 2; done
           else
             mkdir -p "$RUNNER_TEMP/appimage" && cd "$RUNNER_TEMP/appimage"
             "$GITHUB_WORKSPACE"/app/dist/Euraika-Notetaker-linux-x86_64.AppImage --appimage-extract >/dev/null

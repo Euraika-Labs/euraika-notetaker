@@ -47,13 +47,13 @@ jobs:
         run: |
           cd app && pnpm exec electron-vite build
           # Linux: the notes engine's allocator shim (#32), as scripts/native.mjs builds it
-          if [ "$RUNNER_OS" = Linux ]; then mkdir -p resources/bin && gcc -O2 -fPIC -shared -Wall -Wextra -Werror -o resources/bin/libyogurt-bigalloc.so native/bigalloc/bigalloc.c; fi
+          if [ "$RUNNER_OS" = Linux ]; then mkdir -p resources/bin && gcc -O2 -fPIC -shared -Wall -Wextra -Werror -o resources/bin/libeuraika-notetaker-bigalloc.so native/bigalloc/bigalloc.c; fi
           echo "ASAR=$GITHUB_WORKSPACE/app" >> "$GITHUB_ENV"
       - name: The preview installer
         if: inputs.run_id != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n "yogurt-preview-${{ runner.os }}" -D "$RUNNER_TEMP/preview"
+        run: gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n "euraika-notetaker-preview-${{ runner.os }}" -D "$RUNNER_TEMP/preview"
       - name: Install it
         if: inputs.run_id != ''
         run: |

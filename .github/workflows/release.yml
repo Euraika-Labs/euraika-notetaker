@@ -165,7 +165,7 @@ jobs:
           node app/scripts/refresh-latest.mjs app/dist/latest-mac.yml
       - uses: actions/upload-artifact@v4
         with:
-          name: yogurt-mac
+          name: euraika-notetaker-mac
           path: |
             app/dist/*.dmg
             app/dist/*.zip

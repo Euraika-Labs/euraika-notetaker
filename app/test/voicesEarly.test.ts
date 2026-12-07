@@ -17,7 +17,7 @@ afterEach(() => {
   stores.splice(0).forEach((s) => s.close())
   dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true }))
 })
-const tmp = () => { const d = mkdtempSync(join(tmpdir(), 'yogurt-early-')); dirs.push(d); return d }
+const tmp = () => { const d = mkdtempSync(join(tmpdir(), 'euraika-notetaker-early-')); dirs.push(d); return d }
 /** a made-up voice: every sample of its audio has one value, and the embedding says which */
 const tone = (seconds: number, value: number) => new Float32Array(Math.round(seconds * RATE)).fill(value)
 const engine = (calls = { n: 0 }): Engine => ({ embed: (samples) => { calls.n++; return Float32Array.from(samples[Math.floor(samples.length / 2)] > 0 ? [1, 0.02, 0] : [0, 0.02, 1]) } })
@@ -154,7 +154,7 @@ describe('the pass with windows known from earlier', () => {
 describe('a meeting listened to while it is recorded', () => {
   function setup(o: { on?: () => boolean; model?: () => string | undefined; backlogMs?: () => number; deferred?: boolean; dir?: string; room?: boolean } = {}) {
     const dir = o.dir ?? tmp()
-    const store = openStore(join(tmp(), 'yogurt.db')); stores.push(store)
+    const store = openStore(join(tmp(), 'euraika-notetaker.db')); stores.push(store)
     const m = store.createMeeting({ title: 'Sync', startedAt: 1, endedAt: null, eventId: null, app: null, attendees: [], state: 'recording' })
     mkdirSync(join(dir, m.id), { recursive: true })
     const starts: Array<(m: { id: string; transcriptionDeferred?: boolean }) => void> = [], stops: Array<(m: { id: string }) => void> = []
@@ -283,14 +283,14 @@ describe('a meeting listened to while it is recorded', () => {
 
 describe('the pass after a meeting that was listened to as it went', () => {
   it('hands what is known to the grouping, says how much was ready, and lets it go when done', async () => {
-    const store = openStore(join(tmp(), 'yogurt.db')); stores.push(store)
+    const store = openStore(join(tmp(), 'euraika-notetaker.db')); stores.push(store)
     const m = store.createMeeting({ title: 'Sync', startedAt: 1, endedAt: 2, eventId: null, app: null, attendees: [], state: 'stopped' })
     store.addSegments([0, 1, 2, 3].map((i) => ({ meetingId: m.id, track: 'me' as const, startMs: i * 3000, endMs: i * 3000 + 2000, text: `Room line ${i + 1}.`, speaker: 'me' })))
     const asked: Array<Parameters<TellApart>[0]> = [], logs: string[] = [], done = vi.fn()
     const known: Array<[string, Float32Array]> = [['0-1500', Float32Array.from([1, 0])]], clips: Array<[string, Float32Array]> = [['9000-10500', tone(1.5, 0.5)]]
     const voices = hookVoices({
       store, queue: createQueue({ recording: () => false, smallMac: false }), on: () => true, model: () => '/models/voices/voice.onnx',
-      trackFile: () => '/meetings/me.m4a', helper: () => '/bin/yogurt-audio', changed: () => {}, log: (s) => logs.push(s),
+      trackFile: () => '/meetings/me.m4a', helper: () => '/bin/euraika-notetaker-audio', changed: () => {}, log: (s) => logs.push(s),
       early: { ready: (id, track, spans) => { expect([id, track, spans.length]).toEqual([m.id, 'me', 4]); return { known, clips, early: 1 } }, done },
       tellApart: async (r) => { asked.push(r); return { turns: r.spans.map((x, i) => ({ ...x, voice: i % 2 })), voices: 2, windows: { embedded: 2, known: 2 } } },
     })

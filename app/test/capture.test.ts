@@ -124,7 +124,7 @@ describe('fake capture', () => {
   afterEach(() => { if (dir) rmSync(dir, { recursive: true, force: true }) })
 
   it('finishes both tracks when Stop arrives during a playback tick', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'yogurt-cap-stop-'))
+    dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-cap-stop-'))
     const clock = vi.spyOn(Date, 'now').mockReturnValue(0)
     try {
       const proc = fakeCaptureProc(dir)
@@ -145,7 +145,7 @@ describe('fake capture', () => {
   })
 
   it('pause emits no new PCM; resuming retains the existing meeting timeline', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'yogurt-cap-pause-'))
+    dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-cap-pause-'))
     const c = new Capture(fakeCaptureProc(dir))
     const frames: number[] = []
     c.on('pcm', (_track, ms) => frames.push(ms))
@@ -163,7 +163,7 @@ describe('fake capture', () => {
   })
 
   it('records before Apple speech is enabled by command', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'yogurt-cap-speech-'))
+    dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-cap-speech-'))
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] })
     const c = new Capture(fakeCaptureProc(dir))
     const pcm = vi.fn(), speech = vi.fn()
@@ -181,7 +181,7 @@ describe('fake capture', () => {
   })
 
   it('saves silence at the confirmed boundaries, with continuous call PCM and speech through Stop', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'yogurt-cap-muted-'))
+    dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-cap-muted-'))
     const clock = vi.spyOn(Date, 'now').mockReturnValue(0)
     try {
       const c = new Capture(fakeCaptureProc(dir, 0, { speech: true }))
@@ -225,7 +225,7 @@ describe('fake capture', () => {
   })
 
   it('append parts preserve the complete original PCM prefix and carry forward timeline after reopening', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'yogurt-cap-append-'))
+    dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-cap-append-'))
     const first = new Capture(fakeCaptureProc(dir))
     await new Promise((r) => setTimeout(r, 350)); await first.stop()
     const original = readFileSync(join(dir, 'me.wav')), startMs = fakeAudioDuration(dir)
@@ -246,7 +246,7 @@ describe('fake capture', () => {
   })
 
   it('records from the chosen fake mic, switches without stopping, and falls back to Auto when it goes away', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'yogurt-cap-mic-'))
+    dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-cap-mic-'))
     setFakeMics(null)
     const c = new Capture(fakeCaptureProc(dir, 0, { mic: 'fake-yeti' }))
     const mics: unknown[] = [], warns: string[] = [], frames: number[] = []
@@ -274,7 +274,7 @@ describe('fake capture', () => {
   })
 
   it('a remembered fake mic that is not here records with Auto, quietly', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'yogurt-cap-mic-'))
+    dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-cap-mic-'))
     setFakeMics(null)
     const c = new Capture(fakeCaptureProc(dir, 0, { mic: 'unplugged' }))
     const mics: unknown[] = [], warns: string[] = []
@@ -286,7 +286,7 @@ describe('fake capture', () => {
   })
 
   it('plays both fixture tracks at real-time speed, and stops', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'yogurt-cap-'))
+    dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-cap-'))
     const c = new Capture(fakeCaptureProc(dir))
     const got: { track: string; ms: number; n: number }[] = []
     c.on('pcm', (track, ms, samples) => got.push({ track, ms, n: samples.length }))
@@ -304,9 +304,9 @@ describe('fake capture', () => {
 
 describe('after a crash', () => {
   it('the meeting row is stopped on the next start and its segments remain', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'yogurt-db-'))
+    const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-db-'))
     try {
-      const file = join(dir, 'yogurt.db')
+      const file = join(dir, 'euraika-notetaker.db')
       const s1 = openStore(file)
       const m = s1.createMeeting({ title: 'x', startedAt: 1, endedAt: null, eventId: null, app: null, attendees: [], state: 'recording' })
       s1.addSegments([{ meetingId: m.id, track: 'me', startMs: 0, endMs: 900, text: 'hello there', speaker: null }])
@@ -651,7 +651,7 @@ describe('quitting while a recording is being finished', () => {
 })
 
 describe('joining parts left behind by a quit', () => {
-  const root = () => mkdtempSync(join(tmpdir(), 'yogurt-parts-'))
+  const root = () => mkdtempSync(join(tmpdir(), 'euraika-notetaker-parts-'))
   it('picks only meeting folders that still have part files', () => {
     const r = root()
     try {
@@ -706,7 +706,7 @@ describe('joining parts left behind by a quit', () => {
 
 describe('waiting for a recording with a cap', () => {
   it('stops waiting after the cap, so what exists can be served', async () => {
-    const r = mkdtempSync(join(tmpdir(), 'yogurt-parts-'))
+    const r = mkdtempSync(join(tmpdir(), 'euraika-notetaker-parts-'))
     try {
       mkdirSync(join(r, 'slow')); writeFileSync(join(r, 'slow', 'part.1.json'), '{}')
       void rejoinInterrupted(r, () => new Promise<void>(() => {}))

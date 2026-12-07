@@ -48,7 +48,7 @@ export function peopleChipSummary(people: Person[], me: string) {
 /** One settings read per surface, shared by all of its compact attendee labels. */
 export function useMyName() {
   const [me, setMe] = useState('')
-  useEffect(() => { void window.yogurt.settings.get().then((s) => setMe(s.myName || s.macName)) }, [])
+  useEffect(() => { void window.notetaker.settings.get().then((s) => setMe(s.myName || s.macName)) }, [])
   return me
 }
 
@@ -88,13 +88,13 @@ function Card({ m, me, motionProps, chip, onClose }: { m: Meeting; me: string; m
     let sequence = 0
     const load = () => {
       const current = ++sequence
-      void window.yogurt.search.people().then(p => { if (current === sequence) setKnown(p) }, () => {})
-      void window.yogurt.calendar.day(m.eventStartedAt ?? m.startedAt).then(day => {
+      void window.notetaker.search.people().then(p => { if (current === sequence) setKnown(p) }, () => {})
+      void window.notetaker.calendar.day(m.eventStartedAt ?? m.startedAt).then(day => {
         if (current === sequence) setEvents(day.status === 'granted' ? day.events : [])
       }, () => { if (current === sequence) setEvents([]) })
     }
     load()
-    const offPeople = window.yogurt.meetings.onChange(load), offCalendar = window.yogurt.calendar.onChange(load)
+    const offPeople = window.notetaker.meetings.onChange(load), offCalendar = window.notetaker.calendar.onChange(load)
     return () => { sequence++; offPeople(); offCalendar() }
   }, [m.id, m.startedAt, m.eventStartedAt, m.eventId])
   const input = useRef<HTMLInputElement>(null)
@@ -116,7 +116,7 @@ function Card({ m, me, motionProps, chip, onClose }: { m: Meeting; me: string; m
   useEffect(() => { card.current?.querySelector('[role="option"][aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }) }, [active])
   useEffect(() => { if (adding) input.current?.focus({ preventScroll: true }) }, [adding])
   const change = async (action: 'add' | 'remove', p: Person, index?: number) => {
-    try { if (await window.yogurt.meetings.changeAttendee(m.id, action, p, index)) return true } catch { /* show the same retry message */ }
+    try { if (await window.notetaker.meetings.changeAttendee(m.id, action, p, index)) return true } catch { /* show the same retry message */ }
     toasts.add({ title: t("Euraika-Notetaker couldn't make that change. Try again.") })
     return false
   }
@@ -131,7 +131,7 @@ function Card({ m, me, motionProps, chip, onClose }: { m: Meeting; me: string; m
   const save = async (next: Person) => {
     const { p, i } = editing!
     if (next.name === personName(p.name) && same(next.email ?? '', p.email ?? '')) { showList(p); return }
-    if (!await window.yogurt.meetings.renameAttendee(m.id, i, next.name, p, next.email)) throw new Error('Attendee unavailable')
+    if (!await window.notetaker.meetings.renameAttendee(m.id, i, next.name, p, next.email)) throw new Error('Attendee unavailable')
     showList(next, m.attendees)
   }
   const remove = async (p: Person, i: number) => {

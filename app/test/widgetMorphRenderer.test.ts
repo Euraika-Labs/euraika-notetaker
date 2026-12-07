@@ -24,7 +24,7 @@ function mount(open = false, warning = false, area = { x: 0, y: 0, width: 1200, 
     getAnimations: () => running ? [{ playState: 'running' }] : [],
   }
   const widget = { surface: vi.fn(), size: vi.fn(), pressed: vi.fn() }
-  vi.stubGlobal('window', { yogurt: { widget } })
+  vi.stubGlobal('window', { notetaker: { widget } })
   vi.stubGlobal('getComputedStyle', () => ({ borderTopLeftRadius: '12.5px' }))
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
   vi.stubGlobal('MutationObserver', class { observe() {} disconnect() {} })

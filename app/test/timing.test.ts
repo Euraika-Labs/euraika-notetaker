@@ -57,7 +57,7 @@ it.each(modes)('$transcriptionTiming transcription and $summaryTiming summary on
 })
 
 it('persists manual choices through restart and keeps untranscribed audio together on Resume', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-timing-'));cleanup.push(() => rmSync(dir, { recursive: true, force: true }))
+  const dir = mkdtempSync(join(tmpdir(), 'euraika-notetaker-timing-'));cleanup.push(() => rmSync(dir, { recursive: true, force: true }))
   const file = join(dir, 'notes.db')
   let store = openStore(file);cleanup.push(() => store.close())
   cleanup.push(onMeetingStart(m => store.clearTranscriptionState(m.id)))

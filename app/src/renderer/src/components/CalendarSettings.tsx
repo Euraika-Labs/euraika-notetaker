@@ -28,8 +28,8 @@ let expanded = false
 
 export function CalendarSettings({ connect = false, access, onAccessChanged }: { connect?: boolean; access?: Access; onAccessChanged?(): void } = {}) {
   // Windows and Linux: calendars are pasted calendar links, connected and removed here (and in the first run)
-  const link = !!globalThis.window?.yogurt?.capabilities?.calendarLink
-  const [view, setView] = useState<Awaited<ReturnType<typeof window.yogurt.calendar.list>>>()
+  const link = !!globalThis.window?.notetaker?.capabilities?.calendarLink
+  const [view, setView] = useState<Awaited<ReturnType<typeof window.notetaker.calendar.list>>>()
   const [busy, setBusy] = useState(false)
   const [saving, setSaving] = useState(new Set<string>())
   const pending = useRef(new Set<string>())
@@ -50,7 +50,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     if (connect) { setOpen(true); setForm('requested') }
   }, [connect])
   const reload = useCallback(() => {
-    void window.yogurt.calendar.list().then(setView, () => setView({ status: 'error', calendars: [], hideEventsWithoutCallLink: false }))
+    void window.notetaker.calendar.list().then(setView, () => setView({ status: 'error', calendars: [], hideEventsWithoutCallLink: false }))
   }, [])
   useEffect(() => { reload(); window.addEventListener('focus', reload); return () => window.removeEventListener('focus', reload) }, [reload])
   const choose = async (id: string, enabled: boolean) => {
@@ -59,7 +59,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     pending.current.add(id); setSaving(new Set(pending.current)); setError(false)
     setView((v) => v && { ...v, calendars: v.calendars.map((c) => c.id === id ? { ...c, enabled } : c) })
     try {
-      if (!await window.yogurt.calendar.setEnabled(id, enabled)) throw new Error('Calendar unavailable')
+      if (!await window.notetaker.calendar.setEnabled(id, enabled)) throw new Error('Calendar unavailable')
     } catch {
       setError(true)
       setView(v => v && { ...v, calendars: v.calendars.map(c => c.id === id ? { ...c, enabled: previous ?? !enabled } : c) })
@@ -71,7 +71,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     setError(false)
     setView(v => v && { ...v, hideEventsWithoutCallLink: hide })
     try {
-      if (!await window.yogurt.calendar.setHideWithoutLink(hide)) throw new Error('Calendar unavailable')
+      if (!await window.notetaker.calendar.setHideWithoutLink(hide)) throw new Error('Calendar unavailable')
     } catch {
       setError(true)
       setView(v => v && { ...v, hideEventsWithoutCallLink: !hide })
@@ -82,7 +82,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
   const sys = view?.systemStatus ?? view?.status
   const removeLink = async (id: string) => {
     setBusy(true); setError(false)
-    try { if (!await window.yogurt.calendar.removeLink(id)) throw new Error('Calendar unavailable') } catch { setError(true) } finally { setBusy(false); reload() }
+    try { if (!await window.notetaker.calendar.removeLink(id)) throw new Error('Calendar unavailable') } catch { setError(true) } finally { setBusy(false); reload() }
   }
   const summary = !view ? t('Loading calendars…')
     : view.status === 'error' ? t("Euraika-Notetaker couldn't read your calendars.")
@@ -96,7 +96,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     <h2 className="settings-section-heading">{t('Calendars')}</h2>
     <div className="settings-group settings-calendars">
       {!link && <LoadingContent pending={!access}><ul><PermissionRow kind="calendar" status={access} onAsk={() => {
-        void window.yogurt.permissions.request('calendar').then(() => { reload(); onAccessChanged?.() })
+        void window.notetaker.permissions.request('calendar').then(() => { reload(); onAccessChanged?.() })
       }} /></ul></LoadingContent>}
       <button type="button" data-testid="calendar-settings-toggle" aria-expanded={open} aria-controls="settings-calendar-list" onClick={() => { expanded = !open; setOpen(expanded) }} className="settings-row settings-disclosure">
         <span className="settings-row-copy">

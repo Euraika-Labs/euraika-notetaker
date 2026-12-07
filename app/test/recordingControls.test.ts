@@ -18,7 +18,7 @@ const render = (recording = true, paused = false) => {
 beforeEach(() => {
   hooks.values = []; hooks.refs = []; vi.clearAllMocks()
   setPaused.mockResolvedValue(true); get.mockResolvedValue({ id: 'meeting', paused: true })
-  vi.stubGlobal('window', { yogurt: { meetings: { setPaused, get, stop } } })
+  vi.stubGlobal('window', { notetaker: { meetings: { setPaused, get, stop } } })
 })
 afterEach(() => vi.unstubAllGlobals())
 

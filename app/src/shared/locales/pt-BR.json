@@ -991,5 +991,16 @@
   "These meetings do not have summaries yet.": "Estas reuniões ainda não têm resumos.",
   "There are too many meetings in this period. Try a shorter period.": "Há reuniões demais neste período. Tente um período mais curto.",
   "Improved Ask": "Ask aprimorado",
-  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Estamos criando um Ask melhor que usa chamadas de ferramentas para pesquisar nas suas reuniões e mostra cada etapa enquanto responde, tudo neste computador. Ele ainda está em beta e em breve estará disponível para todos. Ative para ter acesso antecipado."
+  "We're building a better Ask that uses tool calls to search your meetings and shows each step as it answers, all on this computer. It's still in beta and coming to everyone soon. Turn it on for early access.": "Estamos criando um Ask melhor que usa chamadas de ferramentas para pesquisar nas suas reuniões e mostra cada etapa enquanto responde, tudo neste computador. Ele ainda está em beta e em breve estará disponível para todos. Ative para ter acesso antecipado.",
+  "Keep meetings in Nowledge Mem": "Manter reuniões no Nowledge Mem",
+  "Each transcript and its notes also go to the Nowledge Mem server your Nowledge Mem app uses.": "Cada transcrição e suas notas também vão para o servidor do Nowledge Mem que seu app Nowledge Mem usa.",
+  "Couldn't reach Nowledge Mem. Trying again in a minute.": "Não foi possível acessar o Nowledge Mem. Tentando de novo em um minuto.",
+  "Each folder gets a Space of its own.": "Cada pasta ganha um Space próprio.",
+  "Pick one or type a new name; it's made when needed.": "Escolha um ou digite um novo nome; ele é criado quando precisar.",
+  "Space for meetings in no folder": "Space para reuniões sem pasta",
+  "Send earlier meetings": "Enviar reuniões anteriores",
+  "Send": "Enviar",
+  "Sending {done} of {total}…": "Enviando {done} de {total}…",
+  "Sending…": "Enviando…",
+  "Earlier meetings sent.": "Reuniões anteriores enviadas."
 }
