@@ -3,6 +3,9 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+/** what a theme colour (var(--primary), var(--accent)) resolves to now: the brand sets it, the tests follow */
+const themeColor = (page: import('@playwright/test').Page, value: string) => page.evaluate((v) => { const p = document.body.appendChild(document.createElement('i')); p.style.color = v; const c = getComputedStyle(p).color; p.remove(); return c }, value)
+
 test('the primary action stays accented in both themes and compact confirmation keeps safe focus', async () => {
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {
     ...process.env, EURAIKA_NOTETAKER_BACKGROUND: '1', EURAIKA_NOTETAKER_FAKE: '1', EURAIKA_NOTETAKER_USER_DATA: mkdtempSync(join(tmpdir(), 'euraika-notetaker-style-')),
@@ -19,7 +22,7 @@ test('the primary action stays accented in both themes and compact confirmation 
       await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((w) => !w.webContents.getURL().includes('#'))!.setSize(720, 520))
       const primary = page.getByTestId('new-note')
       await expect(primary).toBeVisible()
-      expect(await primary.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(255, 255, 255)')
+      expect(await primary.evaluate((el) => getComputedStyle(el).color)).toBe(await themeColor(page, 'var(--primary-ink)'))
       expect(await primary.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)')
       await expect(page.getByTestId('past-note').first()).toBeVisible()
       // the one confirmation left: Delete forever, in the Trash
