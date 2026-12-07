@@ -72,10 +72,23 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # a self-hosted Mac with the Developer ID in its own keychain, and a notarytool profile there (both optional)
+          MAC_SIGN_IDENTITY: ${{ vars.MAC_SIGN_IDENTITY }}
+          MAC_NOTARY_PROFILE: ${{ vars.MAC_NOTARY_PROFILE }}
         run: |
           extra=""
-          if [ -n "$CSC_LINK" ]; then [ -n "$APPLE_ID" ] && extra="-c.mac.notarize=true"; else export CSC_IDENTITY_AUTO_DISCOVERY=false; unset CSC_LINK CSC_KEY_PASSWORD; extra="-c.dmg.sign=false"; fi
+          if [ -n "$CSC_LINK" ]; then [ -n "$APPLE_ID" ] && extra="-c.mac.notarize=true"
+          elif [ -n "$MAC_SIGN_IDENTITY" ] && security find-identity -v -p codesigning | grep -qF "\"$MAC_SIGN_IDENTITY\""; then
+            # electron-builder wants the name without its "Developer ID Application: " prefix
+            unset CSC_LINK CSC_KEY_PASSWORD; export CSC_NAME="${MAC_SIGN_IDENTITY#Developer ID Application: }"
+            if [ -n "$MAC_NOTARY_PROFILE" ]; then export APPLE_KEYCHAIN_PROFILE="$MAC_NOTARY_PROFILE"; extra="-c.mac.notarize=true"
+            else echo "::warning::signed with $MAC_SIGN_IDENTITY but not notarized: set MAC_NOTARY_PROFILE"; fi
+          else
+            # no certificate: a valid ad-hoc signature, so macOS offers Open Anyway instead of calling the app damaged
+            export CSC_IDENTITY_AUTO_DISCOVERY=false; unset CSC_LINK CSC_KEY_PASSWORD; extra="-c.mac.identity=- -c.dmg.sign=false"
+          fi
           cd app && pnpm exec electron-builder --mac --publish never $extra
+          codesign --verify --deep --strict dist/mac-arm64/Euraika-Notetaker.app
       - name: Check the app
         run: |
           node app/scripts/mac-uuid.cjs app/dist/mac-arm64/Euraika-Notetaker.app
