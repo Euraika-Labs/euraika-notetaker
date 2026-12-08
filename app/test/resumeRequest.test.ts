@@ -313,7 +313,7 @@ it('offers manual generation in Summary and uses the same write path as the menu
   expect(html).toContain('Generate summary')
   props.onGenerate()
   await render()
-  expect(writeAgain).toHaveBeenCalledExactlyOnceWith(meeting.id, undefined)
+  expect(writeAgain).toHaveBeenCalledExactlyOnceWith(meeting.id, undefined, undefined)
   meeting = { ...meeting, state: 'recording' }; meetingChanged()
   await render(); await render()
   expect(find(tree, 'note-summary-tab')).toBeUndefined()
