@@ -1017,5 +1017,9 @@
   "The username or password is wrong.": "A felhasználónév vagy a jelszó hibás.",
   "That server doesn't offer CalDAV calendars.": "Ez a szerver nem kínál CalDAV-naptárakat.",
   "No calendars found on that account.": "Ebben a fiókban nincs naptár.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ezen a számítógépen nincs kulcskarika a jelszó biztonságos tárolásához, ezért nem menthető."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ezen a számítógépen nincs kulcskarika a jelszó biztonságos tárolásához, ezért nem menthető.",
+  "Summary templates": "Összefoglalósablonok",
+  "Add template": "Sablon hozzáadása",
+  "Template": "Sablon",
+  "Rename all occurrences": "Az összes előfordulás átnevezése"
 }

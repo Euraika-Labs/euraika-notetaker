@@ -1059,5 +1059,9 @@
   "The username or password is wrong.": "Le nom d’utilisateur ou le mot de passe est incorrect.",
   "That server doesn't offer CalDAV calendars.": "Ce serveur ne propose pas d’agendas CalDAV.",
   "No calendars found on that account.": "Aucun agenda trouvé sur ce compte.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Cet ordinateur n’a pas de trousseau pour protéger le mot de passe, il ne peut donc pas être enregistré."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Cet ordinateur n’a pas de trousseau pour protéger le mot de passe, il ne peut donc pas être enregistré.",
+  "Summary templates": "Modèles de résumé",
+  "Add template": "Ajouter un modèle",
+  "Template": "Modèle",
+  "Rename all occurrences": "Renommer toutes les occurrences"
 }

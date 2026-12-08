@@ -1032,5 +1032,9 @@
   "The username or password is wrong.": "Mali ang username o password.",
   "That server doesn't offer CalDAV calendars.": "Walang CalDAV calendar ang server na iyon.",
   "No calendars found on that account.": "Walang nakitang calendar sa account na iyon.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Walang keychain ang computer na ito para ligtas na itago ang password, kaya hindi ito masi-save."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Walang keychain ang computer na ito para ligtas na itago ang password, kaya hindi ito masi-save.",
+  "Summary templates": "Mga template ng buod",
+  "Add template": "Magdagdag ng template",
+  "Template": "Template",
+  "Rename all occurrences": "Palitan ang pangalan sa lahat ng paglitaw"
 }

@@ -489,5 +489,9 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Show Euraika-Notetaker in the menu bar to turn this off.",
   "The Notch option uses your MacBook’s built-in screen.": "The Notch option uses your MacBook’s built-in screen.",
   "Mute": "Mute",
-  "Unmute": "Unmute"
+  "Unmute": "Unmute",
+  "Summary templates": "Summary templates",
+  "Add template": "Add template",
+  "Template": "Template",
+  "Rename all occurrences": "Rename all occurrences"
 }

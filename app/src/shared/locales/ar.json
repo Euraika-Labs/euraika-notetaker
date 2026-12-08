@@ -1096,5 +1096,9 @@
   "The username or password is wrong.": "اسم المستخدم أو كلمة المرور غير صحيحة.",
   "That server doesn't offer CalDAV calendars.": "لا يوفّر ذلك الخادم تقويمات CalDAV.",
   "No calendars found on that account.": "لم يُعثر على تقويمات في ذلك الحساب.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "لا يحتوي هذا الكمبيوتر على سلسلة مفاتيح لحفظ كلمة المرور بأمان، لذا لا يمكن حفظها."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "لا يحتوي هذا الكمبيوتر على سلسلة مفاتيح لحفظ كلمة المرور بأمان، لذا لا يمكن حفظها.",
+  "Summary templates": "قوالب الملخص",
+  "Add template": "إضافة قالب",
+  "Template": "قالب",
+  "Rename all occurrences": "إعادة تسمية كل المواضع"
 }

@@ -1079,5 +1079,9 @@
   "The username or password is wrong.": "Неверное имя пользователя или пароль.",
   "That server doesn't offer CalDAV calendars.": "Этот сервер не предоставляет календари CalDAV.",
   "No calendars found on that account.": "В этом аккаунте нет календарей.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "На этом компьютере нет связки ключей для безопасного хранения пароля, поэтому его нельзя сохранить."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "На этом компьютере нет связки ключей для безопасного хранения пароля, поэтому его нельзя сохранить.",
+  "Summary templates": "Шаблоны сводок",
+  "Add template": "Добавить шаблон",
+  "Template": "Шаблон",
+  "Rename all occurrences": "Переименовать все вхождения"
 }

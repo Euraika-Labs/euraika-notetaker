@@ -984,5 +984,9 @@
   "The username or password is wrong.": "ユーザー名またはパスワードが正しくありません。",
   "That server doesn't offer CalDAV calendars.": "そのサーバーは CalDAV カレンダーを提供していません。",
   "No calendars found on that account.": "そのアカウントにカレンダーが見つかりません。",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "このコンピュータにはパスワードを安全に保管するキーチェーンがないため、保存できません。"
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "このコンピュータにはパスワードを安全に保管するキーチェーンがないため、保存できません。",
+  "Summary templates": "要約テンプレート",
+  "Add template": "テンプレートを追加",
+  "Template": "テンプレート",
+  "Rename all occurrences": "すべての箇所の名前を変更"
 }

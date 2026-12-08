@@ -984,5 +984,9 @@
   "The username or password is wrong.": "Tên người dùng hoặc mật khẩu không đúng.",
   "That server doesn't offer CalDAV calendars.": "Máy chủ đó không cung cấp lịch CalDAV.",
   "No calendars found on that account.": "Không tìm thấy lịch nào trong tài khoản đó.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Máy tính này không có chuỗi khóa để giữ mật khẩu an toàn, nên không thể lưu mật khẩu."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Máy tính này không có chuỗi khóa để giữ mật khẩu an toàn, nên không thể lưu mật khẩu.",
+  "Summary templates": "Mẫu tóm tắt",
+  "Add template": "Thêm mẫu",
+  "Template": "Mẫu",
+  "Rename all occurrences": "Đổi tên tất cả các lần xuất hiện"
 }

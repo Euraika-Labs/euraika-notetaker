@@ -1053,5 +1053,9 @@
   "The username or password is wrong.": "שם המשתמש או הסיסמה שגויים.",
   "That server doesn't offer CalDAV calendars.": "השרת הזה לא מציע יומני CalDAV.",
   "No calendars found on that account.": "לא נמצאו יומנים בחשבון הזה.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "אין במחשב הזה מחזיק מפתחות לשמירת הסיסמה בבטחה, ולכן אי אפשר לשמור אותה."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "אין במחשב הזה מחזיק מפתחות לשמירת הסיסמה בבטחה, ולכן אי אפשר לשמור אותה.",
+  "Summary templates": "תבניות סיכום",
+  "Add template": "הוספת תבנית",
+  "Template": "תבנית",
+  "Rename all occurrences": "שינוי שם בכל המופעים"
 }

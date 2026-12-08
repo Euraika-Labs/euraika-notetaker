@@ -1087,5 +1087,9 @@
   "The username or password is wrong.": "Nazwa użytkownika lub hasło są nieprawidłowe.",
   "That server doesn't offer CalDAV calendars.": "Ten serwer nie udostępnia kalendarzy CalDAV.",
   "No calendars found on that account.": "Na tym koncie nie znaleziono kalendarzy.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ten komputer nie ma pęku kluczy do bezpiecznego przechowania hasła, więc nie można go zapisać."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ten komputer nie ma pęku kluczy do bezpiecznego przechowania hasła, więc nie można go zapisać.",
+  "Summary templates": "Szablony podsumowań",
+  "Add template": "Dodaj szablon",
+  "Template": "Szablon",
+  "Rename all occurrences": "Zmień nazwę we wszystkich wystąpieniach"
 }

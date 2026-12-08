@@ -1041,5 +1041,9 @@
   "The username or password is wrong.": "Användarnamnet eller lösenordet är fel.",
   "That server doesn't offer CalDAV calendars.": "Den servern erbjuder inga CalDAV-kalendrar.",
   "No calendars found on that account.": "Inga kalendrar hittades på det kontot.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Den här datorn har ingen nyckelring för att förvara lösenordet säkert, så det kan inte sparas."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Den här datorn har ingen nyckelring för att förvara lösenordet säkert, så det kan inte sparas.",
+  "Summary templates": "Mallar för sammanfattningar",
+  "Add template": "Lägg till mall",
+  "Template": "Mall",
+  "Rename all occurrences": "Byt namn på alla förekomster"
 }

@@ -1082,5 +1082,9 @@
   "The username or password is wrong.": "Uživatelské jméno nebo heslo je nesprávné.",
   "That server doesn't offer CalDAV calendars.": "Tento server nenabízí kalendáře CalDAV.",
   "No calendars found on that account.": "V tomto účtu nebyly nalezeny žádné kalendáře.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tento počítač nemá klíčenku k bezpečnému uložení hesla, proto ho nelze uložit."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tento počítač nemá klíčenku k bezpečnému uložení hesla, proto ho nelze uložit.",
+  "Summary templates": "Šablony shrnutí",
+  "Add template": "Přidat šablonu",
+  "Template": "Šablona",
+  "Rename all occurrences": "Přejmenovat všechny výskyty"
 }

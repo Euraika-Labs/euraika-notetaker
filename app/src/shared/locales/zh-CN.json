@@ -984,5 +984,9 @@
   "The username or password is wrong.": "用户名或密码错误。",
   "That server doesn't offer CalDAV calendars.": "该服务器不提供 CalDAV 日历。",
   "No calendars found on that account.": "该账户中没有找到日历。",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "这台电脑没有可安全保存密码的钥匙串，因此无法保存密码。"
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "这台电脑没有可安全保存密码的钥匙串，因此无法保存密码。",
+  "Summary templates": "摘要模板",
+  "Add template": "添加模板",
+  "Template": "模板",
+  "Rename all occurrences": "重命名所有出现的位置"
 }

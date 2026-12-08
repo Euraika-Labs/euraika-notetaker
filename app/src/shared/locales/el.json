@@ -1044,5 +1044,9 @@
   "The username or password is wrong.": "Το όνομα χρήστη ή ο κωδικός είναι λάθος.",
   "That server doesn't offer CalDAV calendars.": "Αυτός ο διακομιστής δεν προσφέρει ημερολόγια CalDAV.",
   "No calendars found on that account.": "Δεν βρέθηκαν ημερολόγια σε αυτόν τον λογαριασμό.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Αυτός ο υπολογιστής δεν έχει κλειδοθήκη για την ασφαλή φύλαξη του κωδικού, οπότε δεν μπορεί να αποθηκευτεί."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Αυτός ο υπολογιστής δεν έχει κλειδοθήκη για την ασφαλή φύλαξη του κωδικού, οπότε δεν μπορεί να αποθηκευτεί.",
+  "Summary templates": "Πρότυπα περιλήψεων",
+  "Add template": "Προσθήκη προτύπου",
+  "Template": "Πρότυπο",
+  "Rename all occurrences": "Μετονομασία όλων των εμφανίσεων"
 }

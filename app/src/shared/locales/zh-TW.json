@@ -984,5 +984,9 @@
   "The username or password is wrong.": "使用者名稱或密碼錯誤。",
   "That server doesn't offer CalDAV calendars.": "該伺服器不提供 CalDAV 行事曆。",
   "No calendars found on that account.": "該帳號中找不到行事曆。",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "這台電腦沒有可安全保存密碼的鑰匙圈，因此無法儲存密碼。"
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "這台電腦沒有可安全保存密碼的鑰匙圈，因此無法儲存密碼。",
+  "Summary templates": "摘要範本",
+  "Add template": "新增範本",
+  "Template": "範本",
+  "Rename all occurrences": "重新命名所有出現的位置"
 }

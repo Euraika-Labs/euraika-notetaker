@@ -1017,5 +1017,9 @@
   "The username or password is wrong.": "ব্যবহারকারীর নাম বা পাসওয়ার্ড ভুল।",
   "That server doesn't offer CalDAV calendars.": "সেই সার্ভার CalDAV ক্যালেন্ডার দেয় না।",
   "No calendars found on that account.": "সেই অ্যাকাউন্টে কোনো ক্যালেন্ডার পাওয়া যায়নি।",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "এই কম্পিউটারে পাসওয়ার্ড নিরাপদে রাখার কীচেন নেই, তাই এটি সংরক্ষণ করা যাবে না।"
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "এই কম্পিউটারে পাসওয়ার্ড নিরাপদে রাখার কীচেন নেই, তাই এটি সংরক্ষণ করা যাবে না।",
+  "Summary templates": "সারাংশের টেমপ্লেট",
+  "Add template": "টেমপ্লেট যোগ করুন",
+  "Template": "টেমপ্লেট",
+  "Rename all occurrences": "সব জায়গায় নাম পরিবর্তন করুন"
 }

@@ -1041,5 +1041,9 @@
   "The username or password is wrong.": "Brugernavnet eller adgangskoden er forkert.",
   "That server doesn't offer CalDAV calendars.": "Den server tilbyder ikke CalDAV-kalendere.",
   "No calendars found on that account.": "Der blev ikke fundet nogen kalendere på den konto.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Denne computer har ingen nøglering til at opbevare adgangskoden sikkert, så den kan ikke gemmes."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Denne computer har ingen nøglering til at opbevare adgangskoden sikkert, så den kan ikke gemmes.",
+  "Summary templates": "Skabeloner til resuméer",
+  "Add template": "Tilføj skabelon",
+  "Template": "Skabelon",
+  "Rename all occurrences": "Omdøb alle forekomster"
 }

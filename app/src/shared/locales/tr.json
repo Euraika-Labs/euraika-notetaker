@@ -1017,5 +1017,9 @@
   "The username or password is wrong.": "Kullanıcı adı veya parola yanlış.",
   "That server doesn't offer CalDAV calendars.": "Bu sunucu CalDAV takvimleri sunmuyor.",
   "No calendars found on that account.": "Bu hesapta takvim bulunamadı.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Bu bilgisayarda parolayı güvenle saklayacak bir anahtar zinciri yok, bu yüzden kaydedilemiyor."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Bu bilgisayarda parolayı güvenle saklayacak bir anahtar zinciri yok, bu yüzden kaydedilemiyor.",
+  "Summary templates": "Özet şablonları",
+  "Add template": "Şablon ekle",
+  "Template": "Şablon",
+  "Rename all occurrences": "Tüm geçişleri yeniden adlandır"
 }

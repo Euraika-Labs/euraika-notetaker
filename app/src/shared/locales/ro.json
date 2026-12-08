@@ -1060,5 +1060,9 @@
   "The username or password is wrong.": "Numele de utilizator sau parola sunt greșite.",
   "That server doesn't offer CalDAV calendars.": "Acel server nu oferă calendare CalDAV.",
   "No calendars found on that account.": "Nu s-au găsit calendare în acel cont.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Acest computer nu are un portchei pentru a păstra parola în siguranță, așa că nu poate fi salvată."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Acest computer nu are un portchei pentru a păstra parola în siguranță, așa că nu poate fi salvată.",
+  "Summary templates": "Șabloane de rezumat",
+  "Add template": "Adaugă șablon",
+  "Template": "Șablon",
+  "Rename all occurrences": "Redenumește toate aparițiile"
 }

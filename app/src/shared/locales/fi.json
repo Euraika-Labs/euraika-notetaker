@@ -1047,5 +1047,9 @@
   "The username or password is wrong.": "Käyttäjänimi tai salasana on väärin.",
   "That server doesn't offer CalDAV calendars.": "Palvelin ei tarjoa CalDAV-kalentereita.",
   "No calendars found on that account.": "Tililtä ei löytynyt kalentereita.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tällä tietokoneella ei ole avainnippua salasanan turvalliseen säilyttämiseen, joten sitä ei voi tallentaa."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tällä tietokoneella ei ole avainnippua salasanan turvalliseen säilyttämiseen, joten sitä ei voi tallentaa.",
+  "Summary templates": "Yhteenvetomallit",
+  "Add template": "Lisää malli",
+  "Template": "Malli",
+  "Rename all occurrences": "Nimeä kaikki esiintymät uudelleen"
 }

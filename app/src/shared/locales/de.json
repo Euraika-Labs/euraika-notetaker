@@ -1041,5 +1041,9 @@
   "The username or password is wrong.": "Benutzername oder Passwort ist falsch.",
   "That server doesn't offer CalDAV calendars.": "Dieser Server bietet keine CalDAV-Kalender an.",
   "No calendars found on that account.": "In diesem Konto wurden keine Kalender gefunden.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Dieser Computer hat keinen Schlüsselbund, um das Passwort sicher aufzubewahren, daher kann es nicht gespeichert werden."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Dieser Computer hat keinen Schlüsselbund, um das Passwort sicher aufzubewahren, daher kann es nicht gespeichert werden.",
+  "Summary templates": "Zusammenfassungsvorlagen",
+  "Add template": "Vorlage hinzufügen",
+  "Template": "Vorlage",
+  "Rename all occurrences": "Alle Vorkommen umbenennen"
 }

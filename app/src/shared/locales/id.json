@@ -984,5 +984,9 @@
   "The username or password is wrong.": "Nama pengguna atau kata sandi salah.",
   "That server doesn't offer CalDAV calendars.": "Server itu tidak menyediakan kalender CalDAV.",
   "No calendars found on that account.": "Tidak ada kalender di akun itu.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Komputer ini tidak punya keychain untuk menyimpan kata sandi dengan aman, jadi kata sandi tidak dapat disimpan."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Komputer ini tidak punya keychain untuk menyimpan kata sandi dengan aman, jadi kata sandi tidak dapat disimpan.",
+  "Summary templates": "Templat ringkasan",
+  "Add template": "Tambah templat",
+  "Template": "Templat",
+  "Rename all occurrences": "Ganti nama semua kemunculan"
 }

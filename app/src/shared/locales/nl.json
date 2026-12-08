@@ -1041,5 +1041,9 @@
   "The username or password is wrong.": "De gebruikersnaam of het wachtwoord klopt niet.",
   "That server doesn't offer CalDAV calendars.": "Die server biedt geen CalDAV-agenda's aan.",
   "No calendars found on that account.": "Geen agenda's gevonden in dat account.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Deze computer heeft geen sleutelhanger om het wachtwoord veilig te bewaren, dus het kan niet worden opgeslagen."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Deze computer heeft geen sleutelhanger om het wachtwoord veilig te bewaren, dus het kan niet worden opgeslagen.",
+  "Summary templates": "Samenvattingssjablonen",
+  "Add template": "Sjabloon toevoegen",
+  "Template": "Sjabloon",
+  "Rename all occurrences": "Alle voorkomens hernoemen"
 }
