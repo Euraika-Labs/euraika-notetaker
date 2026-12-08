@@ -25,6 +25,10 @@ import { SettingsToggle } from '../components/SettingsToggle'
 import { VoiceModelStatus } from '../components/VoiceModelStatus'
 import { CalendarSettings } from '../components/CalendarSettings'
 import { PhoneSettings } from '../components/PhoneSettings'
+import { TemplateSettings } from '../components/TemplateSettings'
+import { LlmProviderSettings } from '../components/LlmProviderSettings'
+import { WebhookSettings } from '../components/WebhookSettings'
+import { HotkeySettings } from '../components/HotkeySettings'
 import { supportedKinds } from '../../../shared/platform'
 import { Swap, SwapText } from '../components/Swap'
 import { earlierStep, savingText, type Earlier } from '../autoExportProgress'
@@ -355,6 +359,8 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             </div>
             <NotesModel reveal={focus === 'notes-model'} />
           </div>
+          <TemplateSettings />
+          <HotkeySettings />
         </>)}
         {page('notifications', () => <>
           <div className="settings-group"><LoadingContent pending={!prefs} testId="settings-loading">
@@ -380,8 +386,8 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
           {window.notetaker.capabilities.calendar && <CalendarSettings connect={focus === 'calendar'} access={perms?.calendar} onAccessChanged={reload} />}
           <AiApps />
           <Nowledge />
-
-          {onMac() && <PhoneSettings />}
+          <WebhookSettings />
+          <PhoneSettings />
         </>)}
         {page('storage', () => <>
           <div className="settings-group"><LoadingContent pending={!prefs} testId="settings-loading" onReady={() => setStorageReady(true)}>
@@ -390,6 +396,8 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               setPrefs(p => p && { ...p, keepRecordings: on })
             }} />
           </LoadingContent></div>
+          <AudioRetention prefs={prefs} onChange={days => setPrefs(p => p && { ...p, audioRetentionDays: days })} />
+          <LlmProviderSettings />
           <ModelsSettings />
           <ImportSettings reveal={focus === 'import' && storageReady && !!perms} />
           <Backup onImported={() => { void window.notetaker.settings.get().then(setPrefs) }} />
@@ -748,6 +756,20 @@ function AutoExport() {
         <SettingsToggle data-testid="auto-export-audio-toggle" role="switch" aria-checked={s.audio} aria-label={audioLabel} disabled={busy}
           onClick={() => act(() => window.notetaker.autoExport.audio(!s.audio))} className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
       </div>}
+      {s?.on && s.folder && <div data-testid="auto-export-layout-row" className="settings-row">
+        <div className="settings-row-copy"><label htmlFor="auto-export-layout" className="settings-label">{t('Folder layout')}</label></div>
+        <select id="auto-export-layout" data-testid="auto-export-layout" className="settings-select" value={s.layout ?? 'flat'} disabled={busy}
+          onChange={e => void act(() => window.notetaker.autoExport.setOptions({ layout: e.target.value as 'flat' | 'by-folder' | 'by-month' }))}>
+          <option value="flat">{t('One folder')}</option>
+          <option value="by-folder">{t('By folder')}</option>
+          <option value="by-month">{t('By month')}</option>
+        </select>
+      </div>}
+      {s?.on && s.folder && <div data-testid="auto-export-frontmatter-row" className="settings-row">
+        <div className="settings-row-copy"><p className="settings-label">{t('Rich YAML frontmatter')}</p></div>
+        <SettingsToggle data-testid="auto-export-frontmatter-toggle" role="switch" aria-checked={!!s.richFrontmatter} aria-label={t('Rich YAML frontmatter')} disabled={busy}
+          onClick={() => act(() => window.notetaker.autoExport.setOptions({ richFrontmatter: !s.richFrontmatter }))} className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
+      </div>}
       {s?.on && s.folder && !s.failed && s.offerEarlier && <div data-testid="auto-export-earlier" className="settings-row settings-row-inline">
         <div className="settings-row-copy"><p className="settings-label">{t('Save earlier meetings')}</p></div>
         <div className="settings-row-actions">
@@ -873,6 +895,30 @@ function Updates() {
       </div></LoadingContent>
     </>
   )
+}
+
+const RETENTION_DAYS = [7, 30, 90, 365]
+
+/** Delete audio after N days (notes and transcripts stay), with what is stored now */
+function AudioRetention({ prefs, onChange }: { prefs?: { audioRetentionDays?: number | null }; onChange: (days: number | null) => void }) {
+  const [usage, setUsage] = useState<{ audioBytes: number; dbBytes: number; meetingCount: number }>()
+  const [failed, setFailed] = useState(false)
+  useEffect(() => { void window.notetaker.settings.storageUsage().then(setUsage, () => {}) }, [prefs?.audioRetentionDays])
+  const mb = (n: number) => `${(n / 1048576).toFixed(n < 10485760 ? 1 : 0)} MB`
+  return <div data-testid="audio-retention" className="settings-group mt-3">
+    <div className="settings-row">
+      <div className="settings-row-copy">
+        <label htmlFor="audio-retention-select" className="settings-label">{t('Delete audio after')}</label>
+        <p className="settings-description">{t('Notes and transcripts are kept.')}{usage && ` ${t('Audio: {size}. Database: {db}.', { size: mb(usage.audioBytes), db: mb(usage.dbBytes) })}`}</p>
+        {failed && <p role="alert" className="text-danger text-xs">{t("Couldn't save your changes")}</p>}
+      </div>
+      <select id="audio-retention-select" data-testid="audio-retention-select" className="settings-select" disabled={!prefs} value={prefs?.audioRetentionDays ?? ''}
+        onChange={e => { const days = e.target.value ? Number(e.target.value) : null; setFailed(false); window.notetaker.settings.setAudioRetentionDays(days).then(() => onChange(days), () => setFailed(true)) }}>
+        <option value="">{t('Off')}</option>
+        {RETENTION_DAYS.map(d => <option key={d} value={d}>{t('{count} days', { count: d })}</option>)}
+      </select>
+    </div>
+  </div>
 }
 
 /** The recording preference uses the same switch row as the other meeting settings. */

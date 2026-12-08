@@ -64,3 +64,5 @@ export function stepUploadClock(at:number,minutes:number):number {
   date.setHours(Math.floor(total/60),total%60,0,0)
   return date.getHours()*60+date.getMinutes()===total?+date:at
 }
+/** Extensions the picker and the main process accept; the renderer's decoders decide which of them it can read. */
+export const AUDIO_UPLOAD_EXTENSIONS = ['mp3', 'm4a', 'wav', 'ogg', 'opus', 'flac', 'webm', 'aac', 'mp4', 'mov'] as const

@@ -283,11 +283,25 @@ export class Store {
         folder_id TEXT NOT NULL REFERENCES folders(id) ON DELETE CASCADE, meeting_id TEXT NOT NULL REFERENCES meetings(id) ON DELETE CASCADE,
         added_at INTEGER NOT NULL, PRIMARY KEY (folder_id, meeting_id));
       CREATE INDEX IF NOT EXISTS folder_meetings_meeting ON folder_meetings(meeting_id);
+
+      CREATE TABLE IF NOT EXISTS summary_templates (
+        id TEXT PRIMARY KEY, name TEXT NOT NULL, prompt TEXT NOT NULL, created_at INTEGER NOT NULL);
+
+      CREATE TABLE IF NOT EXISTS action_items (
+        id TEXT PRIMARY KEY, meeting_id TEXT NOT NULL REFERENCES meetings(id) ON DELETE CASCADE,
+        text TEXT NOT NULL, owner TEXT, due TEXT, done INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL);
+      CREATE INDEX IF NOT EXISTS action_items_meeting ON action_items(meeting_id);
+
+      CREATE TABLE IF NOT EXISTS meeting_bookmarks (
+        id TEXT PRIMARY KEY, meeting_id TEXT NOT NULL REFERENCES meetings(id) ON DELETE CASCADE,
+        at_ms INTEGER NOT NULL, label TEXT NOT NULL, created_at INTEGER NOT NULL);
+      CREATE INDEX IF NOT EXISTS meeting_bookmarks_meeting ON meeting_bookmarks(meeting_id, at_ms);
     `)
     const folderCols = (this.db.prepare('PRAGMA table_info(folders)').all() as Row[]).map((r) => r.name)
     if (!folderCols.includes('icon')) this.db.exec("ALTER TABLE folders ADD COLUMN icon TEXT NOT NULL DEFAULT 'folder'")
     if (!folderCols.includes('color')) this.db.exec("ALTER TABLE folders ADD COLUMN color TEXT NOT NULL DEFAULT 'default'")
     if (!folderCols.includes('position')) this.db.exec('ALTER TABLE folders ADD COLUMN position INTEGER')
+    if (!folderCols.includes('default_template_id')) this.db.exec('ALTER TABLE folders ADD COLUMN default_template_id TEXT')
     // notes tables made before "edited" existed (the developers' own copies) get it added
     const cols = (this.db.prepare('PRAGMA table_info(notes)').all() as Row[]).map((r) => String(r.name))
     if (!cols.includes('edited')) this.db.exec('ALTER TABLE notes ADD COLUMN edited INTEGER NOT NULL DEFAULT 0')

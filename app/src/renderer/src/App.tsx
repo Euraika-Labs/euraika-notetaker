@@ -16,6 +16,7 @@ import { Workspace } from './components/Workspace'
 import { command, onMac } from './keys'
 import { TrashToast } from './components/TrashToast'
 import { Trash } from './screens/Trash'
+import { Tasks } from './screens/Tasks'
 import { ChatPage } from './screens/ChatPage'
 import { BootScreen, MacLaunch } from './components/BootScreen'
 import { bootHoldMs } from '../../shared/onboarding'
@@ -240,6 +241,7 @@ export function App() {
     folderSuggestion={suggestedFolder ? { folder: suggestedFolder, dismiss: () => dismissFolderSuggestion(noteId) } : undefined} />
     : chatId !== undefined ? <ChatPage id={chatId} go={go} openSource={openSource} />
     : route === '/search' ? <MeetingSearch state={meetingSearch} change={setMeetingSearch} position={searchScroll} folders={folders} back={() => go(searchOrigin.current)} open={open} />
+    : route === '/tasks' ? <Tasks open={open} />
     : trash ? <Trash open={open} /> : folderScreen || <Home open={open} openSearch={openSearch} openFolder={(id) => go(`/folder/${id}`)} agendaJump={agendaJump} searching={!!searching} />
   const mac = window.notetaker.platform === 'darwin'
   const startupError = !setup && setupFailed

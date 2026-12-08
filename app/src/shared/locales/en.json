@@ -489,5 +489,25 @@
   "Show Euraika-Notetaker in the menu bar to turn this off.": "Show Euraika-Notetaker in the menu bar to turn this off.",
   "The Notch option uses your MacBook’s built-in screen.": "The Notch option uses your MacBook’s built-in screen.",
   "Mute": "Mute",
-  "Unmute": "Unmute"
+  "Unmute": "Unmute",
+  "Phone": "Phone",
+  "Save PDF…": "Save PDF…",
+  "Save transcript as SRT…": "Save transcript as SRT…",
+  "Save transcript as VTT…": "Save transcript as VTT…",
+  "Save recording…": "Save recording…",
+  "Email notes…": "Email notes…",
+  "No recording to export": "No recording to export",
+  "Nothing to share yet": "Nothing to share yet",
+  "Summary templates": "Summary templates",
+  "Add template": "Add template",
+  "Template": "Template",
+  "Rename all occurrences": "Rename all occurrences",
+  "Found {count} models.": {
+    "one": "Found {count} model.",
+    "other": "Found {count} models."
+  },
+  "{count} days": {
+    "one": "{count} day",
+    "other": "{count} days"
+  }
 }

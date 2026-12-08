@@ -7,7 +7,7 @@ import { narrows, wordsOf, type Item } from './retrieve'
 import { fuse } from './vectors'
 import { parseSearchQuery } from '../../shared/searchQuery'
 import { questionKind } from './kind'
-import { parseFilters } from './filters'
+import { parseFilters, RECAP_QUESTION, SPEAKER_VERB } from './filters'
 import { meetingWords, respell } from '../vocab'
 import type { AgentMeeting, AgentStep } from '../../shared/askAgent'
 
@@ -49,7 +49,7 @@ export function createAskTools(d: Deps, o: { now: number; scope?: string[]; loca
       const filters = parseFilters(question, { now: o.now, names: meetings.flatMap(names) })
       const dated = parseSearchQuery(question, { now: new Date(o.now), locale: o.locale, language: 'en', since: true })
       if (dated.date) { filters.from = dated.date.start; filters.to = dated.date.end; filters.rest = dated.text }
-      const period = filters.from !== undefined ? { from: filters.from, to: filters.to!, recap: /\b(?:what happened|summari[sz]e|recap|overview|catch me up|sum up)\b/i.test(question) && !/\b(?:about|regarding|on the topic)\b/i.test(filters.rest) } : undefined
+      const period = filters.from !== undefined ? { from: filters.from, to: filters.to!, recap: RECAP_QUESTION.test(question) && !/\b(?:about|regarding|on the topic)\b/i.test(filters.rest) } : undefined
       // Match a full title or a distinctive title word, never a substring inside a word.
       const titleWords = (title: string) => title.split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3 && !/^(meeting|call|review|weekly|customer|session)$/i.test(w))
       const titleQuestion = period ? filters.rest : question
@@ -91,8 +91,7 @@ export function createAskTools(d: Deps, o: { now: number; scope?: string[]; loca
         if (relevant.length) meetings = relevant
       }
       const searchIds = o.scope || titled.length || filters.from !== undefined || filters.people.length || followed ? meetings.map(m => m.id) : undefined
-      // shortcut: speaker phrases are English, expand alongside parseFilters when localized question parsing is added.
-      const needsTranscript = filters.people.length > 0 && /\b(say|said|says|tell|told)\b/i.test(question)
+      const needsTranscript = filters.people.length > 0 && SPEAKER_VERB.test(question)
       const total = meetings.length
       if (!period) meetings = meetings.slice(0, 12)
       const note = [filters.from !== undefined ? `The requested date range is ${new Date(filters.from).toLocaleDateString('en-US')} through ${new Date(filters.to!).toLocaleDateString('en-US')}, end exclusive.` : '', total > meetings.length ? 'Meeting list cut to the newest 12 meetings.' : ''].filter(Boolean).join(' ')

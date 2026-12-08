@@ -26,7 +26,7 @@ export function NoteMenu({ recordingActions, onResume, resumeDisabled, transcrip
   /** in the Trash already: Delete is for good */
   trashed?: boolean
   generation: ReturnType<typeof summaryAction>; hasSummary: boolean; edited: boolean
-  rewriteOpen: boolean; setRewriteOpen: (open: boolean) => void; onWriteAgain: (note: string) => void
+  rewriteOpen: boolean; setRewriteOpen: (open: boolean) => void; onWriteAgain: (note: string, templateId?: string) => void
 }) {
   const [open, setOpen] = useState<false | 'pointer' | 'keyboard'>(false)
   const presence = usePopoverPresence(rewriteOpen && generation ? 'rewrite' : open)
@@ -64,7 +64,7 @@ export function NoteMenu({ recordingActions, onResume, resumeDisabled, transcrip
           aria-describedby={edited ? 'note-rewrite-description' : undefined} {...presence.props} data-anchor="end"
           className="menu-entry summary-regenerate" onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close() } }}>
           <RegenerateForm active={rewriteOpen} hasSummary={hasSummary} edited={edited} disabled={!generation || !!generation.reason}
-            onClose={close} onSubmit={(note) => { if (!generation || generation.reason) return; close(); onWriteAgain(note) }} />
+            onClose={close} onSubmit={(note, templateId) => { if (!generation || generation.reason) return; close(); onWriteAgain(note, templateId) }} />
         </div>
       ) : presence.value && (
         <div key="menu" data-testid="note-menu" {...presence.props} role="menu" data-anchor="end" aria-label={t('More')} onKeyDown={onKey}

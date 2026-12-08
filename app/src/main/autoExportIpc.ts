@@ -15,12 +15,14 @@ export function hookAutoExport(d: { settingsFile: string; indexFile: string; sto
   const send = (channel: string, payload: unknown) => { const w = d.window(); if (w && !w.isDestroyed()) w.webContents.send(channel, payload) }
   const exporter = createAutoExporter({ store: d.store, indexFile: d.indexFile, credit: d.credit, busy: d.busy,
     audio: async (id) => (settings().autoExportAudio ? d.audio(id) : []),
+    layout: () => settings().autoExportLayout, richFrontmatter: () => !!settings().autoExportRichFrontmatter,
+    folders: (id) => d.store.foldersOf(id).map((f) => f.name),
     folder: () => { const s = settings(); return s.autoExport && s.autoExportFolder ? s.autoExportFolder : undefined },
     status: () => send('auto-export:state', state()) })
   const state = (): AutoExportState => {
     const s = settings()
     const on = !!s.autoExport && !!s.autoExportFolder
-    return { on, folder: s.autoExportFolder ?? null, failed: on && exporter.status().failed, offerEarlier: on && s.autoExportAsked !== s.autoExportFolder, audio: !!s.autoExportAudio }
+    return { on, folder: s.autoExportFolder ?? null, failed: on && exporter.status().failed, offerEarlier: on && s.autoExportAsked !== s.autoExportFolder, audio: !!s.autoExportAudio, ...(s.autoExportLayout ? { layout: s.autoExportLayout } : {}), ...(s.autoExportRichFrontmatter ? { richFrontmatter: true } : {}) }
   }
   const pick = async (): Promise<string | undefined> => {
     if (isFake()) return process.env.EURAIKA_NOTETAKER_AUTO_EXPORT_PATH
@@ -46,6 +48,15 @@ export function hookAutoExport(d: { settingsFile: string; indexFile: string; sto
   ipcMain.handle('auto-export:audio', (_e, on: unknown) => {
     const again = notNow === undefined || notNow !== settings().autoExportFolder
     updateSettings(d.settingsFile, on === true ? { autoExportAudio: true, ...(again ? { autoExportAsked: undefined } : {}) } : { autoExportAudio: undefined })
+    return state()
+  })
+  // applies to files written from now on; existing ones move when their meeting next changes
+  ipcMain.handle('auto-export:set-options', (_e, opts: unknown) => {
+    const o = (opts && typeof opts === 'object' ? opts : {}) as { layout?: unknown; richFrontmatter?: unknown }
+    updateSettings(d.settingsFile, {
+      ...(o.layout === 'flat' || o.layout === 'by-folder' || o.layout === 'by-month' ? { autoExportLayout: o.layout === 'flat' ? undefined : o.layout } : {}),
+      ...(typeof o.richFrontmatter === 'boolean' ? { autoExportRichFrontmatter: o.richFrontmatter || undefined } : {}),
+    })
     return state()
   })
   ipcMain.handle('auto-export:choose', async () => {

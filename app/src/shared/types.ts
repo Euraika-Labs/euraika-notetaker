@@ -10,6 +10,11 @@ import type { WidgetLayout, WidgetSurface } from './widgetMorph'
 import type { ContextChip, ContextTarget } from './askContext'
 import type { FolderAppearance } from './folderAppearance'
 import type { LiveWord } from './liveWords'
+import type { SummaryTemplate } from './templates'
+import type { WebhookConfig, WebhookInput, WebhookPatch } from './webhooks'
+import type { HotkeysConfig, MeetingBookmark } from './hotkeys'
+import type { LlmProviderConfig, LlmProviderInput, LlmTestResult, LocalModelCatalogEntry } from './llmProvider'
+import type { ActionItem, ActionItemFilter } from './tasks'
 import type { Meeting, MeetingCard as StoredMeetingCard, Person, Segment, SnippetPart, Folder } from '../main/store'
 import type { CalEvent, CalendarSource, CalendarStatus } from '../main/calendar'
 /** a connected calendar link, as the window sees it: never its address */
@@ -152,6 +157,8 @@ export type EuraikaNotetakerApi = {
     onSpeakers(cb: (meetingId: string) => void): () => void
     /** current unfinished words are replayed on subscribe, then updated live (text empty: the partial is over) */
     onPartial(cb: (p: TranscriptPartial) => void): () => void
+    /** renames a speaker across a meeting's transcript, or for one specific segment when segmentId is given */
+    renameSpeaker(meetingId: string, fromSpeaker: string | null, toSpeaker: string, segmentId?: number): Promise<boolean>
   }
   /** the person's own notes and the enhanced notes written after the meeting (Markdown) */
   notes: {
@@ -168,10 +175,49 @@ export type EuraikaNotetakerApi = {
     keptEdits(meetingId: string): void
     dismissPeopleChange(meetingId: string, membership: string): Promise<void>
     /** writes the enhanced notes again */
-    writeAgain(meetingId: string, note?: string): Promise<void>
+    writeAgain(meetingId: string, note?: string, templateId?: string): Promise<void>
     stop(meetingId: string): Promise<void>
     /** status, the draft as it is written, and the saved notes; returns the way to stop listening */
     onChange(cb: (v: NoteView) => void): () => void
+  }
+  /** built-in and custom summary templates, plus optional per-folder defaults */
+  templates: {
+    list(): Promise<SummaryTemplate[]>
+    create(input: { name: string; prompt: string }): Promise<SummaryTemplate>
+    update(id: string, patch: { name?: string; prompt?: string }): Promise<SummaryTemplate | null>
+    delete(id: string): Promise<boolean>
+    setFolderDefault(folderId: string, templateId: string | null): Promise<boolean>
+    getFolderDefault(folderId: string): Promise<string | null>
+  }
+  /** notes/Ask LLM provider configuration (local llama.cpp or OpenAI-compatible remote) */
+  llm: {
+    getConfig(): Promise<LlmProviderConfig>
+    setConfig(cfg: LlmProviderInput): Promise<LlmProviderConfig>
+    test(cfg?: LlmProviderInput): Promise<LlmTestResult>
+    listRemoteModels(cfg?: LlmProviderInput): Promise<{ ok: true; models: string[] } | { ok: false; error: string }>
+    listLocalCatalog(): Promise<LocalModelCatalogEntry[]>
+  }
+  /** outbound webhooks fired when meetings finish */
+  webhooks: {
+    list(): Promise<WebhookConfig[]>
+    add(input: WebhookInput): Promise<WebhookConfig | { error: string }>
+    update(id: string, patch: WebhookPatch): Promise<WebhookConfig | { error: string } | null>
+    remove(id: string): Promise<boolean>
+    test(id: string): Promise<{ ok: boolean; status?: number; error?: string }>
+  }
+  /** cross-meeting action items extracted from meeting notes */
+  tasks: {
+    list(filter?: ActionItemFilter): Promise<ActionItem[]>
+    toggle(id: string, done: boolean): Promise<ActionItem | null>
+    syncAll(): Promise<{ synced: number }>
+    onChange(cb: () => void): () => void
+  }
+  /** global keyboard shortcuts and timestamped meeting bookmarks */
+  hotkeys: {
+    get(): Promise<HotkeysConfig>
+    set(cfg: HotkeysConfig): Promise<{ ok: boolean; config: HotkeysConfig; failed?: string[] }>
+    bookmarks(meetingId: string): Promise<MeetingBookmark[]>
+    addBookmark(meetingId: string, label?: string): Promise<MeetingBookmark | null>
   }
   share: {
     /** opens the Mac share menu for the public Euraika-Notetaker website, anchored in renderer CSS pixels */
@@ -180,6 +226,14 @@ export type EuraikaNotetakerApi = {
     copy(meetingId: string, what: 'notes' | 'transcript', side: 'mine' | 'enhanced'): Promise<'copied' | 'nothing' | 'failed'>
     /** asks where to save a Markdown file, then writes it */
     save(meetingId: string, side: 'mine' | 'enhanced'): Promise<'saved' | 'cancelled' | 'failed'>
+    /** exports the meeting notes as a PDF file */
+    exportPdf(meetingId: string, side: 'mine' | 'enhanced'): Promise<'saved' | 'cancelled' | 'failed'>
+    /** exports the meeting transcript as SRT, WebVTT, or plain text */
+    exportTranscript(meetingId: string, format: 'srt' | 'vtt' | 'txt'): Promise<'saved' | 'cancelled' | 'failed'>
+    /** exports the meeting's audio recording */
+    exportAudio(meetingId: string): Promise<'saved' | 'cancelled' | 'missing' | 'failed'>
+    /** opens the default mail client with a pre-filled follow-up draft */
+    emailDraft(meetingId: string, side: 'mine' | 'enhanced'): Promise<'opened' | 'nothing' | 'failed'>
   }
   /** every meeting in one file and back (Settings): import adds the ones that are not here, never changes one that is */
   /** AI apps on this Mac reading meetings through MCP (Settings) */
@@ -218,6 +272,7 @@ export type EuraikaNotetakerApi = {
     choose(): Promise<AutoExportState>
     /** the recordings too, next to each Markdown file */
     audio(on: boolean): Promise<AutoExportState>
+    setOptions(opts: { layout?: 'flat' | 'by-folder' | 'by-month'; richFrontmatter?: boolean }): Promise<AutoExportState>
     open(): Promise<void>
     /** answers "Save earlier meetings": true saves them now */
     earlier(save: boolean): Promise<{ saved: number; failed: boolean }>
@@ -269,6 +324,7 @@ export type EuraikaNotetakerApi = {
   /** a meeting's recording, played at euraika-notetaker-audio://<meetingId>/<track> */
   audioUpload: {
     pick(): Promise<AudioUploadFile | null>
+    pickMultiple?(): Promise<AudioUploadFile[]>
     inspect(token: string): Promise<number>
     start(token: string, title: string, at: number): Promise<void>
     cancel(token: string): Promise<void>
@@ -378,7 +434,7 @@ export type EuraikaNotetakerApi = {
     /** myName: what the person is called in meetings (their Mac's full name, macName, when they never changed it) */
     setMeetingReminders(value: MeetingReminders): Promise<void>
     setDetectMeetingsAutomatically(on: boolean): Promise<void>
-    get(): Promise<{ meetingReminders: MeetingReminders; detectMeetingsAutomatically: boolean; theme: Theme; openAtLogin: boolean; showInMenuBar: boolean; showNextMeeting: boolean; recordingIndicator: RecordingIndicator; notchAvailable: boolean; appVisibility: AppVisibility; /** the language picked; '' follows the Mac */ language: string; /** the language in use */ locale: string; /** the Mac's language, among Euraika-Notetaker's */ systemLocale: string; myName: string; macName: string; /** a recording stops by itself when its call ends (off: ask first) */ stopWhenCallEnds: boolean; recordingReminder: boolean; liveTranscript: boolean; transcriptionTiming: TranscriptionTiming; summaryTiming: SummaryTiming; includeRecordingCredit: boolean; /** Settings → Beta: which of the things still being worked on are switched on */ beta: Record<import('./beta').BetaKey, boolean>; keepRecordings: boolean; /** personal jargon, spelled as typed */ jargon: string[]; /** the language people speak in meetings */ spoken: import('./spoken').Spoken; /** default summary language; '' follows the meeting */ summaryLanguage: string }>
+    get(): Promise<{ meetingReminders: MeetingReminders; detectMeetingsAutomatically: boolean; theme: Theme; openAtLogin: boolean; showInMenuBar: boolean; showNextMeeting: boolean; recordingIndicator: RecordingIndicator; notchAvailable: boolean; appVisibility: AppVisibility; /** the language picked; '' follows the Mac */ language: string; /** the language in use */ locale: string; /** the Mac's language, among Euraika-Notetaker's */ systemLocale: string; myName: string; macName: string; /** a recording stops by itself when its call ends (off: ask first) */ stopWhenCallEnds: boolean; recordingReminder: boolean; liveTranscript: boolean; transcriptionTiming: TranscriptionTiming; summaryTiming: SummaryTiming; includeRecordingCredit: boolean; /** Settings → Beta: which of the things still being worked on are switched on */ beta: Record<import('./beta').BetaKey, boolean>; keepRecordings: boolean; /** days to retain audio before auto-pruning; null keeps forever */ audioRetentionDays?: number | null; /** personal jargon, spelled as typed */ jargon: string[]; /** the language people speak in meetings */ spoken: import('./spoken').Spoken; /** default summary language; '' follows the meeting */ summaryLanguage: string }>
     /** blank goes back to the Mac's full name */
     setName(name: string): Promise<void>
     setTheme(v: Theme): Promise<void>
@@ -397,6 +453,8 @@ export type EuraikaNotetakerApi = {
     /** switches a beta feature on or off (shared/beta.ts) */
     setBeta(key: import('./beta').BetaKey, on: boolean): Promise<void>
     setKeepRecordings(on: boolean): Promise<void>
+    setAudioRetentionDays(days: number | null): Promise<void>
+    storageUsage(): Promise<{ audioBytes: number; dbBytes: number; meetingCount: number }>
     /** saves the whole list; gives back what was kept */
     setJargon(terms: string[]): Promise<string[]>
     /** the interface language ('' follows the Mac); gives back the one now in use */
@@ -513,7 +571,8 @@ export type SearchResult = {
 export type CalendarAccountInfo = { id: string; name: string; host: string; user: string; calendars: number }
 export type CalendarAccountError = 'bad-url' | 'unreachable' | 'auth' | 'not-dav' | 'no-calendars' | 'no-keychain' | 'denied' | 'cancelled'
 export type NowledgeState = { on: boolean; failed: boolean; space: string; offerEarlier: boolean; server: string; ownServer: boolean; hasKey: boolean }
-export type AutoExportState ={ on: boolean; folder: string | null; failed: boolean; offerEarlier: boolean; audio: boolean }
+export type AutoExportLayout = 'flat' | 'by-folder' | 'by-month'
+export type AutoExportState = { on: boolean; folder: string | null; failed: boolean; offerEarlier: boolean; audio: boolean; layout?: AutoExportLayout; richFrontmatter?: boolean }
 export type NoteStatus = 'idle' | 'waiting' | 'writing' | 'done' | 'failed' | 'empty' | 'stopped'
 export type NoteSide = 'mine' | 'enhanced'
 export type NoteSaveResult = { revision: number; status: 'saved' | 'failed'; retained?: boolean; reason?: 'too-long' }

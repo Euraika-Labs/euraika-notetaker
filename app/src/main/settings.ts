@@ -3,8 +3,10 @@ import { dirname, join } from 'node:path'
 import { betaOn } from '../shared/beta'
 import { isLocale } from '../shared/i18n'
 import { spokenOf, type Spoken } from '../shared/spoken'
-import { isRecordingIndicator, type RecordingIndicator, type TranscriptionTiming, type SummaryTiming } from '../shared/types'
+import { isRecordingIndicator, type RecordingIndicator, type TranscriptionTiming, type SummaryTiming, type AutoExportLayout } from '../shared/types'
 import type { MeetingReminders } from '../shared/preCall'
+import type { LlmProviderKind } from '../shared/llmProvider'
+import type { HotkeysConfig } from '../shared/hotkeys'
 
 /** theme: light or dark regardless of the system; follows the system when left out. language: the interface's, the computer's when left out */
 export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what the person is called in their meetings; their Mac's full name when left out */ myName?: string
@@ -96,6 +98,26 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   autoExportAsked?: string
   /** each meeting's recording goes to the folder too, next to its Markdown; off unless turned on */
   autoExportAudio?: boolean
+  /** folder layout for auto-exported Markdown files */
+  autoExportLayout?: AutoExportLayout
+  /** include rich YAML frontmatter (attendees, folders, tags, duration) in auto-exported Markdown */
+  autoExportRichFrontmatter?: boolean
+  /** automatically delete meeting audio older than this many days; null keeps forever */
+  audioRetentionDays?: number | null
+  /** notes/Ask LLM provider: local llama.cpp (default) or OpenAI-compatible HTTP endpoint */
+  llmProvider?: LlmProviderKind
+  /** OpenAI-compatible base URL (e.g. https://api.openai.com/v1 or http://localhost:11434/v1) */
+  llmBaseUrl?: string
+  /** OpenAI-compatible model identifier */
+  llmRemoteModel?: string
+  /** OpenAI-compatible API key, sealed with Electron safeStorage (base64). Never returned to the renderer. */
+  llmApiKey?: string
+  /** selected local model id from the catalog */
+  llmLocalModelId?: string
+  /** outbound webhooks fired when a meeting finishes; secret is sealed with safeStorage */
+  webhooks?: Array<{ id: string; url: string; enabled: boolean; secret?: string; lastStatus?: 'ok' | 'error'; lastError?: string; lastAt?: number }>
+  /** user-configured global keyboard shortcuts */
+  hotkeys?: HotkeysConfig
   /** each meeting goes to Nowledge Mem too (nowledge.ts); off unless turned on */
   nowledge?: boolean
   /** the Space for meetings in no folder; Default when left out */

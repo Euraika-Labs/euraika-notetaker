@@ -26,7 +26,7 @@ import { isAppRoute } from '../shared/routes'
 import { resumesNote } from '../shared/agendaNote'
 import { relaunchOptions, stripAppImageEnv } from './relaunch'
 import { capabilities, micListHelper, platformOf, supportedKinds } from '../shared/platform'
-import { app, BrowserWindow, dialog, ipcMain, nativeTheme, net, powerMonitor, powerSaveBlocker, protocol, safeStorage, screen, session, shell } from 'electron'
+import { app, BrowserWindow, dialog, globalShortcut, ipcMain, nativeTheme, net, powerMonitor, powerSaveBlocker, protocol, safeStorage, screen, session, shell } from 'electron'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import { basename, join } from 'node:path'
@@ -85,6 +85,14 @@ import { backendOrder, engineShim, SHIM, UtilityEngine } from './engine'
 import { createNotesModel } from './notes/model'
 import { FakeEngine } from './notes/fake'
 import { hookNotes } from './notes'
+import { hookTemplates, templatePromptFor } from './notes/templates'
+import { hookTranscriptSpeaker } from './transcriptSpeaker'
+import { hookLlmProvider, createConfiguredLlm } from './llm/ipc'
+import { createWebhookDispatcher } from './webhooks'
+import { hookWebhooks, recordWebhookResult } from './webhooksIpc'
+import { computeStorageUsage, purgeExpiredRecordings } from './retention'
+import { hookTasks, syncAllTasks, syncMeetingTasks } from './tasks'
+import { addBookmark, createHotkeyManager, hookHotkeys } from './hotkeys'
 import { hookVoices } from './voices'
 import { voiceModel } from './voices/model'
 import { hookPrecompute } from './voices/precompute'
@@ -943,7 +951,9 @@ app.whenReady().then(() => {
   // fake mode: the fixed Mac (a bigger one) unless a test asks for a 16 GB one
   const smallMac = isFake() ? process.env.EURAIKA_NOTETAKER_FAKE_SMALL_MAC === '1' : isSmallMac(os.totalmem())
   const memory = notesMemory(smallMac)
-  const model = createNotesModel({ engine, modelPath: () => setup.notesPath(), onLoaded: path => setup.notesModelLoaded(path), contextSize: memory.contextSize, ...(memory.releaseSpeech ? { beforeLoad: releaseIdleSpeech } : {}) })
+  const localModel = createNotesModel({ engine, modelPath: () => setup.notesPath(), onLoaded: path => setup.notesModelLoaded(path), contextSize: memory.contextSize, ...(memory.releaseSpeech ? { beforeLoad: releaseIdleSpeech } : {}) })
+  // Settings → Storage can point notes and Ask at an OpenAI-compatible server (Ollama, LM Studio) instead of the local model
+  const model = { ...localModel, llm: (signal?: AbortSignal) => createConfiguredLlm(loadSettings(settingsFile), (sealed) => { try { return openSecret(sealed) } catch { return undefined } }, (s) => localModel.llm(s), { signal, fetchImpl: (u, init) => net.fetch(u, init) }) }
   // first run: the notes model lands after recording already works; jobs wait in the queue for it
   // the embedding model (meaning search across meetings) runs in the same worker and is let go with the notes model
   const embedder = createEmbedder({ engine, modelPath: () => setup.installed()?.embed, id: bundledCatalog.embedding.id, dims: bundledCatalog.embedding.dims })
@@ -1039,7 +1049,8 @@ app.whenReady().then(() => {
     transcribed: async (id) => { await recordingFinished(id); await transcriptFinished(id) },
     send: (v) => win?.webContents.send('notes:changed', v),
     // the notes are written: the meeting goes into the library for chat across meetings
-    changed: () => { win?.webContents.send('meetings:changed'); void indexer.schedule() },
+    changed: (id) => { syncMeetingTasks(store, id); win?.webContents.send('meetings:changed'); void indexer.schedule() },
+    templatePrompt: (id, templateId) => templatePromptFor(store, id, templateId),
   })
   let finishing = false, discardUnsaved = false
   // transcribing a saved recording (an upload, a meeting transcribed after the call) counts too: quitting lost it (#241)
@@ -1227,7 +1238,6 @@ app.whenReady().then(() => {
   })
   // the mic picker under the note's bar: the mics, the chosen one, and switching while recording
   hookMics({ helper: micListHelper(process.platform) === 'system' || isFake() ? runHelper : audioHelper.run, settingsFile, send: (channel, payload) => win?.webContents.send(channel, payload) })
-  hookShare({ store, window: () => win, includeRecordingCredit: () => includesRecordingCredit(loadSettings(settingsFile)) })
   const foldersChanged = () => { win?.webContents.send('folders:changed'); folderSuggestions.refresh() }
   hookFolders({ store, changed: foldersChanged })
   // every meeting to one file and back; what an import adds shows up on home
@@ -1236,6 +1246,7 @@ app.whenReady().then(() => {
     await rejoined; await recordingSettled(id)
     return (['me', 'them'] as const).flatMap((track) => { const path = trackFile(meetingDir(id), track, audioKinds); return path ? [{ track, path }] : [] })
   }
+  hookShare({ store, window: () => win, includeRecordingCredit: () => includesRecordingCredit(loadSettings(settingsFile)), audio: recordingFiles })
   hookBackup({ getRecordingIndicator: () => visibilityOf(loadSettings(settingsFile), platform).recordingIndicator,
     setRecordingIndicator: preferences.setRecordingIndicator, db: store.db, meetingsDir: join(userDataDir(), 'meetings'), window: () => win, recording: () => !!activeMeeting() || !!resumingId,
     changed: () => { win?.webContents.send('meetings:changed'); win?.webContents.send('conversations:list', conversations.list()); void indexer.refresh(); folderSuggestions.refresh() },
@@ -1246,6 +1257,37 @@ app.whenReady().then(() => {
   // each meeting in the person's Nowledge Mem too, when they turn it on
   hookNowledge({ settingsFile, indexFile: join(userDataDir(), 'nowledge.json'), store, window: () => win,
     busy: (id) => ['waiting', 'writing'].includes(notes.view(id).status) })
+  const notesBusy = (id: string) => ['waiting', 'writing'].includes(notes.view(id).status)
+  hookTemplates({ store })
+  hookTranscriptSpeaker({ store, changed: (id) => { publishMeetingChange(id); void indexer.schedule() }, onSpeakers: (id) => { win?.webContents.send('transcript:speakers', id) } })
+  hookLlmProvider({ settingsFile, seal: (plain) => { try { return sealSecret(plain) } catch { return undefined } }, open: (sealed) => { try { return openSecret(sealed) } catch { return undefined } }, catalog: loadCatalog({ bundled: bundledCatalog, licenses }), modelsDir: modelsFolder(), sha256Override: isFake() ? 'fake' : undefined,
+    onConfigChanged: () => { void localModel.unload().catch((e) => console.error('letting the notes model go failed', e)) }, fetchImpl: (u, init) => net.fetch(u, init) })
+  const webhooks = createWebhookDispatcher({ store, indexFile: join(userDataDir(), 'webhooks-index.json'), listConfigs: () => loadSettings(settingsFile).webhooks ?? [], openSecret, busy: notesBusy, report: recordWebhookResult(settingsFile) })
+  webhooks.start()
+  setInterval(() => { webhooks.tick().catch((e) => console.error('webhooks: tick failed', e)) }, 2000).unref()
+  hookWebhooks({ settingsFile, seal: sealSecret, open: openSecret, dispatcher: webhooks })
+  // audio older than the chosen number of days goes; notes and transcripts stay
+  const meetingsDir = join(userDataDir(), 'meetings')
+  const purgeAudio = () => { try { purgeExpiredRecordings({ store, meetingsDir, retentionDays: loadSettings(settingsFile).audioRetentionDays, busy: (id) => notesBusy(id) || activeMeeting()?.id === id || resumingId === id }) } catch (e) { console.error('audio retention failed', e) } }
+  setTimeout(purgeAudio, 0).unref(); setInterval(purgeAudio, 24 * 60 * 60 * 1000).unref()
+  ipcMain.handle('settings:audio-retention-days', (_e, days: unknown) => {
+    const n = typeof days === 'number' && Number.isInteger(days) && days > 0 && days <= 3650 ? days : null
+    updateSettings(settingsFile, { audioRetentionDays: n }); if (n) purgeAudio()
+  })
+  ipcMain.handle('settings:storage-usage', () => computeStorageUsage({ meetingsDir, dbPath: join(userDataDir(), 'euraika-notetaker.db') }))
+  hookTasks({ store, broadcast: (ch, payload) => { if (win && !win.isDestroyed()) win.webContents.send(ch, payload) } })
+  try { syncAllTasks(store) } catch (e) { console.error('tasks: first sync failed', e) }
+  // shortcut: elapsed ignores pauses and resumed parts, so a bookmark can be a little late; mute state is tracked here, not read back from the helper
+  let muted = false
+  const hotkeys = createHotkeyManager({ globalShortcut, settingsFile, actions: {
+    toggleRecording: () => { const m = activeMeeting(); if (m) stopMeeting(m.id, 'menu'); else if (!resumingId) void recordingControls?.start({}) },
+    togglePause: () => { const m = activeMeeting(); if (m) recordingControls?.pause(m.id, !recordingPaused(m.id)) },
+    toggleMute: () => { const m = activeMeeting(); if (m && setMicMuted(m.id, !muted, 'note')) muted = !muted },
+    bookmark: () => { const m = activeMeeting(); if (m) addBookmark(store, m.id, Date.now() - m.startedAt) },
+  } })
+  onMeetingStart(() => { muted = false })
+  app.on('will-quit', () => hotkeys.dispose())
+  hookHotkeys({ manager: hotkeys, store, settingsFile, activeMeeting: () => activeMeeting()?.id, recordingElapsedMs: () => { const m = activeMeeting(); return m ? Date.now() - m.startedAt : 0 } })
   // AI apps change things only through the functions behind the app's own buttons
   const noteSaved = (id: string, r: ReturnType<typeof notes.replace>) => { if (r === 'saved') win?.webContents.send('meetings:changed'); return r }
   const meetingActions: McpApp = {
@@ -1309,13 +1351,13 @@ app.whenReady().then(() => {
   })
   ipcMain.handle('notes:stop', (_e, id: unknown) => { if (known(id)) return notes.stop(id) })
   // "Write again", from the note or an AI app; false when it can't start now
-  const writeAgain = (id: unknown, note: unknown): boolean => {
+  const writeAgain = (id: unknown, note: unknown, templateId?: unknown): boolean => {
     const instruction = rewriteNote(note)
     if (!known(id) || instruction === undefined || transcriptionBusy(store.meeting(id)?.transcriptionState)) return false
-    void notes.writeAgain(id, instruction, true)
+    void notes.writeAgain(id, instruction, true, typeof templateId === 'string' ? templateId : undefined)
     return true
   }
-  ipcMain.handle('notes:write-again', (_e, id: unknown, note: unknown) => { writeAgain(id, note) })
+  ipcMain.handle('notes:write-again', (_e, id: unknown, note: unknown, templateId?: unknown) => { writeAgain(id, note, templateId) })
   app.on('will-quit', () => engine.dispose())
   // an earlier quit or crash may have left parts unjoined: try again now
   const rejoined = rejoinInterrupted(join(userDataDir(), 'meetings'), async dir => {

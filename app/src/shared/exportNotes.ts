@@ -179,3 +179,42 @@ export function shareTarget(shown: 'mine' | 'enhanced', status: NoteStatus, hasE
   if ((status === 'failed' && !hasEnhanced) || status === 'empty') return { side: 'mine', writing: false, fellBack: true }
   return { side: 'enhanced', writing: false, fellBack: false }
 }
+
+// ---------- more formats ----------
+
+const shown = (segments: Segment[]) => segments.filter((s) => !s.hidden && s.text.trim()).sort((a, b) => a.startMs - b.startMs)
+const stamp = (ms: number, sep: ',' | '.') => {
+  const n = Math.max(0, Math.round(ms)), p = (v: number, w = 2) => String(v).padStart(w, '0')
+  return `${p(Math.floor(n / 3_600_000))}:${p(Math.floor(n / 60_000) % 60)}:${p(Math.floor(n / 1000) % 60)}${sep}${p(n % 1000, 3)}`
+}
+const oneLine = (s: string) => s.replace(/\s*\n\s*/g, ' ').trim()
+const cue = (s: Segment, sep: ',' | '.') => `${stamp(s.startMs, sep)} --> ${stamp(Math.max(s.endMs, s.startMs + 1), sep)}\n${whoSaid(s)}: ${oneLine(s.text)}`
+
+/** SubRip subtitles: one numbered cue per line said, with who said it */
+export const toSrt = (segments: Segment[]): string => shown(segments).map((s, i) => `${i + 1}\n${cue(s, ',')}`).join('\n\n') + '\n'
+/** WebVTT subtitles, the same cues with dots in the times */
+export const toVtt = (segments: Segment[]): string => `WEBVTT\n\n${shown(segments).map((s) => cue(s, '.')).join('\n\n')}\n`
+/** One line per thing said: "[0:12] You: …" */
+export const toPlainTranscript = (segments: Segment[]): string => shown(segments).map((s) => `[${clock(s.startMs)}] ${whoSaid(s)}: ${oneLine(s.text)}`).join('\n') + '\n'
+
+/** A whole page for the print-to-PDF window: title, date, people, notes, transcript. Escaped throughout, and nothing may load or run. */
+export function toPrintableHtml(meeting: Meeting, notesMd: string, segments: Segment[], credit = true): string {
+  const when = new Date(meeting.startedAt).toLocaleString(language(), { dateStyle: 'long', timeStyle: 'short' })
+  const people = meeting.attendees.map((a) => a.name.trim()).filter(Boolean)
+  const notes = docHtml(mdToDoc(notesMd.replace(/<\/?mine>/g, '')))
+  const lines = shown(segments).map((s) => `<p><strong>${esc(whoSaid(s))}</strong> <small>(${clock(s.startMs)})</small><br>${esc(s.text)}</p>`).join('')
+  const title = esc(meeting.title.replace(/\s+/g, ' ').trim() || t('Meeting'))
+  return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${title}</title>`
+    + `<style>body{font:13px/1.5 -apple-system,"Segoe UI",sans-serif;color:#111;margin:0}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:1.4em 0 .4em}h3{font-size:14px}small,.meta{color:#666}p{margin:.5em 0}</style></head>`
+    + `<body><h1>${title}</h1><div class="meta">${esc(when)}${people.length ? ` · ${esc(t('With: {names}', { names: people.join(', ') }))}` : ''}</div>`
+    + `${notes}${lines ? `<h2>${esc(t('Transcript'))}</h2>${lines}` : ''}`
+    + `${credit ? `<p class="meta"><small>${esc(recordedWith('Euraika-Notetaker'))} · ${esc(siteName)}</small></p>` : ''}</body></html>`
+}
+
+/** A new mail with the notes in it. Long notes are cut: mail apps refuse very long links. */
+export function mailtoUrl(meeting: Meeting, notesMd: string): string {
+  const MAX = 1500
+  let body = toPlainText(notesMd.replace(/<\/?mine>/g, ''))
+  if (body.length > MAX) body = `${Array.from(body).slice(0, MAX).join('').trimEnd()}…`
+  return `mailto:?subject=${encodeURIComponent(meeting.title.replace(/\s+/g, ' ').trim())}&body=${encodeURIComponent(body)}`
+}

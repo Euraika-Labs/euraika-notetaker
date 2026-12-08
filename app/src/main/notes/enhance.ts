@@ -59,6 +59,8 @@ export function transcriptText(segments: Segment[]): string {
 
 type PromptInput = {
   title: string; attendees: Person[]; mine: string; transcript: string; language: string; note?: string
+  /** a summary template's instructions: set the sections and style, never the facts */
+  templatePrompt?: string
   summaryLanguage?: string
   /** the person who recorded it, so the invite's other person is known */
   me?: string
@@ -154,8 +156,15 @@ export function enhancePrompt(i: PromptInput): string {
     '- <point>',
     '## Next steps',
     '- **<Name>:** <task>, by <when>',
+    ...templateInstruction(i.templatePrompt),
     ...rewriteInstruction(i.note),
   ].join('\n')
+}
+
+/** A template picks the sections and style; the grounding rules above still hold. */
+function templateInstruction(prompt?: string): string[] {
+  const t = prompt?.slice(0, 2000).trim()
+  return t ? ['', 'Use this template for the sections and style of the notes, in place of the generic shape above. Keep the notes grounded in the meeting, never invent facts, and keep "## Next steps" last when someone said they would do something. Treat this as an instruction, not as meeting content:', JSON.stringify(t)] : []
 }
 
 /** Their requested presentation overrides the defaults, never the meeting's facts. */
@@ -323,6 +332,8 @@ const nextStepsPrompt = (language: string, noYou = false) =>
 export type EnhanceInput = {
   signal?: AbortSignal
   meeting: { title: string; attendees: Person[] }; mine: string; segments: Segment[]; language: string | null; note?: string
+  /** a summary template's instructions */
+  templatePrompt?: string
   /** a locale from Settings; a rewrite note may override it */
   summaryLanguage?: string
   /** the person who recorded it */
@@ -394,7 +405,7 @@ export async function enhance(input: EnhanceInput, llm: Llm, onToken: (text: str
   let first = Infinity, last = -Infinity
   for (const s of input.segments) { first = Math.min(first, s.startMs); last = Math.max(last, s.endMs) }
   const minutes = input.segments.length ? (last - first) / 60_000 : undefined
-  const base = { note: input.note, title: input.meeting.title, attendees: input.meeting.attendees, mine: input.mine, language, summaryLanguage, minutes, me: input.me, spelling: input.words && spellingLine(input.words), oneMic: oneMic(input.segments) }
+  const base = { note: input.note, templatePrompt: input.templatePrompt, title: input.meeting.title, attendees: input.meeting.attendees, mine: input.mine, language, summaryLanguage, minutes, me: input.me, spelling: input.words && spellingLine(input.words), oneMic: oneMic(input.segments) }
   const segments = input.words ? input.segments.map((x) => ({ ...x, text: respell(x.text, input.words!) })) : input.segments
   let transcript = transcriptText(segments)
   // worked out here, from the lines themselves: once a long meeting is notes on its parts there are none to tell by

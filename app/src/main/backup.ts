@@ -52,7 +52,7 @@ export function meetingTables(db: DatabaseSync): Array<{ table: string; column: 
  */
 export function carriedTables(db: DatabaseSync): Array<{ table: string; column: string }> {
   const have = tables(db)
-  return [{ table: 'conversations', column: 'id' }, { table: 'conversation_turns', column: 'conversation_id' }, { table: 'folders', column: 'id' }].filter((t) => have.has(t.table))
+  return [{ table: 'conversations', column: 'id' }, { table: 'conversation_turns', column: 'conversation_id' }, { table: 'folders', column: 'id' }, { table: 'summary_templates', column: 'id' }].filter((t) => have.has(t.table))
 }
 
 /** ids in the backup's table that are not here (and are safe as folder names) */
@@ -96,15 +96,17 @@ export function mergeBackup(into: DatabaseSync, from: DatabaseSync): { added: st
   const { add, skipped } = newIds(into, from)
   const chats = newIds(into, from, 'conversations').add
   const folders = tables(from).has('folder_meetings') ? newIds(into, from, 'folders').add : []
-  if (!add.length && !chats.length && !folders.length && !tables(from).has('people') && !tables(from).has('own_emails')) return { added: [], skipped }
+  const templates = newIds(into, from, 'summary_templates').add
+  if (!add.length && !chats.length && !folders.length && !templates.length && !tables(from).has('people') && !tables(from).has('own_emails')) return { added: [], skipped }
   // a backup from when voices had letters (Speaker A, B): those lines come in as Them, as this database's own did
   const lettered = tables(from).has('speakers')
   const plan = plans(into, from, [{ table: 'meetings', column: 'id' }, ...meetingTables(into)])
   const carried = plans(into, from, carriedTables(into))
-  const chatTables = carried.filter((p) => p.table !== 'folders'), folderTable = carried.filter((p) => p.table === 'folders')
+  const chatTables = carried.filter((p) => p.table !== 'folders' && p.table !== 'summary_templates'), folderTable = carried.filter((p) => p.table === 'folders'), templateTable = carried.filter((p) => p.table === 'summary_templates')
   into.exec('BEGIN')
   try {
-    // folders first, so the new meetings' places in them have somewhere to go
+    // custom summary templates and folders first, so meetings and folder defaults have somewhere to point
+    for (const id of templates) for (const p of templateTable) for (const row of p.read.all(id) as Row[]) p.write.run(...p.cols.map((c) => row[c]))
     for (const id of folders) for (const p of folderTable) for (const row of p.read.all(id) as Row[]) p.write.run(...p.cols.map((c) => row[c]))
     for (const id of add) {
       for (const p of plan) {
