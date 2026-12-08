@@ -11,7 +11,7 @@ beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(NOW); vi.stubGlobal('win
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); setLanguage('en') })
 
 const idle: CompanionStatus = { paired: null, pairing: null, pairingClosed: null, error: null, connected: false, syncing: false }
-const WIFI = 'Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.'
+const WIFI = 'Your phone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.'
 
 /** renders with this status; `extra` are the next useState values after it (failed, busy, confirming) */
 async function render(status: CompanionStatus | null, ...extra: unknown[]) {
@@ -23,8 +23,8 @@ async function render(status: CompanionStatus | null, ...extra: unknown[]) {
 
 it('not paired: explains it and offers Pair a phone, with the Wi-Fi note', async () => {
   const html = await render(idle)
-  expect(html).toMatch(/<h2[^>]*>iPhone<\/h2>/)
-  expect(html).toContain('Already have Euraika-Notetaker on your iPhone?')
+  expect(html).toMatch(/<h2[^>]*>Phone<\/h2>/)
+  expect(html).toContain('Already have Euraika-Notetaker on your phone?')
   expect(html).not.toContain('href=')
   expect(html).toContain('data-testid="phone-pair"')
   expect(html).toContain('Pair a phone')
@@ -36,7 +36,7 @@ it('not paired: explains it and offers Pair a phone, with the Wi-Fi note', async
 it('pairing: the six digits large in two groups, what to do with them, a countdown and Cancel', async () => {
   const html = await render({ ...idle, pairing: { code: '482913', expiresAt: NOW + 102_000, attemptsLeft: 5 } })
   expect(html).toMatch(/data-testid="phone-code"[^>]*>.*482.*913/)
-  expect(html).toContain('Open Euraika-Notetaker on your iPhone and type this code')
+  expect(html).toContain('Open Euraika-Notetaker on your phone and type this code')
   expect(html).toContain('Code works for 1:42')
   expect(html).toContain('data-testid="phone-cancel"')
   expect(html).toContain(WIFI)
@@ -77,7 +77,7 @@ it('paired: the phone, Connected or when it was last seen, and Unpair with an in
   expect(away).not.toContain('phone-live-dot')
   expect(away).not.toContain(WIFI)
   const confirming = await render({ ...idle, paired: { name: 'Test iPhone', lastSeen: NOW } }, false, false, true)
-  expect(confirming).toContain('Unpair your iPhone? It keeps its copy until you pair again.')
+  expect(confirming).toContain('Unpair your phone? It keeps its copy until you pair again.')
   expect(confirming).toContain('data-testid="phone-unpair-confirm"')
   // a paired phone this computer can't listen for says so
   expect(await render({ ...idle, paired: { name: 'Test iPhone', lastSeen: NOW }, error: 'listen' })).toContain('data-testid="phone-notice"')
@@ -86,7 +86,7 @@ it('paired: the phone, Connected or when it was last seen, and Unpair with an in
 const MAC_NETWORK = 'Euraika-Notetaker needs Local Network access'
 const NETWORK_HELP = 'Allow Euraika-Notetaker in Local Network settings. If it isn’t listed, restart Euraika-Notetaker.'
 const NETWORK_BUTTON = 'Open Privacy & Security settings'
-const PC_NETWORK = "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks."
+const PC_NETWORK = "Your phone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks."
 
 it('an advert the network refused says how to let the iPhone see this computer, while pairing and once paired', async () => {
   vi.stubGlobal('window', { notetaker: { phone: true, platform: 'darwin' } })
@@ -134,7 +134,7 @@ it('shows nothing when the companion is not running', async () => {
 it('translates the Phone section in every interface language', () => {
   for (const { id } of LOCALES) {
     setLanguage(id)
-    for (const key of ['Already have Euraika-Notetaker on your iPhone?', 'Pair a phone', 'Open Euraika-Notetaker on your iPhone and type this code', WIFI, 'Unpair your iPhone? It keeps its copy until you pair again.', MAC_NETWORK, NETWORK_HELP, NETWORK_BUTTON, PC_NETWORK]) {
+    for (const key of ['Already have Euraika-Notetaker on your phone?', 'Pair a phone', 'Open Euraika-Notetaker on your phone and type this code', WIFI, 'Unpair your phone? It keeps its copy until you pair again.', MAC_NETWORK, NETWORK_HELP, NETWORK_BUTTON, PC_NETWORK]) {
       expect(t(key).trim()).not.toBe('')
       if (id !== 'en') expect(t(key)).not.toBe(key)
     }

@@ -1,11 +1,12 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, constants, openSync, readFileSync, readSync, renameSync, writeFileSync } from 'node:fs'
-import { copyFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, dirname, extname, join } from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import { toMarkdownFile } from '../shared/exportNotes'
 import { t } from '../shared/i18n'
 import type { Meeting, Notes, Segment, Store } from './store'
+import type { AutoExportLayout } from '../shared/types'
 
 /**
  * A copy of each meeting in a folder the person picked (Obsidian, Dropbox, Google Drive): one Markdown file per meeting,
@@ -61,7 +62,9 @@ export function keepFrontMatter(previous: string, generated: string): string {
   const old = frontMatter(previous)
   const fresh = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/.exec(generated)
   if (old === undefined || !fresh || !/^(?:euraika-notetaker|yogurt)-id:/m.test(old)) return generated
-  const kept = old.split(/\r?\n/).filter((line) => !/^(?:euraika-notetaker|yogurt)-id:/.test(line))
+  // keys the new text writes itself (the rich ones) replace the old lines, so they never double up
+  const own = new Set([...fresh[1].matchAll(/^([\w-]+):/gm)].map((k) => k[1]))
+  const kept = old.split(/\r?\n/).filter((line) => !/^(?:euraika-notetaker|yogurt)-id:/.test(line) && !own.has(/^([\w-]+):/.exec(line)?.[1] ?? ''))
   return ['---', fresh[1], ...kept, '---', fresh[2]].join('\n')
 }
 
@@ -86,10 +89,27 @@ export function recordingLine(audio: AudioCopies): string {
 }
 
 /** Export Markdown's file, with the meeting's id up front (Obsidian shows it as a property) and the person's own notes under the summary */
-export function exportMarkdown(m: Meeting, notes: Notes, segments: Segment[], credit: boolean, audio: AudioCopies = {}): string {
+export function exportMarkdown(m: Meeting, notes: Notes, segments: Segment[], credit: boolean, audio: AudioCopies = {}, rich?: { folders: string[] }): string {
   const summary = notes.enhanced != null
   const body = toMarkdownFile(m, summary ? notes.enhanced! : notes.mine, segments, credit, summary ? notes.mine : '', recordingLine(audio))
-  return `---\neuraika-notetaker-id: ${m.id}\n---\n\n${body}`
+  const d = new Date(m.startedAt)
+  // JSON strings are valid double-quoted YAML, so no title can break the front matter
+  const props = rich ? [
+    `title: ${JSON.stringify(m.title.replace(/\s+/g, ' ').trim())}`,
+    `date: ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+    `attendees: ${JSON.stringify(m.attendees.map((a) => a.name.trim()).filter(Boolean))}`,
+    `folders: ${JSON.stringify(rich.folders)}`,
+    ...(m.app ? [`app: ${JSON.stringify(m.app)}`] : []),
+  ].map((l) => `${l}\n`).join('') : ''
+  return `---\neuraika-notetaker-id: ${m.id}\n${props}---\n\n${body}`
+}
+
+/** the subfolder of the chosen folder a meeting goes in: '' for none */
+export function subfolderFor(layout: AutoExportLayout | undefined, m: Pick<Meeting, 'startedAt'>, folders: string[]): string {
+  if (layout === 'by-month') { const d = new Date(m.startedAt); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}` }
+  if (layout !== 'by-folder' || !folders.length) return ''
+  const clean = folders[0].normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
+  return Array.from(clean).slice(0, TITLE_CHARS).join('').replace(/[. ]+$/, '').replace(/^\.+/, '').trim()
 }
 
 /** Write once a meeting has been quiet for quietMs, but at least every maxMs while it keeps changing */
@@ -108,19 +128,23 @@ export class Debounce {
   }
 }
 
-type Entry = { name: string; stem: string; hash: string; audio?: AudioCopies }
+type Entry = { name: string; stem: string; hash: string; audio?: AudioCopies; /** the subfolder it is in; none: the folder itself */ dir?: string }
 type Index = { folder?: string; cursor: number; files: Record<string, Entry> }
 export type AutoExportStatus = { failed: boolean }
 
 const ENTITIES = new Set(['meeting', 'notes', 'segments'])
 
 export function createAutoExporter(d: {
-  store: Pick<Store, 'meeting' | 'notes' | 'segments'> & { db: DatabaseSync }
+  store: Pick<Store, 'meeting' | 'notes' | 'segments' | 'foldersOf'> &{ db: DatabaseSync }
   /** in app data, never in the folder */
   indexFile: string
   /** the chosen folder while turned on */
   folder: () => string | undefined
   credit: () => boolean
+  layout?: () => AutoExportLayout | undefined
+  richFrontmatter?: () => boolean
+  /** the names of the folders a meeting is in */
+  folders?: (id: string) => string[]
   /** its notes are being written: wait for them */
   busy: (id: string) => boolean
   /** the meeting's finished recordings; none while recordings are not asked for */
@@ -215,14 +239,19 @@ export function createAutoExporter(d: {
   }
 
   /** false: not ready yet (or gone); throws when the folder can't be written */
-  async function write(folder: string, id: string): Promise<boolean> {
+  async function write(home: string, id: string): Promise<boolean> {
     const m = d.store.meeting(id)
     if (!m || m.trashedAt != null || m.state === 'prepared') return false
     if (m.state === 'recording' || d.busy(id)) { waiting.add(id); return false }
     waiting.delete(id)
-    if (!(await stat(folder)).isDirectory()) throw new Error('not a folder')
+    if (!(await stat(home)).isDirectory()) throw new Error('not a folder')
     const stem = exportStem(m.title, m.startedAt)
+    const names = d.folders?.(id) ?? []
+    const sub = subfolderFor(d.layout?.(), m, names)
+    const folder = sub ? join(home, sub) : home
+    if (sub) await mkdir(folder, { recursive: true })
     const was = index.files[id]
+    const wasFolder = was?.dir ? join(home, was.dir) : home
     // the same title keeps its name (and its " (2)"), unless someone else's file has taken that name since
     const held = was && owner(folder, was.name)
     let name = was?.stem === stem && (held === undefined || held === id) ? was.name : undefined
@@ -234,16 +263,16 @@ export function createAutoExporter(d: {
     const file = join(folder, name)
     const audio = await copyAudio(folder, id, name, was?.audio)
     // the file of ours that is about to be replaced, so the properties the person added to it survive
-    const before = was && owner(folder, was.name) === id ? readFileSync(join(folder, was.name), 'utf8') : ''
-    const text = exportMarkdown(m, d.store.notes(id), d.store.segments(id), d.credit(), audio)
+    const before = was && owner(wasFolder, was.name) === id ? readFileSync(join(wasFolder, was.name), 'utf8') : ''
+    const text = exportMarkdown(m, d.store.notes(id), d.store.segments(id), d.credit(), audio, d.richFrontmatter?.() ? { folders: names } : undefined)
     const hash = createHash('sha256').update(text).digest('hex')
     // the person's own properties are left out of the hash, so editing them never writes the file again
-    if (was?.name === name && was.hash === hash && owner(folder, name) === id) return true
+    if (was?.name === name && (was.dir ?? '') === sub && was.hash === hash && owner(folder, name) === id) return true
     // a new title: move the old file, so links and sync history follow it
-    if (was && was.name !== name && owner(folder, was.name) === id) await rename(join(folder, was.name), file).catch(() => {})
+    if (was && (was.name !== name || (was.dir ?? '') !== sub) && owner(wasFolder, was.name) === id) await rename(join(wasFolder, was.name), file).catch(() => {})
     const kept = before ? keepFrontMatter(before, text) : text
     await whole(file, (tmp) => writeFile(tmp, kept, 'utf8'))
-    index.files[id] = { name, stem, hash, audio }
+    index.files[id] = { name, stem, hash, audio, ...(sub ? { dir: sub } : {}) }
     save()
     return true
   }

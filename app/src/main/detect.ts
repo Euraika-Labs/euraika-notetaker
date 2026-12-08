@@ -23,6 +23,14 @@ const MAC_APPS: CallApp[] = [
   { id: 'com.hnc.Discord', name: 'Discord' },
   { id: 'net.whatsapp.WhatsApp', name: 'WhatsApp' },
   { id: 'WhatsApp', name: 'WhatsApp' }, // legacy desktop app
+  { id: 'ru.keepcoder.Telegram', name: 'Telegram' },
+  { id: 'org.telegram.desktop', name: 'Telegram' },
+  { id: 'org.whispersystems.signal-desktop', name: 'Signal' },
+  { id: 'org.jitsi.jitsi-meet', name: 'Jitsi' },
+  { id: 'com.ringcentral.glip', name: 'RingCentral' },
+  { id: 'com.ringcentral.RingCentral', name: 'RingCentral' },
+  { id: 'com.loom.desktop', name: 'Loom' },
+  { id: 'co.teamport.around', name: 'Around' },
   { id: 'com.google.Chrome', name: 'Chrome', browser: true },
   { id: 'company.thebrowser.Browser', name: 'Arc', browser: true },
   { id: 'com.ardia.browser', name: 'Ardia', browser: true },
@@ -52,12 +60,16 @@ const APPS_BY_OS: Record<string, CallApp[]> = {
     ...named('Zoom', ['zoom.exe']), ...named('Teams', ['ms-teams.exe', 'teams.exe']),
     ...named('Webex', ['webex.exe', 'ciscocollabhost.exe', 'atmgr.exe', 'webexmta.exe']), ...named('Slack', ['slack.exe']),
     ...named('Discord', ['discord.exe']), ...named('WhatsApp', ['whatsapp.exe', 'whatsapp.root.exe']),
+    ...named('Telegram', ['telegram.exe']), ...named('Signal', ['signal.exe']), ...named('Jitsi', ['jitsi meet.exe']),
+    ...named('RingCentral', ['ringcentral.exe']), ...named('Loom', ['loom.exe']), ...named('Around', ['around.exe']),
     ...named('Chrome', ['chrome.exe'], true), ...named('Edge', ['msedge.exe'], true), ...named('Firefox', ['firefox.exe'], true),
     ...named('Brave', ['brave.exe'], true), ...named('Arc', ['arc.exe'], true), ...named('Opera', ['opera.exe'], true), ...named('Vivaldi', ['vivaldi.exe'], true),
   ],
   linux: [
     ...named('Zoom', ['zoom', 'us.zoom.Zoom']), ...named('Teams', ['teams-for-linux', 'com.github.IsmaelMartinez.teams_for_linux']),
     ...named('Slack', ['slack', 'com.slack.Slack']), ...named('Discord', ['Discord', 'discord', 'com.discordapp.Discord']), ...named('Webex', ['CiscoCollabHost', 'webex']),
+    ...named('Telegram', ['telegram-desktop', 'org.telegram.desktop']), ...named('Signal', ['signal-desktop', 'org.signal.Signal']), ...named('Jitsi', ['jitsi-meet', 'org.jitsi.jitsi-meet']),
+    ...named('RingCentral', ['ringcentral']), ...named('Loom', ['loom']), ...named('Around', ['around']),
     ...named('Chrome', ['chrome', 'google-chrome', 'com.google.Chrome'], true), ...named('Chromium', ['chromium', 'chromium-browser', 'org.chromium.Chromium'], true),
     ...named('Firefox', ['firefox', 'firefox-bin', 'org.mozilla.firefox'], true), ...named('Brave', ['brave', 'com.brave.Browser'], true),
     ...named('Edge', ['msedge', 'com.microsoft.Edge'], true), ...named('Vivaldi', ['vivaldi-bin'], true), ...named('Opera', ['opera'], true),
@@ -105,7 +117,7 @@ export const tabTitleApp = (bundleId: string): string | null => {
   return a?.browser ? a.id : null
 }
 
-const WEB_CALL = /\b(meet|teams|zoom)\b/i
+const WEB_CALL = /\b(meet|teams|zoom|jitsi|whereby|gather|huddle|around|tuple)\b/i
 
 /** the event this moment belongs to: starts within 10 minutes either way, not over; one with a call link first */
 export function matchEvent(events: CalEvent[], now: number): CalEvent | null {

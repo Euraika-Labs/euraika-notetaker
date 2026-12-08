@@ -63,6 +63,23 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
     } catch { failed(t("Couldn't save the file")) }
     finally { exporting.current = false }
   }
+  /** the other exports: the notes are saved first, and only a failure or a missing recording is said */
+  const exportAs = async (what: 'pdf' | 'srt' | 'vtt' | 'txt' | 'audio' | 'email') => {
+    if (exporting.current) return
+    setSaid(undefined)
+    if ((what === 'pdf' || what === 'email') && writing) { say(t('Still generating your summary')); return }
+    exporting.current = true
+    try {
+      if ((what === 'pdf' || what === 'email') && !await beforeUse()) { say(t("Couldn't save your latest changes. Try again before exporting."), 'error'); return }
+      const n = window.notetaker.share
+      const r = what === 'pdf' ? await n.exportPdf(id, side) : what === 'audio' ? await n.exportAudio(id) : what === 'email' ? await n.emailDraft(id, side) : await n.exportTranscript(id, what)
+      if (r === 'saved') say(t('Saved'), 'saved')
+      else if (r === 'missing') say(t('No recording to export'))
+      else if (r === 'nothing') say(t('Nothing to share yet'))
+      else if (r === 'failed') say(t("Couldn't save the file"), 'error')
+    } catch { say(t("Couldn't save the file"), 'error') }
+    finally { exporting.current = false }
+  }
   const run = (fn: () => void) => { setOpen(false); button.current?.focus(); fn() }
 
   useEffect(() => {
@@ -95,6 +112,11 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
 
   const row = 'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-start text-sm hover:bg-[var(--line)] focus-visible:bg-[var(--line)] focus-visible:outline-none'
   const copied = said?.kind === 'copied'
+  const exportItem = (n: number, testid: string, what: Parameters<typeof exportAs>[0], label: string) => (
+    <button ref={(el) => { items.current[n] = el }} role="menuitem" data-testid={testid} onClick={() => run(() => void exportAs(what))} className={row}>
+      <FileDown size={15} aria-hidden="true" className="text-muted" />{label}
+    </button>
+  )
   return (
     <div ref={root} className="relative flex items-center gap-1.5">
       {/* Feedback does not resize the titlebar controls or compete with the centered wordmark. */}
@@ -129,6 +151,11 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
           <button ref={(el) => { items.current[3] = el }} role="menuitem" data-testid="share-export" onClick={() => run(() => void save())} className={row}>
             <FileDown size={15} aria-hidden="true" className="text-muted" />{t('Save Markdown…')}
           </button>
+          {exportItem(4, 'share-export-pdf', 'pdf', t('Save PDF…'))}
+          {exportItem(5, 'share-export-srt', 'srt', t('Save transcript as SRT…'))}
+          {exportItem(6, 'share-export-vtt', 'vtt', t('Save transcript as VTT…'))}
+          {exportItem(7, 'share-export-audio', 'audio', t('Save recording…'))}
+          {exportItem(8, 'share-email-draft', 'email', t('Email notes…'))}
         </div>
       )}
     </div>

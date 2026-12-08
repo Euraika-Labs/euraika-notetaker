@@ -3,13 +3,15 @@ import { rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { t } from '../shared/i18n'
 import { createAudioUploads } from './audioUpload'
+import { AUDIO_UPLOAD_EXTENSIONS, type AudioUploadFile } from '../shared/audioUpload'
 export function hookAudioUploads(d:Omit<Parameters<typeof createAudioUploads>[0],'send'>&{window:()=>BrowserWindow|null|undefined; exiting:()=>boolean}) {
   const uploads=createAudioUploads({...d,send:(owner,token,status)=>{const win=d.window();if(win?.webContents.id===owner)win.webContents.send('audio-upload:status',token,status)}})
   d.store.interruptAudioPreparations()
   const cleaned=rm(join(d.root,'.uploads'),{recursive:true,force:true})
   const watched=new Map<number,number>()
   const owner=(e:IpcMainInvokeEvent)=>{if(e.sender!==d.window()?.webContents)throw new Error('Audio uploads belong to the main window');return e.sender.id}
-  ipcMain.handle('audio-upload:pick',async e=>{
+  /** the window's file panel; undefined when cancelled or the window went away while it was open */
+  const choose=async(e:IpcMainInvokeEvent,multiple:boolean)=>{
     const id=owner(e);await cleaned
     if(!watched.has(id)){
       watched.set(id,0)
@@ -18,8 +20,19 @@ export function hookAudioUploads(d:Omit<Parameters<typeof createAudioUploads>[0]
       e.sender.on('did-start-navigation',(_event,_url,inPlace,mainFrame)=>{if(mainFrame&&!inPlace)cancel()})
     }
     const generation=watched.get(id)
-    const result=await dialog.showOpenDialog(d.window()!,{properties:['openFile'],filters:[{name:t('Audio'),extensions:['mp3','m4a','wav']}]})
-    return watched.get(id)!==generation||result.canceled||!result.filePaths[0]?null:uploads.select(id,result.filePaths[0])
+    const result=await dialog.showOpenDialog(d.window()!,{properties:multiple?['openFile','multiSelections']:['openFile'],filters:[{name:t('Audio'),extensions:[...AUDIO_UPLOAD_EXTENSIONS]}]})
+    return watched.get(id)!==generation||result.canceled?undefined:{id,paths:result.filePaths}
+  }
+  ipcMain.handle('audio-upload:pick',async e=>{
+    const r=await choose(e,false)
+    return r&&r.paths[0]?uploads.select(r.id,r.paths[0]):null
+  })
+  ipcMain.handle('audio-upload:pick-multiple',async e=>{
+    const r=await choose(e,true)
+    const files:AudioUploadFile[]=[]
+    // a file that cannot be used is skipped; the rest still go
+    for(const path of r?.paths.slice(0,50)??[])try{files.push(await uploads.select(r!.id,path))}catch(error){console.warn('Audio upload skipped a file',error)}
+    return files
   })
   ipcMain.handle('audio-upload:info',(e,token)=>uploads.info(owner(e),token))
   ipcMain.handle('audio-upload:start',(e,token,title,at)=>uploads.start(owner(e),token,title,at))

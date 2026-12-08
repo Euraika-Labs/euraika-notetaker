@@ -18,7 +18,7 @@ function lastSeen(at: number, now: number) {
   return t('Last seen {when}', { when })
 }
 
-/** Settings → iPhone */
+/** Settings → Phone */
 export function PhoneSettings() {
   return globalThis.window?.notetaker?.phone ? createElement(PhoneSection) : null
 }
@@ -72,7 +72,7 @@ function PhoneSection() {
           <p className="phone-network-title">{t('Euraika-Notetaker needs Local Network access')}</p>
           <p className="phone-network-body">{t('Allow Euraika-Notetaker in Local Network settings. If it isn’t listed, restart Euraika-Notetaker.')}</p>
           <button type="button" data-settings-item data-testid="phone-network-settings" className="workspace-button" onClick={() => void window.notetaker.companion.openNetworkSettings().catch(() => {})}>{t('Open Privacy & Security settings')}</button>
-        </> : <p>{t("Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.")}</p>}
+        </> : <p>{t("Your phone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.")}</p>}
       </div>
     </div>
   const notice = status?.error === 'keychain' ? t("Euraika-Notetaker couldn't reach this computer's secure storage, so it can't pair right now.")
@@ -83,11 +83,11 @@ function PhoneSection() {
   const pairButton = <button type="button" data-settings-item data-testid="phone-pair" disabled={busy || !status} onClick={() => void start()} className="workspace-button settings-action">{t('Pair a phone')}</button>
 
   return <section data-testid="phone-settings" aria-labelledby="phone-settings-heading">
-    <h2 id="phone-settings-heading" data-settings-keywords={t('Pair a phone')} className="settings-section-heading">iPhone</h2>
+    <h2 id="phone-settings-heading" data-settings-keywords={t('Pair a phone')} className="settings-section-heading">{t('Phone')}</h2>
     <div className="settings-group">
       {pairing ? <div data-testid="phone-pairing" className="settings-row">
         <div className="settings-row-copy">
-          <p className="settings-label">{t('Open Euraika-Notetaker on your iPhone and type this code')}</p>
+          <p className="settings-label">{t('Open Euraika-Notetaker on your phone and type this code')}</p>
           <p data-testid="phone-code" dir="ltr" aria-label={pairing.code.split('').join(' ')} className="my-2 flex gap-3 font-mono text-[28px] leading-[36px] font-semibold tracking-[0.12em] tabular-nums">
             <span>{pairing.code.slice(0, 3)}</span><span>{pairing.code.slice(3)}</span>
           </p>
@@ -100,12 +100,12 @@ function PhoneSection() {
         <div className="settings-row-copy" aria-live="polite">
           <p className="settings-label truncate">{paired.name}</p>
           {confirming
-            ? <p className="settings-description">{t('Unpair your iPhone? It keeps its copy until you pair again.')}</p>
+            ? <p className="settings-description">{t('Unpair your phone? It keeps its copy until you pair again.')}</p>
             : <p className="settings-description flex items-center gap-1.5">
               {status.connected && <span data-testid="phone-live-dot" aria-hidden="true" className="phone-live-dot inline-block size-2 shrink-0 rounded-full" style={{ backgroundColor: 'var(--status-live)' }} />}
               {status.connected ? t('Connected') : paired.lastSeen == null ? t('Not connected yet') : lastSeen(paired.lastSeen, now)}
             </p>}
-          {status.error === 'listen' && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{t("Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.")}</p>}
+          {status.error === 'listen' && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{t("Your phone can't reach this computer right now. Try restarting Euraika-Notetaker.")}</p>}
         </div>
         {confirming ? <div className="flex shrink-0 gap-2">
           <button type="button" data-testid="phone-unpair-cancel" disabled={busy} onClick={() => setConfirming(false)} className="workspace-button">{t('Cancel')}</button>
@@ -116,13 +116,13 @@ function PhoneSection() {
       : <div data-testid="phone-unpaired" className="settings-row">
         <Smartphone size={16} aria-hidden="true" className="shrink-0 text-muted" />
         <div className="settings-row-copy">
-          <p className="settings-label">{t('Already have Euraika-Notetaker on your iPhone?')}</p>
+          <p className="settings-label">{t('Already have Euraika-Notetaker on your phone?')}</p>
           {notice && <p role="alert" data-testid="phone-notice" className="settings-description text-danger">{notice}</p>}
         </div>
         {status?.error !== 'keychain' && pairButton}
       </div>}
       {network}
-      {(!paired || pairing) && <p data-testid="phone-wifi-note" className="settings-row settings-description">{t('Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.')}</p>}
+      {(!paired || pairing) && <p data-testid="phone-wifi-note" className="settings-row settings-description">{t('Your phone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.')}</p>}
     </div>
   </section>
 }
