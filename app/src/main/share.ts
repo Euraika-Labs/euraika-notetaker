@@ -91,7 +91,9 @@ export function hookShare(d: { store: Pick<Store, 'meeting' | 'notes' | 'segment
         const base = `${stem(m.title, m.startedAt)} - ${track}`
         // never over a file that is already there
         for (let i = 1; ; i++) {
-          try { await copyFile(path, join(dir, `${base}${i > 1 ? ` (${i})` : ''}${extname(path)}`), constants.COPYFILE_EXCL); break }
+          const name = `${base}${i > 1 ? ` (${i})` : ''}${extname(path)}`
+          if (name.includes('/') || name.includes('\\')) throw new Error('bad export name')
+          try { await copyFile(path, join(dir, name), constants.COPYFILE_EXCL); break }
           catch (e) { if ((e as NodeJS.ErrnoException).code !== 'EEXIST' || i > 99) throw e }
         }
       }

@@ -104,12 +104,16 @@ export function exportMarkdown(m: Meeting, notes: Notes, segments: Segment[], cr
   return `---\neuraika-notetaker-id: ${m.id}\n${props}---\n\n${body}`
 }
 
+const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i
+
 /** the subfolder of the chosen folder a meeting goes in: '' for none */
 export function subfolderFor(layout: AutoExportLayout | undefined, m: Pick<Meeting, 'startedAt'>, folders: string[]): string {
   if (layout === 'by-month') { const d = new Date(m.startedAt); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}` }
   if (layout !== 'by-folder' || !folders.length) return ''
   const clean = folders[0].normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
-  return Array.from(clean).slice(0, TITLE_CHARS).join('').replace(/[. ]+$/, '').replace(/^\.+/, '').trim()
+  const sub = Array.from(clean).slice(0, TITLE_CHARS).join('').replace(/[. ]+$/, '').replace(/^\.+/, '').trim()
+  if (!sub || sub === '.' || sub === '..' || WINDOWS_RESERVED.test(sub)) return ''
+  return sub
 }
 
 /** Write once a meeting has been quiet for quietMs, but at least every maxMs while it keeps changing */
@@ -248,10 +252,12 @@ export function createAutoExporter(d: {
     const stem = exportStem(m.title, m.startedAt)
     const names = d.folders?.(id) ?? []
     const sub = subfolderFor(d.layout?.(), m, names)
+    if (sub && basename(sub) !== sub) throw new Error('bad subfolder')
     const folder = sub ? join(home, sub) : home
     if (sub) await mkdir(folder, { recursive: true })
     const was = index.files[id]
-    const wasFolder = was?.dir ? join(home, was.dir) : home
+    const wasDir = was?.dir && basename(was.dir) === was.dir && was.dir !== '.' && was.dir !== '..' ? was.dir : undefined
+    const wasFolder = wasDir ? join(home, wasDir) : home
     // the same title keeps its name (and its " (2)"), unless someone else's file has taken that name since
     const held = was && owner(folder, was.name)
     let name = was?.stem === stem && (held === undefined || held === id) ? was.name : undefined

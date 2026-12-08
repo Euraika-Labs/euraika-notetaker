@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, rmSync, statSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
+import { isId } from './ipcArgs'
 import type { Store } from './store'
 
 const DAY = 86_400_000
@@ -32,10 +33,10 @@ export function purgeExpiredRecordings(d: {
   const out = { deletedMeetings: 0, freedBytes: 0 }
   if (!d.retentionDays || d.retentionDays <= 0) return out
   const cutoff = (d.now ?? Date.now)() - d.retentionDays * DAY
-  const rows = d.store.db.prepare("SELECT id FROM meetings WHERE state IN ('stopped', 'done') AND transcription_pending = 0 AND ended_at IS NOT NULL AND ended_at < ?").all(cutoff)
+  const rows = d.store.db.prepare("SELECT id FROM meetings WHERE state IN ('stopped', 'done') AND transcription_pending = 0 AND transcription_deferred = 0 AND transcription_state IS NULL AND ended_at IS NOT NULL AND ended_at < ?").all(cutoff)
   for (const r of rows) {
     const id = String(r.id)
-    if (d.busy?.(id)) continue
+    if (!isId(id) || d.busy?.(id)) continue
     const notes = d.store.notes(id)
     if (!d.store.segments(id).some((s) => s.text.trim()) && !notes.enhanced?.trim() && !notes.mine.trim()) continue
     const dir = join(d.meetingsDir, id)

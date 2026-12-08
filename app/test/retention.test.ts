@@ -36,13 +36,17 @@ describe('retention', () => {
     expect(store.segments(old)).toHaveLength(1)
   })
 
-  it('keeps active recordings, untranscribed meetings, unjoined parts, and everything when off', () => {
+  it('keeps active recordings, untranscribed or deferred meetings, unjoined parts, and everything when off', () => {
     const active = meeting({ ageDays: 60, state: 'recording' })
     const empty = meeting({ ageDays: 60, text: false })
     const parts = meeting({ ageDays: 60 })
     writeFileSync(join(dir, parts, 'me.1.m4a'), 'x')
+    const deferred = meeting({ ageDays: 60 })
+    store.db.prepare('UPDATE meetings SET transcription_deferred = 1 WHERE id = ?').run(deferred)
+    const transcribing = meeting({ ageDays: 60 })
+    store.db.prepare("UPDATE meetings SET transcription_state = 'transcribing' WHERE id = ?").run(transcribing)
     expect(run()).toEqual({ deletedMeetings: 0, freedBytes: 0 })
-    for (const id of [active, empty, parts]) expect(existsSync(join(dir, id, 'me.m4a'))).toBe(true)
+    for (const id of [active, empty, parts, deferred, transcribing]) expect(existsSync(join(dir, id, 'me.m4a'))).toBe(true)
     const old = meeting({ ageDays: 60 })
     expect(run(null).deletedMeetings).toBe(0)
     expect(existsSync(join(dir, old, 'me.m4a'))).toBe(true)

@@ -17,26 +17,28 @@ export function hookWebhooks(d: { settingsFile: string; seal: (plain: string) =>
   const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 
   ipcMain.handle('webhooks:list', () => all().map(toConfig))
-  ipcMain.handle('webhooks:add', (_e, input: WebhookInput) => {
-    const url = text(input?.url)
+  ipcMain.handle('webhooks:add', (_e, raw: unknown) => {
+    const input = (raw && typeof raw === 'object' ? raw : {}) as Partial<WebhookInput>
+    const url = text(input.url)
     if (!isValidWebhookUrl(url)) return BAD_URL
-    const secret = text(input?.secret)
-    const w: StoredWebhook = { id: randomUUID(), url, enabled: input?.enabled !== false, ...(secret ? { secret: d.seal(secret) } : {}) }
+    const secret = text(input.secret).slice(0, 1024)
+    const w: StoredWebhook = { id: randomUUID(), url, enabled: input.enabled !== false, ...(secret ? { secret: d.seal(secret) } : {}) }
     save([...all(), w])
     return toConfig(w)
   })
-  ipcMain.handle('webhooks:update', (_e, id: unknown, patch: WebhookPatch) => {
-    const list = all(), i = list.findIndex((w) => w.id === id)
+  ipcMain.handle('webhooks:update', (_e, id: unknown, raw: unknown) => {
+    const list = all(), i = typeof id === 'string' ? list.findIndex((w) => w.id === id) : -1
     if (i < 0) return null
+    const patch = (raw && typeof raw === 'object' ? raw : {}) as Partial<WebhookPatch>
     const next = { ...list[i] }
-    if (patch?.url !== undefined) {
+    if (patch.url !== undefined) {
       const url = text(patch.url)
       if (!isValidWebhookUrl(url)) return BAD_URL
       next.url = url
     }
-    if (typeof patch?.enabled === 'boolean') next.enabled = patch.enabled
+    if (typeof patch.enabled === 'boolean') next.enabled = patch.enabled
     // an empty secret removes it
-    if (patch?.secret !== undefined) { const s = text(patch.secret); if (s) next.secret = d.seal(s); else delete next.secret }
+    if (patch.secret !== undefined) { const s = text(patch.secret).slice(0, 1024); if (s) next.secret = d.seal(s); else delete next.secret }
     list[i] = next
     save(list)
     return toConfig(next)

@@ -83,15 +83,15 @@ export function buildLocalCatalogEntries(
 }
 
 function resolveRemoteCredentials(
-  input: LlmProviderInput | undefined,
+  input: Partial<LlmProviderInput> | undefined,
   saved: Settings,
   open: OpenFn,
 ): { baseUrl: string; model?: string; apiKey?: string } {
-  const baseUrl = (input?.baseUrl ?? saved.llmBaseUrl ?? '').trim()
-  const model = (input?.model ?? saved.llmRemoteModel ?? '').trim() || undefined
+  const baseUrl = (typeof input?.baseUrl === 'string' ? input.baseUrl : saved.llmBaseUrl ?? '').trim()
+  const model = (typeof input?.model === 'string' ? input.model : saved.llmRemoteModel ?? '').trim() || undefined
   let apiKey: string | undefined
   if (input?.apiKey !== undefined) {
-    apiKey = input.apiKey.trim() || undefined
+    apiKey = typeof input.apiKey === 'string' ? input.apiKey.trim() || undefined : undefined
   } else if (saved.llmApiKey) {
     apiKey = open(saved.llmApiKey)
   }
@@ -138,7 +138,7 @@ export function hookLlmProvider(deps: HookLlmProviderDeps) {
 
     let nextSealedKey = current.llmApiKey
     if (input.apiKey !== undefined) {
-      const trimmed = typeof input.apiKey === 'string' ? input.apiKey.trim() : ''
+      const trimmed = typeof input.apiKey === 'string' ? input.apiKey.trim().slice(0, 1024) : ''
       if (!trimmed) {
         nextSealedKey = undefined
       } else {

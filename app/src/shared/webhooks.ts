@@ -27,7 +27,7 @@ export function isValidWebhookUrl(raw: unknown): raw is string {
   if (!trimmed || trimmed.length > 2048) return false
   try {
     const parsed = new URL(trimmed)
-    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname)
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname) && !parsed.username && !parsed.password
   } catch {
     return false
   }

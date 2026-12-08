@@ -13,10 +13,11 @@ import type { Store } from './store'
 /** A webhook as kept in settings: the secret is sealed */
 export type StoredWebhook = { id: string; url: string; enabled: boolean; secret?: string; lastStatus?: 'ok' | 'error'; lastError?: string; lastAt?: number }
 export type WebhookResult = { ok: boolean; status?: number; error?: string }
-type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body: string }) => Promise<{ ok: boolean; status: number }>
+type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal }) => Promise<{ ok: boolean; status: number }>
 
 const ENTITIES = new Set(['meeting', 'notes', 'segments'])
 const ATTEMPTS = 3
+const DEFAULT_TIMEOUT_MS = 15_000
 
 /** the header value receivers check against their own HMAC-SHA256 of the raw body */
 export const signBody = (secret: string, body: string) => `sha256=${createHmac('sha256', secret).update(body).digest('hex')}`
@@ -37,8 +38,11 @@ export function createWebhookDispatcher(d: {
   maxWaitMs?: number
   /** the wait before the second try; doubles after that */
   backoffMs?: number
+  /** per-request timeout in ms (defaults to 15_000) */
+  timeoutMs?: number
 }) {
   const now = d.now ?? Date.now
+  const timeoutMs = d.timeoutMs ?? DEFAULT_TIMEOUT_MS
   const send: FetchLike = d.fetchImpl ?? ((url, init) => fetch(url, init))
   const debounce = new Debounce(d.quietMs ?? 4000, d.maxWaitMs ?? 60_000)
   const waiting = new Set<string>()
@@ -70,11 +74,14 @@ export function createWebhookDispatcher(d: {
     let result: WebhookResult = { ok: false }
     for (let n = 0; n < ATTEMPTS; n++) {
       if (n) await new Promise((r) => setTimeout(r, (d.backoffMs ?? 1000) * 2 ** (n - 1)))
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(new Error(`Request timed out after ${timeoutMs} ms`)), timeoutMs)
       try {
-        const r = await send(w.url, { method: 'POST', headers, body })
+        const r = await send(w.url, { method: 'POST', headers, body, signal: controller.signal })
         result = r.ok ? { ok: true, status: r.status } : { ok: false, status: r.status, error: `HTTP ${r.status}` }
         if (r.ok || (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429)) break
-      } catch (e) { result = { ok: false, error: (e as Error).message || 'Could not connect' } }
+      } catch (e) { result = { ok: false, error: (e as Error)?.message || 'Could not connect' } }
+      finally { clearTimeout(timer) }
     }
     return result
   }

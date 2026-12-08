@@ -93,13 +93,28 @@ describe('webhooks', () => {
     expect(hits).toHaveLength(1)
   })
 
-  it('test ping carries its own event; non-http addresses are refused', async () => {
+  it('test ping carries its own event; non-http and credentialed addresses are refused', async () => {
     const { dispatcher } = make([])
     expect((await dispatcher.test({ id: 'w', url, enabled: false, secret: 'sealed:k' })).ok).toBe(true)
     expect(JSON.parse(hits[0].body).event).toBe('webhook.test')
     expect(hits[0].headers['x-euraika-signature']).toBe(signBody('k', hits[0].body))
     const bad = await dispatcher.test({ id: 'w', url: 'file:///etc/passwd', enabled: true })
     expect(bad.ok).toBe(false)
+    const creds = await dispatcher.test({ id: 'w', url: 'https://user:pass@example.com/hook', enabled: true })
+    expect(creds.ok).toBe(false)
     expect(hits).toHaveLength(1)
+  })
+
+  it('aborts hung webhook deliveries when timeoutMs elapses', async () => {
+    const dispatcher = createWebhookDispatcher({
+      store, indexFile: join(root, 'wh-timeout.json'), listConfigs: () => [], openSecret: (s) => s,
+      busy: () => false, now: () => now, quietMs: 0, backoffMs: 1, timeoutMs: 30,
+      fetchImpl: (_u, init) => new Promise((_resolve, reject) => {
+        init.signal?.addEventListener('abort', () => reject(init.signal?.reason ?? new Error('aborted')))
+      }),
+    })
+    const res = await dispatcher.test({ id: 'w', url, enabled: true })
+    expect(res.ok).toBe(false)
+    expect(res.error).toMatch(/timed out/i)
   })
 })

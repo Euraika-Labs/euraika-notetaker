@@ -46,10 +46,14 @@ export function updateTemplate(store: Store, id: string, patch: { name?: string;
 /** a deleted template stops being any folder's default, so those folders fall back to the built-in one */
 export function deleteTemplate(store: Store, id: string): boolean {
   if (isBuiltInTemplateId(id)) return false
-  const r = store.db.prepare('DELETE FROM summary_templates WHERE id = ?').run(id)
-  if (!Number(r.changes)) return false
-  store.db.prepare('UPDATE folders SET default_template_id = NULL WHERE default_template_id = ?').run(id)
-  return true
+  store.db.exec('BEGIN')
+  try {
+    const r = store.db.prepare('DELETE FROM summary_templates WHERE id = ?').run(id)
+    if (!Number(r.changes)) { store.db.exec('ROLLBACK'); return false }
+    store.db.prepare('UPDATE folders SET default_template_id = NULL WHERE default_template_id = ?').run(id)
+    store.db.exec('COMMIT')
+    return true
+  } catch (e) { store.db.exec('ROLLBACK'); throw e }
 }
 
 export function getFolderDefaultTemplate(store: Store, folderId: string): string | null {

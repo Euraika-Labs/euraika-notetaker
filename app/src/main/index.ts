@@ -953,7 +953,7 @@ app.whenReady().then(() => {
   const memory = notesMemory(smallMac)
   const localModel = createNotesModel({ engine, modelPath: () => setup.notesPath(), onLoaded: path => setup.notesModelLoaded(path), contextSize: memory.contextSize, ...(memory.releaseSpeech ? { beforeLoad: releaseIdleSpeech } : {}) })
   // Settings → Storage can point notes and Ask at an OpenAI-compatible server (Ollama, LM Studio) instead of the local model
-  const model = { ...localModel, llm: (signal?: AbortSignal) => createConfiguredLlm(loadSettings(settingsFile), openSecret, (s) => localModel.llm(s), { signal, fetchImpl: (u, init) => net.fetch(u, init) }) }
+  const model = { ...localModel, llm: (signal?: AbortSignal) => createConfiguredLlm(loadSettings(settingsFile), (sealed) => { try { return openSecret(sealed) } catch { return undefined } }, (s) => localModel.llm(s), { signal, fetchImpl: (u, init) => net.fetch(u, init) }) }
   // first run: the notes model lands after recording already works; jobs wait in the queue for it
   // the embedding model (meaning search across meetings) runs in the same worker and is let go with the notes model
   const embedder = createEmbedder({ engine, modelPath: () => setup.installed()?.embed, id: bundledCatalog.embedding.id, dims: bundledCatalog.embedding.dims })
@@ -1260,7 +1260,7 @@ app.whenReady().then(() => {
   const notesBusy = (id: string) => ['waiting', 'writing'].includes(notes.view(id).status)
   hookTemplates({ store })
   hookTranscriptSpeaker({ store, changed: (id) => { publishMeetingChange(id); void indexer.schedule() }, onSpeakers: (id) => { win?.webContents.send('transcript:speakers', id) } })
-  hookLlmProvider({ settingsFile, seal: sealSecret, open: openSecret, catalog: loadCatalog({ bundled: bundledCatalog, licenses }), modelsDir: modelsFolder(), sha256Override: isFake() ? 'fake' : undefined,
+  hookLlmProvider({ settingsFile, seal: (plain) => { try { return sealSecret(plain) } catch { return undefined } }, open: (sealed) => { try { return openSecret(sealed) } catch { return undefined } }, catalog: loadCatalog({ bundled: bundledCatalog, licenses }), modelsDir: modelsFolder(), sha256Override: isFake() ? 'fake' : undefined,
     onConfigChanged: () => { void localModel.unload().catch((e) => console.error('letting the notes model go failed', e)) }, fetchImpl: (u, init) => net.fetch(u, init) })
   const webhooks = createWebhookDispatcher({ store, indexFile: join(userDataDir(), 'webhooks-index.json'), listConfigs: () => loadSettings(settingsFile).webhooks ?? [], openSecret, busy: notesBusy, report: recordWebhookResult(settingsFile) })
   webhooks.start()
@@ -1268,7 +1268,7 @@ app.whenReady().then(() => {
   hookWebhooks({ settingsFile, seal: sealSecret, open: openSecret, dispatcher: webhooks })
   // audio older than the chosen number of days goes; notes and transcripts stay
   const meetingsDir = join(userDataDir(), 'meetings')
-  const purgeAudio = () => { try { purgeExpiredRecordings({ store, meetingsDir, retentionDays: loadSettings(settingsFile).audioRetentionDays, busy: (id) => notesBusy(id) || activeMeeting()?.id === id }) } catch (e) { console.error('audio retention failed', e) } }
+  const purgeAudio = () => { try { purgeExpiredRecordings({ store, meetingsDir, retentionDays: loadSettings(settingsFile).audioRetentionDays, busy: (id) => notesBusy(id) || activeMeeting()?.id === id || resumingId === id }) } catch (e) { console.error('audio retention failed', e) } }
   setTimeout(purgeAudio, 0).unref(); setInterval(purgeAudio, 24 * 60 * 60 * 1000).unref()
   ipcMain.handle('settings:audio-retention-days', (_e, days: unknown) => {
     const n = typeof days === 'number' && Number.isInteger(days) && days > 0 && days <= 3650 ? days : null
