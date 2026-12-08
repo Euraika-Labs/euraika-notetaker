@@ -501,5 +501,13 @@
   "Summary templates": "Summary templates",
   "Add template": "Add template",
   "Template": "Template",
-  "Rename all occurrences": "Rename all occurrences"
+  "Rename all occurrences": "Rename all occurrences",
+  "Found {count} models.": {
+    "one": "Found {count} model.",
+    "other": "Found {count} models."
+  },
+  "{count} days": {
+    "one": "{count} day",
+    "other": "{count} days"
+  }
 }
