@@ -1047,5 +1047,10 @@
   "The username or password is wrong.": "Käyttäjänimi tai salasana on väärin.",
   "That server doesn't offer CalDAV calendars.": "Palvelin ei tarjoa CalDAV-kalentereita.",
   "No calendars found on that account.": "Tililtä ei löytynyt kalentereita.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tällä tietokoneella ei ole avainnippua salasanan turvalliseen säilyttämiseen, joten sitä ei voi tallentaa."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tällä tietokoneella ei ole avainnippua salasanan turvalliseen säilyttämiseen, joten sitä ei voi tallentaa.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 tai Outlook.com",
+  "Finish signing in in your browser.": "Viimeistele kirjautuminen selaimessa.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Kirjaudu Microsoftiin selaimessa lisätäksesi Outlook-kalenterisi.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft ei sallinut käyttöä. Organisaatiosi IT-järjestelmänvalvojan on ehkä ensin hyväksyttävä Euraika-Notetaker.",
+  "Signing in was cancelled.": "Kirjautuminen peruttiin."
 }

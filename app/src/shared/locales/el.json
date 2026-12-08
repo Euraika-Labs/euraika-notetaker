@@ -1044,5 +1044,10 @@
   "The username or password is wrong.": "Το όνομα χρήστη ή ο κωδικός είναι λάθος.",
   "That server doesn't offer CalDAV calendars.": "Αυτός ο διακομιστής δεν προσφέρει ημερολόγια CalDAV.",
   "No calendars found on that account.": "Δεν βρέθηκαν ημερολόγια σε αυτόν τον λογαριασμό.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Αυτός ο υπολογιστής δεν έχει κλειδοθήκη για την ασφαλή φύλαξη του κωδικού, οπότε δεν μπορεί να αποθηκευτεί."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Αυτός ο υπολογιστής δεν έχει κλειδοθήκη για την ασφαλή φύλαξη του κωδικού, οπότε δεν μπορεί να αποθηκευτεί.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 ή Outlook.com",
+  "Finish signing in in your browser.": "Ολοκληρώστε τη σύνδεση στο πρόγραμμα περιήγησης.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Συνδεθείτε με τη Microsoft στο πρόγραμμα περιήγησης για να προσθέσετε τα ημερολόγια Outlook.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Η Microsoft δεν επέτρεψε την πρόσβαση. Ίσως ο διαχειριστής IT του οργανισμού σας πρέπει πρώτα να εγκρίνει το Euraika-Notetaker.",
+  "Signing in was cancelled.": "Η σύνδεση ακυρώθηκε."
 }

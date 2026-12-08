@@ -1017,5 +1017,10 @@
   "The username or password is wrong.": "A felhasználónév vagy a jelszó hibás.",
   "That server doesn't offer CalDAV calendars.": "Ez a szerver nem kínál CalDAV-naptárakat.",
   "No calendars found on that account.": "Ebben a fiókban nincs naptár.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ezen a számítógépen nincs kulcskarika a jelszó biztonságos tárolásához, ezért nem menthető."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ezen a számítógépen nincs kulcskarika a jelszó biztonságos tárolásához, ezért nem menthető.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 vagy Outlook.com",
+  "Finish signing in in your browser.": "Fejezd be a bejelentkezést a böngészőben.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Jelentkezz be a Microsofttal a böngészőben az Outlook-naptáraid hozzáadásához.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "A Microsoft nem engedélyezte a hozzáférést. Lehet, hogy a szervezeted IT-rendszergazdájának előbb jóvá kell hagynia az Euraika-Notetakert.",
+  "Signing in was cancelled.": "A bejelentkezés megszakadt."
 }

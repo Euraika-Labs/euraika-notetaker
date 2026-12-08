@@ -984,5 +984,10 @@
   "The username or password is wrong.": "ユーザー名またはパスワードが正しくありません。",
   "That server doesn't offer CalDAV calendars.": "そのサーバーは CalDAV カレンダーを提供していません。",
   "No calendars found on that account.": "そのアカウントにカレンダーが見つかりません。",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "このコンピュータにはパスワードを安全に保管するキーチェーンがないため、保存できません。"
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "このコンピュータにはパスワードを安全に保管するキーチェーンがないため、保存できません。",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 または Outlook.com",
+  "Finish signing in in your browser.": "ブラウザでサインインを完了してください。",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "ブラウザで Microsoft にサインインして、Outlook のカレンダーを追加します。",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft がアクセスを許可しませんでした。組織の IT 管理者が先に Euraika-Notetaker を承認する必要があるかもしれません。",
+  "Signing in was cancelled.": "サインインはキャンセルされました。"
 }

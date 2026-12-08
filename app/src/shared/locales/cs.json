@@ -1082,5 +1082,10 @@
   "The username or password is wrong.": "Uživatelské jméno nebo heslo je nesprávné.",
   "That server doesn't offer CalDAV calendars.": "Tento server nenabízí kalendáře CalDAV.",
   "No calendars found on that account.": "V tomto účtu nebyly nalezeny žádné kalendáře.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tento počítač nemá klíčenku k bezpečnému uložení hesla, proto ho nelze uložit."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Tento počítač nemá klíčenku k bezpečnému uložení hesla, proto ho nelze uložit.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 nebo Outlook.com",
+  "Finish signing in in your browser.": "Dokončete přihlášení v prohlížeči.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Přihlaste se v prohlížeči k Microsoftu a přidejte své kalendáře Outlook.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft nepovolil přístup. Správce IT vaší organizace možná musí Euraika-Notetaker nejprve schválit.",
+  "Signing in was cancelled.": "Přihlášení bylo zrušeno."
 }

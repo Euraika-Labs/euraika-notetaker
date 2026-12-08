@@ -60,6 +60,7 @@ import { openStore, type Store } from './store'
 import { calendars, eventIds, matchesEvent, setCalendarSelection, setCalendarOwnEmail, calendarStatus, createHelperRunner, helperPath, killAllHelpers, refreshCalendarStatus, requestCalendarAccess, runHelper, setCalendarLinkSource, systemCalendarStatus, setCalendarSupported, setHelper, upcoming, type CalEvent } from './calendar'
 import { createCalendarLinks } from './calendarLink'
 import { davFetch, getCalendar } from './calendarLink/get'
+import { MICROSOFT_CLIENT_ID } from './calendarLink/microsoft'
 import { createSignals } from './detectSignals'
 import { createMicWatch, spawnMicWatch } from './micWatch'
 import { Watcher } from './watch'
@@ -182,6 +183,23 @@ app.on('second-instance', (_e, argv) => {
 function openExternally(url: string) {
   // fake mode opens nothing (tests), unless a person trying it by hand asks for links (EURAIKA_NOTETAKER_FAKE_OPEN_LINKS=1)
   if ((!isFake() || process.env.EURAIKA_NOTETAKER_FAKE_OPEN_LINKS === '1') && /^https:\/\//.test(url)) void shell.openExternal(url)
+}
+
+/**
+ * Microsoft 365 calendars: Euraika's app registration, or EURAIKA_NOTETAKER_MS_CLIENT_ID. In fake mode
+ * EURAIKA_NOTETAKER_FAKE_MICROSOFT names a stand-in for Microsoft's sign-in and Graph (e2e/calendarMicrosoft.spec.ts).
+ */
+function microsoftConfig() {
+  const fake = isFake() ? process.env.EURAIKA_NOTETAKER_FAKE_MICROSOFT : undefined
+  if (fake) return { clientId: 'fake-client', login: `${fake}login`, graph: `${fake}graph` }
+  return { clientId: process.env.EURAIKA_NOTETAKER_MS_CLIENT_ID || MICROSOFT_CLIENT_ID }
+}
+/** the Microsoft sign-in page, in the browser; fake mode plays the browser, following the stand-in's redirect back */
+async function openSignIn(url: string) {
+  if (!isFake()) { if (/^https:\/\//.test(url)) await shell.openExternal(url); return }
+  const r = await davFetch(url, { method: 'GET', headers: {}, redirect: 'manual' })
+  const to = r.headers.get('location')
+  if (to) await davFetch(to, { method: 'GET', headers: {}, redirect: 'manual' })
 }
 
 let updateWidgetVisibility = () => {}
@@ -756,8 +774,9 @@ app.whenReady().then(() => {
   }
   const calendarLinks = caps.calendar ? createCalendarLinks({
     file: join(userDataDir(), 'settings.json'), get: getCalendar, seal: sealSecret, open: openSecret, sealStrict,
-    davFetch,
+    davFetch, microsoft: microsoftConfig(),
   }) : null
+  let microsoftSignIn: AbortController | null = null
   if (calendarLinks) setCalendarLinkSource(calendarLinks, { alongside: !caps.calendarLink })
   const usedGranola = isFake() ? process.env.EURAIKA_NOTETAKER_FAKE_GRANOLA === '1' : granolaUsed()
   // set once the voice model's download exists, further down
@@ -1615,6 +1634,20 @@ app.whenReady().then(() => {
     if (got.ok) { await refreshCalendarStatus(); refreshCalendarConsumers(); win?.webContents.send('calendar:changed') }
     return got
   })
+  ipcMain.handle('calendar:microsoft-available', () => !!calendarLinks?.microsoftAvailable())
+  ipcMain.handle('calendar:add-microsoft', async () => {
+    if (!calendarLinks) return { ok: false, error: 'unreachable' }
+    microsoftSignIn?.abort()
+    const attempt = microsoftSignIn = new AbortController()
+    // the browser sign-in is given ten minutes; Cancel in Settings ends it sooner
+    const signal = AbortSignal.any([attempt.signal, AbortSignal.timeout(10 * 60_000)])
+    try {
+      const got = await calendarLinks.addMicrosoft(openSignIn, signal)
+      if (got.ok) { await refreshCalendarStatus(); refreshCalendarConsumers(); win?.webContents.send('calendar:changed') }
+      return got
+    } finally { if (microsoftSignIn === attempt) microsoftSignIn = null }
+  })
+  ipcMain.handle('calendar:cancel-microsoft', () => { microsoftSignIn?.abort(); return true })
   ipcMain.handle('calendar:remove-account', async (_e, id: unknown) => {
     if (!calendarLinks || typeof id !== 'string') return false
     calendarLinks.removeAccount(id)

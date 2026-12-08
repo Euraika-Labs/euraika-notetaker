@@ -1017,5 +1017,10 @@
   "The username or password is wrong.": "Kullanıcı adı veya parola yanlış.",
   "That server doesn't offer CalDAV calendars.": "Bu sunucu CalDAV takvimleri sunmuyor.",
   "No calendars found on that account.": "Bu hesapta takvim bulunamadı.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Bu bilgisayarda parolayı güvenle saklayacak bir anahtar zinciri yok, bu yüzden kaydedilemiyor."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Bu bilgisayarda parolayı güvenle saklayacak bir anahtar zinciri yok, bu yüzden kaydedilemiyor.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 veya Outlook.com",
+  "Finish signing in in your browser.": "Tarayıcınızda girişi tamamlayın.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Outlook takvimlerinizi eklemek için tarayıcınızda Microsoft ile giriş yapın.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft erişime izin vermedi. Kuruluşunuzun BT yöneticisinin önce Euraika-Notetaker'ı onaylaması gerekebilir.",
+  "Signing in was cancelled.": "Giriş iptal edildi."
 }

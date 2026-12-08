@@ -1087,5 +1087,10 @@
   "The username or password is wrong.": "Nazwa użytkownika lub hasło są nieprawidłowe.",
   "That server doesn't offer CalDAV calendars.": "Ten serwer nie udostępnia kalendarzy CalDAV.",
   "No calendars found on that account.": "Na tym koncie nie znaleziono kalendarzy.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ten komputer nie ma pęku kluczy do bezpiecznego przechowania hasła, więc nie można go zapisać."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Ten komputer nie ma pęku kluczy do bezpiecznego przechowania hasła, więc nie można go zapisać.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 lub Outlook.com",
+  "Finish signing in in your browser.": "Dokończ logowanie w przeglądarce.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Zaloguj się do Microsoft w przeglądarce, aby dodać kalendarze Outlook.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft nie zezwolił na dostęp. Administrator IT Twojej organizacji może najpierw musieć zatwierdzić Euraika-Notetaker.",
+  "Signing in was cancelled.": "Logowanie zostało anulowane."
 }

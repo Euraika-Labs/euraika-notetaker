@@ -15,7 +15,10 @@ const ERRORS: Record<CalendarAccountError, () => string> = {
   'not-dav': () => t("That server doesn't offer CalDAV calendars."),
   'no-calendars': () => t('No calendars found on that account.'),
   'no-keychain': () => t("This computer has no keychain to keep the password safe, so it can't be saved."),
+  'denied': () => t("Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first."),
+  'cancelled': () => t('Signing in was cancelled.'),
 }
+export const accountErrorText = (e: CalendarAccountError) => ERRORS[e]()
 
 export function CalendarAccountForm({ onConnected, onCancel, onBusyChange, autoFocus }: {
   onConnected(name: string): void; onCancel?(): void; onBusyChange?(busy: boolean): void; autoFocus?: boolean
@@ -46,7 +49,7 @@ export function CalendarAccountForm({ onConnected, onCancel, onBusyChange, autoF
     <input data-testid="calendar-account-password" className="calendar-link-input" type="password" aria-label={t('Password')} placeholder={t('Password')}
       autoComplete="current-password" value={password} disabled={busy} onChange={(e) => { setPassword(e.target.value); setError(null) }} />
     <p className="settings-description">{t('Use an app password if your account has two-step sign-in.')}</p>
-    {error && <p role="alert" data-testid="calendar-account-error" className="text-danger">{ERRORS[error]()}</p>}
+    {error && <p role="alert" data-testid="calendar-account-error" className="text-danger">{accountErrorText(error)}</p>}
     <div className="flex justify-end gap-2">
       {onCancel && <button type="button" className="workspace-button" disabled={busy} onClick={onCancel}>{t('Cancel')}</button>}
       <button type="submit" data-testid="calendar-account-connect" className="workspace-button" disabled={busy || !ready}>

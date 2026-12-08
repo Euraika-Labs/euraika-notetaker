@@ -1041,5 +1041,10 @@
   "The username or password is wrong.": "De gebruikersnaam of het wachtwoord klopt niet.",
   "That server doesn't offer CalDAV calendars.": "Die server biedt geen CalDAV-agenda's aan.",
   "No calendars found on that account.": "Geen agenda's gevonden in dat account.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Deze computer heeft geen sleutelhanger om het wachtwoord veilig te bewaren, dus het kan niet worden opgeslagen."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Deze computer heeft geen sleutelhanger om het wachtwoord veilig te bewaren, dus het kan niet worden opgeslagen.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 of Outlook.com",
+  "Finish signing in in your browser.": "Rond het aanmelden af in je browser.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Meld je in je browser aan bij Microsoft om je Outlook-agenda's toe te voegen.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft gaf geen toegang. Mogelijk moet de IT-beheerder van je organisatie Euraika-Notetaker eerst goedkeuren.",
+  "Signing in was cancelled.": "Aanmelden is geannuleerd."
 }

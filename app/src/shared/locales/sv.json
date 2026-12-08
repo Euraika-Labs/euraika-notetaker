@@ -1041,5 +1041,10 @@
   "The username or password is wrong.": "Användarnamnet eller lösenordet är fel.",
   "That server doesn't offer CalDAV calendars.": "Den servern erbjuder inga CalDAV-kalendrar.",
   "No calendars found on that account.": "Inga kalendrar hittades på det kontot.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Den här datorn har ingen nyckelring för att förvara lösenordet säkert, så det kan inte sparas."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Den här datorn har ingen nyckelring för att förvara lösenordet säkert, så det kan inte sparas.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 eller Outlook.com",
+  "Finish signing in in your browser.": "Slutför inloggningen i webbläsaren.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Logga in med Microsoft i webbläsaren för att lägga till dina Outlook-kalendrar.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft tillät inte åtkomst. Din organisations IT-administratör kan behöva godkänna Euraika-Notetaker först.",
+  "Signing in was cancelled.": "Inloggningen avbröts."
 }

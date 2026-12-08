@@ -1053,5 +1053,10 @@
   "The username or password is wrong.": "שם המשתמש או הסיסמה שגויים.",
   "That server doesn't offer CalDAV calendars.": "השרת הזה לא מציע יומני CalDAV.",
   "No calendars found on that account.": "לא נמצאו יומנים בחשבון הזה.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "אין במחשב הזה מחזיק מפתחות לשמירת הסיסמה בבטחה, ולכן אי אפשר לשמור אותה."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "אין במחשב הזה מחזיק מפתחות לשמירת הסיסמה בבטחה, ולכן אי אפשר לשמור אותה.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 או Outlook.com",
+  "Finish signing in in your browser.": "השלם את הכניסה בדפדפן.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "היכנס עם Microsoft בדפדפן כדי להוסיף את יומני Outlook שלך.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft לא אישרה גישה. ייתכן שמנהל ה-IT בארגון שלך צריך לאשר קודם את Euraika-Notetaker.",
+  "Signing in was cancelled.": "הכניסה בוטלה."
 }

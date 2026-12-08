@@ -1041,5 +1041,10 @@
   "The username or password is wrong.": "Brugernavnet eller adgangskoden er forkert.",
   "That server doesn't offer CalDAV calendars.": "Den server tilbyder ikke CalDAV-kalendere.",
   "No calendars found on that account.": "Der blev ikke fundet nogen kalendere på den konto.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Denne computer har ingen nøglering til at opbevare adgangskoden sikkert, så den kan ikke gemmes."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Denne computer har ingen nøglering til at opbevare adgangskoden sikkert, så den kan ikke gemmes.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 eller Outlook.com",
+  "Finish signing in in your browser.": "Afslut login i din browser.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Log ind med Microsoft i din browser for at tilføje dine Outlook-kalendere.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft gav ikke adgang. Din organisations it-administrator skal muligvis godkende Euraika-Notetaker først.",
+  "Signing in was cancelled.": "Login blev annulleret."
 }
