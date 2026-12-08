@@ -43,6 +43,13 @@ describe('decide', () => {
     const m = { ...chrome, title: 'Meet - abc-defg-hij' }
     expect(decide(sig({ micApps: [m] }), NOW, none)).toMatchObject({ app: 'Chrome', event: null })
   })
+  it('Infomaniak kChat and kMeet desktop apps, helpers, and web calls trigger prompts', () => {
+    expect(decide(sig({ micApps: [{ bundleId: 'com.infomaniak.chat', name: 'kChat' }] }), NOW, none)).toMatchObject({ app: 'kChat', event: null })
+    expect(decide(sig({ micApps: [{ bundleId: 'com.infomaniak.chat.helper.Renderer', name: 'kChat Helper' }], runningApps: ['com.infomaniak.chat'] }), NOW, none)).toMatchObject({ app: 'kChat', key: 'app:com.infomaniak.chat' })
+    expect(decide(sig({ micApps: [{ bundleId: 'com.infomaniak.kmeet', name: 'kMeet' }] }), NOW, none)).toMatchObject({ app: 'kMeet', event: null })
+    expect(decide(sig({ micApps: [{ ...chrome, title: 'kMeet - Weekly sync' }] }), NOW, none)).toMatchObject({ app: 'Chrome', event: null })
+    expect(decide(sig({ micApps: [{ ...chrome, title: 'kChat - Design' }] }), NOW, none)).toMatchObject({ app: 'Chrome', event: null })
+  })
   it('an event starting now with no mic in use: no prompt', () => {
     expect(decide(sig({ events: [ev({ url: 'https://zoom.us/j/1' })] }), NOW, none)).toBeNull()
   })

@@ -38,6 +38,10 @@ describe('parseEvents', () => {
     expect(parseEvents([{ title: 'x' }, null, 'no'])).toEqual([])
     expect(parseEvents({ not: 'a list' })).toEqual([])
   })
+  it('recognizes Infomaniak kMeet and kChat call links', () => {
+    expect(meetingLink('Join via https://kmeet.infomaniak.com/1234567890 today')).toBe('https://kmeet.infomaniak.com/1234567890')
+    expect(meetingLink('Call in https://kchat.infomaniak.com/team/channels/town-square')).toBe('https://kchat.infomaniak.com/team/channels/town-square')
+  })
   it('combines copies by server identity and occurrence, never by title or time alone', () => {
     const row = { id: 'work-copy', externalId: 'pool-series', title: 'Lap Swim', start: '2026-11-03T17:00:00Z', end: '2026-11-03T19:00:00Z', calendarId: 'work', calendar: 'Work' }
     const ev = parseEvents([row, { ...row, id: 'personal-copy', calendarId: 'personal' },
