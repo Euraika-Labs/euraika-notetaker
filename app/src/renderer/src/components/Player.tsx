@@ -41,6 +41,7 @@ function MeetingPlayer({ id, tracks, openTranscript, ref, onTime, onPlaying, onB
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [rate, setRate] = useState(1)
+  const [muted, setMuted] = useState<Partial<Record<Track, boolean>>>({})
   const onTimeRef = useRef(onTime)
   onTimeRef.current = onTime
   const onPlayingRef = useRef(onPlaying)
@@ -80,6 +81,7 @@ function MeetingPlayer({ id, tracks, openTranscript, ref, onTime, onPlaying, onB
     for (const a of all()) if (!lenOf(a) || a.currentTime < lenOf(a)) start(a)
   }
   const pause = () => { for (const a of all()) a.pause() }
+  const skip = (by: number) => seek(Math.max(0, Math.min(time + by, duration || time + by)))
 
   const playFrom = (ms: number) => {
     if (all().some(a => a.readyState === 0)) { pendingPlayFrom.current = ms; return }
@@ -90,7 +92,8 @@ function MeetingPlayer({ id, tracks, openTranscript, ref, onTime, onPlaying, onB
   useEffect(() => { if (pendingPlayFrom.current !== undefined) playFrom(pendingPlayFrom.current) }, [broken])
 
   useEffect(() => { for (const a of all()) a.playbackRate = rate }, [rate])
-  useEffect(() => { setBroken([]); setPlaying(false); setTime(0); setDuration(0); touched.current = false }, [id])
+  useEffect(() => { for (const tr of shown) { const a = els.current[tr]; if (a) a.muted = !!muted[tr] } }, [muted, shown.length])
+  useEffect(() => { setBroken([]); setMuted({}); setPlaying(false); setTime(0); setDuration(0); touched.current = false }, [id])
   // another meeting, or the panel closing: stop
   // React lets go of the elements (els) before this cleanup runs, and an audio let go keeps playing: pause every one it had
   useEffect(() => () => { for (const a of owned.current) a.pause(); owned.current.clear(); onTimeRef.current?.(null) }, [id])
@@ -169,10 +172,19 @@ function MeetingPlayer({ id, tracks, openTranscript, ref, onTime, onPlaying, onB
           className="player-btn flex size-[26px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-ink">
           <Swap show={playing ? 'pause' : 'play'} options={{ play: <Play size={13} fill="currentColor" strokeWidth={0} className="ms-0.5" />, pause: <Pause size={13} fill="currentColor" strokeWidth={0} /> }} />
         </button>
+        <button data-testid="player-back-10" aria-label={t('Back 10 seconds')} title={t('Back 10 seconds')} onClick={() => skip(-10)} className="ghost-btn tabular-nums">{t('−10s')}</button>
         <span className="w-9 shrink-0 text-end tabular-nums">{clock(time * 1000)}</span>
         <input data-testid="player-scrubber" type="range" min={0} max={duration || 0} step={0.1} value={Math.min(time, duration || 0)} aria-label={t('Position')}
           onChange={(e) => seek(Number(e.target.value))} className="scrubber min-w-0 flex-1" style={{ ['--fill' as string]: `${fill}%` }} />
         <span className="w-9 shrink-0 tabular-nums">{clock(duration * 1000)}</span>
+ <button data-testid="player-forward-10" aria-label={t('Forward 10 seconds')} title={t('Forward 10 seconds')} onClick={() => skip(10)} className="ghost-btn tabular-nums">{t('+10s')}</button>
+        {shown.length === 2 && (['me', 'them'] as const).map((tr) => (
+          <button key={tr} data-testid={`player-mute-${tr}`} aria-pressed={!!muted[tr]} className="ghost-btn"
+            aria-label={tr === 'me' ? t('Mute my side') : t('Mute their side')} title={tr === 'me' ? t('Mute my side') : t('Mute their side')}
+            onClick={() => setMuted((m) => ({ ...m, [tr]: !m[tr] }))}>
+            <span className={muted[tr] ? 'line-through' : undefined}>{tr === 'me' ? t('Me') : t('Them')}</span>
+          </button>
+        ))}
         <button data-testid="player-speed" aria-label={t('Playback speed {rate}', { rate: rateText })}
           onClick={() => setRate((r) => RATES[(RATES.indexOf(r) + 1) % RATES.length])}
           className="ghost-btn tabular-nums">
