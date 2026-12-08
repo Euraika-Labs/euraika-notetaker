@@ -1,226 +1,186 @@
-<p align="center"><a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/euraika-notetaker-banner-dark.webp"><img src="docs/assets/euraika-notetaker-banner-light.webp" width="880" alt="Euraika-Notetaker. AI meeting notes without a bot. Your meeting data stays on your computer."></picture></a></p>
+<p align="center">
+  <a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/euraika-notetaker-banner-dark.webp">
+      <img src="docs/assets/euraika-notetaker-banner-light.webp" width="880" alt="Euraika-Notetaker — Local-first AI meeting notes without a bot">
+    </picture>
+  </a>
+</p>
 
-<div align="center"><strong>Euraika-Notetaker</strong></div>
-<div align="center">Private AI meeting notes, with no bot in your call.<br />A free, open-source alternative to Granola, Otter and Fireflies.</div>
-<br />
-<div align="center">
-<a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker">Website</a>
-<span> · </span>
-<a href="https://github.com/Euraika-Labs/euraika-notetaker">GitHub</a>
-</div>
+<h1 align="center">Euraika-Notetaker</h1>
 
-## Introduction
+<p align="center">
+  <strong>Private, local-first AI meeting notes — with no bot in your call.</strong><br />
+  Free and open-source for Mac, Windows, Linux, iPhone and Android.
+</p>
 
-Euraika-Notetaker records your microphone and call audio, then transcribes and summarizes on your Mac, Windows or Linux computer. It names speakers from Zoom, Teams and Meet and answers questions across meetings with sources.
+<p align="center">
+  <a href="https://github.com/Euraika-Labs/euraika-notetaker/releases/latest">Download</a>
+  <span> · </span>
+  <a href="HowTo/README.md">How-To Guides</a>
+  <span> · </span>
+  <a href="docs/README.md">Help</a>
+  <span> · </span>
+  <a href="https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker">Euraika Labs</a>
+</p>
 
-## Why
+---
 
-Our conversations should be our own business. Good notes shouldn't need third-party servers or an account. That's why we built Euraika-Notetaker to record, transcribe and summarize on your computer. It goes online only to download models and check for updates.
+## Why Euraika-Notetaker?
+
+Your meetings belong on your own computer — not on a third-party cloud server, and without an AI bot joining your call.
+
+Euraika-Notetaker records your microphone and system call audio, transcribes speech, separates speakers, writes structured summaries, and lets you ask questions across all your meetings — **100% locally**. No account is required. The app only goes online to download AI models, check for updates, and (when you enable them) read your calendars or sync to your own Nowledge Mem server.
+
+---
 
 ## Download
 
-Euraika-Notetaker is free for [Mac](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-mac-arm64.dmg), [Windows](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-windows-x64-setup.exe) and [Linux](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-linux-x86_64-setup.AppImage).
+Get the latest release from [GitHub Releases](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest):
 
-## What it does
+| Platform | Download | Requirements |
+| --- | --- | --- |
+| **macOS** | [Euraika-Notetaker-mac-arm64.dmg](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-mac-arm64.dmg) | Apple Silicon, macOS 14.4+, 8 GB+ RAM |
+| **Windows** | [Euraika-Notetaker-windows-x64-setup.exe](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-windows-x64-setup.exe) | Windows 10 (2004+) x64, 8 GB+ RAM |
+| **Linux** | [Euraika-Notetaker-linux-x86_64-setup.AppImage](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-linux-x86_64-setup.AppImage) | Ubuntu 22.04+ (or compatible) x64, PipeWire/PulseAudio, 8 GB+ RAM |
+| **Android** | [Euraika-Notetaker-android.apk](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-android.apk) | Android 10+ (phone companion over local Wi-Fi) |
+| **iPhone** | [Euraika-Notetaker-ios-unsigned.ipa](https://github.com/Euraika-Labs/euraika-notetaker/releases/latest/download/Euraika-Notetaker-ios-unsigned.ipa) | iOS 26+ (re-sign or install via Xcode; see [ios/README.md](ios/README.md)) |
 
-- **Live transcripts.** Euraika-Notetaker records calls and turns speech into text as you talk.
-- **Meeting summaries.** Euraika-Notetaker writes up the conversation and any notes you add.
-- **Private by default.** Your audio, transcripts and AI processing stay on your computer.
-- **Free and open source.** You can use Euraika-Notetaker without an account.
-- **Who said what.** Euraika-Notetaker names speakers from Zoom, Teams and Meet on Mac, Windows and Linux.
-- **Languages.** Pick any of 99 languages for meetings held in one, or Auto, which follows each side of the call in its own language and keeps up when someone switches languages mid-meeting.
-- **Recording reminders.** Euraika-Notetaker offers to record when a supported call starts.
-- **Answers with sources.** Euraika-Notetaker answers questions across meetings and links to the source.
-- **Folders and search.** You can find meetings by folder, title, notes or transcript.
-- **Copy and export.** You can copy notes or transcripts, or save both as Markdown.
-- **Local MCP server.** When you turn this on, apps on your computer can read your notes, transcripts, saved audio and each meeting's calendar details (attendees' names and emails).
-- **Automatic stop.** By default, Euraika-Notetaker stops recording when it detects that your call has ended. A recording you start yourself with New note asks first instead, since it may not be a call.
+Installed desktop apps check for updates automatically and install them the next time you quit.
+
+---
+
+## Features
+
+### Recording, transcription & AI notes
+- **No bot in your call:** captures your microphone and system audio locally on separate tracks.
+- **Live & post-call transcription:** uses **Parakeet TDT 0.6B v3** (25 European languages), **Whisper** (`whisper.cpp`, 99 languages), and **Apple SpeechAnalyzer** on supported Macs. Slower machines record smoothly and transcribe right after the meeting ends.
+- **Multilingual & Auto mode:** pick a fixed language or use **Auto**, which follows each participant in their own language — even when speakers switch languages mid-call.
+- **Speaker recognition:** identifies speaker names from Zoom, Teams, and Meet, and separates voices with **TitaNet Large** (via ONNX Runtime).
+- **Local summaries & Ask:** runs open-weight models (Gemma 4, gpt-oss, or Qwen3 via `llama.cpp`) tuned to your hardware to write summaries and answer questions across a single meeting, a folder, or your entire library — with clickable source links.
+- **Smart call reminders & auto-stop:** offers to start recording when a call begins (never records without your click) and stops automatically when the call ends.
+- **Import audio & Granola notes:** transcribe existing MP3/M4A/WAV files or import meetings from Granola.
+
+### Calendars (multi-account, cross-platform)
+- **Combine multiple calendars at once** across **Mac, Windows, and Linux**:
+  - **Mac Calendar** (macOS system calendars)
+  - **CalDAV accounts** — sign in directly to Infomaniak, iCloud, Nextcloud, Fastmail, and any RFC 4791 CalDAV server (passwords stored strictly in your OS keychain)
+  - **ICS calendar links** — connect Microsoft 365 / Outlook or Google Calendar via a published/secret `.ics` link without needing an Azure app registration or IT approval
+- Toggle individual calendars on or off, or hide events without a call link. See **[HowTo/calendars.md](HowTo/calendars.md)**.
+
+### Phone companion (iPhone & Android)
+- Record in-person meetings from your phone (with iOS Live Activity / lock-screen controls or Android foreground service).
+- Pair over local Wi-Fi using a 6-digit code (encrypted with Noise/CPace, advertised via Bonjour/mDNS). Recordings transfer straight to your desktop for local transcription and summary — nothing touches the cloud. See **[HowTo/phone-companion.md](HowTo/phone-companion.md)**.
+
+### Integrations & data ownership
+- **Nowledge Mem sync:** automatically send finished meetings (summary, notes, attendees, transcript) to a local or remote Nowledge Mem server. See **[HowTo/nowledge-mem.md](HowTo/nowledge-mem.md)**.
+- **Local MCP server:** connect Claude, Cursor, or other AI apps locally (off by default; read-only by default, with an optional write switch where deletions always go to Trash).
+- **Auto-export to Markdown / Obsidian:** automatically keep an up-to-date Markdown copy of every meeting in any folder, such as an Obsidian vault.
+- **Raycast & Hermes:** built-in integrations in [`integrations/raycast`](integrations/raycast) and [`integrations/hermes`](integrations/hermes).
+- **Portable backups:** export and restore all meetings, notes, transcripts, and audio as a single cross-platform `.zip` file. See **[HowTo/backup-and-import.md](HowTo/backup-and-import.md)**.
+
+---
+
+## How-To Guides
+
+Step-by-step guides with screenshots live in **[HowTo/](HowTo/README.md)**:
+
+- **[Connect calendars](HowTo/calendars.md)** — Mac Calendar, CalDAV (Infomaniak, iCloud, Nextcloud, Fastmail), Microsoft 365 / Outlook & Google ICS links
+- **[Pair the Phone Companion](HowTo/phone-companion.md)** — iPhone & Android setup over local Wi-Fi
+- **[Sync with Nowledge Mem](HowTo/nowledge-mem.md)** — local or remote server configuration
+- **[Connect AI apps (MCP), Obsidian & Raycast](HowTo/integrations.md)** — local MCP server and Markdown auto-export
+- **[Import, backup & restore](HowTo/backup-and-import.md)** — Granola import, audio upload, ZIP backup & data locations
+- **[Recording, models & troubleshooting](HowTo/recording-and-troubleshooting.md)** — Mac permissions, models, Linux Bluetooth headsets, updates & logs
+
+---
 
 ## How it works
 
-1. **Record.** Start recording your microphone and call audio; you can add your own notes.
-2. **Transcribe.** Euraika-Notetaker uses whisper.cpp and, on supported Macs, Apple SpeechAnalyzer.
-3. **Summarize and ask.** A local open-weight model runs through llama.cpp.
+1. **Record:** captures your microphone and system call audio locally while you take notes.
+2. **Transcribe:** runs `whisper.cpp` (Parakeet / Whisper) and, on supported Macs, Apple SpeechAnalyzer.
+3. **Summarize & Ask:** runs a local open-weight LLM through `llama.cpp` over your SQLite meeting library.
 
-Meeting data stays local; Euraika-Notetaker goes online for model downloads and update checks.
+<details><summary><strong>Where your data is stored</strong></summary>
 
-<details><summary>Where your meetings, recordings, settings and models are stored</summary>
+| Platform | Folder |
+| --- | --- |
+| **Mac** | `~/Library/Application Support/Euraika-Notetaker` |
+| **Windows** | `%APPDATA%\Euraika-Notetaker` |
+| **Linux** | `~/.config/Euraika-Notetaker` (or `$XDG_CONFIG_HOME/Euraika-Notetaker`) |
 
-- Mac uses `~/Library/Application Support/Euraika-Notetaker`.
-- Windows uses `%APPDATA%\Euraika-Notetaker`.
-- Linux uses `~/.config/Euraika-Notetaker`, or `$XDG_CONFIG_HOME/Euraika-Notetaker` if set.
-
-On the first launch after upgrading, an existing `Yogurt` profile is renamed to `Euraika-Notetaker` with its contents intact. If both folders already exist, the new one is used and neither is merged or deleted.
+Inside this folder you'll find `euraika-notetaker.db`, `settings.json`, saved audio recordings, downloaded models, and `logs/`. On first launch after upgrading from an older Yogurt install, an existing `Yogurt` folder is automatically migrated to `Euraika-Notetaker`.
 
 </details>
+
+---
 
 ## FAQ
-
-<details><summary><strong>What kind of computer do I need?</strong></summary>
-
-<br>
-
-> A Mac with Apple silicon and macOS 14.4 or newer, a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer. Each needs at least 8 GB of memory. On a computer too slow to transcribe live, Euraika-Notetaker transcribes each meeting right after it ends. On Windows and Linux, you connect your calendar with a private calendar link or by signing into a CalDAV account (Infomaniak, iCloud, Nextcloud, Fastmail…).
-
-</details>
 
 <details><summary><strong>Does Euraika-Notetaker join my meetings?</strong></summary>
 
 <br>
 
-> No. Euraika-Notetaker records your microphone and the sound playing on your computer. No bot joins the call, so let the other people on the call know you’re recording.
+> No. It records your microphone and system audio directly on your computer. No bot joins the call, so remember to let other participants know you're recording.
 
 </details>
 
-<details><summary><strong>Are recordings saved?</strong></summary>
+<details><summary><strong>Does it work completely offline? Is it safe for confidential meetings?</strong></summary>
 
 <br>
 
-> Audio is saved by default, and you can turn this off for future meetings in Settings.
+> Yes. After the one-time model download, recording, transcription, summaries, and Ask all run locally on your computer. Euraika-Notetaker has no cloud server receiving your audio or notes, and there is no telemetry. You can also turn off saving audio files in **Settings**.
 
 </details>
 
-<details><summary><strong>Is Euraika-Notetaker free?</strong></summary>
+<details><summary><strong>How much RAM do I need?</strong></summary>
 
 <br>
 
-> Yes. Euraika-Notetaker is free and open source under the MIT license. No account is needed.
+> At least 8 GB. During setup, Euraika-Notetaker benchmarks your hardware and picks the best speech and notes models your machine can run smoothly. With 16 GB or more, it runs a larger notes model for higher-quality summaries.
 
 </details>
 
-<details><summary><strong>Does Euraika-Notetaker work offline?</strong></summary>
+<details><summary><strong>Which languages are supported?</strong></summary>
 
 <br>
 
-> Yes. After a one-time download of the AI models, transcription and summaries run locally on your computer.
+> Transcription supports **99 languages** (Parakeet TDT 0.6B v3 for 25 European languages, Whisper for the rest), plus an **Auto** mode that handles multilingual meetings. Summaries follow the meeting language or a language you choose in **Settings → Recording & notes**. The app interface is available in **32 languages**.
 
 </details>
 
-<details><summary><strong>Does Euraika-Notetaker train AI on my meetings? Can anyone at Euraika-Notetaker read them?</strong></summary>
+<details><summary><strong>How do I connect my calendars (Infomaniak, Microsoft 365, Google, Mac)?</strong></summary>
 
 <br>
 
-> No. Your recordings, transcripts and notes stay on your computer, and Euraika-Notetaker has no server that receives them, so nobody at Euraika-Notetaker can read them. The AI models run on your computer and don't learn from your meetings. Euraika-Notetaker only goes online to download its models, check for updates and, if you add one, read your calendar link or CalDAV account.
+> Open **Settings → Connections → Calendars**. On Mac, allow Calendar access to include your Apple Calendar accounts. On Mac, Windows, and Linux, you can also sign into one or more **CalDAV** accounts (such as Infomaniak, iCloud, Nextcloud, or Fastmail) and add **ICS calendar links** (such as a published Microsoft 365 / Outlook calendar or Google Calendar secret iCal address). See [HowTo/calendars.md](HowTo/calendars.md) for detailed instructions and screenshots.
 
 </details>
 
-<details><summary><strong>Is Euraika-Notetaker safe for confidential meetings?</strong></summary>
+<details><summary><strong>How does the local MCP server work for AI apps?</strong></summary>
 
 <br>
 
-> Euraika-Notetaker keeps everything on your computer: audio, transcripts and notes are never uploaded, and transcription and summaries run offline. That makes it a good fit for client calls, therapy sessions, legal work and board meetings where audio can't go to a cloud service. You can also turn off saving audio in **Settings**, and Euraika-Notetaker is open source, so anyone can check what it does. Follow your own rules on getting consent to record.
+> MCP access is off by default. Enable it in **Settings → Connections → AI apps** and copy the helper command into Claude, Cursor, or another MCP client. It runs over a local `0600` Unix socket (Mac/Linux) or per-launch named pipe (Windows). Access is read-only unless you also enable the write switch (deleted meetings always go to Trash). Note that once connected, an AI app may send whatever it reads to its own cloud model.
 
 </details>
 
-<details><summary><strong>How much memory do I need?</strong></summary>
+<details><summary><strong>Can I transcribe an existing audio file or import from Granola?</strong></summary>
 
 <br>
 
-> At least 8 GB. Euraika-Notetaker checks your computer during setup and picks the best transcription and notes models it can run well. With 16 GB or more, Euraika-Notetaker can usually run a larger notes model that writes better notes.
+> Yes. Upload an MP3, M4A, or WAV file to transcribe and summarize it locally, or import existing meetings from Granola under **Settings → Storage & backup**.
 
 </details>
-
-<details><summary><strong>Can I turn an existing recording into notes?</strong></summary>
-
-<br>
-
-> Yes. Use **Upload a file** to add an MP3, M4A or WAV recording. Euraika-Notetaker transcribes it on your computer and writes notes, the same as for a live meeting.
-
-</details>
-
-<details><summary><strong>Can I ask questions across all my meetings?</strong></summary>
-
-<br>
-
-> Yes. Use **Ask** to ask about one meeting, a folder, or all your meetings at once, for example "what did we decide about pricing?". Answers point to the meetings they came from, and everything runs on your computer.
-
-</details>
-
-<details><summary><strong>How accurate is it compared to cloud transcription?</strong></summary>
-
-<br>
-
-> Euraika-Notetaker uses NVIDIA's Parakeet for English and 24 other European languages, and Whisper for every other language, so accuracy is close to cloud transcription. Computers too slow for Parakeet get a smaller Whisper model, which makes more mistakes, especially outside English. You can add names and words to a custom vocabulary so they're spelled right.
-
-</details>
-
-<details><summary><strong>How much does setup download?</strong></summary>
-
-<br>
-
-> It depends on your computer. Euraika-Notetaker sets up transcription first, then downloads the notes models selected for your computer. Recording works once setup finishes, and notes and questions work offline once the notes model is in.
-
-</details>
-
-<details><summary><strong>How do I connect my assistant app?</strong></summary>
-
-<br>
-
-> In **Settings → AI apps**, turn on access, copy the helper command, and add it as a local MCP server in your assistant app. Access is off by default. The app can read your meetings (including their calendar details: the event, and attendees' names and emails), notes and transcripts, but cannot change them. It may send what it reads to its own online model. Turn access off in Euraika-Notetaker to stop further reads.
-
-</details>
-
-<details><summary><strong>Can other apps read my notes through MCP?</strong></summary>
-
-<br>
-
-> Access is off until you enable it in **Settings → AI apps**. Apps get read-only access to meetings (with their calendar event and attendees' names and emails), notes and transcripts. Mac and Linux use a socket in your profile folder with `0600` permissions, so only your user account can open it. Windows uses a named pipe with a new random name each launch, stored only in your profile folder. There is no per-app token, so any app running under your account can read while access is on. Settings shows connected apps by their self-reported names.
-
-</details>
-
-<details><summary><strong>Which AI models does Euraika-Notetaker use?</strong></summary>
-
-<br>
-
-> Transcription uses Parakeet TDT 0.6B v3 (NVIDIA, CC BY 4.0) for the 25 languages it covers and Whisper for the rest, both through whisper.cpp; Whisper is large-v3-turbo or a smaller model depending on your computer. On supported Macs, Apple SpeechAnalyzer supplies live words while Parakeet or Whisper produces the saved transcript. After a meeting, the other side's speakers are told apart by voice with TitaNet Large (NVIDIA, CC BY 4.0) through sherpa-onnx and ONNX Runtime. Summaries and answers use a local open-weight model from the Gemma 4, gpt-oss or Qwen3 families, chosen for your hardware and run through llama.cpp. The app uses Electron and needs no account.
-
-</details>
-
-<details><summary><strong>Which languages does Euraika-Notetaker support?</strong></summary>
-
-<br>
-
-> **Spoken language** is English only by default. For other languages, pick **Other language** in **Settings → Recording & notes → Language**, or from the **English** menu under a note before or during recording. It starts on **Auto**, which hears the language for you; if your meetings are all in one language, pick it from the list of 99 instead. A language you pick is never guessed, so no line comes out in a language that was misheard.
->
-> On Auto, you and the other side of the call can each speak your own language, and Euraika-Notetaker follows along when someone switches languages mid-meeting. Summaries follow the meeting’s main language, or the one you pick in **Settings → Summary language**. Answers in Ask follow your question’s language. Settings also offers 32 app languages.
-
-</details>
-
-<details><summary><strong>Which call apps does Euraika-Notetaker work with?</strong></summary>
-
-<br>
-
-> You can record calls in any app because Euraika-Notetaker captures your microphone and system audio. Call detection covers Zoom, Teams and Meet. On Mac, Euraika-Notetaker can also read their speaker names with Accessibility permission, when the call app shows who is speaking.
-
-</details>
-
-<details><summary><strong>How does Euraika-Notetaker know a call has started?</strong></summary>
-
-<br>
-
-> It checks which apps are using your microphone. For browser calls, it also checks the tab title or a nearby calendar event with a call link. This triggers an offer to record; recording starts only when you choose to.
-
-</details>
-
-<details><summary><strong>How do I connect my calendar?</strong></summary>
-
-<br>
-
-> On Mac, allow Calendar access in Settings. Euraika-Notetaker reads the calendars already on your computer and lets you choose which ones to show. On Mac, Windows and Linux you can also sign into CalDAV accounts (such as Infomaniak, iCloud, Nextcloud or Fastmail) and add published ICS calendar links (such as Microsoft 365 / Outlook or Google Calendar) in **Settings → Connections → Calendars**, and combine several at once. Passwords and links stay on your computer in the system keychain. See [HowTo/calendars.md](HowTo/calendars.md) for step-by-step instructions.
-
-</details>
-
-## Support
-
-- [How-To guides](HowTo/README.md)
-- [Help](docs/README.md)
-- [Report a bug](https://github.com/Euraika-Labs/euraika-notetaker/issues)
-
-## Development
-
-- [Build and run locally](docs/building.md)
-- [Contributing](CONTRIBUTING.md)
 
 ---
 
-Made by [Euraika Labs](https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker), [MIT license](LICENSE).
+## Support & Development
+
+- **Guides & help:** [HowTo/README.md](HowTo/README.md) · [docs/README.md](docs/README.md)
+- **Report a bug:** [GitHub Issues](https://github.com/Euraika-Labs/euraika-notetaker/issues)
+- **Build from source:** [docs/building.md](docs/building.md)
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+
+---
+
+Forked from [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) and maintained by [Euraika Labs](https://www.euraika-labs.net?utm_source=github&utm_medium=readme&utm_campaign=euraika-notetaker). Licensed under the [MIT License](LICENSE).
