@@ -238,6 +238,9 @@ const api: EuraikaNotetakerApi = {
     accounts: () => ipcRenderer.invoke('calendar:accounts'),
     addAccount: (o) => ipcRenderer.invoke('calendar:add-account', o),
     removeAccount: (id) => ipcRenderer.invoke('calendar:remove-account', id),
+    microsoftAvailable: () => ipcRenderer.invoke('calendar:microsoft-available'),
+    addMicrosoft: () => ipcRenderer.invoke('calendar:add-microsoft'),
+    cancelMicrosoft: () => ipcRenderer.invoke('calendar:cancel-microsoft'),
   },
   permissions: {
     status: () => ipcRenderer.invoke('permissions:status'),

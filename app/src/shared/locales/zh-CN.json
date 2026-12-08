@@ -984,5 +984,10 @@
   "The username or password is wrong.": "用户名或密码错误。",
   "That server doesn't offer CalDAV calendars.": "该服务器不提供 CalDAV 日历。",
   "No calendars found on that account.": "该账户中没有找到日历。",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "这台电脑没有可安全保存密码的钥匙串，因此无法保存密码。"
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "这台电脑没有可安全保存密码的钥匙串，因此无法保存密码。",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 或 Outlook.com",
+  "Finish signing in in your browser.": "请在浏览器中完成登录。",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "在浏览器中登录 Microsoft，以添加你的 Outlook 日历。",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft 未允许访问。你所在组织的 IT 管理员可能需要先批准 Euraika-Notetaker。",
+  "Signing in was cancelled.": "已取消登录。"
 }

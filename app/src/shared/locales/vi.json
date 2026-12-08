@@ -984,5 +984,10 @@
   "The username or password is wrong.": "Tên người dùng hoặc mật khẩu không đúng.",
   "That server doesn't offer CalDAV calendars.": "Máy chủ đó không cung cấp lịch CalDAV.",
   "No calendars found on that account.": "Không tìm thấy lịch nào trong tài khoản đó.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Máy tính này không có chuỗi khóa để giữ mật khẩu an toàn, nên không thể lưu mật khẩu."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Máy tính này không có chuỗi khóa để giữ mật khẩu an toàn, nên không thể lưu mật khẩu.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 hoặc Outlook.com",
+  "Finish signing in in your browser.": "Hoàn tất đăng nhập trong trình duyệt.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Đăng nhập Microsoft trong trình duyệt để thêm lịch Outlook của bạn.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft không cho phép truy cập. Quản trị viên CNTT của tổ chức bạn có thể cần phê duyệt Euraika-Notetaker trước.",
+  "Signing in was cancelled.": "Đã hủy đăng nhập."
 }

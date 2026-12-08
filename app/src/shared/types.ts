@@ -337,11 +337,17 @@ export type EuraikaNotetakerApi = {
     /** connect a private calendar address; why not when it can't be */
     addLink(url: string): Promise<{ ok: true; id: string; name: string } | { ok: false; error: 'bad-url' | 'unreachable' | 'not-calendar' | 'public-address' | 'too-big' }>
     removeLink(id: string): Promise<boolean>
-    /** CalDAV accounts signed into here (never their passwords) */
+    /** CalDAV and Microsoft 365 accounts signed into here (never their passwords or tokens) */
     accounts(): Promise<CalendarAccountInfo[]>
     /** sign into a CalDAV account and find its calendars; why not when it can't */
     addAccount(o: { server: string; user: string; password: string; name?: string }): Promise<{ ok: true; id: string; name: string; calendars: number } | { ok: false; error: CalendarAccountError }>
     removeAccount(id: string): Promise<boolean>
+    /** whether this build can sign into Microsoft 365 */
+    microsoftAvailable(): Promise<boolean>
+    /** sign into Microsoft 365 in the browser and find the account's calendars */
+    addMicrosoft(): Promise<{ ok: true; id: string; name: string; calendars: number } | { ok: false; error: CalendarAccountError }>
+    /** stop waiting for the browser sign-in */
+    cancelMicrosoft(): Promise<boolean>
   }
   /** what Euraika-Notetaker may use: read it, ask for it (the Mac's own prompt), or open its pane of System Settings */
   permissions: {
@@ -505,7 +511,7 @@ export type SearchResult = {
 /** failed: the folder couldn't be written last time (tried again on the next change); audio: recordings are saved there too */
 /** server: where meetings go now; ownServer: the person named it (else the Nowledge Mem app's); hasKey: a key is saved for it */
 export type CalendarAccountInfo = { id: string; name: string; host: string; user: string; calendars: number }
-export type CalendarAccountError = 'bad-url' | 'unreachable' | 'auth' | 'not-dav' | 'no-calendars' | 'no-keychain'
+export type CalendarAccountError = 'bad-url' | 'unreachable' | 'auth' | 'not-dav' | 'no-calendars' | 'no-keychain' | 'denied' | 'cancelled'
 export type NowledgeState = { on: boolean; failed: boolean; space: string; offerEarlier: boolean; server: string; ownServer: boolean; hasKey: boolean }
 export type AutoExportState ={ on: boolean; folder: string | null; failed: boolean; offerEarlier: boolean; audio: boolean }
 export type NoteStatus = 'idle' | 'waiting' | 'writing' | 'done' | 'failed' | 'empty' | 'stopped'

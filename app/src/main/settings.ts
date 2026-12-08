@@ -15,7 +15,7 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   /** Windows and Linux: private calendar addresses (iCal), sealed with the system's keychain where it has one (calendarLink) */
   calendarLinks?: Array<{ id: string; name: string; host: string; url: string }>
   /** CalDAV accounts signed into here (calendarLink/caldav.ts), each password sealed with the system keychain */
-  calendarAccounts?: Array<{ id: string; kind: 'caldav'; name: string; host: string; server: string; user: string; password: string
+  calendarAccounts?: Array<{ id: string; kind: 'caldav' | 'microsoft'; name: string; host: string; server: string; user: string; password: string
     calendars: Array<{ id: string; href: string; name: string; color: string | null }> }>
   granolaPromptHidden?: boolean
   /** Ciphertext from Electron safeStorage. Never returned to the renderer. */

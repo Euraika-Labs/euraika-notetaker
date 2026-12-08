@@ -1060,5 +1060,10 @@
   "The username or password is wrong.": "Numele de utilizator sau parola sunt greșite.",
   "That server doesn't offer CalDAV calendars.": "Acel server nu oferă calendare CalDAV.",
   "No calendars found on that account.": "Nu s-au găsit calendare în acel cont.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Acest computer nu are un portchei pentru a păstra parola în siguranță, așa că nu poate fi salvată."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Acest computer nu are un portchei pentru a păstra parola în siguranță, așa că nu poate fi salvată.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 sau Outlook.com",
+  "Finish signing in in your browser.": "Finalizează conectarea în browser.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Conectează-te cu Microsoft în browser pentru a adăuga calendarele Outlook.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft nu a permis accesul. Este posibil ca administratorul IT al organizației tale să trebuiască să aprobe mai întâi Euraika-Notetaker.",
+  "Signing in was cancelled.": "Conectarea a fost anulată."
 }

@@ -984,5 +984,10 @@
   "The username or password is wrong.": "Nama pengguna atau kata sandi salah.",
   "That server doesn't offer CalDAV calendars.": "Server itu tidak menyediakan kalender CalDAV.",
   "No calendars found on that account.": "Tidak ada kalender di akun itu.",
-  "This computer has no keychain to keep the password safe, so it can't be saved.": "Komputer ini tidak punya keychain untuk menyimpan kata sandi dengan aman, jadi kata sandi tidak dapat disimpan."
+  "This computer has no keychain to keep the password safe, so it can't be saved.": "Komputer ini tidak punya keychain untuk menyimpan kata sandi dengan aman, jadi kata sandi tidak dapat disimpan.",
+  "Microsoft 365 or Outlook.com": "Microsoft 365 atau Outlook.com",
+  "Finish signing in in your browser.": "Selesaikan proses masuk di browser Anda.",
+  "Sign in with Microsoft in your browser to add your Outlook calendars.": "Masuk dengan Microsoft di browser untuk menambahkan kalender Outlook Anda.",
+  "Microsoft didn't allow access. Your organization's IT admin may need to approve Euraika-Notetaker first.": "Microsoft tidak mengizinkan akses. Admin TI organisasi Anda mungkin perlu menyetujui Euraika-Notetaker terlebih dahulu.",
+  "Signing in was cancelled.": "Proses masuk dibatalkan."
 }

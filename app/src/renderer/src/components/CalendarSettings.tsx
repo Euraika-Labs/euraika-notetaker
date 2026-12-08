@@ -3,12 +3,12 @@ import { PermissionRow } from './PermissionRow'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { SettingsToggle } from './SettingsToggle'
 import { Checkbox } from './Checkbox'
-import { ChevronDown } from './Icons'
+import { ChevronDown, LoaderCircle } from './Icons'
 import { Loading } from './Loading'
 import { LoadingContent } from './LoadingContent'
 import { CalendarLinkForm } from './CalendarLinkForm'
-import { CalendarAccountForm } from './CalendarAccountForm'
-import type { CalendarAccountInfo } from '../../../shared/types'
+import { accountErrorText, CalendarAccountForm } from './CalendarAccountForm'
+import type { CalendarAccountError, CalendarAccountInfo } from '../../../shared/types'
 import { moreItems, t } from '../../../shared/i18n'
 
 function CalendarDisclosure({ id, open, children }: { id: string; open: boolean; children: ReactNode }) {
@@ -40,6 +40,17 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
   const [form, setForm] = useState<'closed' | 'automatic' | 'requested'>('closed')
   const [accountForm, setAccountForm] = useState(false)
   const [accounts, setAccounts] = useState<CalendarAccountInfo[]>([])
+  const [microsoft, setMicrosoft] = useState(false)
+  const [msWaiting, setMsWaiting] = useState(false)
+  const [msError, setMsError] = useState<CalendarAccountError | null>(null)
+  useEffect(() => { void window.notetaker.calendar.microsoftAvailable?.().then(setMicrosoft, () => {}) }, [])
+  const signInMicrosoft = async () => {
+    setMsWaiting(true); setBusy(true); setMsError(null)
+    try {
+      const got = await window.notetaker.calendar.addMicrosoft()
+      if (!got.ok && got.error !== 'cancelled') setMsError(got.error)
+    } catch { setMsError('unreachable') } finally { setMsWaiting(false); setBusy(false); reload() }
+  }
   const adding = form !== 'closed'
   const addButton = useRef<HTMLButtonElement>(null), restoreFocus = useRef(false)
   const closeForm = () => { restoreFocus.current = true; setForm('closed') }
@@ -136,22 +147,6 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
               {!link && <span className="settings-description block">{t("Calendars from the Mac's Calendar app appear above automatically.")}</span>}
             </span><span className="settings-row-arrow"><ChevronDown size={16} aria-hidden="true" /></span>
           </button>
-          {accounts.map((a) => <div key={a.id} data-testid="calendar-account" className="settings-row">
-            <span className="settings-row-copy"><span className="settings-label">{a.name}</span><span className="settings-description block">{a.user} · {a.host}</span></span>
-            <button type="button" data-testid="calendar-account-remove" className="workspace-button shrink-0" disabled={busy} onClick={() => void removeAccount(a.id)}>{t('Remove')}</button>
-          </div>)}
-          <button type="button" data-testid="calendar-account-add" className="settings-row settings-disclosure"
-            aria-expanded={accountForm} aria-controls="settings-calendar-account" disabled={busy} onClick={() => { if (!accountForm) setForm('closed'); setAccountForm(!accountForm) }}>
-            <span className="settings-row-copy"><span className="settings-label">{t('Add a calendar account')}</span>
-              <span className="settings-description block">{t('Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.')}</span>
-            </span><span className="settings-row-arrow"><ChevronDown size={16} aria-hidden="true" /></span>
-          </button>
-          <CalendarDisclosure id="settings-calendar-account" open={accountForm}>
-            <div className="settings-calendar-link">
-              <CalendarAccountForm autoFocus={accountForm} onCancel={() => setAccountForm(false)} onBusyChange={setBusy}
-                onConnected={() => { setAccountForm(false); reload() }} />
-            </div>
-          </CalendarDisclosure>
           <CalendarDisclosure id="settings-calendar-add" open={adding}>
             <div className="settings-calendar-link">
               <CalendarLinkForm only={link ? undefined : 'other'} autoFocus={form === 'requested'} onCancel={closeForm} onBusyChange={setBusy}
@@ -170,6 +165,35 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
         </div>}
         {error && <p role="alert" className="settings-row text-danger">{t("Couldn't update your calendars. Try again.")}</p>}
       </div></CalendarDisclosure>
+      {/* accounts stay in sight with the list folded: on a Mac it holds every calendar of the Calendar app */}
+      {view && view.status !== 'error' && <>
+        {accounts.map((a) => <div key={a.id} data-testid="calendar-account" className="settings-row">
+          <span className="settings-row-copy"><span className="settings-label">{a.name}</span><span className="settings-description block">{a.user === a.name ? a.host : `${a.user} · ${a.host}`}</span></span>
+          <button type="button" data-testid="calendar-account-remove" className="workspace-button shrink-0" disabled={busy} onClick={() => void removeAccount(a.id)}>{t('Remove')}</button>
+        </div>)}
+        {microsoft && <div className="settings-row">
+          <span className="settings-row-copy"><span className="settings-label">{t('Microsoft 365 or Outlook.com')}</span>
+            <span className="settings-description block">{msWaiting ? t('Finish signing in in your browser.') : t('Sign in with Microsoft in your browser to add your Outlook calendars.')}</span>
+            {msError && <span role="alert" data-testid="calendar-microsoft-error" className="settings-description block text-danger">{accountErrorText(msError)}</span>}
+          </span>
+          {msWaiting
+            ? <button type="button" data-testid="calendar-microsoft-cancel" className="workspace-button shrink-0" onClick={() => void window.notetaker.calendar.cancelMicrosoft()}>
+              <LoaderCircle size={14} className="animate-spin" aria-hidden="true" />{t('Cancel')}</button>
+            : <button type="button" data-testid="calendar-microsoft-connect" className="workspace-button shrink-0" disabled={busy} onClick={() => void signInMicrosoft()}>{t('Sign in')}</button>}
+        </div>}
+        <button type="button" data-testid="calendar-account-add" className="settings-row settings-disclosure"
+          aria-expanded={accountForm} aria-controls="settings-calendar-account" disabled={busy} onClick={() => { if (!accountForm) setForm('closed'); setAccountForm(!accountForm) }}>
+          <span className="settings-row-copy"><span className="settings-label">{t('Add a calendar account')}</span>
+            <span className="settings-description block">{t('Sign in to a CalDAV calendar, such as Infomaniak, iCloud, Nextcloud or Fastmail.')}</span>
+          </span><span className="settings-row-arrow"><ChevronDown size={16} aria-hidden="true" /></span>
+        </button>
+        <CalendarDisclosure id="settings-calendar-account" open={accountForm}>
+          <div className="settings-calendar-link">
+            <CalendarAccountForm autoFocus={accountForm} onCancel={() => setAccountForm(false)} onBusyChange={setBusy}
+              onConnected={() => { setAccountForm(false); reload() }} />
+          </div>
+        </CalendarDisclosure>
+      </>}
     </div>
   </section>
 }
