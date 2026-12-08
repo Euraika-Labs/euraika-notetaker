@@ -56,7 +56,7 @@ Installed desktop apps check for updates automatically and install them the next
 - **No bot in your call:** captures your microphone and system audio locally on separate tracks.
 - **Live & post-call transcription:** uses **Parakeet TDT 0.6B v3** (25 European languages), **Whisper** (`whisper.cpp`, 99 languages), and **Apple SpeechAnalyzer** on supported Macs. Slower machines record smoothly and transcribe right after the meeting ends.
 - **Multilingual & Auto mode:** pick a fixed language or use **Auto**, which follows each participant in their own language — even when speakers switch languages mid-call.
-- **Speaker recognition:** identifies speaker names from Zoom, Teams, and Meet, and separates voices with **TitaNet Large** (via ONNX Runtime).
+- **Speaker recognition:** identifies speaker names from Zoom, Teams, and Meet, and separates voices with **TitaNet Large (NVIDIA, CC BY 4.0)** (via ONNX Runtime).
 - **Local summaries & Ask:** runs open-weight models (Gemma 4, gpt-oss, or Qwen3 via `llama.cpp`) tuned to your hardware to write summaries and answer questions across a single meeting, a folder, or your entire library — with clickable source links.
 - **Smart call reminders & auto-stop:** offers to start recording when a call begins (never records without your click) and stops automatically when the call ends.
 - **Import audio & Granola notes:** transcribe existing MP3/M4A/WAV files or import meetings from Granola.
