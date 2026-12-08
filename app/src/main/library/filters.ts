@@ -1,6 +1,6 @@
 /**
  * Dates and people read out of a question in plain code, no model: they narrow which meetings are searched before
- * anything else. English words only for now; a question in another language is searched whole.
+ * anything else. English, Dutch, French, German and Spanish relative-date words; other languages are searched whole.
  * from/to: a range of meeting start times (local days, weeks starting on Monday). people: full names it mentions.
  * rest: the question without its date words, for the word search.
  */
@@ -12,6 +12,13 @@ const SHORT = MONTHS.map((m) => m.slice(0, 3))
 const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
 /** first names that are also everyday words: a person only when written with a capital */
 const EVERYDAY = new Set(['will', 'may', 'mark', 'bill', 'june', 'april', 'august', 'art', 'grace', 'hope', 'joy', 'rose', 'max', 'sky', 'dawn', 'faith', 'frank', 'pat', 'sue', 'ray', 'rob', 'jack', 'chase', 'drew', 'gene', 'guy', 'lane', 'skip', 'sunny', 'summer', 'river', 'page', 'wade', 'win'])
+
+/** whole words in any script (\b only knows ASCII); the words are regex source */
+export const words = (alternatives: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives})(?![\\p{L}\\p{N}])`, 'iu')
+/** asking for a recap of a period (EN, NL, FR, DE, ES) */
+export const RECAP_QUESTION = words("what happened|summari[sz]e|recap|overview|catch me up|sum up|vat samen|samenvatting|overzicht|wat is er gebeurd|résumé|résume|que s'est-il passé|zusammenfassen|zusammenfassung|was ist passiert|resumen|resume|qué pasó")
+/** asking what a person said (EN, NL, FR, DE, ES) */
+export const SPEAKER_VERB = words("say|said|says|tell|told|zei|zegde|vertelde|dit|a dit|sagte|erzählte|dijo|comentó")
 
 const midnight = (t: number) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
 /** a local day moved by n days (daylight saving keeps it at midnight) */
@@ -25,6 +32,10 @@ const RULES: Rule[] = [
   { re: /\b(?:in |over |during )?the (?:past|last) (\d{1,3}) days\b/i, range: (m, now) => [now - Number(m[1]) * DAY, now] },
   { re: /\btoday\b|\bthis (?:morning|afternoon|evening)\b/i, range: (_m, now) => [midnight(now), addDays(now, 1)] },
   { re: /\byesterday\b/i, range: (_m, now) => [addDays(now, -1), midnight(now)] },
+  { re: words("vandaag|aujourd'hui|heute|hoy"), range: (_m, now) => [midnight(now), addDays(now, 1)] },
+  { re: words("gisteren|hier|gestern|ayer"), range: (_m, now) => [addDays(now, -1), midnight(now)] },
+  { re: words("deze week|cette semaine|diese woche|esta semana"), range: (_m, now) => [monday(now), addDays(monday(now), 7)] },
+  { re: words("vorige week|afgelopen week|la semaine dernière|semaine dernière|letzte woche|vergangene woche|la semana pasada|semana pasada"), range: (_m, now) => [addDays(monday(now), -7), monday(now)] },
   { re: /\b(this|last|past) week\b/i, range: (m, now) => {
     const start = monday(now)
     return m[1].toLowerCase() === 'this' ? [start, addDays(start, 7)] : [addDays(start, -7), start]
