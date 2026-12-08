@@ -141,8 +141,7 @@ jobs:
           DRAFT: ${{ inputs.draft }}
         run: |
           cd files
-          # Published Euraika bundles keep only installers; a draft for the desktop updater also carries feeds and blockmaps.
-          if [ "$DRAFT" != true ]; then rm -f latest*.yml *.blockmap; fi
+          # latest*.yml and the blockmaps stay: installed desktop copies update from them (app/src/main/updates.ts)
           ls -la
           missing=""
           for p in '*.dmg:Mac' '*.exe:Windows' '*.AppImage:Linux' 'Euraika-Notetaker-android.apk:Android' 'Euraika-Notetaker-ios-unsigned.ipa:iPhone'; do
