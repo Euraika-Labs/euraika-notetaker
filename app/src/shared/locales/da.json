@@ -1049,5 +1049,15 @@
   "Save recording…": "Gem optagelse…",
   "Email notes…": "Send noter på mail…",
   "No recording to export": "Ingen optagelse at eksportere",
-  "Nothing to share yet": "Der er endnu intet at dele"
+  "Nothing to share yet": "Der er endnu intet at dele",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Åbn Euraika-Notetaker på din iPhone, og skriv denne kode",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Fjern parringen med din iPhone? Den beholder sin kopi, indtil du parrer igen.",
+  "Already have Euraika-Notetaker on your iPhone?": "Har du allerede Euraika-Notetaker på din iPhone?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "Din iPhone taler kun med denne computer på samme wi-fi. Intet går via internettet.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "Din iPhone kan ikke nå denne computer lige nu. Prøv at genstarte Euraika-Notetaker.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "Din iPhone kan ikke se denne computer. Tillad Euraika-Notetaker gennem din firewall på private netværk.",
+  "Summary templates": "Skabeloner til resuméer",
+  "Add template": "Tilføj skabelon",
+  "Template": "Skabelon",
+  "Rename all occurrences": "Omdøb alle forekomster"
 }

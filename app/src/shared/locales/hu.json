@@ -1025,5 +1025,15 @@
   "Save recording…": "Felvétel mentése…",
   "Email notes…": "Jegyzetek elküldése e-mailben…",
   "No recording to export": "Nincs exportálható felvétel",
-  "Nothing to share yet": "Még nincs mit megosztani"
+  "Nothing to share yet": "Még nincs mit megosztani",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Nyisd meg a Euraika-Notetakerot az iPhone-odon, és írd be ezt a kódot",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Megszünteted az iPhone párosítását? Megtartja a másolatát, amíg újra nem párosítod.",
+  "Already have Euraika-Notetaker on your iPhone?": "Már használod a Euraika-Notetakerot az iPhone-odon?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "Az iPhone-od csak ugyanazon a Wi-Fi-hálózaton beszél ezzel a számítógéppel. Semmi sem megy át az interneten.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "Az iPhone-od most nem éri el ezt a számítógépet. Próbáld újraindítani a Euraika-Notetakerot.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "Az iPhone-od nem látja ezt a számítógépet. Engedélyezd a Euraika-Notetakerot a tűzfaladon a magánhálózatokon.",
+  "Summary templates": "Összefoglalósablonok",
+  "Add template": "Sablon hozzáadása",
+  "Template": "Sablon",
+  "Rename all occurrences": "Az összes előfordulás átnevezése"
 }

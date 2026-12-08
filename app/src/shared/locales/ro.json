@@ -1068,5 +1068,15 @@
   "Save recording…": "Salvează înregistrarea…",
   "Email notes…": "Trimite notițele prin e-mail…",
   "No recording to export": "Nicio înregistrare de exportat",
-  "Nothing to share yet": "Încă nu este nimic de partajat"
+  "Nothing to share yet": "Încă nu este nimic de partajat",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Deschide Euraika-Notetaker pe iPhone și introdu acest cod",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Disociezi iPhone-ul? Își păstrează copia până îl asociezi din nou.",
+  "Already have Euraika-Notetaker on your iPhone?": "Ai deja Euraika-Notetaker pe iPhone?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "iPhone-ul tău vorbește cu acest computer doar în aceeași rețea Wi-Fi. Nimic nu trece prin internet.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "iPhone-ul tău nu poate ajunge acum la acest computer. Încearcă să repornești Euraika-Notetaker.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "iPhone-ul tău nu vede acest computer. Permite Euraika-Notetaker în firewall pentru rețelele private.",
+  "Summary templates": "Șabloane de rezumat",
+  "Add template": "Adaugă șablon",
+  "Template": "Șablon",
+  "Rename all occurrences": "Redenumește toate aparițiile"
 }

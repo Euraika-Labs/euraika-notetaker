@@ -1067,5 +1067,15 @@
   "Save recording…": "Enregistrer l’enregistrement…",
   "Email notes…": "Envoyer les notes par e-mail…",
   "No recording to export": "Aucun enregistrement à exporter",
-  "Nothing to share yet": "Rien à partager pour l’instant"
+  "Nothing to share yet": "Rien à partager pour l’instant",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Ouvrez Euraika-Notetaker sur votre iPhone et saisissez ce code",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Dissocier votre iPhone ? Il garde sa copie jusqu’à la prochaine association.",
+  "Already have Euraika-Notetaker on your iPhone?": "Vous avez déjà Euraika-Notetaker sur votre iPhone ?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "Votre iPhone ne communique avec cet ordinateur que sur le même réseau Wi-Fi. Rien ne passe par Internet.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "Votre iPhone ne peut pas joindre cet ordinateur pour le moment. Essayez de redémarrer Euraika-Notetaker.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "Votre iPhone ne voit pas cet ordinateur. Autorisez Euraika-Notetaker dans votre pare-feu pour les réseaux privés.",
+  "Summary templates": "Modèles de résumé",
+  "Add template": "Ajouter un modèle",
+  "Template": "Modèle",
+  "Rename all occurrences": "Renommer toutes les occurrences"
 }

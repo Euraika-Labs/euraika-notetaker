@@ -1025,5 +1025,15 @@
   "Save recording…": "Kaydı kaydet…",
   "Email notes…": "Notları e-postayla gönder…",
   "No recording to export": "Dışa aktarılacak kayıt yok",
-  "Nothing to share yet": "Henüz paylaşılacak bir şey yok"
+  "Nothing to share yet": "Henüz paylaşılacak bir şey yok",
+  "Open Euraika-Notetaker on your iPhone and type this code": "iPhone’unda Euraika-Notetaker’u aç ve bu kodu yaz",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "iPhone’unun eşlemesi kaldırılsın mı? Yeniden eşleyene kadar kendi kopyasını saklar.",
+  "Already have Euraika-Notetaker on your iPhone?": "iPhone’unuzda zaten Euraika-Notetaker var mı?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "iPhone’un bu bilgisayarla yalnızca aynı Wi-Fi ağında konuşur. Hiçbir şey internetten geçmez.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "iPhone’un şu anda bu bilgisayara ulaşamıyor. Euraika-Notetaker’u yeniden başlatmayı dene.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "iPhone’un bu bilgisayarı göremiyor. Güvenlik duvarında özel ağlar için Euraika-Notetaker’a izin ver.",
+  "Summary templates": "Özet şablonları",
+  "Add template": "Şablon ekle",
+  "Template": "Şablon",
+  "Rename all occurrences": "Tüm geçişleri yeniden adlandır"
 }

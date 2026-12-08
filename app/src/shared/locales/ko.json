@@ -992,5 +992,15 @@
   "Save recording…": "녹음 저장…",
   "Email notes…": "메모를 이메일로 보내기…",
   "No recording to export": "내보낼 녹음이 없습니다",
-  "Nothing to share yet": "아직 공유할 내용이 없습니다"
+  "Nothing to share yet": "아직 공유할 내용이 없습니다",
+  "Open Euraika-Notetaker on your iPhone and type this code": "iPhone에서 Euraika-Notetaker를 열고 이 코드를 입력하세요",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "iPhone 페어링을 해제할까요? 다시 페어링할 때까지 iPhone은 자신의 사본을 유지합니다.",
+  "Already have Euraika-Notetaker on your iPhone?": "iPhone에서 이미 Euraika-Notetaker를 사용하고 있나요?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "iPhone은 같은 Wi-Fi에서만 이 컴퓨터와 통신합니다. 인터넷을 거치는 것은 없습니다.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "iPhone이 지금 이 컴퓨터에 연결할 수 없습니다. Euraika-Notetaker를 다시 시작해 보세요.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "iPhone에서 이 컴퓨터가 보이지 않습니다. 방화벽에서 개인 네트워크에 대해 Euraika-Notetaker를 허용하세요.",
+  "Summary templates": "요약 템플릿",
+  "Add template": "템플릿 추가",
+  "Template": "템플릿",
+  "Rename all occurrences": "모든 항목 이름 바꾸기"
 }

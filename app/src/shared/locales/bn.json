@@ -1025,5 +1025,15 @@
   "Save recording…": "রেকর্ডিং সংরক্ষণ করুন…",
   "Email notes…": "নোট ইমেইল করুন…",
   "No recording to export": "এক্সপোর্ট করার মতো রেকর্ডিং নেই",
-  "Nothing to share yet": "শেয়ার করার মতো কিছু এখনও নেই"
+  "Nothing to share yet": "শেয়ার করার মতো কিছু এখনও নেই",
+  "Open Euraika-Notetaker on your iPhone and type this code": "আপনার iPhone-এ Euraika-Notetaker খুলুন এবং এই কোডটি লিখুন",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "আপনার iPhone বিচ্ছিন্ন করবেন? আবার যুক্ত না করা পর্যন্ত এটি নিজের কপি রাখে।",
+  "Already have Euraika-Notetaker on your iPhone?": "আপনার iPhone-এ আগে থেকেই Euraika-Notetaker আছে?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "আপনার iPhone শুধু একই Wi-Fi-তে এই কম্পিউটারের সঙ্গে কথা বলে। কিছুই ইন্টারনেট দিয়ে যায় না।",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "আপনার iPhone এখন এই কম্পিউটারে পৌঁছাতে পারছে না। Euraika-Notetaker আবার চালু করে দেখুন।",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "আপনার iPhone এই কম্পিউটারটি দেখতে পাচ্ছে না। প্রাইভেট নেটওয়ার্কে আপনার ফায়ারওয়ালের মধ্য দিয়ে Euraika-Notetaker-কে অনুমতি দিন।",
+  "Summary templates": "সারাংশের টেমপ্লেট",
+  "Add template": "টেমপ্লেট যোগ করুন",
+  "Template": "টেমপ্লেট",
+  "Rename all occurrences": "সব জায়গায় নাম পরিবর্তন করুন"
 }

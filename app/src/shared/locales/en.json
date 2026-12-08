@@ -497,5 +497,9 @@
   "Save recording…": "Save recording…",
   "Email notes…": "Email notes…",
   "No recording to export": "No recording to export",
-  "Nothing to share yet": "Nothing to share yet"
+  "Nothing to share yet": "Nothing to share yet",
+  "Summary templates": "Summary templates",
+  "Add template": "Add template",
+  "Template": "Template",
+  "Rename all occurrences": "Rename all occurrences"
 }

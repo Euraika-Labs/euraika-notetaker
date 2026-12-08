@@ -1087,5 +1087,15 @@
   "Save recording…": "Зберегти запис…",
   "Email notes…": "Надіслати нотатки поштою…",
   "No recording to export": "Немає запису для експорту",
-  "Nothing to share yet": "Поки немає чим ділитися"
+  "Nothing to share yet": "Поки немає чим ділитися",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Відкрийте Euraika-Notetaker на iPhone і введіть цей код",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Від’єднати iPhone? Його копія залишиться, доки ви не під’єднаєте його знову.",
+  "Already have Euraika-Notetaker on your iPhone?": "Уже маєте Euraika-Notetaker на iPhone?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "iPhone спілкується з цим комп’ютером лише в тій самій мережі Wi-Fi. Нічого не йде через інтернет.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "iPhone зараз не може зв’язатися з цим комп’ютером. Спробуйте перезапустити Euraika-Notetaker.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "iPhone не бачить цей комп’ютер. Дозвольте Euraika-Notetaker у брандмауері для приватних мереж.",
+  "Summary templates": "Шаблони підсумків",
+  "Add template": "Додати шаблон",
+  "Template": "Шаблон",
+  "Rename all occurrences": "Перейменувати всі входження"
 }

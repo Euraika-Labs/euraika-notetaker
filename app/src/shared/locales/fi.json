@@ -1055,5 +1055,15 @@
   "Save recording…": "Tallenna tallenne…",
   "Email notes…": "Lähetä muistiinpanot sähköpostilla…",
   "No recording to export": "Ei vietävää tallennetta",
-  "Nothing to share yet": "Jaettavaa ei vielä ole"
+  "Nothing to share yet": "Jaettavaa ei vielä ole",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Avaa Euraika-Notetaker iPhonessasi ja kirjoita tämä koodi",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Poistetaanko iPhonen yhdistys? Se säilyttää kopionsa, kunnes yhdistät uudelleen.",
+  "Already have Euraika-Notetaker on your iPhone?": "Onko iPhonessasi jo Euraika-Notetaker?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "iPhonesi puhuu tämän tietokoneen kanssa vain samassa Wi-Fi-verkossa. Mitään ei kulje internetin kautta.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "iPhonesi ei tavoita tätä tietokonetta juuri nyt. Kokeile käynnistää Euraika-Notetaker uudelleen.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "iPhonesi ei näe tätä tietokonetta. Salli Euraika-Notetaker palomuurissa yksityisissä verkoissa.",
+  "Summary templates": "Yhteenvetomallit",
+  "Add template": "Lisää malli",
+  "Template": "Malli",
+  "Rename all occurrences": "Nimeä kaikki esiintymät uudelleen"
 }

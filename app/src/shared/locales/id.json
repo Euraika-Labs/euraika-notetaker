@@ -992,5 +992,15 @@
   "Save recording…": "Simpan rekaman…",
   "Email notes…": "Kirim catatan lewat email…",
   "No recording to export": "Tidak ada rekaman untuk diekspor",
-  "Nothing to share yet": "Belum ada yang bisa dibagikan"
+  "Nothing to share yet": "Belum ada yang bisa dibagikan",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Buka Euraika-Notetaker di iPhone dan ketik kode ini",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Lepaskan iPhone? iPhone menyimpan salinannya sampai kamu memasangkannya lagi.",
+  "Already have Euraika-Notetaker on your iPhone?": "Sudah punya Euraika-Notetaker di iPhone Anda?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "iPhone kamu hanya berbicara dengan komputer ini di Wi-Fi yang sama. Tidak ada yang lewat internet.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "iPhone kamu tidak bisa menjangkau komputer ini sekarang. Coba mulai ulang Euraika-Notetaker.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "iPhone kamu tidak bisa melihat komputer ini. Izinkan Euraika-Notetaker melewati firewall kamu di jaringan pribadi.",
+  "Summary templates": "Templat ringkasan",
+  "Add template": "Tambah templat",
+  "Template": "Templat",
+  "Rename all occurrences": "Ganti nama semua kemunculan"
 }

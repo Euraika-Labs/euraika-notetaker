@@ -992,5 +992,15 @@
   "Save recording…": "Lưu bản ghi âm…",
   "Email notes…": "Gửi ghi chú qua email…",
   "No recording to export": "Không có bản ghi âm để xuất",
-  "Nothing to share yet": "Chưa có gì để chia sẻ"
+  "Nothing to share yet": "Chưa có gì để chia sẻ",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Mở Euraika-Notetaker trên iPhone và nhập mã này",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Hủy ghép nối iPhone? iPhone vẫn giữ bản sao của nó cho đến khi bạn ghép nối lại.",
+  "Already have Euraika-Notetaker on your iPhone?": "Bạn đã có Euraika-Notetaker trên iPhone chưa?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "iPhone chỉ trò chuyện với máy tính này trên cùng mạng Wi-Fi. Không có gì đi qua internet.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "iPhone hiện không kết nối được với máy tính này. Hãy thử khởi động lại Euraika-Notetaker.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "iPhone không thấy máy tính này. Hãy cho phép Euraika-Notetaker qua tường lửa trên mạng riêng.",
+  "Summary templates": "Mẫu tóm tắt",
+  "Add template": "Thêm mẫu",
+  "Template": "Mẫu",
+  "Rename all occurrences": "Đổi tên tất cả các lần xuất hiện"
 }

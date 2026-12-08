@@ -992,5 +992,15 @@
   "Save recording…": "録音を保存…",
   "Email notes…": "メモをメールで送信…",
   "No recording to export": "書き出せる録音がありません",
-  "Nothing to share yet": "共有できるものはまだありません"
+  "Nothing to share yet": "共有できるものはまだありません",
+  "Open Euraika-Notetaker on your iPhone and type this code": "iPhoneでEuraika-Notetakerを開いて、このコードを入力してください",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "iPhoneとのペアリングを解除しますか？再びペアリングするまで、iPhoneは自分のコピーを保持します。",
+  "Already have Euraika-Notetaker on your iPhone?": "iPhone で既に Euraika-Notetaker をお使いですか？",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "iPhoneは同じWi-Fi上でのみこのコンピュータと通信します。インターネットを経由するものはありません。",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "iPhoneが今このコンピュータに接続できません。Euraika-Notetakerを再起動してみてください。",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "iPhoneからこのコンピュータが見えません。ファイアウォールで、プライベートネットワークでのEuraika-Notetakerの通信を許可してください。",
+  "Summary templates": "要約テンプレート",
+  "Add template": "テンプレートを追加",
+  "Template": "テンプレート",
+  "Rename all occurrences": "すべての箇所の名前を変更"
 }

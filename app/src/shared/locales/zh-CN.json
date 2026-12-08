@@ -992,5 +992,15 @@
   "Save recording…": "保存录音…",
   "Email notes…": "通过邮件发送笔记…",
   "No recording to export": "没有可导出的录音",
-  "Nothing to share yet": "暂无可分享的内容"
+  "Nothing to share yet": "暂无可分享的内容",
+  "Open Euraika-Notetaker on your iPhone and type this code": "在 iPhone 上打开 Euraika-Notetaker 并输入此代码",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "要取消与 iPhone 的配对吗？在你再次配对之前，它会保留自己的副本。",
+  "Already have Euraika-Notetaker on your iPhone?": "你的 iPhone 上已经有 Euraika-Notetaker 了吗？",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "你的 iPhone 只在同一 Wi-Fi 下与这台电脑通信。任何内容都不经过互联网。",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "你的 iPhone 现在无法连接这台电脑。请尝试重新启动 Euraika-Notetaker。",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "你的 iPhone 看不到这台电脑。请在防火墙中允许 Euraika-Notetaker 在专用网络上通信。",
+  "Summary templates": "摘要模板",
+  "Add template": "添加模板",
+  "Template": "模板",
+  "Rename all occurrences": "重命名所有出现的位置"
 }

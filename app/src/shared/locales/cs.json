@@ -1090,5 +1090,15 @@
   "Save recording…": "Uložit nahrávku…",
   "Email notes…": "Poslat poznámky e-mailem…",
   "No recording to export": "Žádná nahrávka k exportu",
-  "Nothing to share yet": "Zatím není co sdílet"
+  "Nothing to share yet": "Zatím není co sdílet",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Otevřete Euraika-Notetaker v iPhonu a zadejte tento kód",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Zrušit párování iPhonu? Svou kopii si ponechá, dokud ho znovu nespárujete.",
+  "Already have Euraika-Notetaker on your iPhone?": "Už máte Euraika-Notetaker na iPhonu?",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "Váš iPhone komunikuje s tímto počítačem jen ve stejné síti Wi-Fi. Nic nejde přes internet.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "Váš iPhone se teď k tomuto počítači nedostane. Zkuste Euraika-Notetaker restartovat.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "Váš iPhone tento počítač nevidí. Povolte Euraika-Notetaker ve firewallu pro soukromé sítě.",
+  "Summary templates": "Šablony shrnutí",
+  "Add template": "Přidat šablonu",
+  "Template": "Šablona",
+  "Rename all occurrences": "Přejmenovat všechny výskyty"
 }

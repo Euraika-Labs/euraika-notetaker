@@ -5,9 +5,9 @@ import { RegenerateForm } from '../src/renderer/src/components/RegenerateForm'
 import { LOCALES, setLanguage, t } from '../src/shared/i18n'
 import { REWRITE_NOTE_MAX } from '../src/shared/rewriteNote'
 
-const state = vi.hoisted(() => ({ note: '', setNote: vi.fn() }))
-vi.mock('react', async original => ({ ...await original<typeof import('react')>(), useState: () => [state.note, state.setNote], useLayoutEffect: vi.fn() }))
-afterEach(() => { state.note = ''; vi.clearAllMocks(); setLanguage('en') })
+const state = vi.hoisted(() => ({ note: '', setNote: vi.fn(), calls: 0 }))
+vi.mock('react', async original => ({ ...await original<typeof import('react')>(), useState: () => { const n = state.calls++ % 3; return n === 0 ? [state.note, state.setNote] : n === 1 ? [[], vi.fn()] : ['', vi.fn()] }, useLayoutEffect: vi.fn(), useEffect: vi.fn() }))
+afterEach(() => { state.note = ''; state.calls = 0; vi.clearAllMocks(); setLanguage('en') })
 
 function form(edited = false, disabled = false) {
   const onSubmit = vi.fn(), onClose = vi.fn()
@@ -26,7 +26,7 @@ it('submits an optional trimmed note, closes without submitting, and respects di
     const f = form(), preventDefault = vi.fn()
     f.tree.props.onSubmit({ preventDefault })
     expect(preventDefault).toHaveBeenCalledOnce()
-    expect(f.onSubmit).toHaveBeenCalledWith(note.trim())
+    expect(f.onSubmit).toHaveBeenCalledWith(note.trim(), undefined)
     f.close.props.onClick()
     expect(f.onClose).toHaveBeenCalledOnce()
     expect(f.onSubmit).toHaveBeenCalledOnce()

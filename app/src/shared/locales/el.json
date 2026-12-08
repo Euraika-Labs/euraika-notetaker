@@ -1052,5 +1052,15 @@
   "Save recording…": "Αποθήκευση ηχογράφησης…",
   "Email notes…": "Αποστολή σημειώσεων με email…",
   "No recording to export": "Δεν υπάρχει ηχογράφηση για εξαγωγή",
-  "Nothing to share yet": "Δεν υπάρχει ακόμη κάτι για κοινοποίηση"
+  "Nothing to share yet": "Δεν υπάρχει ακόμη κάτι για κοινοποίηση",
+  "Open Euraika-Notetaker on your iPhone and type this code": "Άνοιξε το Euraika-Notetaker στο iPhone σου και πληκτρολόγησε αυτόν τον κωδικό",
+  "Unpair your iPhone? It keeps its copy until you pair again.": "Κατάργηση σύζευξης του iPhone σου; Κρατά το αντίγραφό του μέχρι να το συζεύξεις ξανά.",
+  "Already have Euraika-Notetaker on your iPhone?": "Έχετε ήδη το Euraika-Notetaker στο iPhone σας;",
+  "Your iPhone talks to this computer only on the same Wi-Fi. Nothing goes through the internet.": "Το iPhone σου μιλά με αυτόν τον υπολογιστή μόνο στο ίδιο Wi-Fi. Τίποτα δεν περνά από το διαδίκτυο.",
+  "Your iPhone can't reach this computer right now. Try restarting Euraika-Notetaker.": "Το iPhone σου δεν μπορεί να φτάσει αυτόν τον υπολογιστή τώρα. Δοκίμασε να επανεκκινήσεις το Euraika-Notetaker.",
+  "Your iPhone can't see this computer. Allow Euraika-Notetaker through your firewall on private networks.": "Το iPhone σου δεν βλέπει αυτόν τον υπολογιστή. Επίτρεψε το Euraika-Notetaker στο τείχος προστασίας για ιδιωτικά δίκτυα.",
+  "Summary templates": "Πρότυπα περιλήψεων",
+  "Add template": "Προσθήκη προτύπου",
+  "Template": "Πρότυπο",
+  "Rename all occurrences": "Μετονομασία όλων των εμφανίσεων"
 }
