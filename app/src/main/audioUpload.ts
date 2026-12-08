@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs'
 import { mkdir, open, rename, rm, type FileHandle } from 'node:fs/promises'
 import { basename, extname, join } from 'node:path'
 import type { Store } from './store'
-import { uploadDayAllowed, type AudioUploadFile, type AudioUploadStatus } from '../shared/audioUpload'
+import { AUDIO_UPLOAD_EXTENSIONS, uploadDayAllowed, type AudioUploadFile, type AudioUploadStatus } from '../shared/audioUpload'
 import { t } from '../shared/i18n'
 import { wavBytes } from './asr/transcribe'
 
@@ -52,8 +52,9 @@ export function createAudioUploads(d:{
   return {
     async select(owner:number,path:string):Promise<AudioUploadFile> {
       for(const [token,j] of jobs)if(j.status?.phase==='done')jobs.delete(token)
-      if([...jobs.values()].some(j=>j.status?.phase!=='done'&&!j.cancelled))throw new Error('Audio upload is busy')
-      if(!['.mp3','.m4a','.wav'].includes(extname(path).toLowerCase()))throw new Error('Unsupported audio format')
+      // a file only picked (not started) never blocks the next pick, so several can be chosen at once and run one by one
+      if([...jobs.values()].some(j=>(j.output||j.status)&&j.status?.phase!=='done'&&!j.cancelled))throw new Error('Audio upload is busy')
+      if(!(AUDIO_UPLOAD_EXTENSIONS as readonly string[]).includes(extname(path).toLowerCase().slice(1)))throw new Error('Unsupported audio format')
       const input=await open(path,'r')
       try {
         const stat=await input.stat();if(!stat.isFile()||stat.size<12||stat.size>8*1024**3)throw new Error('Unsupported audio file')
