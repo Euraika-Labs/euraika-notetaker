@@ -206,12 +206,13 @@ On the first launch after upgrading, an existing `Yogurt` profile is renamed to 
 
 <br>
 
-> On Mac, allow Calendar access in Settings. Euraika-Notetaker reads the calendars already on your computer and lets you choose which ones to show. You can also sign into CalDAV accounts (such as Infomaniak) in Settings → Calendars, on every platform, and use several at once; their passwords are kept in the system keychain.
+> On Mac, allow Calendar access in Settings. Euraika-Notetaker reads the calendars already on your computer and lets you choose which ones to show. On Mac, Windows and Linux you can also sign into CalDAV accounts (such as Infomaniak, iCloud, Nextcloud or Fastmail) and add published ICS calendar links (such as Microsoft 365 / Outlook or Google Calendar) in **Settings → Connections → Calendars**, and combine several at once. Passwords and links stay on your computer in the system keychain. See [HowTo/calendars.md](HowTo/calendars.md) for step-by-step instructions.
 
 </details>
 
 ## Support
 
+- [How-To guides](HowTo/README.md)
 - [Help](docs/README.md)
 - [Report a bug](https://github.com/Euraika-Labs/euraika-notetaker/issues)
 
