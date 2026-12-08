@@ -22,7 +22,8 @@ test('Next steps become tasks that can be completed and filtered', async () => {
     await expect(quote).toHaveCount(1)
     await expect(page.getByTestId('task-row').filter({ hasText: 'Write the release notes' })).toHaveCount(1)
 
-    await quote.getByTestId('task-checkbox').check()
+    await quote.getByTestId('task-checkbox').click()
+    await expect(quote).toHaveCount(0)
     await page.getByTestId('tasks-filter-done').click()
     await expect(page.getByTestId('task-row')).toHaveCount(1)
     await expect(page.getByTestId('task-row')).toContainText('Send Tarun the signed quote')
