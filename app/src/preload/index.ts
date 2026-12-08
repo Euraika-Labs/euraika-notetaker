@@ -137,6 +137,7 @@ const api: EuraikaNotetakerApi = {
       ipcRenderer.send('transcript:subscribe')
       return () => { ipcRenderer.removeListener('transcript:partial', on) }
     },
+    renameSpeaker: (meetingId, fromSpeaker, toSpeaker, segmentId) => ipcRenderer.invoke('transcript:rename-speaker', meetingId, fromSpeaker, toSpeaker, segmentId),
   },
   notes: {
     get: (id) => ipcRenderer.invoke('notes:get', id),
@@ -152,7 +153,7 @@ const api: EuraikaNotetakerApi = {
     },
     keptEdits: (id) => { ipcRenderer.send('notes:kept-edits', id) },
     dismissPeopleChange: (id, membership) => ipcRenderer.invoke('notes:dismiss-people-change', id, membership),
-    writeAgain: (id, note) => ipcRenderer.invoke('notes:write-again', id, note),
+    writeAgain: (id, note, templateId) => ipcRenderer.invoke('notes:write-again', id, note, templateId),
     stop: (id) => ipcRenderer.invoke('notes:stop', id),
     onChange: (cb) => {
       const on = (_e: unknown, v: NoteView) => cb(v)
@@ -160,10 +161,52 @@ const api: EuraikaNotetakerApi = {
       return () => { ipcRenderer.removeListener('notes:changed', on) }
     },
   },
+  templates: {
+    list: () => ipcRenderer.invoke('templates:list'),
+    create: (input) => ipcRenderer.invoke('templates:create', input),
+    update: (id, patch) => ipcRenderer.invoke('templates:update', id, patch),
+    delete: (id) => ipcRenderer.invoke('templates:delete', id),
+    setFolderDefault: (folderId, templateId) => ipcRenderer.invoke('templates:set-folder-default', folderId, templateId),
+    getFolderDefault: (folderId) => ipcRenderer.invoke('templates:get-folder-default', folderId),
+  },
+  llm: {
+    getConfig: () => ipcRenderer.invoke('llm:get-config'),
+    setConfig: (cfg) => ipcRenderer.invoke('llm:set-config', cfg),
+    test: (cfg) => ipcRenderer.invoke('llm:test', cfg),
+    listRemoteModels: (cfg) => ipcRenderer.invoke('llm:list-remote-models', cfg),
+    listLocalCatalog: () => ipcRenderer.invoke('llm:list-local-catalog'),
+  },
+  webhooks: {
+    list: () => ipcRenderer.invoke('webhooks:list'),
+    add: (input) => ipcRenderer.invoke('webhooks:add', input),
+    update: (id, patch) => ipcRenderer.invoke('webhooks:update', id, patch),
+    remove: (id) => ipcRenderer.invoke('webhooks:remove', id),
+    test: (id) => ipcRenderer.invoke('webhooks:test', id),
+  },
+  tasks: {
+    list: (filter) => ipcRenderer.invoke('tasks:list', filter),
+    toggle: (id, done) => ipcRenderer.invoke('tasks:toggle', id, done),
+    syncAll: () => ipcRenderer.invoke('tasks:sync-all'),
+    onChange: (cb) => {
+      const on = () => cb()
+      ipcRenderer.on('tasks:changed', on)
+      return () => { ipcRenderer.removeListener('tasks:changed', on) }
+    },
+  },
+  hotkeys: {
+    get: () => ipcRenderer.invoke('hotkeys:get'),
+    set: (cfg) => ipcRenderer.invoke('hotkeys:set', cfg),
+    bookmarks: (meetingId) => ipcRenderer.invoke('hotkeys:bookmarks', meetingId),
+    addBookmark: (meetingId, label) => ipcRenderer.invoke('hotkeys:add-bookmark', meetingId, label),
+  },
   share: {
     appLink: (x, y) => ipcRenderer.invoke('share:app-link', x, y),
     copy: (id, what, side) => ipcRenderer.invoke('share:copy', id, what, side),
     save: (id, side) => ipcRenderer.invoke('share:save', id, side),
+    exportPdf: (id, side) => ipcRenderer.invoke('share:export-pdf', id, side),
+    exportTranscript: (id, format) => ipcRenderer.invoke('share:export-transcript', id, format),
+    exportAudio: (id) => ipcRenderer.invoke('share:export-audio', id),
+    emailDraft: (id, side) => ipcRenderer.invoke('share:email-draft', id, side),
   },
   audioUpload,
   audio: {
@@ -280,6 +323,7 @@ const api: EuraikaNotetakerApi = {
     set: (on) => ipcRenderer.invoke('auto-export:set', on),
     choose: () => ipcRenderer.invoke('auto-export:choose'),
     audio: (on) => ipcRenderer.invoke('auto-export:audio', on),
+    setOptions: (opts) => ipcRenderer.invoke('auto-export:set-options', opts),
     open: () => ipcRenderer.invoke('auto-export:open'),
     earlier: (save) => ipcRenderer.invoke('auto-export:earlier', save),
     onState: (fn) => { const f = (_e: unknown, s: AutoExportState) => fn(s); ipcRenderer.on('auto-export:state', f); return () => { ipcRenderer.off('auto-export:state', f) } },
@@ -350,6 +394,8 @@ const api: EuraikaNotetakerApi = {
     setSummaryTiming: value => ipcRenderer.invoke('settings:summary-timing', value),
     setRecordingReminder: (on) => ipcRenderer.invoke('settings:recording-reminder', on),
     setKeepRecordings: (on) => ipcRenderer.invoke('settings:keep-recordings', on),
+    setAudioRetentionDays: (days) => ipcRenderer.invoke('settings:audio-retention-days', days),
+    storageUsage: () => ipcRenderer.invoke('settings:storage-usage'),
     setJargon: (terms) => ipcRenderer.invoke('settings:jargon', terms),
     setLanguage: (id) => ipcRenderer.invoke('settings:language', id),
     setSummaryLanguage: (id) => ipcRenderer.invoke('settings:summary-language', id),

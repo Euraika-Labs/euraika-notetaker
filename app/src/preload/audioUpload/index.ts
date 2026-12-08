@@ -8,6 +8,7 @@ const inspections=new Map<string,{abort:AbortController;promise:Promise<number>}
 const decoding=new Map<string,AbortController>()
 export const audioUpload:EuraikaNotetakerApi['audioUpload']={
   pick:()=>ipcRenderer.invoke('audio-upload:pick'),
+  pickMultiple:()=>ipcRenderer.invoke('audio-upload:pick-multiple'),
   inspect(token){
     let task=inspections.get(token)
     if(!task){
