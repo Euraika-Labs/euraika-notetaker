@@ -17,6 +17,22 @@ describe('Share with Chatioo file', () => {
     expect(p.transcript).toContain('Hello synthetic world')
   })
 
+  it('shares no notes at all when a <mine> tag is unmatched, nested or half written, but still the transcript', () => {
+    for (const bad of ['- a <mine>open', '- a</mine> b', '- <mine>x <mine>y</mine> z</mine>', '- <mine>x</mine> <mine', '- <MINE>x</mine>', '- <mine >x</mine>']) {
+      expect(Object.keys(chatiooParts(`## Decisions\n- Ship\n## Next steps\n- Do\n## T\n${bad}`, [seg(1, 'Hello')]))).toEqual(['transcript'])
+    }
+    expect(Object.keys(chatiooParts('- <mine>a</mine> b <mine>c</mine>', []))).toEqual(['summary'])
+  })
+
+  it('leaves My notes, Private notes, Mijn notities and Transcript sections out of every part', () => {
+    const md = '## Launch\n- Public point\n## My notes\n- secret one\n### Sub heading\n- secret two\n## Decisions\n- Ship it\n## Private notes\n- secret three\n## Mijn notities\n- secret four\n## Transcript\n- spoken words\n## Next steps\n- Do it\n# Wrap up\n- Public end'
+    const p = chatiooParts(md, [])
+    expect(p.summary).toBe('Launch\n• Public point\nWrap up\n• Public end')
+    expect(p.decisions).toBe('• Ship it')
+    expect(p.actions).toBe('• Do it')
+    expect(JSON.stringify(p)).not.toMatch(/secret|spoken/)
+  })
+
   it('offers only parts with text', () => {
     expect(chatiooParts(null, [])).toEqual({})
     expect(Object.keys(chatiooParts('- <mine>only mine</mine>', [seg(1, '  ', { hidden: true })]))).toEqual([])

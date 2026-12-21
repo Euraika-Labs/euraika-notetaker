@@ -88,10 +88,11 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
     if (!await beforeUse()) { say(t("Couldn't save your latest changes. Try again before exporting."), 'error'); return }
     setChatioo(true)
   }
-  const chatiooDone = (r: 'saved' | 'cancelled' | 'nothing' | 'toolarge' | 'failed') => {
+  const chatiooDone = (r: 'saved' | 'cancelled' | 'nothing' | 'toolarge' | 'badname' | 'failed') => {
     if (r === 'saved') say(t('Saved'), 'saved')
     else if (r === 'nothing') say(t('Nothing to share yet'))
     else if (r === 'toolarge') say(t('The file would be over 5 MB. Leave out the transcript or another part.'), 'error')
+    else if (r === 'badname') say(t('The file name has to end in .chatioo.json.'), 'error')
     else if (r === 'failed') say(t("Couldn't save the file"), 'error')
   }
   const run = (fn: () => void) => { setOpen(false); button.current?.focus(); fn() }

@@ -32,12 +32,13 @@ export function hookShare(d: { store: Pick<Store, 'meeting' | 'notes' | 'segment
     return r.canceled || !r.filePath ? undefined : r.filePath
   }
   /** a whole file or none: a failed write never truncates an earlier export */
-  const writeWhole = async (path: string, data: string | Buffer) => {
+  const writeWhole = async (path: string, data: string | Buffer, privateFile = false) => {
     const staging = await mkdtemp(join(dirname(path), '.euraika-notetaker-export-'))
     try {
-      await writeFile(join(staging, 'file'), data)
+      // a private file is readable by this person only, and what is logged never names a path
+      await writeFile(join(staging, 'file'), data, privateFile ? { mode: 0o600 } : undefined)
       await rename(join(staging, 'file'), path)
-    } finally { await rm(staging, { recursive: true, force: true }).catch((err) => console.warn('export cleanup failed', err)) }
+    } finally { await rm(staging, { recursive: true, force: true }).catch((err) => console.warn('export cleanup failed', privateFile ? (err as NodeJS.ErrnoException).code : err)) }
   }
   const printPdf = async (html: string): Promise<Buffer> => {
     if (isFake()) return Buffer.from('%PDF-1.4\n% fake export\n')
@@ -103,18 +104,20 @@ export function hookShare(d: { store: Pick<Store, 'meeting' | 'notes' | 'segment
   })
   const chatiooAvailable = (id: string) => chatiooParts(d.store.notes(id).enhanced, d.store.segments(id))
   ipcMain.handle('share:chatioo-parts', (_e, id: unknown) => (typeof id === 'string' && d.store.meeting(id) ? Object.keys(chatiooAvailable(id)) : []))
-  ipcMain.handle('share:chatioo-save', async (_e, id: unknown, chosen: unknown): Promise<'saved' | 'cancelled' | 'nothing' | 'toolarge' | 'failed'> => {
+  ipcMain.handle('share:chatioo-save', async (_e, id: unknown, chosen: unknown): Promise<'saved' | 'cancelled' | 'nothing' | 'toolarge' | 'badname' | 'failed'> => {
     const m = typeof id === 'string' ? d.store.meeting(id) : undefined
     if (!m) return 'failed'
     try {
       const json = chatiooFile(chatiooAvailable(m.id), chosen)
       if (json === 'nothing' || json === 'toolarge') return json
-      let path = await savePath(t('Share with Chatioo'), `${stem(m.title, m.startedAt)}${CHATIOO_SUFFIX}`, 'json', 'Chatioo')
+      // a name that says nothing about the meeting, so the file name leaks nothing either
+      const path = await savePath(t('Share with Chatioo'), `meeting${CHATIOO_SUFFIX}`, 'json', 'Chatioo')
       if (!path) return 'cancelled'
-      if (!path.endsWith(CHATIOO_SUFFIX)) path = path.replace(/\.json$/i, '') + CHATIOO_SUFFIX
-      await writeWhole(path, json)
+      // the name is never changed for the person: that could land on another file they did not agree to replace
+      if (!path.toLowerCase().endsWith(CHATIOO_SUFFIX)) return 'badname'
+      await writeWhole(path, json, true)
       return 'saved'
-    } catch (err) { console.error('chatioo export failed', err); return 'failed' }
+    } catch (err) { console.error('chatioo export failed', (err as NodeJS.ErrnoException).code ?? 'unknown'); return 'failed' }
   })
   ipcMain.handle('share:email-draft', async (_e, id: unknown, which: unknown): Promise<'opened' | 'nothing' | 'failed'> => {
     const m = typeof id === 'string' ? d.store.meeting(id) : undefined

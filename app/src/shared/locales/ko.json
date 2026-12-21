@@ -1074,5 +1074,6 @@
   "Action items": "실행 항목",
   "Save file…": "파일 저장…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "파일이 5 MB를 넘습니다. 대본이나 다른 항목을 빼세요.",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "파일에 담을 내용을 선택하세요. 아무것도 전송되지 않습니다. Chatioo에서 회의를 선택하고 파일을 가져온 뒤 거기서 다시 승인합니다. 오디오, 비공개 메모, 회의 세부 정보는 포함되지 않습니다."
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "파일에 담을 내용을 선택하세요. 아무것도 전송되지 않습니다. Chatioo에서 회의를 선택하고 파일을 가져온 뒤 거기서 다시 승인합니다. 오디오, 비공개 메모, 회의 세부 정보는 포함되지 않습니다.",
+  "The file name has to end in .chatioo.json.": "파일 이름은 .chatioo.json으로 끝나야 합니다."
 }

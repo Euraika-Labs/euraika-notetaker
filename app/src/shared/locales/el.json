@@ -1134,5 +1134,6 @@
   "Action items": "Ενέργειες",
   "Save file…": "Αποθήκευση αρχείου…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "Το αρχείο θα ξεπερνούσε τα 5 MB. Παραλείψτε τη μεταγραφή ή άλλο τμήμα.",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Επιλέξτε τι θα μπει στο αρχείο. Δεν αποστέλλεται τίποτα. Στο Chatioo επιλέγετε τη σύσκεψη, εισάγετε το αρχείο και το εγκρίνετε ξανά εκεί. Ο ήχος, οι ιδιωτικές σας σημειώσεις και τα στοιχεία της σύσκεψης δεν περιλαμβάνονται ποτέ."
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Επιλέξτε τι θα μπει στο αρχείο. Δεν αποστέλλεται τίποτα. Στο Chatioo επιλέγετε τη σύσκεψη, εισάγετε το αρχείο και το εγκρίνετε ξανά εκεί. Ο ήχος, οι ιδιωτικές σας σημειώσεις και τα στοιχεία της σύσκεψης δεν περιλαμβάνονται ποτέ.",
+  "The file name has to end in .chatioo.json.": "Το όνομα του αρχείου πρέπει να τελειώνει σε .chatioo.json."
 }

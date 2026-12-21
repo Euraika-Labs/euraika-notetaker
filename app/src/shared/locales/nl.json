@@ -1131,5 +1131,6 @@
   "Action items": "Actiepunten",
   "Save file…": "Bestand opslaan…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "Het bestand zou groter zijn dan 5 MB. Laat het transcript of een ander onderdeel weg.",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Kies wat er in het bestand komt. Er wordt niets verstuurd. In Chatioo kies je de vergadering, importeer je het bestand en keur je het daar opnieuw goed. Audio, je privénotities en vergadergegevens zitten er nooit in."
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Kies wat er in het bestand komt. Er wordt niets verstuurd. In Chatioo kies je de vergadering, importeer je het bestand en keur je het daar opnieuw goed. Audio, je privénotities en vergadergegevens zitten er nooit in.",
+  "The file name has to end in .chatioo.json.": "De bestandsnaam moet eindigen op .chatioo.json."
 }

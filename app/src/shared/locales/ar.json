@@ -1186,5 +1186,6 @@
   "Action items": "بنود العمل",
   "Save file…": "حفظ الملف…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "سيتجاوز الملف 5 ميغابايت. استبعد النص المفرغ أو جزءًا آخر.",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "اختر ما سيُضاف إلى الملف. لا يُرسل أي شيء. في Chatioo تختار الاجتماع وتستورد الملف وتوافق عليه مرة أخرى هناك. لا يشمل الملف أبدًا الصوت أو ملاحظاتك الخاصة أو تفاصيل الاجتماع."
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "اختر ما سيُضاف إلى الملف. لا يُرسل أي شيء. في Chatioo تختار الاجتماع وتستورد الملف وتوافق عليه مرة أخرى هناك. لا يشمل الملف أبدًا الصوت أو ملاحظاتك الخاصة أو تفاصيل الاجتماع.",
+  "The file name has to end in .chatioo.json.": "يجب أن ينتهي اسم الملف بـ .chatioo.json."
 }

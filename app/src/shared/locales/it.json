@@ -1152,5 +1152,6 @@
   "Action items": "Azioni da svolgere",
   "Save file…": "Salva file…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "Il file supererebbe i 5 MB. Escludi la trascrizione o un'altra parte.",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Scegli cosa inserire nel file. Non viene inviato nulla. In Chatioo scegli la riunione, importi il file e lo approvi di nuovo lì. L'audio, le tue note private e i dettagli della riunione non sono mai inclusi."
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Scegli cosa inserire nel file. Non viene inviato nulla. In Chatioo scegli la riunione, importi il file e lo approvi di nuovo lì. L'audio, le tue note private e i dettagli della riunione non sono mai inclusi.",
+  "The file name has to end in .chatioo.json.": "Il nome del file deve terminare con .chatioo.json."
 }

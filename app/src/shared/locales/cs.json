@@ -1172,5 +1172,6 @@
   "Action items": "Úkoly",
   "Save file…": "Uložit soubor…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "Soubor by překročil 5 MB. Vynechejte přepis nebo jinou část.",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Vyberte, co se uloží do souboru. Nic se neodesílá. V Chatioo vyberete schůzku, soubor importujete a tam jej znovu schválíte. Zvuk, vaše soukromé poznámky ani údaje o schůzce se nikdy nezahrnují."
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Vyberte, co se uloží do souboru. Nic se neodesílá. V Chatioo vyberete schůzku, soubor importujete a tam jej znovu schválíte. Zvuk, vaše soukromé poznámky ani údaje o schůzce se nikdy nezahrnují.",
+  "The file name has to end in .chatioo.json.": "Název souboru musí končit na .chatioo.json."
 }

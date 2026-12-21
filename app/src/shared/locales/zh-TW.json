@@ -1074,5 +1074,6 @@
   "Action items": "行動事項",
   "Save file…": "儲存檔案…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "檔案將超過 5 MB。請移除逐字稿或其他部分。",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "選擇要放入檔案的內容。不會傳送任何內容。在 Chatioo 中，你需要選擇會議、匯入檔案，並在那裡再次核准。音訊、你的私人筆記與會議詳細資料絕不會被包含。"
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "選擇要放入檔案的內容。不會傳送任何內容。在 Chatioo 中，你需要選擇會議、匯入檔案，並在那裡再次核准。音訊、你的私人筆記與會議詳細資料絕不會被包含。",
+  "The file name has to end in .chatioo.json.": "檔案名稱必須以 .chatioo.json 結尾。"
 }

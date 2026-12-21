@@ -1131,5 +1131,6 @@
   "Action items": "Handlingspunkter",
   "Save file…": "Lagre fil…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "Filen ville blitt over 5 MB. La transkripsjonen eller en annen del ligge.",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Velg hva som skal inn i filen. Ingenting sendes. I Chatioo velger du møtet, importerer filen og godkjenner den på nytt der. Lyd, de private notatene dine og møtedetaljer tas aldri med."
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Velg hva som skal inn i filen. Ingenting sendes. I Chatioo velger du møtet, importerer filen og godkjenner den på nytt der. Lyd, de private notatene dine og møtedetaljer tas aldri med.",
+  "The file name has to end in .chatioo.json.": "Filnavnet må slutte på .chatioo.json."
 }

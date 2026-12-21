@@ -1074,5 +1074,6 @@
   "Action items": "Item tindakan",
   "Save file…": "Simpan file…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "File akan melebihi 5 MB. Hilangkan transkrip atau bagian lainnya.",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Pilih apa yang masuk ke file. Tidak ada yang dikirim. Di Chatioo Anda memilih rapat, mengimpor file, lalu menyetujuinya lagi di sana. Audio, catatan pribadi, dan detail rapat Anda tidak pernah disertakan."
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Pilih apa yang masuk ke file. Tidak ada yang dikirim. Di Chatioo Anda memilih rapat, mengimpor file, lalu menyetujuinya lagi di sana. Audio, catatan pribadi, dan detail rapat Anda tidak pernah disertakan.",
+  "The file name has to end in .chatioo.json.": "Nama file harus diakhiri dengan .chatioo.json."
 }

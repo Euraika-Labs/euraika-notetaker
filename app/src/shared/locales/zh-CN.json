@@ -1074,5 +1074,6 @@
   "Action items": "行动事项",
   "Save file…": "存储文件…",
   "The file would be over 5 MB. Leave out the transcript or another part.": "文件将超过 5 MB。请去掉转录文字或其他部分。",
-  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "选择要放入文件的内容。不会发送任何内容。在 Chatioo 中，你需要选择会议、导入文件，并在那里再次批准。音频、你的私人笔记和会议详情绝不会被包含。"
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "选择要放入文件的内容。不会发送任何内容。在 Chatioo 中，你需要选择会议、导入文件，并在那里再次批准。音频、你的私人笔记和会议详情绝不会被包含。",
+  "The file name has to end in .chatioo.json.": "文件名必须以 .chatioo.json 结尾。"
 }
