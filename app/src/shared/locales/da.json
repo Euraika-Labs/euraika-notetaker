@@ -1124,5 +1124,13 @@
   "Webhooks": "Webhooks",
   "Work from any app. Click a field and press the keys.": "Arbejd fra enhver app. Klik på et felt, og tryk på tasterne.",
   "{count} days": "{count} dage",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Del med Chatioo…",
+  "Share with Chatioo": "Del med Chatioo",
+  "Decisions": "Beslutninger",
+  "Action items": "Handlingspunkter",
+  "Save file…": "Gem fil…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Filen ville fylde over 5 MB. Udelad transskriptionen eller en anden del.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Vælg, hvad der kommer i filen. Der sendes ikke noget. I Chatioo vælger du mødet, importerer filen og godkender den igen der. Lyd, dine private noter og mødeoplysninger er aldrig med.",
+  "The file name has to end in .chatioo.json.": "Filnavnet skal slutte på .chatioo.json."
 }

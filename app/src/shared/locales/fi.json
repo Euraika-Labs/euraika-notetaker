@@ -1130,5 +1130,13 @@
   "Webhooks": "Webhookit",
   "Work from any app. Click a field and press the keys.": "Työskentele missä tahansa sovelluksessa. Napsauta kenttää ja paina näppäimiä.",
   "{count} days": "{count} päivää",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Jaa Chatioon kanssa…",
+  "Share with Chatioo": "Jaa Chatioon kanssa",
+  "Decisions": "Päätökset",
+  "Action items": "Toimenpiteet",
+  "Save file…": "Tallenna tiedosto…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Tiedosto ylittäisi 5 Mt. Jätä pois litteraatti tai jokin muu osa.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Valitse, mitä tiedostoon tulee. Mitään ei lähetetä. Chatioossa valitset kokouksen, tuot tiedoston ja hyväksyt sen siellä uudelleen. Äänitettä, yksityisiä muistiinpanojasi tai kokouksen tietoja ei koskaan oteta mukaan.",
+  "The file name has to end in .chatioo.json.": "Tiedostonimen on päätyttävä .chatioo.json."
 }

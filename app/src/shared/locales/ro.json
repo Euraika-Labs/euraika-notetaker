@@ -1143,5 +1143,13 @@
   "Webhooks": "Webhookuri",
   "Work from any app. Click a field and press the keys.": "Lucrează din orice aplicație. Fă clic pe un câmp și apasă tastele.",
   "{count} days": "{count} zile",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Distribuie cu Chatioo…",
+  "Share with Chatioo": "Distribuie cu Chatioo",
+  "Decisions": "Decizii",
+  "Action items": "Acțiuni de întreprins",
+  "Save file…": "Salvează fișierul…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Fișierul ar depăși 5 MB. Omite transcrierea sau o altă parte.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Alege ce intră în fișier. Nu se trimite nimic. În Chatioo alegi ședința, imporți fișierul și îl aprobi din nou acolo. Audio, notițele tale private și detaliile ședinței nu sunt incluse niciodată.",
+  "The file name has to end in .chatioo.json.": "Numele fișierului trebuie să se termine cu .chatioo.json."
 }

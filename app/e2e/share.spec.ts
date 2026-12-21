@@ -68,7 +68,7 @@ test('the menu copies the notes as text and HTML, the transcript, and Mac shortc
     await trigger.locator('svg').click()
     const menu = page.getByRole('menu', { name: 'Share', exact: true })
     await expect(menu.getByRole('separator')).toHaveCount(1)
-    await expect(menu.getByRole('menuitem')).toHaveText(['Copy summary', 'Copy my notes', 'Copy transcript', 'Save Markdown…', 'Save PDF…', 'Save transcript as SRT…', 'Save transcript as VTT…', 'Save recording…', 'Email notes…'])
+    await expect(menu.getByRole('menuitem')).toHaveText(['Copy summary', 'Copy my notes', 'Copy transcript', 'Save Markdown…', 'Save PDF…', 'Save transcript as SRT…', 'Save transcript as VTT…', 'Save recording…', 'Email notes…', 'Share with Chatioo…'])
     await page.getByTestId('share-copy-summary').click()
     await expect(page.getByTestId('share-said')).toHaveText('Copied')
     await expect(page.getByTestId('share-button')).toHaveAttribute('data-state', 'copied')
@@ -293,5 +293,36 @@ for (const theme of ['light', 'dark'] as const) test(`a failed export can be ret
     await expect.poll(() => toast.boundingBox()).toEqual(normal)
     await retry.click()
     await expect(page.getByTestId('share-said')).toHaveText('Saved')
+  } finally { await app.close() }
+})
+
+test('Share with Chatioo saves only the ticked parts as a .chatioo.json file', async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'euraika-notetaker-export-')), 'launch.chatioo.json')
+  const { app, page } = await launch({ EURAIKA_NOTETAKER_EXPORT_PATH: file })
+  try {
+    await finished(app, page)
+    await page.getByTestId('share-button').click()
+    await page.getByTestId('share-chatioo').click()
+    const dialog = page.getByTestId('chatioo-share')
+    await expect(dialog).toBeVisible()
+    // nothing is ticked, so nothing can be saved; only parts that have text are offered
+    await expect(dialog.getByRole('checkbox')).toHaveCount(3)
+    for (const box of await dialog.getByRole('checkbox').all()) await expect(box).not.toBeChecked()
+    await expect(dialog.getByTestId('chatioo-part-decisions')).toHaveCount(0)
+    await expect(page.getByTestId('chatioo-save')).toBeDisabled()
+    if (process.env.EURAIKA_NOTETAKER_SHOT) { await page.waitForTimeout(800); await page.screenshot({ path: process.env.EURAIKA_NOTETAKER_SHOT }) }
+    await dialog.getByTestId('chatioo-part-actions').check()
+    await dialog.getByTestId('chatioo-part-transcript').check()
+    await page.getByTestId('chatioo-save').click()
+    await expect(page.getByTestId('share-said')).toHaveText('Saved')
+    expect(existsSync(file)).toBe(true)
+    const body = JSON.parse(readFileSync(file, 'utf8'))
+    expect(Object.keys(body)).toEqual(['format', 'version', 'sections'])
+    expect(body.format).toBe('chatioo-meeting-notes')
+    expect(body.version).toBe(1)
+    expect(Object.keys(body.sections)).toEqual(['actions', 'transcript'])
+    expect(body.sections.actions).toBe('• The others: Send the release notes draft by Friday.\n• You: Share the launch plan with the team.')
+    expect(body.sections.transcript).toContain('The site goes live on Tuesday')
+    expect(readFileSync(file, 'utf8')).not.toMatch(/<mine>|Zoom|\/tmp|\/var/)
   } finally { await app.close() }
 })

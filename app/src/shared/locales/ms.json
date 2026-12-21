@@ -1067,5 +1067,13 @@
   "Webhooks": "Webhook",
   "Work from any app. Click a field and press the keys.": "Bekerja dari mana-mana apl. Klik medan dan tekan kekunci.",
   "{count} days": "{count} hari",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Kongsi dengan Chatioo…",
+  "Share with Chatioo": "Kongsi dengan Chatioo",
+  "Decisions": "Keputusan",
+  "Action items": "Item tindakan",
+  "Save file…": "Simpan fail…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Fail akan melebihi 5 MB. Tinggalkan transkrip atau bahagian lain.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Pilih apa yang dimasukkan ke dalam fail. Tiada apa-apa dihantar. Dalam Chatioo anda memilih mesyuarat, mengimport fail dan meluluskannya semula di sana. Audio, nota peribadi dan butiran mesyuarat anda tidak pernah disertakan.",
+  "The file name has to end in .chatioo.json.": "Nama fail mesti berakhir dengan .chatioo.json."
 }

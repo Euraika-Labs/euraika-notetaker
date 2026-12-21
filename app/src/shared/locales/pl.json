@@ -1170,5 +1170,13 @@
   "Webhooks": "Webhooki",
   "Work from any app. Click a field and press the keys.": "Pracuj w dowolnej aplikacji. Kliknij pole i naciśnij klawisze.",
   "{count} days": "{count} dni",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Udostępnij w Chatioo…",
+  "Share with Chatioo": "Udostępnij w Chatioo",
+  "Decisions": "Decyzje",
+  "Action items": "Zadania do wykonania",
+  "Save file…": "Zapisz plik…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Plik przekroczyłby 5 MB. Pomiń transkrypcję lub inną część.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Wybierz, co trafi do pliku. Nic nie jest wysyłane. W Chatioo wybierasz spotkanie, importujesz plik i ponownie go zatwierdzasz. Dźwięk, Twoje prywatne notatki i dane spotkania nigdy nie są uwzględniane.",
+  "The file name has to end in .chatioo.json.": "Nazwa pliku musi kończyć się na .chatioo.json."
 }

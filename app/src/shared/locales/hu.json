@@ -1100,5 +1100,13 @@
   "Webhooks": "Webhookok",
   "Work from any app. Click a field and press the keys.": "Bármely alkalmazásból dolgozhat. Kattintson egy mezőre, és nyomja le a billentyűket.",
   "{count} days": "{count} nap",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Megosztás a Chatioóval…",
+  "Share with Chatioo": "Megosztás a Chatioóval",
+  "Decisions": "Döntések",
+  "Action items": "Teendők",
+  "Save file…": "Fájl mentése…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "A fájl meghaladná az 5 MB-ot. Hagyja ki az átiratot vagy egy másik részt.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Válassza ki, mi kerüljön a fájlba. Semmi nem kerül elküldésre. A Chatioóban kiválasztja a megbeszélést, importálja a fájlt, és ott újra jóváhagyja. A hang, a privát jegyzetei és a megbeszélés adatai soha nem szerepelnek benne.",
+  "The file name has to end in .chatioo.json.": "A fájlnévnek .chatioo.json végződésűnek kell lennie."
 }

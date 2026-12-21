@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { rename, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -8,14 +8,14 @@ const handlers = new Map<string, (...a: unknown[]) => unknown>()
 const written: Array<Record<string, string>> = []
 const shareMenus: unknown[] = []
 const popup = vi.fn()
-const state = { clipboardFails: false, dialog: { canceled: false, filePath: '/tmp/x.md' } as { canceled: boolean; filePath?: string } }
+const state = { clipboardFails: false, opts: undefined as unknown, dialog: { canceled: false, filePath: '/tmp/x.md' } as { canceled: boolean; filePath?: string } }
 vi.mock('electron', () => ({
   app: { getPath: () => '/docs' },
   ipcMain: { handle: (c: string, f: (...a: unknown[]) => unknown) => { handlers.set(c, f) } },
   ShareMenu: class { constructor(item: unknown) { shareMenus.push(item) } popup = popup },
   ClipboardItem: class { constructor(public items: Record<string, string>) {} },
   clipboard: { write: async (items: Array<{ items: Record<string, string> }>) => { if (state.clipboardFails) throw new Error('no'); written.push(items[0].items) } },
-  dialog: { showSaveDialog: async () => state.dialog },
+  dialog: { showSaveDialog: async (...a: unknown[]) => { state.opts = a.at(-1); return state.dialog } },
 }))
 vi.mock('node:fs/promises', async (original) => {
   const actual = await original<typeof import('node:fs/promises')>()
@@ -182,5 +182,69 @@ describe('share:save', () => {
     expect(await call('share:save', 'nope', 'mine')).toBe('failed')
     expect(await call('share:save', 7, 'mine')).toBe('failed')
     expect(writeFile).not.toHaveBeenCalled()
+  })
+})
+
+describe('share:chatioo-save', () => {
+  const synthetic = () => { store.notes = () => ({ mine: 'private words', enhanced: '## Topic\n- Synthetic point', edited: false }) }
+  it('offers a generic file name with nothing of the meeting in it', async () => {
+    synthetic()
+    state.dialog = { canceled: true }
+    await call('share:chatioo-save', 'm', ['summary'])
+    expect((state.opts as { defaultPath: string }).defaultPath).toBe(join('/docs', 'meeting.chatioo.json'))
+  })
+  it('writes the chosen parts to the exact path with owner-only permissions on POSIX', async () => {
+    synthetic()
+    state.dialog = { canceled: false, filePath: join(dir, 'a.CHATIOO.JSON') }
+    expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('saved')
+    expect(readdirSync(dir)).toEqual(['a.CHATIOO.JSON'])
+    expect(JSON.parse(readFileSync(join(dir, 'a.CHATIOO.JSON'), 'utf8'))).toEqual({ format: 'chatioo-meeting-notes', version: 1, sections: { summary: 'Topic\n• Synthetic point' } })
+    // Windows uses ACLs; stat.mode does not report access by other users there.
+    if (process.platform !== 'win32') expect(statSync(join(dir, 'a.CHATIOO.JSON')).mode & 0o777).toBe(0o600)
+  })
+  it('replaces only the selected file and restricts its POSIX permissions', async () => {
+    synthetic()
+    const target = join(dir, 'b.chatioo.json')
+    writeFileSync(target, 'old', { mode: 0o644 })
+    state.dialog = { canceled: false, filePath: target }
+    expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('saved')
+    expect(readdirSync(dir)).toEqual(['b.chatioo.json'])
+    expect(JSON.parse(readFileSync(target, 'utf8')).sections).toEqual({ summary: 'Topic\n• Synthetic point' })
+    if (process.platform !== 'win32') expect(statSync(target).mode & 0o777).toBe(0o600)
+  })
+  it('refuses a name without .chatioo.json instead of changing it, and leaves other files alone', async () => {
+    synthetic()
+    writeFileSync(join(dir, 'notes.chatioo.json'), 'someone else')
+    writeFileSync(join(dir, 'notes.json'), 'mine')
+    for (const name of ['notes.json', 'notes', 'notes.chatioo.json.txt']) {
+      state.dialog = { canceled: false, filePath: join(dir, name) }
+      expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('badname')
+    }
+    expect(readFileSync(join(dir, 'notes.chatioo.json'), 'utf8')).toBe('someone else')
+    expect(readFileSync(join(dir, 'notes.json'), 'utf8')).toBe('mine')
+    expect(readdirSync(dir).sort()).toEqual(['notes.chatioo.json', 'notes.json'])
+  })
+  it('asks nothing and writes nothing when no part is chosen, the meeting is unknown or the save is cancelled', async () => {
+    store.notes = () => ({ mine: 'private words', enhanced: '- Synthetic point', edited: false })
+    expect(await call('share:chatioo-save', 'm', [])).toBe('nothing')
+    expect(await call('share:chatioo-save', 'nope', ['summary'])).toBe('failed')
+    state.dialog = { canceled: true }
+    expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('cancelled')
+    expect(readdirSync(dir)).toEqual([])
+  })
+  it('never uses the private notes when there is no enhanced summary', async () => {
+    store.notes = () => ({ mine: 'private words', enhanced: null, edited: false })
+    expect(await call('share:chatioo-parts', 'm')).toEqual([])
+    expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('nothing')
+  })
+  it('says a failure without the path', async () => {
+    synthetic()
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const secret = join(dir, 'no-such-folder', 'a.chatioo.json')
+    state.dialog = { canceled: false, filePath: secret }
+    expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('failed')
+    expect(JSON.stringify(error.mock.calls)).not.toContain(dir)
+    expect(error).toHaveBeenCalled()
+    error.mockRestore()
   })
 })

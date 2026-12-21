@@ -1162,5 +1162,13 @@
   "Webhooks": "Webhooks",
   "Work from any app. Click a field and press the keys.": "Працюйте з будь-якого застосунку. Клацніть поле й натисніть клавіші.",
   "{count} days": "{count} дн.",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Поділитися з Chatioo…",
+  "Share with Chatioo": "Поділитися з Chatioo",
+  "Decisions": "Рішення",
+  "Action items": "Завдання",
+  "Save file…": "Зберегти файл…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Файл перевищить 5 МБ. Вилучіть транскрипт або іншу частину.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Виберіть, що потрапить у файл. Нічого не надсилається. У Chatioo ви обираєте зустріч, імпортуєте файл і знову схвалюєте його там. Аудіо, ваші приватні нотатки та відомості про зустріч ніколи не включаються.",
+  "The file name has to end in .chatioo.json.": "Назва файлу має закінчуватися на .chatioo.json."
 }
