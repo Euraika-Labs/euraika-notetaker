@@ -1136,5 +1136,12 @@
   "Webhooks": "Webhooks",
   "Work from any app. Click a field and press the keys.": "עבדו מכל אפליקציה. לחצו על שדה והקישו על המקשים.",
   "{count} days": "{count} ימים",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "שיתוף עם Chatioo…",
+  "Share with Chatioo": "שיתוף עם Chatioo",
+  "Decisions": "החלטות",
+  "Action items": "משימות לביצוע",
+  "Save file…": "שמירת קובץ…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "הקובץ יעלה על 5 MB. הסירו את התמלול או חלק אחר.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "בחרו מה ייכלל בקובץ. שום דבר לא נשלח. ב-Chatioo בוחרים את הפגישה, מייבאים את הקובץ ומאשרים אותו שם שוב. שמע, ההערות הפרטיות שלכם ופרטי הפגישה לא נכללים לעולם."
 }

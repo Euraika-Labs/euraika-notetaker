@@ -1067,5 +1067,12 @@
   "Webhooks": "Webhook",
   "Work from any app. Click a field and press the keys.": "Làm việc từ bất kỳ ứng dụng nào. Nhấp vào một trường rồi nhấn phím.",
   "{count} days": "{count} ngày",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Chia sẻ với Chatioo…",
+  "Share with Chatioo": "Chia sẻ với Chatioo",
+  "Decisions": "Quyết định",
+  "Action items": "Việc cần làm",
+  "Save file…": "Lưu tệp…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Tệp sẽ vượt quá 5 MB. Hãy bỏ bản ghi lời thoại hoặc một phần khác.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Chọn nội dung đưa vào tệp. Không có gì được gửi đi. Trong Chatioo, bạn chọn cuộc họp, nhập tệp và phê duyệt lại ở đó. Âm thanh, ghi chú riêng tư và chi tiết cuộc họp không bao giờ được đưa vào."
 }

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 're
 import { t } from '../../../shared/i18n'
 import { command, onMac } from '../keys'
 import { flushOpenNotes } from '../noteAutosave'
+import { ChatiooShare } from './ChatiooShare'
 import { shareTarget } from '../../../shared/exportNotes'
 import type { NoteStatus } from '../../../shared/types'
 
@@ -15,6 +16,7 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
   const [open, setOpen] = useState<false | 'pointer' | 'keyboard'>(false)
   const presence = usePopoverPresence(open)
   const [said, setSaid] = useState<Feedback>()
+  const [chatioo, setChatioo] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   const items = useRef<Array<HTMLButtonElement | null>>([])
@@ -27,7 +29,7 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
     timer.current = setTimeout(() => setSaid(undefined), 2000)
   }, [])
   // a message belongs to the note it was said in
-  useEffect(() => { setSaid(undefined); setOpen(false); return () => clearTimeout(timer.current) }, [id])
+  useEffect(() => { setSaid(undefined); setOpen(false); setChatioo(false); return () => clearTimeout(timer.current) }, [id])
 
   const { side, writing, fellBack } = target
   const copy = useCallback(async (what: 'notes' | 'transcript', selected = shown) => {
@@ -79,6 +81,18 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
       else if (r === 'failed') say(t("Couldn't save the file"), 'error')
     } catch { say(t("Couldn't save the file"), 'error') }
     finally { exporting.current = false }
+  }
+  /** the file is built from the saved summary, so the latest edits go first and a summary still being written waits */
+  const openChatioo = async () => {
+    if (writing) { say(t('Still generating your summary')); return }
+    if (!await beforeUse()) { say(t("Couldn't save your latest changes. Try again before exporting."), 'error'); return }
+    setChatioo(true)
+  }
+  const chatiooDone = (r: 'saved' | 'cancelled' | 'nothing' | 'toolarge' | 'failed') => {
+    if (r === 'saved') say(t('Saved'), 'saved')
+    else if (r === 'nothing') say(t('Nothing to share yet'))
+    else if (r === 'toolarge') say(t('The file would be over 5 MB. Leave out the transcript or another part.'), 'error')
+    else if (r === 'failed') say(t("Couldn't save the file"), 'error')
   }
   const run = (fn: () => void) => { setOpen(false); button.current?.focus(); fn() }
 
@@ -156,8 +170,12 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
           {exportItem(6, 'share-export-vtt', 'vtt', t('Save transcript as VTT…'))}
           {exportItem(7, 'share-export-audio', 'audio', t('Save recording…'))}
           {exportItem(8, 'share-email-draft', 'email', t('Email notes…'))}
+          <button ref={(el) => { items.current[9] = el }} role="menuitem" data-testid="share-chatioo" onClick={() => run(() => void openChatioo())} className={row}>
+            <FileDown size={15} aria-hidden="true" className="text-muted" />{t('Share with Chatioo…')}
+          </button>
         </div>
       )}
+      {chatioo && <ChatiooShare id={id} onClose={() => setChatioo(false)} onDone={chatiooDone} />}
     </div>
   )
 }

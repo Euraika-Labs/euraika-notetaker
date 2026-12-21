@@ -1115,5 +1115,12 @@
   "Webhooks": "Mga webhook",
   "Work from any app. Click a field and press the keys.": "Magtrabaho mula sa anumang app. I-click ang field at pindutin ang mga key.",
   "{count} days": "{count} araw",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "I-share sa Chatioo…",
+  "Share with Chatioo": "I-share sa Chatioo",
+  "Decisions": "Mga desisyon",
+  "Action items": "Mga aksyon",
+  "Save file…": "I-save ang file…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Lalampas sa 5 MB ang file. Alisin ang transcript o ibang bahagi.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Piliin kung ano ang isasama sa file. Walang ipinapadala. Sa Chatioo, pipiliin mo ang meeting, ii-import ang file at aaprubahan ito ulit doon. Hindi kailanman isinasama ang audio, ang iyong mga pribadong tala at ang detalye ng meeting."
 }

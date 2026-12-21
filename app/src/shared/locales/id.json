@@ -1067,5 +1067,12 @@
   "Webhooks": "Webhook",
   "Work from any app. Click a field and press the keys.": "Bekerja dari aplikasi apa pun. Klik kolom lalu tekan tombolnya.",
   "{count} days": "{count} hari",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Bagikan ke Chatioo…",
+  "Share with Chatioo": "Bagikan ke Chatioo",
+  "Decisions": "Keputusan",
+  "Action items": "Item tindakan",
+  "Save file…": "Simpan file…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "File akan melebihi 5 MB. Hilangkan transkrip atau bagian lainnya.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Pilih apa yang masuk ke file. Tidak ada yang dikirim. Di Chatioo Anda memilih rapat, mengimpor file, lalu menyetujuinya lagi di sana. Audio, catatan pribadi, dan detail rapat Anda tidak pernah disertakan."
 }

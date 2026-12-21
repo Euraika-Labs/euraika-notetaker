@@ -1109,5 +1109,12 @@
   "Webhooks": "Webhooks",
   "Work from any app. Click a field and press the keys.": "किसी भी ऐप से काम करें। कोई फ़ील्ड क्लिक करें और कुंजियाँ दबाएँ।",
   "{count} days": "{count} दिन",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Chatioo के साथ साझा करें…",
+  "Share with Chatioo": "Chatioo के साथ साझा करें",
+  "Decisions": "निर्णय",
+  "Action items": "कार्य बिंदु",
+  "Save file…": "फ़ाइल सहेजें…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "फ़ाइल 5 MB से बड़ी हो जाएगी। ट्रांसक्रिप्ट या कोई और हिस्सा छोड़ दें।",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "चुनें कि फ़ाइल में क्या जाएगा। कुछ भी भेजा नहीं जाता। Chatioo में आप मीटिंग चुनते हैं, फ़ाइल आयात करते हैं और वहाँ उसे फिर से मंज़ूरी देते हैं। ऑडियो, आपके निजी नोट और मीटिंग का विवरण कभी शामिल नहीं होते।"
 }

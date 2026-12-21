@@ -184,3 +184,26 @@ describe('share:save', () => {
     expect(writeFile).not.toHaveBeenCalled()
   })
 })
+
+describe('share:chatioo-save', () => {
+  it('writes the chosen parts to a .chatioo.json path, adding the suffix when the panel gave a plain .json', async () => {
+    store.notes = () => ({ mine: 'private words', enhanced: '## Topic\n- Synthetic point', edited: false })
+    state.dialog = { canceled: false, filePath: join(dir, 'a.json') }
+    expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('saved')
+    expect(readdirSync(dir)).toEqual(['a.chatioo.json'])
+    expect(JSON.parse(readFileSync(join(dir, 'a.chatioo.json'), 'utf8'))).toEqual({ format: 'chatioo-meeting-notes', version: 1, sections: { summary: 'Topic\n• Synthetic point' } })
+  })
+  it('asks nothing and writes nothing when no part is chosen, the meeting is unknown or the save is cancelled', async () => {
+    store.notes = () => ({ mine: 'private words', enhanced: '- Synthetic point', edited: false })
+    expect(await call('share:chatioo-save', 'm', [])).toBe('nothing')
+    expect(await call('share:chatioo-save', 'nope', ['summary'])).toBe('failed')
+    state.dialog = { canceled: true }
+    expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('cancelled')
+    expect(readdirSync(dir)).toEqual([])
+  })
+  it('never uses the private notes when there is no enhanced summary', async () => {
+    store.notes = () => ({ mine: 'private words', enhanced: null, edited: false })
+    expect(await call('share:chatioo-parts', 'm')).toEqual([])
+    expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('nothing')
+  })
+})

@@ -207,6 +207,8 @@ const api: EuraikaNotetakerApi = {
     exportTranscript: (id, format) => ipcRenderer.invoke('share:export-transcript', id, format),
     exportAudio: (id) => ipcRenderer.invoke('share:export-audio', id),
     emailDraft: (id, side) => ipcRenderer.invoke('share:email-draft', id, side),
+    chatiooParts: (id) => ipcRenderer.invoke('share:chatioo-parts', id),
+    chatiooSave: (id, parts) => ipcRenderer.invoke('share:chatioo-save', id, parts),
   },
   audioUpload,
   audio: {

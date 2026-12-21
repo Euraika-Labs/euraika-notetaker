@@ -234,6 +234,10 @@ export type EuraikaNotetakerApi = {
     exportAudio(meetingId: string): Promise<'saved' | 'cancelled' | 'missing' | 'failed'>
     /** opens the default mail client with a pre-filled follow-up draft */
     emailDraft(meetingId: string, side: 'mine' | 'enhanced'): Promise<'opened' | 'nothing' | 'failed'>
+    /** which parts of the finished summary and the transcript have text to share with Chatioo */
+    chatiooParts(meetingId: string): Promise<Array<'summary' | 'decisions' | 'actions' | 'transcript'>>
+    /** asks where to save the Chatioo file, then writes only the chosen parts as plain text */
+    chatiooSave(meetingId: string, parts: Array<'summary' | 'decisions' | 'actions' | 'transcript'>): Promise<'saved' | 'cancelled' | 'nothing' | 'toolarge' | 'failed'>
   }
   /** every meeting in one file and back (Settings): import adds the ones that are not here, never changes one that is */
   /** AI apps on this Mac reading meetings through MCP (Settings) */

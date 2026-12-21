@@ -1067,5 +1067,12 @@
   "Webhooks": "Webhook",
   "Work from any app. Click a field and press the keys.": "在任何应用中使用。点击输入框，然后按下按键。",
   "{count} days": "{count} 天",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "与 Chatioo 共享…",
+  "Share with Chatioo": "与 Chatioo 共享",
+  "Decisions": "决定",
+  "Action items": "行动事项",
+  "Save file…": "存储文件…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "文件将超过 5 MB。请去掉转录文字或其他部分。",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "选择要放入文件的内容。不会发送任何内容。在 Chatioo 中，你需要选择会议、导入文件，并在那里再次批准。音频、你的私人笔记和会议详情绝不会被包含。"
 }

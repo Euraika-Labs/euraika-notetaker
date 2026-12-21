@@ -1100,5 +1100,12 @@
   "Webhooks": "Webhook'lar",
   "Work from any app. Click a field and press the keys.": "Herhangi bir uygulamada çalışın. Bir alana tıklayın ve tuşlara basın.",
   "{count} days": "{count} gün",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Chatioo ile paylaş…",
+  "Share with Chatioo": "Chatioo ile paylaş",
+  "Decisions": "Kararlar",
+  "Action items": "Eylem maddeleri",
+  "Save file…": "Dosyayı kaydet…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "Dosya 5 MB'ı aşardı. Dökümü veya başka bir bölümü çıkarın.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Dosyaya nelerin gireceğini seçin. Hiçbir şey gönderilmez. Chatioo'da toplantıyı seçer, dosyayı içe aktarır ve orada yeniden onaylarsınız. Ses, özel notlarınız ve toplantı ayrıntıları hiçbir zaman eklenmez."
 }

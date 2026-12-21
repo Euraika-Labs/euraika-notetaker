@@ -1067,5 +1067,12 @@
   "Webhooks": "Webhooks",
   "Work from any app. Click a field and press the keys.": "ทำงานจากแอปใดก็ได้ คลิกช่องแล้วกดปุ่ม",
   "{count} days": "{count} วัน",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "แชร์กับ Chatioo…",
+  "Share with Chatioo": "แชร์กับ Chatioo",
+  "Decisions": "การตัดสินใจ",
+  "Action items": "รายการงานที่ต้องทำ",
+  "Save file…": "บันทึกไฟล์…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "ไฟล์จะมีขนาดเกิน 5 MB ให้ตัดบทถอดเสียงหรือส่วนอื่นออก",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "เลือกสิ่งที่จะใส่ในไฟล์ ระบบจะไม่ส่งอะไรออกไป ใน Chatioo คุณเลือกการประชุม นำเข้าไฟล์ แล้วอนุมัติอีกครั้งที่นั่น ระบบจะไม่รวมเสียง บันทึกส่วนตัว และรายละเอียดการประชุมไว้เลย"
 }

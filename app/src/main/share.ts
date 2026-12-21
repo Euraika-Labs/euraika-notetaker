@@ -2,6 +2,7 @@ import { app, BrowserWindow, clipboard, ClipboardItem, dialog, ipcMain, shell, S
 import { constants } from 'node:fs'
 import { copyFile, mkdtemp, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, extname, join } from 'node:path'
+import { CHATIOO_SUFFIX, chatiooFile, chatiooParts } from '../shared/chatiooDraft'
 import { fileNameFor, mailtoUrl, toClipboard, toMarkdownFile, toPlainTranscript, toPrintableHtml, toSrt, toVtt, transcriptClipboard } from '../shared/exportNotes'
 import type { Store } from './store'
 import { isFake } from './paths'
@@ -99,6 +100,21 @@ export function hookShare(d: { store: Pick<Store, 'meeting' | 'notes' | 'segment
       }
       return 'saved'
     } catch (err) { console.error('audio export failed', err); return 'failed' }
+  })
+  const chatiooAvailable = (id: string) => chatiooParts(d.store.notes(id).enhanced, d.store.segments(id))
+  ipcMain.handle('share:chatioo-parts', (_e, id: unknown) => (typeof id === 'string' && d.store.meeting(id) ? Object.keys(chatiooAvailable(id)) : []))
+  ipcMain.handle('share:chatioo-save', async (_e, id: unknown, chosen: unknown): Promise<'saved' | 'cancelled' | 'nothing' | 'toolarge' | 'failed'> => {
+    const m = typeof id === 'string' ? d.store.meeting(id) : undefined
+    if (!m) return 'failed'
+    try {
+      const json = chatiooFile(chatiooAvailable(m.id), chosen)
+      if (json === 'nothing' || json === 'toolarge') return json
+      let path = await savePath(t('Share with Chatioo'), `${stem(m.title, m.startedAt)}${CHATIOO_SUFFIX}`, 'json', 'Chatioo')
+      if (!path) return 'cancelled'
+      if (!path.endsWith(CHATIOO_SUFFIX)) path = path.replace(/\.json$/i, '') + CHATIOO_SUFFIX
+      await writeWhole(path, json)
+      return 'saved'
+    } catch (err) { console.error('chatioo export failed', err); return 'failed' }
   })
   ipcMain.handle('share:email-draft', async (_e, id: unknown, which: unknown): Promise<'opened' | 'nothing' | 'failed'> => {
     const m = typeof id === 'string' ? d.store.meeting(id) : undefined

@@ -1067,5 +1067,12 @@
   "Webhooks": "Webhook",
   "Work from any app. Click a field and press the keys.": "どのアプリからでも操作できます。欄をクリックして、キーを押してください。",
   "{count} days": "{count}日",
-  "−10s": "−10s"
+  "−10s": "−10s",
+  "Share with Chatioo…": "Chatioo と共有…",
+  "Share with Chatioo": "Chatioo と共有",
+  "Decisions": "決定事項",
+  "Action items": "アクションアイテム",
+  "Save file…": "ファイルを保存…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "ファイルが 5 MB を超えます。文字起こしまたは別の項目を外してください。",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "ファイルに入れる内容を選びます。何も送信されません。Chatioo でミーティングを選び、ファイルを読み込み、そこでもう一度承認します。音声、非公開のメモ、ミーティングの詳細は含まれません。"
 }

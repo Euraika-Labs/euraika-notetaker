@@ -509,5 +509,12 @@
   "{count} days": {
     "one": "{count} day",
     "other": "{count} days"
-  }
+  },
+  "Share with Chatioo…": "Share with Chatioo…",
+  "Share with Chatioo": "Share with Chatioo",
+  "Decisions": "Decisions",
+  "Action items": "Action items",
+  "Save file…": "Save file…",
+  "The file would be over 5 MB. Leave out the transcript or another part.": "The file would be over 5 MB. Leave out the transcript or another part.",
+  "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included.": "Choose what goes into the file. Nothing is sent. In Chatioo you pick the meeting, import the file and approve it again there. Audio, your private notes and meeting details are never included."
 }
