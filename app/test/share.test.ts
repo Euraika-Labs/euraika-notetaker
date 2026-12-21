@@ -191,23 +191,26 @@ describe('share:chatioo-save', () => {
     synthetic()
     state.dialog = { canceled: true }
     await call('share:chatioo-save', 'm', ['summary'])
-    expect((state.opts as { defaultPath: string }).defaultPath).toBe('/docs/meeting.chatioo.json')
+    expect((state.opts as { defaultPath: string }).defaultPath).toBe(join('/docs', 'meeting.chatioo.json'))
   })
-  it('writes the chosen parts to the path given, readable by this person only', async () => {
+  it('writes the chosen parts to the exact path with owner-only permissions on POSIX', async () => {
     synthetic()
     state.dialog = { canceled: false, filePath: join(dir, 'a.CHATIOO.JSON') }
     expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('saved')
     expect(readdirSync(dir)).toEqual(['a.CHATIOO.JSON'])
     expect(JSON.parse(readFileSync(join(dir, 'a.CHATIOO.JSON'), 'utf8'))).toEqual({ format: 'chatioo-meeting-notes', version: 1, sections: { summary: 'Topic\n• Synthetic point' } })
-    expect(statSync(join(dir, 'a.CHATIOO.JSON')).mode & 0o777).toBe(0o600)
+    // Windows uses ACLs; stat.mode does not report access by other users there.
+    if (process.platform !== 'win32') expect(statSync(join(dir, 'a.CHATIOO.JSON')).mode & 0o777).toBe(0o600)
   })
-  it('keeps the mode when it replaces a file the person agreed to replace', async () => {
+  it('replaces only the selected file and restricts its POSIX permissions', async () => {
     synthetic()
     const target = join(dir, 'b.chatioo.json')
     writeFileSync(target, 'old', { mode: 0o644 })
     state.dialog = { canceled: false, filePath: target }
     expect(await call('share:chatioo-save', 'm', ['summary'])).toBe('saved')
-    expect(statSync(target).mode & 0o777).toBe(0o600)
+    expect(readdirSync(dir)).toEqual(['b.chatioo.json'])
+    expect(JSON.parse(readFileSync(target, 'utf8')).sections).toEqual({ summary: 'Topic\n• Synthetic point' })
+    if (process.platform !== 'win32') expect(statSync(target).mode & 0o777).toBe(0o600)
   })
   it('refuses a name without .chatioo.json instead of changing it, and leaves other files alone', async () => {
     synthetic()
